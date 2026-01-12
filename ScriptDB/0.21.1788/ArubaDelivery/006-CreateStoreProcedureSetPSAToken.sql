@@ -1,0 +1,24 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+CREATE OR ALTER PROCEDURE [dbo].[SetPSAToken]
+(
+    @Type NVARCHAR(50),
+	@Value NVARCHAR(MAX)
+)
+AS
+BEGIN
+
+ UPDATE [PSAToken] SET [Value] = @Value WHERE [Type] = @Type
+
+END
+GO
+
+

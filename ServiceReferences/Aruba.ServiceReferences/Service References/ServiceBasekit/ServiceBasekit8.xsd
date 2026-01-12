@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:53349/ServiceBasekit.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.DBTechnorailClasses" />
+  <xs:import schemaLocation="http://localhost:53349/ServiceBasekit.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Business.ReadModel.Enums" />
+  <xs:import schemaLocation="http://localhost:53349/ServiceBasekit.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="ArrayOfBKTemplate">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BKTemplate" nillable="true" type="tns:BKTemplate" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBKTemplate" nillable="true" type="tns:ArrayOfBKTemplate" />
+  <xs:complexType name="BKTemplate">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.DBTechnorailClasses" minOccurs="0" name="Article" nillable="true" type="q1:Articoli" />
+      <xs:element minOccurs="0" name="Category" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FullSizeUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsProfessional" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PreviewUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Ref" type="xs:int" />
+      <xs:element minOccurs="0" name="ThumbUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Title" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BKTemplate" nillable="true" type="tns:BKTemplate" />
+  <xs:complexType name="ArrayOfBKCategory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BKCategory" nillable="true" type="tns:BKCategory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBKCategory" nillable="true" type="tns:ArrayOfBKCategory" />
+  <xs:complexType name="BKCategory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Category" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CategoryRef" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BKCategory" nillable="true" type="tns:BKCategory" />
+  <xs:complexType name="Order">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Anni" type="xs:int" />
+      <xs:element minOccurs="0" name="AttivatoComeTrial" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CodiceAnagrafico" type="xs:int" />
+      <xs:element minOccurs="0" name="Dominio" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDAnagrafica" type="xs:int" />
+      <xs:element minOccurs="0" name="IDAnagraficaFatturazione" type="xs:int" />
+      <xs:element minOccurs="0" name="IDAreaVendita" type="xs:int" />
+      <xs:element minOccurs="0" name="IDBasekit" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IDIntestatarioServizio" type="xs:int" />
+      <xs:element minOccurs="0" name="IDLogin" type="xs:int" />
+      <xs:element minOccurs="0" name="IDMultiOrdine" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDOrdine" type="xs:int" />
+      <xs:element minOccurs="0" name="IDOrdineDominio" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IDRivAna" type="xs:int" />
+      <xs:element minOccurs="0" name="IDTipoPagamenti" type="xs:int" />
+      <xs:element minOccurs="0" name="IPAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdPacchettoOrdinato" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="InvioBollettinoAllegato" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsProfessional" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PreviousArticle" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TemplateRef" type="xs:int" />
+      <xs:element minOccurs="0" name="TypeOrder" type="tns:TypeOrder" />
+      <xs:element minOccurs="0" name="Voucher" nillable="true" type="tns:VoucherAruba" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Order" nillable="true" type="tns:Order" />
+  <xs:simpleType name="TypeOrder">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="TRIAL" />
+      <xs:enumeration value="PURCHASE" />
+      <xs:enumeration value="PURCHASE_FROM_TRIAL" />
+      <xs:enumeration value="PURCHASE_FROM_TRIAL_UPGRADE" />
+      <xs:enumeration value="PURCHASE_FROM_TRIAL_DOMAIN_ASSOCIATE" />
+      <xs:enumeration value="PURCHASE_FROM_TRIAL_DOMAIN_ASSOCIATE_UPGRADE" />
+      <xs:enumeration value="DOMAIN_ASSOCIATE" />
+      <xs:enumeration value="DOMAIN_UPGRADE" />
+      <xs:enumeration value="PURCHASE_ARUBA" />
+      <xs:enumeration value="DOMAIN_ASSOCIATE_UPGRADE" />
+      <xs:enumeration value="RENEW" />
+      <xs:enumeration value="RENEW_UPGRADE" />
+      <xs:enumeration value="RENEW_DOWNGRADE" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TypeOrder" nillable="true" type="tns:TypeOrder" />
+  <xs:complexType name="VoucherAruba">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DiscountArticleCode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Business.ReadModel.Enums" minOccurs="0" name="DiscountType" type="q2:VoucherDiscountType" />
+      <xs:element minOccurs="0" name="DiscountTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ExternalCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxDiscountTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxDiscountValue" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="VoucherUseId" nillable="true" type="ser:guid" />
+      <xs:element minOccurs="0" name="VoucherVersion" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VoucherAruba" nillable="true" type="tns:VoucherAruba" />
+  <xs:complexType name="ArrayOfBasekitService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BasekitService" nillable="true" type="tns:BasekitService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBasekitService" nillable="true" type="tns:ArrayOfBasekitService" />
+  <xs:complexType name="BasekitService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CanAssociateDomain" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CanCancelOrder" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CanCancelService" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CanEdit" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CanManageViaHosting" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CanPay" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CanPurchase" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CanRenew" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CanUpgrade" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Domain" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DomainID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ExpiringDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IDBasekit" type="xs:int" />
+      <xs:element minOccurs="0" name="IsRenewInEvasion" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsUpGraded" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NewDomain" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewExpiringDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NewOrderPresent" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NewService" nillable="true" type="tns:BasekitService.PackageType" />
+      <xs:element minOccurs="0" name="NewServiceStateDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrderInEvasion" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Service" nillable="true" type="tns:BasekitService.PackageType" />
+      <xs:element minOccurs="0" name="ServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceState" type="tns:ServiceStates" />
+      <xs:element minOccurs="0" name="ServiceStateDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="packageType" type="tns:BasekitService.PackageType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BasekitService" nillable="true" type="tns:BasekitService" />
+  <xs:simpleType name="BasekitService.PackageType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Professional" />
+      <xs:enumeration value="Easy" />
+      <xs:enumeration value="Trial" />
+      <xs:enumeration value="Free" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="BasekitService.PackageType" nillable="true" type="tns:BasekitService.PackageType" />
+  <xs:simpleType name="ServiceStates">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Attesa_Attivazione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Attiva">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Disattivato">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Sospeso">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Scaduta">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Attesa_Pagamento">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Attivazione_KO">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Trasferito">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Disdetto">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Cancellato">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Occupato">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Non_Valido">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Attesa_Documentazione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">13</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Da_Evadere1">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">14</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="In_Evasione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">15</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Emesso_Sospensione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Attivo">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">17</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Emesso_In_Spedizione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">18</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Emesso_Da_Consegnare">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">19</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="In_evasione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">20</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Evaso">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">21</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Da_Evadere2">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">22</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Attiva_Attesa_P_Iva">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">23</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Attesa_Validazione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">24</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Attivo_Da_Accusare">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">25</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Credito_Scaduto">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">26</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Evasione_Fallita">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">27</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Non_Attivo">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">28</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="In_Attivazione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">29</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Annullato">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">30</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Consumato">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">31</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Attivazione_Fallita">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">32</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="In_Revisione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">33</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Rinnovi_da_evadere">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">34</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Rinnovi_falliti">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">35</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Perdita_credito">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">36</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Da_Rimborsare">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">37</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Rimborsato">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">38</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Rinnovo_Da_Attivare">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">39</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Rinnovo_Fallito">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">40</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Sospeso_Sola_ricezione">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">41</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Da_Sopsendere">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">42</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Da_Riattivare">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">43</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Aggiornamento_Fallito">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">46</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Disattivazione_Fallita">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">48</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ServiceStates" nillable="true" type="tns:ServiceStates" />
+  <xs:complexType name="BKCreatedSite">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SiteRef" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Url" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UrlRef" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BKCreatedSite" nillable="true" type="tns:BKCreatedSite" />
+  <xs:complexType name="BkAccountHolder">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountHolderReference" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Firstname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LanguageCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Lastname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BkAccountHolder" nillable="true" type="tns:BkAccountHolder" />
+  <xs:complexType name="BKDomainHost">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DomainRef" type="xs:int" />
+      <xs:element minOccurs="0" name="IsPrimaryDomain" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BKDomainHost" nillable="true" type="tns:BKDomainHost" />
+  <xs:complexType name="ArrayOfBKDomainHost">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BKDomainHost" nillable="true" type="tns:BKDomainHost" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBKDomainHost" nillable="true" type="tns:ArrayOfBKDomainHost" />
+  <xs:complexType name="BKSite">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountHolderRef" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="IsPresent" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BKSite" nillable="true" type="tns:BKSite" />
+  <xs:complexType name="BKInstallSSLResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Content" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BKInstallSSLResult" nillable="true" type="tns:BKInstallSSLResult" />
+  <xs:complexType name="BaseKitProvisioning">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpireDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExternalID" type="xs:int" />
+      <xs:element minOccurs="0" name="Firstname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDDominio" type="xs:int" />
+      <xs:element minOccurs="0" name="IdArticolo" type="xs:int" />
+      <xs:element minOccurs="0" name="LanguageCode" type="xs:int" />
+      <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NomeDominio" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Priority" type="xs:int" />
+      <xs:element minOccurs="0" name="ServicesTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="Subdomain" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TemplateRef" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BaseKitProvisioning" nillable="true" type="tns:BaseKitProvisioning" />
+  <xs:complexType name="ArrayOfBKEditSiteResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BKEditSiteResult" nillable="true" type="tns:BKEditSiteResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBKEditSiteResult" nillable="true" type="tns:ArrayOfBKEditSiteResult" />
+  <xs:complexType name="BKEditSiteResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Content" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BKEditSiteResult" nillable="true" type="tns:BKEditSiteResult" />
+</xs:schema>

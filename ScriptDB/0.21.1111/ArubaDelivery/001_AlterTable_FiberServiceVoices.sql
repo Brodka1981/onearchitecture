@@ -1,0 +1,7 @@
+USE [ArubaDelivery]
+GO
+
+IF NOT EXISTS(SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'FiberServiceVoices' AND COLUMN_NAME = 'RequestedFrom') 
+	ALTER TABLE [dbo].[FiberServiceVoices] ADD RequestedFrom INT NOT NULL DEFAULT(1) 
+
+GO

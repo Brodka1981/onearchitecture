@@ -1,0 +1,3449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/services/addebiti/" xmlns:s1="http://private.ws.aruba.it/aruba/services/addebiti/AbstractTypes" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/services/addebiti/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/services/addebiti/">
+      <s:element name="GetServiceByCard">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServiceByCardResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServiceByCardResult" type="tns:WebServiceResultOfListOfService" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfService">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfService" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfService">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Service" nillable="true" type="tns:Service" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Service">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioAddebitoAutomatico" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProductType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceID" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetServiceCardCbaByServiceTypeAndServiceId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServiceCardCbaByServiceTypeAndServiceIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServiceCardCbaByServiceTypeAndServiceIdResult" type="tns:WebServiceResultOfServizioAddebitoAutomatico" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfServizioAddebitoAutomatico">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ServizioAddebitoAutomatico" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ServizioAddebitoAutomatico">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioAddebitoAutomatico" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Company" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProductType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastPayDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreationDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Blocked" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Enabled" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="AutomaticRenewDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastEnabledOrDisabledDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Ticket" type="tns:ServizioAddebitoAutomaticoTicket" />
+          <s:element minOccurs="1" maxOccurs="1" name="SkipNotifyMail" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserLogin" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserOperator" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ClientIpAddress" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ServizioAddebitoAutomaticoTicket">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioAddebitoAutomaticoTicket" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioAddebitoAutomatico" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TicketStatus" type="tns:TicketStatus" />
+          <s:element minOccurs="0" maxOccurs="1" name="RenewOrderAndPayQueueStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RenewOrderAndPayQueueMessage" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastRenewedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreationDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EditDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="NextDateToRenewRetry" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="AttemptsToAutoRenew" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PaidSuccess" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="SetAutoPayCBAMessage" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MailToSendPayOK" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MailToSendPayKO" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="TicketStatus">
+        <s:restriction base="s:string">
+          <s:enumeration value="AutoRenewFailed" />
+          <s:enumeration value="AutoRenewSuccess" />
+          <s:enumeration value="AutoRenewSkipped" />
+          <s:enumeration value="WaitingPaymentFromCBA" />
+          <s:enumeration value="WaitingNextAutoRenewAttempt" />
+          <s:enumeration value="AutoRenewOrderFailed" />
+          <s:enumeration value="ServiceTransfered" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetAutoRenewInfoByServiceTypeAndServiceId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAutoRenewInfoByServiceTypeAndServiceIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAutoRenewInfoByServiceTypeAndServiceIdResult" type="tns:WebServiceResultOfAutoRenewInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfAutoRenewInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:AutoRenewInfo" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="AutoRenewInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ServiceCardCba" type="tns:ServizioAddebitoAutomatico" />
+          <s:element minOccurs="0" maxOccurs="1" name="Logs" type="tns:ArrayOfServizioAddebitoAutomaticoLog" />
+          <s:element minOccurs="0" maxOccurs="1" name="StateHistory" type="tns:ArrayOfServizioAddebitiAutomaticiStateHistory" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfServizioAddebitoAutomaticoLog">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ServizioAddebitoAutomaticoLog" nillable="true" type="tns:ServizioAddebitoAutomaticoLog" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ServizioAddebitoAutomaticoLog">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Action" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AutomaticRenewOrderID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AdditionalInformationData" type="tns:AdditionalInformationData" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioAddebitoAutomatico" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioAddebitoAutomaticoLog" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="InsertDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="IpAddressReferrerSoftware" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IpAddressSoftware" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Software" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Type" nillable="true" type="tns:LogType" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserLogin" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IpAddressClient" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LogText" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AdditionalInformationData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="AdditionalInformation" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="LogType">
+        <s:restriction base="s:string">
+          <s:enumeration value="info" />
+          <s:enumeration value="warning" />
+          <s:enumeration value="error" />
+          <s:enumeration value="critical" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfServizioAddebitiAutomaticiStateHistory">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ServizioAddebitiAutomaticiStateHistory" nillable="true" type="tns:ServizioAddebitiAutomaticiStateHistory" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ServizioAddebitiAutomaticiStateHistory">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdServizioAddebitoAutomatico" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="InsertDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastState" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CurrentState" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastStateFromDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CurrentStateToDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserLogin" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ClientIpAddress" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetServiziAddebitiAutomaticiLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="paging" type="tns:Paging" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Paging">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Skip" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Top" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderBy" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderDir" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetServiziAddebitiAutomaticiLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServiziAddebitiAutomaticiLogResult" type="tns:WebServiceResultOfPageOfServizioAddebitoAutomaticoLog" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfPageOfServizioAddebitoAutomaticoLog">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:PageOfServizioAddebitoAutomaticoLog" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="PageOfServizioAddebitoAutomaticoLog">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="VitualItemCount" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Items" type="tns:ArrayOfServizioAddebitoAutomaticoLog" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetServiceInfoByServiceTypeAndServiceId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="productType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServiceInfoByServiceTypeAndServiceIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServiceInfoByServiceTypeAndServiceIdResult" type="tns:WebServiceResultOfServiceInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfServiceInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ServiceInfo" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ServiceInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceType" type="tns:ServiceType" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="AutoRenewEnabled" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServiceName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpireDate" nillable="true" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ServiceType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Pec" />
+          <s:enumeration value="Hosting" />
+          <s:enumeration value="MySql" />
+          <s:enumeration value="MsSql" />
+          <s:enumeration value="Sms" />
+          <s:enumeration value="FatturazionePa" />
+          <s:enumeration value="Office365" />
+          <s:enumeration value="ConservazioneSostitutiva" />
+          <s:enumeration value="SPID" />
+          <s:enumeration value="CloudComputing" />
+          <s:enumeration value="ServerDedicati" />
+          <s:enumeration value="Housing" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetServiceInfoByServiceTypeAndServiceIdList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serviceInfoRequest" type="tns:ServiceInfoRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServiceInfoRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ServicesInfo" type="tns:ArrayOfServiceInfoObject" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfServiceInfoObject">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ServiceInfoObject" nillable="true" type="tns:ServiceInfoObject" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ServiceInfoObject">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Company" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProductType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceID" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetServiceInfoByServiceTypeAndServiceIdListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServiceInfoByServiceTypeAndServiceIdListResult" type="tns:WebServiceResultOfListOfServiceInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfServiceInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfServiceInfo" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfServiceInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ServiceInfo" nillable="true" type="tns:ServiceInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="DeleteServiceCardCba">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:DeleteServiceCardRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DeleteServiceCardRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="User" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Company" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PecConventionId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdServizioAddebitoAutomatico" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserIp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserLogin" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ClientIpAddress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SkipNotifyMail" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="OperatorUser" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeleteServiceCardRequestType" type="tns:DeleteServiceCardRequestType" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="DeleteServiceCardRequestType">
+        <s:restriction base="s:string">
+          <s:enumeration value="delByServiceTypeAndServiceId" />
+          <s:enumeration value="delById" />
+          <s:enumeration value="delByDevice" />
+          <s:enumeration value="delByPecConventionId" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="DeleteServiceCardCbaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteServiceCardCbaResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfBoolean">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="DeleteServiceCardCbaByServiceTypeAndServiceId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="userIP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteServiceCardCbaByServiceTypeAndServiceIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteServiceCardCbaByServiceTypeAndServiceIdResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteServiceCardsCbaByPecConventionId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="conventionId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="userIp" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteServiceCardsCbaByPecConventionIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteServiceCardsCbaByPecConventionIdResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteServiceCardCbaById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idServizioAddebitoAutomatico" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="userIP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteServiceCardCbaByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteServiceCardCbaByIdResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteServiceCardCbaByDevice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="userIP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteServiceCardCbaByDeviceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteServiceCardCbaByDeviceResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeServiceCardCba">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceTypeSource" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceIDSource" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceTypeDestination" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceIDDestination" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="userIP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeServiceCardCbaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChangeServiceCardCbaResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeServiceCardCbaByServiceTypeAndServiceId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceTypeDestination" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceIDDestination" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="userIP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeServiceCardCbaByServiceTypeAndServiceIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChangeServiceCardCbaByServiceTypeAndServiceIdResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetServiceCardCba">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serviceCardCba" type="tns:ServizioAddebitoAutomatico" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetServiceCardCbaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetServiceCardCbaResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetOrUpdateServiceCardCba">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serviceCardCba" type="tns:SetOrUpdateServizioAddebitoAutomatico" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SetOrUpdateServizioAddebitoAutomatico">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioAddebitoAutomatico" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Company" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProductType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastPayDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreationDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Blocked" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Enabled" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="AutomaticRenewDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastEnabledOrDisabledDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Ticket" type="tns:ServizioAddebitoAutomaticoTicket" />
+          <s:element minOccurs="1" maxOccurs="1" name="SkipNotifyMail" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserOperator" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ClientIpAddress" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetOrUpdateServiceCardCbaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetOrUpdateServiceCardCbaResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetServiceCardCbaByOrderIdAndServicesTypeCustomInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="servicesOrdered" type="tns:ServicesIntoOrderToAutoRenewCustomInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServicesIntoOrderToAutoRenewCustomInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Company" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomInfo" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetServiceCardCbaByOrderIdAndServicesTypeCustomInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetServiceCardCbaByOrderIdAndServicesTypeCustomInfoResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServicesInfoByOrderId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="orderId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServicesInfoByOrderIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServicesInfoByOrderIdResult" type="tns:WebServiceResultOfListOfServiceInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetServiceCardCbaByOrderIdAndServicesType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="servicesOrdered" type="tns:ServicesIntoOrderToAutoRenew" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServicesIntoOrderToAutoRenew">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Company" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomInfo" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetServiceCardCbaByOrderIdAndServicesTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetServiceCardCbaByOrderIdAndServicesTypeResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerifyOrderIsToPay">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="productType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="orderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerifyOrderIsToPayResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="VerifyOrderIsToPayResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OrderEnabledToAddCard">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="orderID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OrderEnabledToAddCardResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OrderEnabledToAddCardResult" type="tns:WebServiceResultOfNullableOfEnabledToAddCard" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfNullableOfEnabledToAddCard">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" nillable="true" type="tns:EnabledToAddCard" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="EnabledToAddCard">
+        <s:restriction base="s:string">
+          <s:enumeration value="Enabled" />
+          <s:enumeration value="Disabled" />
+          <s:enumeration value="Optional" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SetAutomaticOrderCreated">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="orderInfo" type="tns:AutoRenewOrderInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AutoRenewOrderInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="OrderId" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ClientIpAddress" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetAutomaticOrderCreatedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetAutomaticOrderCreatedResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyAddDevice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="customInfo" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyAddDeviceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NotifyAddDeviceResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyModifyDevice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyModifyDeviceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NotifyModifyDeviceResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyDeleteDevice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="deviceName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyDeleteDeviceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NotifyDeleteDeviceResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyCreatedRenewOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="orderID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="totalAmount" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyCreatedRenewOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NotifyCreatedRenewOrderResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyServiceAutoRenew">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:NotifyServiceAutoRenewRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="NotifyServiceAutoRenewRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Company" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RenewDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EmailType" type="tns:EmailType" />
+          <s:element minOccurs="0" maxOccurs="1" name="Notes" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="EmailType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Days_1" />
+          <s:enumeration value="Days_15" />
+          <s:enumeration value="Days_30" />
+          <s:enumeration value="Days_30_HostingPriceList" />
+          <s:enumeration value="Days_37_HostingPriceChange" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="NotifyServiceAutoRenewResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NotifyServiceAutoRenewResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyServiceAutoRenewDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="renewDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="emailType" type="tns:EmailType" />
+            <s:element minOccurs="0" maxOccurs="1" name="notes" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyServiceAutoRenewDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NotifyServiceAutoRenewDateResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyAddDeviceOrderPaidAutoRenew">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:NotifyAddDeviceOrderPaidAutoRenewRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="NotifyAddDeviceOrderPaidAutoRenewRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Company" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomInfo" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="NotifyAddDeviceOrderPaidAutoRenewResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NotifyAddDeviceOrderPaidAutoRenewResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyAddDeviceOrderPaidAndEnableAutoRenew">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="orderID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="servicesToAutoRenew" type="tns:ArrayOfInt" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfInt">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="int" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="NotifyAddDeviceOrderPaidAndEnableAutoRenewResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NotifyAddDeviceOrderPaidAndEnableAutoRenewResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyToArubaFailedCreateRenewOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="errorMessage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NotifyToArubaFailedCreateRenewOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NotifyToArubaFailedCreateRenewOrderResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetAutoPayOK">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="productType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="orderID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="totalAmount" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="paymentDetails" type="tns:DeviceAndPaymentResult" />
+            <s:element minOccurs="1" maxOccurs="1" name="payDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DeviceAndPaymentResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeviceName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeviceExpiryDate" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNewDevice" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetAutoPayOKResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetAutoPayOKResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetAutoPayKO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="productType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="orderID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="totalAmount" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="notifyPayKo" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="paymentDetails" type="tns:DeviceAndPaymentResult" />
+            <s:element minOccurs="1" maxOccurs="1" name="retryUntilDate" nillable="true" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetAutoPayKOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetAutoPayKOResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetAutoPaySkip">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="productType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="orderID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="totalAmount" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="paymentDetails" type="tns:DeviceAndPaymentResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetAutoPaySkipResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetAutoPaySkipResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AlreadyAcceptedContract">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AlreadyAcceptedContractResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AlreadyAcceptedContractResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetInfoLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="log" type="tns:LogInfoRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LogInfoRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ClientIpAddress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Action" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LogTest" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetInfoLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetInfoLogResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="log" type="tns:LogRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LogRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdServizioAddebitiAutomatico" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LogType" type="tns:LogType" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeviceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserLogin" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ClientIpAddress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Action" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LogText" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AutoRenewOrderId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorCode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetLogResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CBADeleteCard">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="user" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userPassword" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="userIP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CBADeleteCardResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CBADeleteCardResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CBAMergeCert">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType_ID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="user_Login" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="newUserType_ID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="newUser_Login" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userIP" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="software" type="tns:Software" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="Software">
+        <s:restriction base="s:string">
+          <s:enumeration value="Intranet" />
+          <s:enumeration value="Extranet" />
+          <s:enumeration value="BatchPecEseguiOperazioni" />
+          <s:enumeration value="Framework_WS_Addebiti" />
+          <s:enumeration value="Framework_WS_Pec" />
+          <s:enumeration value="AreaClientiPec" />
+          <s:enumeration value="PecServices" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CBAMergeCertResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CBAMergeCertResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CBADisableAccount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="company" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="userType_ID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="user_Login" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userIP" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="software" type="tns:Software" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CBADisableAccountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CBADisableAccountResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WebServiceResultOfListOfService" nillable="true" type="tns:WebServiceResultOfListOfService" />
+      <s:element name="WebServiceResultOfServizioAddebitoAutomatico" nillable="true" type="tns:WebServiceResultOfServizioAddebitoAutomatico" />
+      <s:element name="WebServiceResultOfAutoRenewInfo" nillable="true" type="tns:WebServiceResultOfAutoRenewInfo" />
+      <s:element name="WebServiceResultOfServiceInfo" nillable="true" type="tns:WebServiceResultOfServiceInfo" />
+      <s:element name="WebServiceResultOfBoolean" nillable="true" type="tns:WebServiceResultOfBoolean" />
+      <s:element name="WebServiceResultOfListOfServiceInfo" nillable="true" type="tns:WebServiceResultOfListOfServiceInfo" />
+      <s:element name="WebServiceResultOfNullableOfEnabledToAddCard" nillable="true" type="tns:WebServiceResultOfNullableOfEnabledToAddCard" />
+    </s:schema>
+    <s:schema targetNamespace="http://private.ws.aruba.it/aruba/services/addebiti/AbstractTypes">
+      <s:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <s:complexType name="StringArray">
+        <s:complexContent mixed="false">
+          <s:restriction base="soapenc:Array">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="unbounded" name="String" type="s:string" />
+            </s:sequence>
+          </s:restriction>
+        </s:complexContent>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetServiceByCardSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServiceByCard" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceByCardSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServiceByCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceCardCbaByServiceTypeAndServiceIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServiceCardCbaByServiceTypeAndServiceId" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceCardCbaByServiceTypeAndServiceIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServiceCardCbaByServiceTypeAndServiceIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAutoRenewInfoByServiceTypeAndServiceIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAutoRenewInfoByServiceTypeAndServiceId" />
+  </wsdl:message>
+  <wsdl:message name="GetAutoRenewInfoByServiceTypeAndServiceIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAutoRenewInfoByServiceTypeAndServiceIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziAddebitiAutomaticiLogSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServiziAddebitiAutomaticiLog" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziAddebitiAutomaticiLogSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServiziAddebitiAutomaticiLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceInfoByServiceTypeAndServiceIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServiceInfoByServiceTypeAndServiceId" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceInfoByServiceTypeAndServiceIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServiceInfoByServiceTypeAndServiceIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceInfoByServiceTypeAndServiceIdListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServiceInfoByServiceTypeAndServiceIdList" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceInfoByServiceTypeAndServiceIdListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServiceInfoByServiceTypeAndServiceIdListResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardCba" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardCbaResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByServiceTypeAndServiceIdSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardCbaByServiceTypeAndServiceId" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByServiceTypeAndServiceIdSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardCbaByServiceTypeAndServiceIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardsCbaByPecConventionIdSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardsCbaByPecConventionId" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardsCbaByPecConventionIdSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardsCbaByPecConventionIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardCbaById" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardCbaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByDeviceSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardCbaByDevice" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByDeviceSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteServiceCardCbaByDeviceResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaSoapIn">
+    <wsdl:part name="parameters" element="tns:ChangeServiceCardCba" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaSoapOut">
+    <wsdl:part name="parameters" element="tns:ChangeServiceCardCbaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaByServiceTypeAndServiceIdSoapIn">
+    <wsdl:part name="parameters" element="tns:ChangeServiceCardCbaByServiceTypeAndServiceId" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaByServiceTypeAndServiceIdSoapOut">
+    <wsdl:part name="parameters" element="tns:ChangeServiceCardCbaByServiceTypeAndServiceIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetServiceCardCbaSoapIn">
+    <wsdl:part name="parameters" element="tns:SetServiceCardCba" />
+  </wsdl:message>
+  <wsdl:message name="SetServiceCardCbaSoapOut">
+    <wsdl:part name="parameters" element="tns:SetServiceCardCbaResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetOrUpdateServiceCardCbaSoapIn">
+    <wsdl:part name="parameters" element="tns:SetOrUpdateServiceCardCba" />
+  </wsdl:message>
+  <wsdl:message name="SetOrUpdateServiceCardCbaSoapOut">
+    <wsdl:part name="parameters" element="tns:SetOrUpdateServiceCardCbaResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetServiceCardCbaByOrderIdAndServicesTypeCustomInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:SetServiceCardCbaByOrderIdAndServicesTypeCustomInfo" />
+  </wsdl:message>
+  <wsdl:message name="SetServiceCardCbaByOrderIdAndServicesTypeCustomInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:SetServiceCardCbaByOrderIdAndServicesTypeCustomInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesInfoByOrderIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServicesInfoByOrderId" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesInfoByOrderIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServicesInfoByOrderIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetServiceCardCbaByOrderIdAndServicesTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:SetServiceCardCbaByOrderIdAndServicesType" />
+  </wsdl:message>
+  <wsdl:message name="SetServiceCardCbaByOrderIdAndServicesTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:SetServiceCardCbaByOrderIdAndServicesTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="VerifyOrderIsToPaySoapIn">
+    <wsdl:part name="parameters" element="tns:VerifyOrderIsToPay" />
+  </wsdl:message>
+  <wsdl:message name="VerifyOrderIsToPaySoapOut">
+    <wsdl:part name="parameters" element="tns:VerifyOrderIsToPayResponse" />
+  </wsdl:message>
+  <wsdl:message name="OrderEnabledToAddCardSoapIn">
+    <wsdl:part name="parameters" element="tns:OrderEnabledToAddCard" />
+  </wsdl:message>
+  <wsdl:message name="OrderEnabledToAddCardSoapOut">
+    <wsdl:part name="parameters" element="tns:OrderEnabledToAddCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetAutomaticOrderCreatedSoapIn">
+    <wsdl:part name="parameters" element="tns:SetAutomaticOrderCreated" />
+  </wsdl:message>
+  <wsdl:message name="SetAutomaticOrderCreatedSoapOut">
+    <wsdl:part name="parameters" element="tns:SetAutomaticOrderCreatedResponse" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceSoapIn">
+    <wsdl:part name="parameters" element="tns:NotifyAddDevice" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceSoapOut">
+    <wsdl:part name="parameters" element="tns:NotifyAddDeviceResponse" />
+  </wsdl:message>
+  <wsdl:message name="NotifyModifyDeviceSoapIn">
+    <wsdl:part name="parameters" element="tns:NotifyModifyDevice" />
+  </wsdl:message>
+  <wsdl:message name="NotifyModifyDeviceSoapOut">
+    <wsdl:part name="parameters" element="tns:NotifyModifyDeviceResponse" />
+  </wsdl:message>
+  <wsdl:message name="NotifyDeleteDeviceSoapIn">
+    <wsdl:part name="parameters" element="tns:NotifyDeleteDevice" />
+  </wsdl:message>
+  <wsdl:message name="NotifyDeleteDeviceSoapOut">
+    <wsdl:part name="parameters" element="tns:NotifyDeleteDeviceResponse" />
+  </wsdl:message>
+  <wsdl:message name="NotifyCreatedRenewOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:NotifyCreatedRenewOrder" />
+  </wsdl:message>
+  <wsdl:message name="NotifyCreatedRenewOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:NotifyCreatedRenewOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="NotifyServiceAutoRenewSoapIn">
+    <wsdl:part name="parameters" element="tns:NotifyServiceAutoRenew" />
+  </wsdl:message>
+  <wsdl:message name="NotifyServiceAutoRenewSoapOut">
+    <wsdl:part name="parameters" element="tns:NotifyServiceAutoRenewResponse" />
+  </wsdl:message>
+  <wsdl:message name="NotifyServiceAutoRenewDateSoapIn">
+    <wsdl:part name="parameters" element="tns:NotifyServiceAutoRenewDate" />
+  </wsdl:message>
+  <wsdl:message name="NotifyServiceAutoRenewDateSoapOut">
+    <wsdl:part name="parameters" element="tns:NotifyServiceAutoRenewDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceOrderPaidAutoRenewSoapIn">
+    <wsdl:part name="parameters" element="tns:NotifyAddDeviceOrderPaidAutoRenew" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceOrderPaidAutoRenewSoapOut">
+    <wsdl:part name="parameters" element="tns:NotifyAddDeviceOrderPaidAutoRenewResponse" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceOrderPaidAndEnableAutoRenewSoapIn">
+    <wsdl:part name="parameters" element="tns:NotifyAddDeviceOrderPaidAndEnableAutoRenew" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceOrderPaidAndEnableAutoRenewSoapOut">
+    <wsdl:part name="parameters" element="tns:NotifyAddDeviceOrderPaidAndEnableAutoRenewResponse" />
+  </wsdl:message>
+  <wsdl:message name="NotifyToArubaFailedCreateRenewOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:NotifyToArubaFailedCreateRenewOrder" />
+  </wsdl:message>
+  <wsdl:message name="NotifyToArubaFailedCreateRenewOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:NotifyToArubaFailedCreateRenewOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetAutoPayOKSoapIn">
+    <wsdl:part name="parameters" element="tns:SetAutoPayOK" />
+  </wsdl:message>
+  <wsdl:message name="SetAutoPayOKSoapOut">
+    <wsdl:part name="parameters" element="tns:SetAutoPayOKResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetAutoPayKOSoapIn">
+    <wsdl:part name="parameters" element="tns:SetAutoPayKO" />
+  </wsdl:message>
+  <wsdl:message name="SetAutoPayKOSoapOut">
+    <wsdl:part name="parameters" element="tns:SetAutoPayKOResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetAutoPaySkipSoapIn">
+    <wsdl:part name="parameters" element="tns:SetAutoPaySkip" />
+  </wsdl:message>
+  <wsdl:message name="SetAutoPaySkipSoapOut">
+    <wsdl:part name="parameters" element="tns:SetAutoPaySkipResponse" />
+  </wsdl:message>
+  <wsdl:message name="AlreadyAcceptedContractSoapIn">
+    <wsdl:part name="parameters" element="tns:AlreadyAcceptedContract" />
+  </wsdl:message>
+  <wsdl:message name="AlreadyAcceptedContractSoapOut">
+    <wsdl:part name="parameters" element="tns:AlreadyAcceptedContractResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetInfoLogSoapIn">
+    <wsdl:part name="parameters" element="tns:SetInfoLog" />
+  </wsdl:message>
+  <wsdl:message name="SetInfoLogSoapOut">
+    <wsdl:part name="parameters" element="tns:SetInfoLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetLogSoapIn">
+    <wsdl:part name="parameters" element="tns:SetLog" />
+  </wsdl:message>
+  <wsdl:message name="SetLogSoapOut">
+    <wsdl:part name="parameters" element="tns:SetLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="CBADeleteCardSoapIn">
+    <wsdl:part name="parameters" element="tns:CBADeleteCard" />
+  </wsdl:message>
+  <wsdl:message name="CBADeleteCardSoapOut">
+    <wsdl:part name="parameters" element="tns:CBADeleteCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="CBAMergeCertSoapIn">
+    <wsdl:part name="parameters" element="tns:CBAMergeCert" />
+  </wsdl:message>
+  <wsdl:message name="CBAMergeCertSoapOut">
+    <wsdl:part name="parameters" element="tns:CBAMergeCertResponse" />
+  </wsdl:message>
+  <wsdl:message name="CBADisableAccountSoapIn">
+    <wsdl:part name="parameters" element="tns:CBADisableAccount" />
+  </wsdl:message>
+  <wsdl:message name="CBADisableAccountSoapOut">
+    <wsdl:part name="parameters" element="tns:CBADisableAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceByCardHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceByCardHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfService" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceCardCbaByServiceTypeAndServiceIdHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceCardCbaByServiceTypeAndServiceIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfServizioAddebitoAutomatico" />
+  </wsdl:message>
+  <wsdl:message name="GetAutoRenewInfoByServiceTypeAndServiceIdHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAutoRenewInfoByServiceTypeAndServiceIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAutoRenewInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceInfoByServiceTypeAndServiceIdHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="productType" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceInfoByServiceTypeAndServiceIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfServiceInfo" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByServiceTypeAndServiceIdHttpGetIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByServiceTypeAndServiceIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardsCbaByPecConventionIdHttpGetIn">
+    <wsdl:part name="conventionId" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userIp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardsCbaByPecConventionIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByIdHttpGetIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="idServizioAddebitoAutomatico" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByDeviceHttpGetIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByDeviceHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaHttpGetIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="deviceTypeSource" type="s:string" />
+    <wsdl:part name="deviceIDSource" type="s:string" />
+    <wsdl:part name="deviceTypeDestination" type="s:string" />
+    <wsdl:part name="deviceIDDestination" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaByServiceTypeAndServiceIdHttpGetIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+    <wsdl:part name="deviceTypeDestination" type="s:string" />
+    <wsdl:part name="deviceIDDestination" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaByServiceTypeAndServiceIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesInfoByOrderIdHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="orderId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesInfoByOrderIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfServiceInfo" />
+  </wsdl:message>
+  <wsdl:message name="VerifyOrderIsToPayHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="productType" type="s:string" />
+    <wsdl:part name="orderID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="VerifyOrderIsToPayHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="OrderEnabledToAddCardHttpGetIn">
+    <wsdl:part name="orderID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OrderEnabledToAddCardHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfNullableOfEnabledToAddCard" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="customInfo" type="s1:StringArray" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyModifyDeviceHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyModifyDeviceHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyDeleteDeviceHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="deviceName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyDeleteDeviceHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyCreatedRenewOrderHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="orderID" type="s:string" />
+    <wsdl:part name="totalAmount" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyCreatedRenewOrderHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyServiceAutoRenewDateHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="renewDate" type="s:string" />
+    <wsdl:part name="emailType" type="s:string" />
+    <wsdl:part name="notes" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyServiceAutoRenewDateHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceOrderPaidAndEnableAutoRenewHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="orderID" type="s:string" />
+    <wsdl:part name="servicesToAutoRenew" type="s1:StringArray" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceOrderPaidAndEnableAutoRenewHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyToArubaFailedCreateRenewOrderHttpGetIn">
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+    <wsdl:part name="errorMessage" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyToArubaFailedCreateRenewOrderHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="AlreadyAcceptedContractHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AlreadyAcceptedContractHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="CBADeleteCardHttpGetIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="userPassword" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CBADeleteCardHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="CBAMergeCertHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType_ID" type="s:string" />
+    <wsdl:part name="user_Login" type="s:string" />
+    <wsdl:part name="newUserType_ID" type="s:string" />
+    <wsdl:part name="newUser_Login" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+    <wsdl:part name="software" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CBAMergeCertHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="CBADisableAccountHttpGetIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType_ID" type="s:string" />
+    <wsdl:part name="user_Login" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+    <wsdl:part name="software" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CBADisableAccountHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceByCardHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceByCardHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfService" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceCardCbaByServiceTypeAndServiceIdHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceCardCbaByServiceTypeAndServiceIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfServizioAddebitoAutomatico" />
+  </wsdl:message>
+  <wsdl:message name="GetAutoRenewInfoByServiceTypeAndServiceIdHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAutoRenewInfoByServiceTypeAndServiceIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAutoRenewInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceInfoByServiceTypeAndServiceIdHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="productType" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceInfoByServiceTypeAndServiceIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfServiceInfo" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByServiceTypeAndServiceIdHttpPostIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByServiceTypeAndServiceIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardsCbaByPecConventionIdHttpPostIn">
+    <wsdl:part name="conventionId" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userIp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardsCbaByPecConventionIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByIdHttpPostIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="idServizioAddebitoAutomatico" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByDeviceHttpPostIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteServiceCardCbaByDeviceHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaHttpPostIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="deviceTypeSource" type="s:string" />
+    <wsdl:part name="deviceIDSource" type="s:string" />
+    <wsdl:part name="deviceTypeDestination" type="s:string" />
+    <wsdl:part name="deviceIDDestination" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaByServiceTypeAndServiceIdHttpPostIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+    <wsdl:part name="deviceTypeDestination" type="s:string" />
+    <wsdl:part name="deviceIDDestination" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ChangeServiceCardCbaByServiceTypeAndServiceIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesInfoByOrderIdHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="orderId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesInfoByOrderIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfServiceInfo" />
+  </wsdl:message>
+  <wsdl:message name="VerifyOrderIsToPayHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="productType" type="s:string" />
+    <wsdl:part name="orderID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="VerifyOrderIsToPayHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="OrderEnabledToAddCardHttpPostIn">
+    <wsdl:part name="orderID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OrderEnabledToAddCardHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfNullableOfEnabledToAddCard" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="customInfo" type="s1:StringArray" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyModifyDeviceHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyModifyDeviceHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyDeleteDeviceHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="deviceName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyDeleteDeviceHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyCreatedRenewOrderHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="orderID" type="s:string" />
+    <wsdl:part name="totalAmount" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyCreatedRenewOrderHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyServiceAutoRenewDateHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="renewDate" type="s:string" />
+    <wsdl:part name="emailType" type="s:string" />
+    <wsdl:part name="notes" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyServiceAutoRenewDateHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceOrderPaidAndEnableAutoRenewHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="orderID" type="s:string" />
+    <wsdl:part name="servicesToAutoRenew" type="s1:StringArray" />
+  </wsdl:message>
+  <wsdl:message name="NotifyAddDeviceOrderPaidAndEnableAutoRenewHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="NotifyToArubaFailedCreateRenewOrderHttpPostIn">
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+    <wsdl:part name="errorMessage" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="NotifyToArubaFailedCreateRenewOrderHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="AlreadyAcceptedContractHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="serviceID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AlreadyAcceptedContractHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="CBADeleteCardHttpPostIn">
+    <wsdl:part name="user" type="s:string" />
+    <wsdl:part name="userPassword" type="s:string" />
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType" type="s:string" />
+    <wsdl:part name="deviceType" type="s:string" />
+    <wsdl:part name="deviceID" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CBADeleteCardHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="CBAMergeCertHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType_ID" type="s:string" />
+    <wsdl:part name="user_Login" type="s:string" />
+    <wsdl:part name="newUserType_ID" type="s:string" />
+    <wsdl:part name="newUser_Login" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+    <wsdl:part name="software" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CBAMergeCertHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="CBADisableAccountHttpPostIn">
+    <wsdl:part name="company" type="s:string" />
+    <wsdl:part name="userType_ID" type="s:string" />
+    <wsdl:part name="user_Login" type="s:string" />
+    <wsdl:part name="userIP" type="s:string" />
+    <wsdl:part name="software" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CBADisableAccountHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:portType name="AddebitiSoap">
+    <wsdl:operation name="GetServiceByCard">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce tutti i servizi associati ad una carta</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceByCardSoapIn" />
+      <wsdl:output message="tns:GetServiceByCardSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceCardCbaByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce le carte CBA associate a un ID servizio</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceCardCbaByServiceTypeAndServiceIdSoapIn" />
+      <wsdl:output message="tns:GetServiceCardCbaByServiceTypeAndServiceIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAutoRenewInfoByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce  i log delle operazioni fatte per i rinnovi automatici e, se è abilitato, restituisce anche il record di associazione servizio - device</wsdl:documentation>
+      <wsdl:input message="tns:GetAutoRenewInfoByServiceTypeAndServiceIdSoapIn" />
+      <wsdl:output message="tns:GetAutoRenewInfoByServiceTypeAndServiceIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziAddebitiAutomaticiLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce  i log delle operazioni fatte per i rinnovi automatici. Il risultato puo' essere paginato (OrderDir con valori ASC, DESC con default ASC).</wsdl:documentation>
+      <wsdl:input message="tns:GetServiziAddebitiAutomaticiLogSoapIn" />
+      <wsdl:output message="tns:GetServiziAddebitiAutomaticiLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Service info by service ID</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceInfoByServiceTypeAndServiceIdSoapIn" />
+      <wsdl:output message="tns:GetServiceInfoByServiceTypeAndServiceIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceIdList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Service info by a list of service ID</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceInfoByServiceTypeAndServiceIdListSoapIn" />
+      <wsdl:output message="tns:GetServiceInfoByServiceTypeAndServiceIdListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaSoapIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba dato il tipo e l'ID del servizio</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaByServiceTypeAndServiceIdSoapIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaByServiceTypeAndServiceIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardsCbaByPecConventionId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra i servizi e le carta cba data una convenzione</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardsCbaByPecConventionIdSoapIn" />
+      <wsdl:output message="tns:DeleteServiceCardsCbaByPecConventionIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba dato ID dell'associazione</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaByIdSoapIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba data la carta</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaByDeviceSoapIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaByDeviceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sostituisce una Carta CBA con una nuova Carta CBA mantenendo tutte le associazioni con i servizi</wsdl:documentation>
+      <wsdl:input message="tns:ChangeServiceCardCbaSoapIn" />
+      <wsdl:output message="tns:ChangeServiceCardCbaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCbaByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Per il servizio in input sostituisce la Carta CBA con una nuova Carta CBA mantenendo l'associazione</wsdl:documentation>
+      <wsdl:input message="tns:ChangeServiceCardCbaByServiceTypeAndServiceIdSoapIn" />
+      <wsdl:output message="tns:ChangeServiceCardCbaByServiceTypeAndServiceIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceCardCba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Memorizza l’associazione di una carta a un service id</wsdl:documentation>
+      <wsdl:input message="tns:SetServiceCardCbaSoapIn" />
+      <wsdl:output message="tns:SetServiceCardCbaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetOrUpdateServiceCardCba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce o aggiorna l’associazione di una carta a un service id</wsdl:documentation>
+      <wsdl:input message="tns:SetOrUpdateServiceCardCbaSoapIn" />
+      <wsdl:output message="tns:SetOrUpdateServiceCardCbaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceCardCbaByOrderIdAndServicesTypeCustomInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Dato un IDOrdine o un IDMultiOrdine, un array di servizi e una carta, ricava tutti i services id e per ognuno di essi memorizza l’associazione con la carta</wsdl:documentation>
+      <wsdl:input message="tns:SetServiceCardCbaByOrderIdAndServicesTypeCustomInfoSoapIn" />
+      <wsdl:output message="tns:SetServiceCardCbaByOrderIdAndServicesTypeCustomInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesInfoByOrderId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Dato un IDOrdine o un IDMultiOrdine, un array di servizi e una carta, ricava tutti i services id e per ognuno di essi memorizza l’associazione con la carta</wsdl:documentation>
+      <wsdl:input message="tns:GetServicesInfoByOrderIdSoapIn" />
+      <wsdl:output message="tns:GetServicesInfoByOrderIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceCardCbaByOrderIdAndServicesType">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete. Dato un IDOrdine o un IDMultiOrdine, un array di servizi e una carta, ricava tutti i services id e per ognuno di essi memorizza l’associazione con la carta</wsdl:documentation>
+      <wsdl:input message="tns:SetServiceCardCbaByOrderIdAndServicesTypeSoapIn" />
+      <wsdl:output message="tns:SetServiceCardCbaByOrderIdAndServicesTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyOrderIsToPay">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se un ordine è da pagare</wsdl:documentation>
+      <wsdl:input message="tns:VerifyOrderIsToPaySoapIn" />
+      <wsdl:output message="tns:VerifyOrderIsToPaySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OrderEnabledToAddCard">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se un ordine è abilitato ad aggiungere un dispositivo</wsdl:documentation>
+      <wsdl:input message="tns:OrderEnabledToAddCardSoapIn" />
+      <wsdl:output message="tns:OrderEnabledToAddCardSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAutomaticOrderCreated">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della creazione in automatico di un ordine di rinnovo</wsdl:documentation>
+      <wsdl:input message="tns:SetAutomaticOrderCreatedSoapIn" />
+      <wsdl:output message="tns:SetAutomaticOrderCreatedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito dell'aggiunta di una carta sul CBA</wsdl:documentation>
+      <wsdl:input message="tns:NotifyAddDeviceSoapIn" />
+      <wsdl:output message="tns:NotifyAddDeviceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyModifyDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della modifica di una carta sul CBA</wsdl:documentation>
+      <wsdl:input message="tns:NotifyModifyDeviceSoapIn" />
+      <wsdl:output message="tns:NotifyModifyDeviceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDeleteDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della cancellazione di una carta sul CBA</wsdl:documentation>
+      <wsdl:input message="tns:NotifyDeleteDeviceSoapIn" />
+      <wsdl:output message="tns:NotifyDeleteDeviceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyCreatedRenewOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della creazione dell'ordine di rinnovo per un servizio.</wsdl:documentation>
+      <wsdl:input message="tns:NotifyCreatedRenewOrderSoapIn" />
+      <wsdl:output message="tns:NotifyCreatedRenewOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenew">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato 15 e/o 1 giorni prima della scadenza di un servizio per avvisare via mail il cliente dell'imminente rinnovo automatico del servizio in oggetto</wsdl:documentation>
+      <wsdl:input message="tns:NotifyServiceAutoRenewSoapIn" />
+      <wsdl:output message="tns:NotifyServiceAutoRenewSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenewDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete - Use NotifyServiceAutoRenew instead</wsdl:documentation>
+      <wsdl:input message="tns:NotifyServiceAutoRenewDateSoapIn" />
+      <wsdl:output message="tns:NotifyServiceAutoRenewDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAutoRenew">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito dell'aggiunta di una carta sul CBA e al pagamento contestuale di un ordine</wsdl:documentation>
+      <wsdl:input message="tns:NotifyAddDeviceOrderPaidAutoRenewSoapIn" />
+      <wsdl:output message="tns:NotifyAddDeviceOrderPaidAutoRenewSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAndEnableAutoRenew">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete. Metodo richiamato al seguito dell'aggiunta di una carta sul CBA e al pagamento contestuale di un ordine. Usare NotifyAddDeviceOrderPaidAutoRenew</wsdl:documentation>
+      <wsdl:input message="tns:NotifyAddDeviceOrderPaidAndEnableAutoRenewSoapIn" />
+      <wsdl:output message="tns:NotifyAddDeviceOrderPaidAndEnableAutoRenewSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyToArubaFailedCreateRenewOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato dalla console che inserisce gli ordini di rinnovo in automatico e accoda i pagamenti degli stessi sul CBA per notificare via mail agli operatori di Aruba il fallimento del rinnovo automatico di una casella PEC</wsdl:documentation>
+      <wsdl:input message="tns:NotifyToArubaFailedCreateRenewOrderSoapIn" />
+      <wsdl:output message="tns:NotifyToArubaFailedCreateRenewOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAutoPayOK">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito di un pagamento automatico andato a buon fine</wsdl:documentation>
+      <wsdl:input message="tns:SetAutoPayOKSoapIn" />
+      <wsdl:output message="tns:SetAutoPayOKSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAutoPayKO">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito di un pagamento automatico non andato a buon fine</wsdl:documentation>
+      <wsdl:input message="tns:SetAutoPayKOSoapIn" />
+      <wsdl:output message="tns:SetAutoPayKOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAutoPaySkip">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato quando il pagamento di un ordine viene saltato</wsdl:documentation>
+      <wsdl:input message="tns:SetAutoPaySkipSoapIn" />
+      <wsdl:output message="tns:SetAutoPaySkipSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AlreadyAcceptedContract">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Determina se per il servizio in input il contratto di vendita del rinnovo automatico è stato già accettato in precedenza</wsdl:documentation>
+      <wsdl:input message="tns:AlreadyAcceptedContractSoapIn" />
+      <wsdl:output message="tns:AlreadyAcceptedContractSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetInfoLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo di utilità che inserisce una riga di log nella tabella ServiziAddebitiAutomaticiLog</wsdl:documentation>
+      <wsdl:input message="tns:SetInfoLogSoapIn" />
+      <wsdl:output message="tns:SetInfoLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo di utilità generico che inserisce una riga di log nella tabella ServiziAddebitiAutomaticiLog</wsdl:documentation>
+      <wsdl:input message="tns:SetLogSoapIn" />
+      <wsdl:output message="tns:SetLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CBADeleteCard">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella una carta da CBA e logga l'operazione solo se la carta non ha richieste di pagamento ordini in coda</wsdl:documentation>
+      <wsdl:input message="tns:CBADeleteCardSoapIn" />
+      <wsdl:output message="tns:CBADeleteCardSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CBAMergeCert">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Effettua il merge account sul CBA e logga l'operazione</wsdl:documentation>
+      <wsdl:input message="tns:CBAMergeCertSoapIn" />
+      <wsdl:output message="tns:CBAMergeCertSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CBADisableAccount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Effettua il disable account sul CBA e logga l'operazione</wsdl:documentation>
+      <wsdl:input message="tns:CBADisableAccountSoapIn" />
+      <wsdl:output message="tns:CBADisableAccountSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AddebitiHttpGet">
+    <wsdl:operation name="GetServiceByCard">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce tutti i servizi associati ad una carta</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceByCardHttpGetIn" />
+      <wsdl:output message="tns:GetServiceByCardHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceCardCbaByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce le carte CBA associate a un ID servizio</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceCardCbaByServiceTypeAndServiceIdHttpGetIn" />
+      <wsdl:output message="tns:GetServiceCardCbaByServiceTypeAndServiceIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAutoRenewInfoByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce  i log delle operazioni fatte per i rinnovi automatici e, se è abilitato, restituisce anche il record di associazione servizio - device</wsdl:documentation>
+      <wsdl:input message="tns:GetAutoRenewInfoByServiceTypeAndServiceIdHttpGetIn" />
+      <wsdl:output message="tns:GetAutoRenewInfoByServiceTypeAndServiceIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Service info by service ID</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceInfoByServiceTypeAndServiceIdHttpGetIn" />
+      <wsdl:output message="tns:GetServiceInfoByServiceTypeAndServiceIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba dato il tipo e l'ID del servizio</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaByServiceTypeAndServiceIdHttpGetIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaByServiceTypeAndServiceIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardsCbaByPecConventionId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra i servizi e le carta cba data una convenzione</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardsCbaByPecConventionIdHttpGetIn" />
+      <wsdl:output message="tns:DeleteServiceCardsCbaByPecConventionIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba dato ID dell'associazione</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaByIdHttpGetIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaByIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba data la carta</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaByDeviceHttpGetIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaByDeviceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sostituisce una Carta CBA con una nuova Carta CBA mantenendo tutte le associazioni con i servizi</wsdl:documentation>
+      <wsdl:input message="tns:ChangeServiceCardCbaHttpGetIn" />
+      <wsdl:output message="tns:ChangeServiceCardCbaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCbaByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Per il servizio in input sostituisce la Carta CBA con una nuova Carta CBA mantenendo l'associazione</wsdl:documentation>
+      <wsdl:input message="tns:ChangeServiceCardCbaByServiceTypeAndServiceIdHttpGetIn" />
+      <wsdl:output message="tns:ChangeServiceCardCbaByServiceTypeAndServiceIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesInfoByOrderId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Dato un IDOrdine o un IDMultiOrdine, un array di servizi e una carta, ricava tutti i services id e per ognuno di essi memorizza l’associazione con la carta</wsdl:documentation>
+      <wsdl:input message="tns:GetServicesInfoByOrderIdHttpGetIn" />
+      <wsdl:output message="tns:GetServicesInfoByOrderIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyOrderIsToPay">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se un ordine è da pagare</wsdl:documentation>
+      <wsdl:input message="tns:VerifyOrderIsToPayHttpGetIn" />
+      <wsdl:output message="tns:VerifyOrderIsToPayHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OrderEnabledToAddCard">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se un ordine è abilitato ad aggiungere un dispositivo</wsdl:documentation>
+      <wsdl:input message="tns:OrderEnabledToAddCardHttpGetIn" />
+      <wsdl:output message="tns:OrderEnabledToAddCardHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito dell'aggiunta di una carta sul CBA</wsdl:documentation>
+      <wsdl:input message="tns:NotifyAddDeviceHttpGetIn" />
+      <wsdl:output message="tns:NotifyAddDeviceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyModifyDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della modifica di una carta sul CBA</wsdl:documentation>
+      <wsdl:input message="tns:NotifyModifyDeviceHttpGetIn" />
+      <wsdl:output message="tns:NotifyModifyDeviceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDeleteDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della cancellazione di una carta sul CBA</wsdl:documentation>
+      <wsdl:input message="tns:NotifyDeleteDeviceHttpGetIn" />
+      <wsdl:output message="tns:NotifyDeleteDeviceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyCreatedRenewOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della creazione dell'ordine di rinnovo per un servizio.</wsdl:documentation>
+      <wsdl:input message="tns:NotifyCreatedRenewOrderHttpGetIn" />
+      <wsdl:output message="tns:NotifyCreatedRenewOrderHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenewDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete - Use NotifyServiceAutoRenew instead</wsdl:documentation>
+      <wsdl:input message="tns:NotifyServiceAutoRenewDateHttpGetIn" />
+      <wsdl:output message="tns:NotifyServiceAutoRenewDateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAndEnableAutoRenew">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete. Metodo richiamato al seguito dell'aggiunta di una carta sul CBA e al pagamento contestuale di un ordine. Usare NotifyAddDeviceOrderPaidAutoRenew</wsdl:documentation>
+      <wsdl:input message="tns:NotifyAddDeviceOrderPaidAndEnableAutoRenewHttpGetIn" />
+      <wsdl:output message="tns:NotifyAddDeviceOrderPaidAndEnableAutoRenewHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyToArubaFailedCreateRenewOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato dalla console che inserisce gli ordini di rinnovo in automatico e accoda i pagamenti degli stessi sul CBA per notificare via mail agli operatori di Aruba il fallimento del rinnovo automatico di una casella PEC</wsdl:documentation>
+      <wsdl:input message="tns:NotifyToArubaFailedCreateRenewOrderHttpGetIn" />
+      <wsdl:output message="tns:NotifyToArubaFailedCreateRenewOrderHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AlreadyAcceptedContract">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Determina se per il servizio in input il contratto di vendita del rinnovo automatico è stato già accettato in precedenza</wsdl:documentation>
+      <wsdl:input message="tns:AlreadyAcceptedContractHttpGetIn" />
+      <wsdl:output message="tns:AlreadyAcceptedContractHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CBADeleteCard">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella una carta da CBA e logga l'operazione solo se la carta non ha richieste di pagamento ordini in coda</wsdl:documentation>
+      <wsdl:input message="tns:CBADeleteCardHttpGetIn" />
+      <wsdl:output message="tns:CBADeleteCardHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CBAMergeCert">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Effettua il merge account sul CBA e logga l'operazione</wsdl:documentation>
+      <wsdl:input message="tns:CBAMergeCertHttpGetIn" />
+      <wsdl:output message="tns:CBAMergeCertHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CBADisableAccount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Effettua il disable account sul CBA e logga l'operazione</wsdl:documentation>
+      <wsdl:input message="tns:CBADisableAccountHttpGetIn" />
+      <wsdl:output message="tns:CBADisableAccountHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AddebitiHttpPost">
+    <wsdl:operation name="GetServiceByCard">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce tutti i servizi associati ad una carta</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceByCardHttpPostIn" />
+      <wsdl:output message="tns:GetServiceByCardHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceCardCbaByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce le carte CBA associate a un ID servizio</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceCardCbaByServiceTypeAndServiceIdHttpPostIn" />
+      <wsdl:output message="tns:GetServiceCardCbaByServiceTypeAndServiceIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAutoRenewInfoByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce  i log delle operazioni fatte per i rinnovi automatici e, se è abilitato, restituisce anche il record di associazione servizio - device</wsdl:documentation>
+      <wsdl:input message="tns:GetAutoRenewInfoByServiceTypeAndServiceIdHttpPostIn" />
+      <wsdl:output message="tns:GetAutoRenewInfoByServiceTypeAndServiceIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Service info by service ID</wsdl:documentation>
+      <wsdl:input message="tns:GetServiceInfoByServiceTypeAndServiceIdHttpPostIn" />
+      <wsdl:output message="tns:GetServiceInfoByServiceTypeAndServiceIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba dato il tipo e l'ID del servizio</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaByServiceTypeAndServiceIdHttpPostIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaByServiceTypeAndServiceIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardsCbaByPecConventionId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra i servizi e le carta cba data una convenzione</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardsCbaByPecConventionIdHttpPostIn" />
+      <wsdl:output message="tns:DeleteServiceCardsCbaByPecConventionIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba dato ID dell'associazione</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaByIdHttpPostIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaByIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella l'associazione tra un servizio e una carta cba data la carta</wsdl:documentation>
+      <wsdl:input message="tns:DeleteServiceCardCbaByDeviceHttpPostIn" />
+      <wsdl:output message="tns:DeleteServiceCardCbaByDeviceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sostituisce una Carta CBA con una nuova Carta CBA mantenendo tutte le associazioni con i servizi</wsdl:documentation>
+      <wsdl:input message="tns:ChangeServiceCardCbaHttpPostIn" />
+      <wsdl:output message="tns:ChangeServiceCardCbaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCbaByServiceTypeAndServiceId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Per il servizio in input sostituisce la Carta CBA con una nuova Carta CBA mantenendo l'associazione</wsdl:documentation>
+      <wsdl:input message="tns:ChangeServiceCardCbaByServiceTypeAndServiceIdHttpPostIn" />
+      <wsdl:output message="tns:ChangeServiceCardCbaByServiceTypeAndServiceIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesInfoByOrderId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Dato un IDOrdine o un IDMultiOrdine, un array di servizi e una carta, ricava tutti i services id e per ognuno di essi memorizza l’associazione con la carta</wsdl:documentation>
+      <wsdl:input message="tns:GetServicesInfoByOrderIdHttpPostIn" />
+      <wsdl:output message="tns:GetServicesInfoByOrderIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyOrderIsToPay">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se un ordine è da pagare</wsdl:documentation>
+      <wsdl:input message="tns:VerifyOrderIsToPayHttpPostIn" />
+      <wsdl:output message="tns:VerifyOrderIsToPayHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OrderEnabledToAddCard">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se un ordine è abilitato ad aggiungere un dispositivo</wsdl:documentation>
+      <wsdl:input message="tns:OrderEnabledToAddCardHttpPostIn" />
+      <wsdl:output message="tns:OrderEnabledToAddCardHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito dell'aggiunta di una carta sul CBA</wsdl:documentation>
+      <wsdl:input message="tns:NotifyAddDeviceHttpPostIn" />
+      <wsdl:output message="tns:NotifyAddDeviceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyModifyDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della modifica di una carta sul CBA</wsdl:documentation>
+      <wsdl:input message="tns:NotifyModifyDeviceHttpPostIn" />
+      <wsdl:output message="tns:NotifyModifyDeviceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDeleteDevice">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della cancellazione di una carta sul CBA</wsdl:documentation>
+      <wsdl:input message="tns:NotifyDeleteDeviceHttpPostIn" />
+      <wsdl:output message="tns:NotifyDeleteDeviceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyCreatedRenewOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato al seguito della creazione dell'ordine di rinnovo per un servizio.</wsdl:documentation>
+      <wsdl:input message="tns:NotifyCreatedRenewOrderHttpPostIn" />
+      <wsdl:output message="tns:NotifyCreatedRenewOrderHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenewDate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete - Use NotifyServiceAutoRenew instead</wsdl:documentation>
+      <wsdl:input message="tns:NotifyServiceAutoRenewDateHttpPostIn" />
+      <wsdl:output message="tns:NotifyServiceAutoRenewDateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAndEnableAutoRenew">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete. Metodo richiamato al seguito dell'aggiunta di una carta sul CBA e al pagamento contestuale di un ordine. Usare NotifyAddDeviceOrderPaidAutoRenew</wsdl:documentation>
+      <wsdl:input message="tns:NotifyAddDeviceOrderPaidAndEnableAutoRenewHttpPostIn" />
+      <wsdl:output message="tns:NotifyAddDeviceOrderPaidAndEnableAutoRenewHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyToArubaFailedCreateRenewOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo richiamato dalla console che inserisce gli ordini di rinnovo in automatico e accoda i pagamenti degli stessi sul CBA per notificare via mail agli operatori di Aruba il fallimento del rinnovo automatico di una casella PEC</wsdl:documentation>
+      <wsdl:input message="tns:NotifyToArubaFailedCreateRenewOrderHttpPostIn" />
+      <wsdl:output message="tns:NotifyToArubaFailedCreateRenewOrderHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AlreadyAcceptedContract">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Determina se per il servizio in input il contratto di vendita del rinnovo automatico è stato già accettato in precedenza</wsdl:documentation>
+      <wsdl:input message="tns:AlreadyAcceptedContractHttpPostIn" />
+      <wsdl:output message="tns:AlreadyAcceptedContractHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CBADeleteCard">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancella una carta da CBA e logga l'operazione solo se la carta non ha richieste di pagamento ordini in coda</wsdl:documentation>
+      <wsdl:input message="tns:CBADeleteCardHttpPostIn" />
+      <wsdl:output message="tns:CBADeleteCardHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CBAMergeCert">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Effettua il merge account sul CBA e logga l'operazione</wsdl:documentation>
+      <wsdl:input message="tns:CBAMergeCertHttpPostIn" />
+      <wsdl:output message="tns:CBAMergeCertHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CBADisableAccount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Effettua il disable account sul CBA e logga l'operazione</wsdl:documentation>
+      <wsdl:input message="tns:CBADisableAccountHttpPostIn" />
+      <wsdl:output message="tns:CBADisableAccountHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AddebitiSoap" type="tns:AddebitiSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetServiceByCard">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiceByCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceCardCbaByServiceTypeAndServiceId">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiceCardCbaByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAutoRenewInfoByServiceTypeAndServiceId">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetAutoRenewInfoByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziAddebitiAutomaticiLog">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiziAddebitiAutomaticiLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceId">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiceInfoByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceIdList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiceInfoByServiceTypeAndServiceIdList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCba">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardCba" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByServiceTypeAndServiceId">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardCbaByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardsCbaByPecConventionId">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardsCbaByPecConventionId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaById">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardCbaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByDevice">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardCbaByDevice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCba">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/ChangeServiceCardCba" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCbaByServiceTypeAndServiceId">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/ChangeServiceCardCbaByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceCardCba">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetServiceCardCba" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetOrUpdateServiceCardCba">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetOrUpdateServiceCardCba" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceCardCbaByOrderIdAndServicesTypeCustomInfo">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetServiceCardCbaByOrderIdAndServicesTypeCustomInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesInfoByOrderId">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServicesInfoByOrderId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceCardCbaByOrderIdAndServicesType">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetServiceCardCbaByOrderIdAndServicesType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyOrderIsToPay">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/VerifyOrderIsToPay" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OrderEnabledToAddCard">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/OrderEnabledToAddCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetAutomaticOrderCreated">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetAutomaticOrderCreated" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDevice">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyAddDevice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyModifyDevice">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyModifyDevice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDeleteDevice">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyDeleteDevice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyCreatedRenewOrder">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyCreatedRenewOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenew">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyServiceAutoRenew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenewDate">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyServiceAutoRenewDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAutoRenew">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyAddDeviceOrderPaidAutoRenew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAndEnableAutoRenew">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyAddDeviceOrderPaidAndEnableAutoRenew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyToArubaFailedCreateRenewOrder">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyToArubaFailedCreateRenewOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetAutoPayOK">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetAutoPayOK" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetAutoPayKO">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetAutoPayKO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetAutoPaySkip">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetAutoPaySkip" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AlreadyAcceptedContract">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/AlreadyAcceptedContract" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetInfoLog">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetInfoLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLog">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBADeleteCard">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/CBADeleteCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBAMergeCert">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/CBAMergeCert" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBADisableAccount">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/CBADisableAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AddebitiSoap12" type="tns:AddebitiSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetServiceByCard">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiceByCard" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceCardCbaByServiceTypeAndServiceId">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiceCardCbaByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAutoRenewInfoByServiceTypeAndServiceId">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetAutoRenewInfoByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziAddebitiAutomaticiLog">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiziAddebitiAutomaticiLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceId">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiceInfoByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceIdList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServiceInfoByServiceTypeAndServiceIdList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCba">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardCba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByServiceTypeAndServiceId">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardCbaByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardsCbaByPecConventionId">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardsCbaByPecConventionId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaById">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardCbaById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByDevice">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/DeleteServiceCardCbaByDevice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCba">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/ChangeServiceCardCba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCbaByServiceTypeAndServiceId">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/ChangeServiceCardCbaByServiceTypeAndServiceId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceCardCba">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetServiceCardCba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetOrUpdateServiceCardCba">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetOrUpdateServiceCardCba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceCardCbaByOrderIdAndServicesTypeCustomInfo">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetServiceCardCbaByOrderIdAndServicesTypeCustomInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesInfoByOrderId">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/GetServicesInfoByOrderId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceCardCbaByOrderIdAndServicesType">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetServiceCardCbaByOrderIdAndServicesType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyOrderIsToPay">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/VerifyOrderIsToPay" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OrderEnabledToAddCard">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/OrderEnabledToAddCard" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetAutomaticOrderCreated">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetAutomaticOrderCreated" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDevice">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyAddDevice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyModifyDevice">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyModifyDevice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDeleteDevice">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyDeleteDevice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyCreatedRenewOrder">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyCreatedRenewOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenew">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyServiceAutoRenew" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenewDate">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyServiceAutoRenewDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAutoRenew">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyAddDeviceOrderPaidAutoRenew" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAndEnableAutoRenew">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyAddDeviceOrderPaidAndEnableAutoRenew" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyToArubaFailedCreateRenewOrder">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/NotifyToArubaFailedCreateRenewOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetAutoPayOK">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetAutoPayOK" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetAutoPayKO">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetAutoPayKO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetAutoPaySkip">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetAutoPaySkip" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AlreadyAcceptedContract">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/AlreadyAcceptedContract" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetInfoLog">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetInfoLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetLog">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/SetLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBADeleteCard">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/CBADeleteCard" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBAMergeCert">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/CBAMergeCert" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBADisableAccount">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/addebiti/CBADisableAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AddebitiHttpGet" type="tns:AddebitiHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetServiceByCard">
+      <http:operation location="/GetServiceByCard" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceCardCbaByServiceTypeAndServiceId">
+      <http:operation location="/GetServiceCardCbaByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAutoRenewInfoByServiceTypeAndServiceId">
+      <http:operation location="/GetAutoRenewInfoByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceId">
+      <http:operation location="/GetServiceInfoByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByServiceTypeAndServiceId">
+      <http:operation location="/DeleteServiceCardCbaByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardsCbaByPecConventionId">
+      <http:operation location="/DeleteServiceCardsCbaByPecConventionId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaById">
+      <http:operation location="/DeleteServiceCardCbaById" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByDevice">
+      <http:operation location="/DeleteServiceCardCbaByDevice" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCba">
+      <http:operation location="/ChangeServiceCardCba" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCbaByServiceTypeAndServiceId">
+      <http:operation location="/ChangeServiceCardCbaByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesInfoByOrderId">
+      <http:operation location="/GetServicesInfoByOrderId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyOrderIsToPay">
+      <http:operation location="/VerifyOrderIsToPay" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OrderEnabledToAddCard">
+      <http:operation location="/OrderEnabledToAddCard" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDevice">
+      <http:operation location="/NotifyAddDevice" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyModifyDevice">
+      <http:operation location="/NotifyModifyDevice" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDeleteDevice">
+      <http:operation location="/NotifyDeleteDevice" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyCreatedRenewOrder">
+      <http:operation location="/NotifyCreatedRenewOrder" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenewDate">
+      <http:operation location="/NotifyServiceAutoRenewDate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAndEnableAutoRenew">
+      <http:operation location="/NotifyAddDeviceOrderPaidAndEnableAutoRenew" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyToArubaFailedCreateRenewOrder">
+      <http:operation location="/NotifyToArubaFailedCreateRenewOrder" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AlreadyAcceptedContract">
+      <http:operation location="/AlreadyAcceptedContract" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBADeleteCard">
+      <http:operation location="/CBADeleteCard" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBAMergeCert">
+      <http:operation location="/CBAMergeCert" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBADisableAccount">
+      <http:operation location="/CBADisableAccount" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AddebitiHttpPost" type="tns:AddebitiHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetServiceByCard">
+      <http:operation location="/GetServiceByCard" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceCardCbaByServiceTypeAndServiceId">
+      <http:operation location="/GetServiceCardCbaByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAutoRenewInfoByServiceTypeAndServiceId">
+      <http:operation location="/GetAutoRenewInfoByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceInfoByServiceTypeAndServiceId">
+      <http:operation location="/GetServiceInfoByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByServiceTypeAndServiceId">
+      <http:operation location="/DeleteServiceCardCbaByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardsCbaByPecConventionId">
+      <http:operation location="/DeleteServiceCardsCbaByPecConventionId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaById">
+      <http:operation location="/DeleteServiceCardCbaById" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceCardCbaByDevice">
+      <http:operation location="/DeleteServiceCardCbaByDevice" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCba">
+      <http:operation location="/ChangeServiceCardCba" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceCardCbaByServiceTypeAndServiceId">
+      <http:operation location="/ChangeServiceCardCbaByServiceTypeAndServiceId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesInfoByOrderId">
+      <http:operation location="/GetServicesInfoByOrderId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyOrderIsToPay">
+      <http:operation location="/VerifyOrderIsToPay" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OrderEnabledToAddCard">
+      <http:operation location="/OrderEnabledToAddCard" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDevice">
+      <http:operation location="/NotifyAddDevice" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyModifyDevice">
+      <http:operation location="/NotifyModifyDevice" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDeleteDevice">
+      <http:operation location="/NotifyDeleteDevice" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyCreatedRenewOrder">
+      <http:operation location="/NotifyCreatedRenewOrder" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyServiceAutoRenewDate">
+      <http:operation location="/NotifyServiceAutoRenewDate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyAddDeviceOrderPaidAndEnableAutoRenew">
+      <http:operation location="/NotifyAddDeviceOrderPaidAndEnableAutoRenew" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyToArubaFailedCreateRenewOrder">
+      <http:operation location="/NotifyToArubaFailedCreateRenewOrder" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AlreadyAcceptedContract">
+      <http:operation location="/AlreadyAcceptedContract" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBADeleteCard">
+      <http:operation location="/CBADeleteCard" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBAMergeCert">
+      <http:operation location="/CBAMergeCert" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CBADisableAccount">
+      <http:operation location="/CBADisableAccount" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Addebiti">
+    <wsdl:port name="AddebitiSoap" binding="tns:AddebitiSoap">
+      <soap:address location="http://private.ws.aruba.it/aruba/services/addebiti/addebiti.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AddebitiSoap12" binding="tns:AddebitiSoap12">
+      <soap12:address location="http://private.ws.aruba.it/aruba/services/addebiti/addebiti.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AddebitiHttpGet" binding="tns:AddebitiHttpGet">
+      <http:address location="http://private.ws.aruba.it/aruba/services/addebiti/addebiti.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AddebitiHttpPost" binding="tns:AddebitiHttpPost">
+      <http:address location="http://private.ws.aruba.it/aruba/services/addebiti/addebiti.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

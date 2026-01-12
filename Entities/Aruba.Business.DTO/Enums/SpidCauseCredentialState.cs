@@ -1,0 +1,18 @@
+﻿namespace Aruba.Business.DTO.Enums
+{
+    public enum SpidCauseCredentialState
+    {
+        UNDEFINED,
+        NULL,
+        REVOCATA_ALTRI_MOTIVI,
+        REVOCATA_FURTO_SMARRIMENTO,
+        REVOCATA_SOSTITUZIONE,
+        SOSPESA_FURTO_SMARRIMENTO,
+        SOSPESA_BLOCCO_STRONGAUTH,
+        SOSPESA_TEMPO_INDETERMINATO,
+        SCADUTA_RECOVERY,
+        IDENTITA_SOSPESA,
+        IDENTITA_REVOCATA,
+        IDENTITA_DA_ATTIVARE,
+    }
+}

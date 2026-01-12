@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://xmlns.example.com/1539086165009" xmlns:ns1="http://openfiber.it/schemas/OLO_Gateway/SharedResources/CommonSchema/ServiziAttivi/OLO_New/Schema.xsd" xmlns:ns0="http://openfiber.it/schemas/OLO_Gateway/SharedResources/CommonSchema/ServiziAttivi/OLO_New/OLO_ActivationSetup_OpenStream.xsd" name="Untitled" targetNamespace="http://xmlns.example.com/1539086165009" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xs:schema xmlns="http://openfiber.it/schemas/OLO_Gateway/SharedResources/CommonSchema/ServiziAttivi/OLO_New/OLO_ActivationSetup_OpenStream.xsd" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://openfiber.it/schemas/OLO_Gateway/SharedResources/CommonSchema/ServiziAttivi/OLO_New/OLO_ActivationSetup_OpenStream.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="ActivationSetup_OpenStream_Req">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="CODICE_OPERATORE" type="xs:string" />
+            <xs:element name="CODICE_ORDINE_OLO" type="xs:string" />
+            <xs:element name="DATA_NOTIFICA" type="xs:dateTime" />
+            <xs:element name="ID_NOTIFICA" type="xs:string" />
+            <xs:element name="NOME_REFERENTE_TECNICO_OLO" type="xs:string" />
+            <xs:element name="COGNOME_REFERENTE_TECNICO_OLO" type="xs:string" />
+            <xs:element name="TELEFONO_REFERENTE_TECNICO_OLO" type="xs:string" />
+            <xs:element name="EMAIL_REFERENTE_TECNICO_OLO" type="xs:string" />
+            <xs:element minOccurs="0" name="TELEFONO_REFERENTE_OLO_ONFIELD_NOTECH" type="xs:string" />
+            <xs:element minOccurs="0" name="NOME_CLIENTE" type="xs:string" />
+            <xs:element name="COGNOME_CLIENTE" type="xs:string" />
+            <xs:element name="RECAPITO_TELEFONICO_CLIENTE_1" type="xs:string" />
+            <xs:element minOccurs="0" name="RECAPITO_TELEFONICO_CLIENTE_2" type="xs:string" />
+            <xs:element minOccurs="0" name="INFORMAZIONI_LOGISTICA_APPARATI" type="xs:string" />
+            <xs:element name="DATA_PREVISTA_ATTIVAZIONE" type="xs:date" />
+            <xs:element minOccurs="0" name="ORARIO_APPUNTAMENTO" type="xs:time" />
+            <xs:element minOccurs="0" name="IDENTIFICATIVO_PRENOTAZIONE" type="xs:string" />
+            <xs:element minOccurs="0" name="CODICE_PROGETTO_SPECIALE" type="xs:string" />
+            <xs:element minOccurs="0" name="PROMOZIONE" type="xs:string" />
+            <xs:element minOccurs="0" name="CLUSTER_PROMOZIONE" type="xs:string" />
+            <xs:element minOccurs="0" name="NOTE" type="xs:string" />
+            <xs:element name="ID_BUILDING" type="xs:string" />
+            <xs:element minOccurs="0" name="SCALA_PALAZZINA" type="xs:string" />
+            <xs:element minOccurs="0" name="NUMERO_TELEFONICO_PRINCIPALE_LINEA" type="xs:string" />
+            <xs:element minOccurs="0" name="RECAPITO_TEST_LINEA" type="xs:string" />
+            <xs:element name="IDENTIFICATIVO_DEL_POP" type="xs:string" />
+            <xs:element name="PROFILO" type="xs:string" />
+            <xs:element minOccurs="0" name="CODICE_OPERATORE_SECONDARIO" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="unbounded" name="SERVIZIO_AGGIUNTIVO">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="NOME_SERVIZIO" type="xs:string" />
+                  <xs:element name="INFORMAZIONI_SERVIZIO" type="xs:string" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="unbounded" name="APPARATO">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TIPOLOGIA_APPARATO" type="xs:string" />
+                  <xs:element minOccurs="0" name="PASSWORD_APPARATO" type="xs:string" />
+                  <xs:element name="AZIONE_APPARATO" type="xs:string" />
+                  <xs:element minOccurs="0" name="CAUSALE" type="xs:string" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element maxOccurs="unbounded" name="VLAN">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="KIT_CONSEGNA_VLAN" type="xs:string" />
+                  <xs:element name="USER_VLAN" type="xs:string" />
+                  <xs:element name="SERVICE_VLAN" type="xs:string" />
+                  <xs:element name="PROFILO_VLAN" type="xs:string" />
+                  <xs:element minOccurs="0" name="CUSTOMER_VLAN" type="xs:string" />
+                  <xs:element minOccurs="0" name="MODELLO_DI_SERVIZIO_VLAN" type="xs:string" />
+                  <xs:element minOccurs="0" name="INFORMAZIONI_VLAN" type="xs:string" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+    <xs:schema xmlns="http://openfiber.it/schemas/OLO_Gateway/SharedResources/CommonSchema/ServiziAttivi/OLO_New/Schema.xsd" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://openfiber.it/schemas/OLO_Gateway/SharedResources/CommonSchema/ServiziAttivi/OLO_New/Schema.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="Response">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ID_NOTIFICA" type="xs:string" />
+            <xs:element name="ESITO" type="xs:string" />
+            <xs:element minOccurs="0" name="CODICE_MOTIVAZIONE" type="xs:string" />
+            <xs:element minOccurs="0" name="MOTIVAZIONE" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="OLO_ActivationSetup_OpenStream">
+    <wsdl:part name="Input" element="ns0:ActivationSetup_OpenStream_Req" />
+  </wsdl:message>
+  <wsdl:message name="Response">
+    <wsdl:part name="Output" element="ns1:Response" />
+  </wsdl:message>
+  <wsdl:portType name="PortType">
+    <wsdl:operation name="OLO_ActivationSetup_OpenStream">
+      <wsdl:input message="tns:OLO_ActivationSetup_OpenStream" />
+      <wsdl:output message="tns:Response" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PortTypeEndpoint4Binding" type="tns:PortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="OLO_ActivationSetup_OpenStream">
+      <soap:operation soapAction="/Business/Services/InvioFiber/ServiziAttivi/OLO_ActivationSetup_OpenStream-service4.serviceagent/PortTypeEndpoint4/OLO_ActivationSetup_OpenStream" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" parts="Input" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" parts="Output" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="OLO_ActivationSetup_OpenStream">
+    <wsdl:port name="PortTypeEndpoint4" binding="tns:PortTypeEndpoint4Binding">
+      <soap:address location="http://localhost:6970/ServiziAttivi/OLO_ActivationSetup_OpenStream" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

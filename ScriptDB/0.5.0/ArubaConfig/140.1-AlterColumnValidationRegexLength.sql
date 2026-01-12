@@ -1,0 +1,7 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+
+	ALTER TABLE [dbo].[ValidationRules]
+	ALTER COLUMN [ValidationRegex] VARCHAR(2048)
+
+COMMIT

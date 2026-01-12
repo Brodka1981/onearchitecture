@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="https://wcfcerberoserver.aruba.it" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WsCerbero" targetNamespace="https://wcfcerberoserver.aruba.it" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="WSHttpBinding_IWSCerbero_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+            <sp:IncludeTimestamp />
+          </wsp:Policy>
+        </sp:TransportBinding>
+        <sp:SignedSupportingTokens xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:UsernameToken sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient">
+              <wsp:Policy>
+                <sp:WssUsernameToken10 />
+              </wsp:Policy>
+            </sp:UsernameToken>
+          </wsp:Policy>
+        </sp:SignedSupportingTokens>
+        <sp:Wss11 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy />
+        </sp:Wss11>
+        <sp:Trust10 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:MustSupportIssuedTokens />
+            <sp:RequireClientEntropy />
+            <sp:RequireServerEntropy />
+          </wsp:Policy>
+        </sp:Trust10>
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://wcfcerberoserver.aruba.it/Imports">
+      <xsd:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd0" namespace="https://wcfcerberoserver.aruba.it" />
+      <xsd:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" />
+      <xsd:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.Entities" />
+      <xsd:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesResponse" />
+      <xsd:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/CerberoEntity.EntitiesRequest" />
+      <xsd:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" />
+      <xsd:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/CerberoEntity.EntitiesResponse" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IWSCerbero_CreateUserAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUserAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUser" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckLoginAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLoginAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckLoginAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLoginArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckLogin_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLogin" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckLogin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUserSsoTokenAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserSsoTokenAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUserSsoTokenAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserSsoTokenArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUserSsoToken_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserSsoToken" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUserSsoToken_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserSsoTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUserSsoTokenExpiry_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserSsoTokenExpiry" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUserSsoTokenExpiry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserSsoTokenExpiryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUserSsoTokenExpiryAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserSsoTokenExpiryAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateUserSsoTokenExpiryAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserSsoTokenExpiryArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckUserSsoToken_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserSsoToken" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckUserSsoToken_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserSsoTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckUserSsoTokenAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserSsoTokenAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckUserSsoTokenAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserSsoTokenArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ChangePasswordAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePasswordAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ChangePasswordAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePasswordArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ChangePassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ChangePassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateServiceAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateServiceAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateServiceAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateServiceArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateService_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateService" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CreateService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckServiceLoginAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckServiceLoginAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckServiceLoginAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckServiceLoginArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckServiceLogin_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckServiceLogin" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckServiceLogin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckServiceLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_AddServicePasswordAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddServicePasswordAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_AddServicePasswordAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddServicePasswordArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_AddServicePassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddServicePassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_AddServicePassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddServicePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ConvertToHashed_InputMessage">
+    <wsdl:part name="parameters" element="tns:ConvertToHashed" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ConvertToHashed_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConvertToHashedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckHash_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckHash" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_CheckHash_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckHashResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ChangeServicePassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeServicePassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ChangeServicePassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeServicePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ChangeServicePasswordAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeServicePasswordAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerbero_ChangeServicePasswordAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeServicePasswordArubaResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IWSCerbero">
+    <wsdl:operation name="CreateUserAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserAruba" message="tns:IWSCerbero_CreateUserAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserArubaResponse" message="tns:IWSCerbero_CreateUserAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUser">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUser" message="tns:IWSCerbero_CreateUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserResponse" message="tns:IWSCerbero_CreateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckLoginAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckLoginAruba" message="tns:IWSCerbero_CheckLoginAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckLoginArubaResponse" message="tns:IWSCerbero_CheckLoginAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckLogin">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckLogin" message="tns:IWSCerbero_CheckLogin_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckLoginResponse" message="tns:IWSCerbero_CheckLogin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserSsoTokenAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenAruba" message="tns:IWSCerbero_CreateUserSsoTokenAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenArubaResponse" message="tns:IWSCerbero_CreateUserSsoTokenAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserSsoToken">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoToken" message="tns:IWSCerbero_CreateUserSsoToken_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenResponse" message="tns:IWSCerbero_CreateUserSsoToken_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserSsoTokenExpiry">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenExpiry" message="tns:IWSCerbero_CreateUserSsoTokenExpiry_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenExpiryResponse" message="tns:IWSCerbero_CreateUserSsoTokenExpiry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserSsoTokenExpiryAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenExpiryAruba" message="tns:IWSCerbero_CreateUserSsoTokenExpiryAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenExpiryArubaResponse" message="tns:IWSCerbero_CreateUserSsoTokenExpiryAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserSsoToken">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckUserSsoToken" message="tns:IWSCerbero_CheckUserSsoToken_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckUserSsoTokenResponse" message="tns:IWSCerbero_CheckUserSsoToken_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserSsoTokenAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckUserSsoTokenAruba" message="tns:IWSCerbero_CheckUserSsoTokenAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckUserSsoTokenArubaResponse" message="tns:IWSCerbero_CheckUserSsoTokenAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangePasswordAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangePasswordAruba" message="tns:IWSCerbero_ChangePasswordAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangePasswordArubaResponse" message="tns:IWSCerbero_ChangePasswordAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangePassword" message="tns:IWSCerbero_ChangePassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangePasswordResponse" message="tns:IWSCerbero_ChangePassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateServiceAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateServiceAruba" message="tns:IWSCerbero_CreateServiceAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateServiceArubaResponse" message="tns:IWSCerbero_CreateServiceAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateService">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateService" message="tns:IWSCerbero_CreateService_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateServiceResponse" message="tns:IWSCerbero_CreateService_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckServiceLoginAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckServiceLoginAruba" message="tns:IWSCerbero_CheckServiceLoginAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckServiceLoginArubaResponse" message="tns:IWSCerbero_CheckServiceLoginAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckServiceLogin">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckServiceLogin" message="tns:IWSCerbero_CheckServiceLogin_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckServiceLoginResponse" message="tns:IWSCerbero_CheckServiceLogin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddServicePasswordAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/AddServicePasswordAruba" message="tns:IWSCerbero_AddServicePasswordAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/AddServicePasswordArubaResponse" message="tns:IWSCerbero_AddServicePasswordAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddServicePassword">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/AddServicePassword" message="tns:IWSCerbero_AddServicePassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/AddServicePasswordResponse" message="tns:IWSCerbero_AddServicePassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ConvertToHashed">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ConvertToHashed" message="tns:IWSCerbero_ConvertToHashed_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ConvertToHashedResponse" message="tns:IWSCerbero_ConvertToHashed_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckHash">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckHash" message="tns:IWSCerbero_CheckHash_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckHashResponse" message="tns:IWSCerbero_CheckHash_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServicePassword">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangeServicePassword" message="tns:IWSCerbero_ChangeServicePassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangeServicePasswordResponse" message="tns:IWSCerbero_ChangeServicePassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServicePasswordAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangeServicePasswordAruba" message="tns:IWSCerbero_ChangeServicePasswordAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangeServicePasswordArubaResponse" message="tns:IWSCerbero_ChangeServicePasswordAruba_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WSHttpBinding_IWSCerbero" type="tns:IWSCerbero">
+    <wsp:PolicyReference URI="#WSHttpBinding_IWSCerbero_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CreateUserAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateUser">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckLoginAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckLoginAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckLogin">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserSsoTokenAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserSsoToken">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserSsoTokenExpiry">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenExpiry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateUserSsoTokenExpiryAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateUserSsoTokenExpiryAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserSsoToken">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckUserSsoToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserSsoTokenAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckUserSsoTokenAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePasswordAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangePasswordAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangePassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateServiceAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateServiceAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateService">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CreateService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckServiceLoginAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckServiceLoginAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckServiceLogin">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckServiceLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddServicePasswordAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/AddServicePasswordAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddServicePassword">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/AddServicePassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConvertToHashed">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/ConvertToHashed" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckHash">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/CheckHash" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServicePassword">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangeServicePassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServicePasswordAruba">
+      <soap12:operation soapAction="https://wcfcerberoserver.aruba.it/IWSCerbero/ChangeServicePasswordAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WsCerbero">
+    <wsdl:port name="WSHttpBinding_IWSCerbero" binding="tns:WSHttpBinding_IWSCerbero">
+      <soap12:address location="https://wcfcerberoserver.aruba.it/WsCerbero.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>https://wcfcerberoserver.aruba.it/WsCerbero.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

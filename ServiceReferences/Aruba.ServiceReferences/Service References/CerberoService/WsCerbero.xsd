@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" />
+  <xs:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" />
+  <xs:complexType name="CreateUserRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LoggedUser" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+          <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="UserRoleIds" nillable="true" type="q1:ArrayOfint" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CreateUserRequest" nillable="true" type="tns:CreateUserRequest" />
+  <xs:complexType name="RequestBase">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IPRequest" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RequestBase" nillable="true" type="tns:RequestBase" />
+  <xs:complexType name="CreateChildUserRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:AuthenticateRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Child" nillable="true" type="tns:CreateChildUserRequest.ChildUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CreateChildUserRequest" nillable="true" type="tns:CreateChildUserRequest" />
+  <xs:complexType name="AuthenticateRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="Secret" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AuthenticateRequest" nillable="true" type="tns:AuthenticateRequest" />
+  <xs:complexType name="CreateChildUserRequest.ChildUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Roles" nillable="true" type="q2:ArrayOfstring" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreateChildUserRequest.ChildUser" nillable="true" type="tns:CreateChildUserRequest.ChildUser" />
+  <xs:complexType name="GetUserInfoRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:AuthenticateRequest">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetUserInfoRequest" nillable="true" type="tns:GetUserInfoRequest" />
+  <xs:complexType name="GetChildUserInfoRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:AuthenticateRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Child" nillable="true" type="tns:GetChildUserInfoRequest.ChildUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetChildUserInfoRequest" nillable="true" type="tns:GetChildUserInfoRequest" />
+  <xs:complexType name="GetChildUserInfoRequest.ChildUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetChildUserInfoRequest.ChildUser" nillable="true" type="tns:GetChildUserInfoRequest.ChildUser" />
+  <xs:complexType name="CreateTokenRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="ExpiresInMinutes" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CreateTokenRequest" nillable="true" type="tns:CreateTokenRequest" />
+  <xs:complexType name="CheckLoginRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckLoginRequest" nillable="true" type="tns:CheckLoginRequest" />
+  <xs:complexType name="CreateUserSsoTokenRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CreateUserSsoTokenRequest" nillable="true" type="tns:CreateUserSsoTokenRequest" />
+  <xs:complexType name="CheckUserSsoTokenRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SsoToken" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckUserSsoTokenRequest" nillable="true" type="tns:CheckUserSsoTokenRequest" />
+  <xs:complexType name="ChangePasswordRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="NewPassword" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="NewSecretAnswer" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="NewSecretQuestionID" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="OldPassword" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Token" nillable="true" type="xs:string" />
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="TokenType" nillable="true" type="q3:enumUserNametokenType" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ChangePasswordRequest" nillable="true" type="tns:ChangePasswordRequest" />
+  <xs:complexType name="CheckServiceLoginRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" minOccurs="0" name="Password" nillable="true" type="q4:ServicePassword" />
+          <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+          <xs:element minOccurs="0" name="externalServiceID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckServiceLoginRequest" nillable="true" type="tns:CheckServiceLoginRequest" />
+  <xs:complexType name="CheckServiceLoginNameRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" minOccurs="0" name="Password" nillable="true" type="q5:ServicePassword" />
+          <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckServiceLoginNameRequest" nillable="true" type="tns:CheckServiceLoginNameRequest" />
+  <xs:complexType name="GetSecretQuestionsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Language" type="q6:Language" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetSecretQuestionsRequest" nillable="true" type="tns:GetSecretQuestionsRequest" />
+  <xs:complexType name="GetUserSecretQuestionRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Language" type="q7:Language" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetUserSecretQuestionRequest" nillable="true" type="tns:GetUserSecretQuestionRequest" />
+  <xs:complexType name="SetUserSecretAnswerRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SecretAnswer" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SecretQuestionID" type="xs:int" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetUserSecretAnswerRequest" nillable="true" type="tns:SetUserSecretAnswerRequest" />
+  <xs:complexType name="CheckUserSecretAnswerRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SecretAnswer" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckUserSecretAnswerRequest" nillable="true" type="tns:CheckUserSecretAnswerRequest" />
+  <xs:complexType name="GenerateUserPinRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Action" type="q8:PinAction" />
+          <xs:element minOccurs="0" name="ExpiresInMinutes" nillable="true" type="xs:int" />
+          <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Type" type="q9:PinType" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GenerateUserPinRequest" nillable="true" type="tns:GenerateUserPinRequest" />
+  <xs:complexType name="CheckUserPinRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Action" type="q10:PinAction" />
+          <xs:element minOccurs="0" name="Pin" nillable="true" type="xs:string" />
+          <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Type" type="q11:PinType" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckUserPinRequest" nillable="true" type="tns:CheckUserPinRequest" />
+  <xs:complexType name="DestroyUserPinRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Action" type="q12:PinAction" />
+          <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Type" type="q13:PinType" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DestroyUserPinRequest" nillable="true" type="tns:DestroyUserPinRequest" />
+  <xs:complexType name="SetChangePasswordSuggestedRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ChangePasswordSuggested" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetChangePasswordSuggestedRequest" nillable="true" type="tns:SetChangePasswordSuggestedRequest" />
+  <xs:complexType name="DestroyServicePinRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Action" type="q14:PinAction" />
+          <xs:element minOccurs="0" name="ExternalServiceID" type="xs:int" />
+          <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+          <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Type" type="q15:PinType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DestroyServicePinRequest" nillable="true" type="tns:DestroyServicePinRequest" />
+</xs:schema>

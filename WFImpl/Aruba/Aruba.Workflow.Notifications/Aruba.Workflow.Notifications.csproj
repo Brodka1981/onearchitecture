@@ -1,0 +1,263 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{EC93F14C-6072-4754-B27C-6BF6CD735E6B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Workflow.Notifications</RootNamespace>
+    <AssemblyName>Aruba.Workflow.Notifications</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\..\..\lib\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Notifications\Operations\OPPutNotificationQueue.cs" />
+    <Compile Include="Notifications\Operations\OPSaveNotificationTemplates.cs" />
+    <Compile Include="Notifications\SendNotificationSupport\DefaultSendNotificationOperationsEventListener.cs" />
+    <Compile Include="Notifications\SendNotificationSupport\DynamicParameterParser.cs" />
+    <Compile Include="Notifications\SendNotificationSupport\ISendNotificationOperationsEventListener.cs" />
+    <Compile Include="Notifications\SendNotificationSupport\MailSMSChannelsSendNotificationOperations.cs" />
+    <Compile Include="Notifications\SendNotificationSupport\PushChannelSendNotificationOperations.cs" />
+    <Compile Include="Notifications\SendNotificationSupport\SendNotificationOperations.cs" />
+    <Compile Include="Notifications\SendNotificationSupport\SystemParameterParser.cs" />
+    <Compile Include="Notifications\SendNotificationSupport\TemplateParsingResult.cs" />
+    <Compile Include="Notifications\WFPutNotificationQueue.cs" />
+    <Compile Include="Notifications\WFSaveNotificationTemplates.cs" />
+    <Compile Include="Notifications\WFSendNotification.cs" />
+    <Compile Include="OperatorAreaNotificationsHelper.cs" />
+    <Compile Include="Releases\Operations\OPCheckForNewReleases.cs" />
+    <Compile Include="Releases\WFCheckForNewReleases.cs" />
+    <Compile Include="Snippets\Operations\OPDeleteSnippet.cs" />
+    <Compile Include="Snippets\Operations\OPPostSnippet.cs" />
+    <Compile Include="Snippets\Operations\OPPutSnippet.cs" />
+    <Compile Include="Snippets\WFDeleteSnippet.cs" />
+    <Compile Include="Snippets\WFPostSnippet.cs" />
+    <Compile Include="Snippets\WFPutSnippet.cs" />
+    <Compile Include="MasterTemplates\Operations\OPPutMasterTemplate.cs" />
+    <Compile Include="MasterTemplates\Operations\OPPostMasterTemplate.cs" />
+    <Compile Include="MasterTemplates\Operations\OPDeleteMasterTemplate.cs" />
+    <Compile Include="MasterTemplates\WFPutMasterTemplate.cs" />
+    <Compile Include="MasterTemplates\WFPostMasterTemplate.cs" />
+    <Compile Include="MasterTemplates\WFDeleteMasterTemplate.cs" />
+    <Compile Include="NotificationConfigs\Operations\OPDeleteDeliveryProvider.cs" />
+    <Compile Include="NotificationConfigs\Operations\OPPutDeliveryProvider.cs" />
+    <Compile Include="NotificationConfigs\Operations\OPPostDeliveryProvider.cs" />
+    <Compile Include="NotificationConfigs\WFPostDeliveryProvider.cs" />
+    <Compile Include="NotificationConfigs\WFDeleteDeliveryProvider.cs" />
+    <Compile Include="NotificationConfigs\WFPutDeliveryProvider.cs" />
+    <Compile Include="File\Operations\OPCleanTempAttachments.cs" />
+    <Compile Include="File\Operations\OPVerifyAndCleanLocalTempAttachments.cs" />
+    <Compile Include="Notifications\Operations\OPDeleteResource.cs" />
+    <Compile Include="Notifications\Operations\OPScheduledApproveNotificationTemplateDrafts.cs" />
+    <Compile Include="Notifications\Operations\OPRejectNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\Operations\OPApproveNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\Operations\OPDeleteNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\Operations\OPDeleteNotificationTemplate.cs" />
+    <Compile Include="Notifications\Operations\OPDeleteNotification.cs" />
+    <Compile Include="Notifications\Operations\OPDeleteNotificationType.cs" />
+    <Compile Include="Notifications\Operations\OPPostNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\Operations\OPPutNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\Operations\OPPutResource.cs" />
+    <Compile Include="Notifications\Operations\OPPostResource.cs" />
+    <Compile Include="Notifications\Operations\OPPutNotificationTemplate.cs" />
+    <Compile Include="Notifications\Operations\OPPostNotificationTemplate.cs" />
+    <Compile Include="Notifications\Operations\OPPutNotification.cs" />
+    <Compile Include="Notifications\Operations\OPPostNotification.cs" />
+    <Compile Include="Notifications\Operations\OPPutNotificationType.cs" />
+    <Compile Include="Notifications\Operations\OPPostNotificationType.cs" />
+    <Compile Include="Notifications\Operations\OPSendNotificationTemplate.cs" />
+    <Compile Include="Notifications\Operations\OPSendNotificationBase.cs" />
+    <Compile Include="Notifications\Operations\OPSendNotification.cs" />
+    <Compile Include="Notifications\WFDeleteResource.cs" />
+    <Compile Include="File\WFCleanTempAttachments.cs" />
+    <Compile Include="Notifications\WFReenqueDeliveryData.cs" />
+    <Compile Include="Notifications\WFScheduledApproveNotificationTemplateDrafts.cs" />
+    <Compile Include="Notifications\WFRejectNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\WFApproveNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\WFDeleteNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\WFDeleteNotificationTemplate.cs" />
+    <Compile Include="Notifications\WFDeleteNotification.cs" />
+    <Compile Include="Notifications\WFDeleteNotificationType.cs" />
+    <Compile Include="Notifications\WFPostNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\WFPutNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\WFPutResource.cs" />
+    <Compile Include="Notifications\WFPostResource.cs" />
+    <Compile Include="Notifications\WFPutNotificationTemplate.cs" />
+    <Compile Include="Notifications\WFPostNotificationTemplate.cs" />
+    <Compile Include="Notifications\WFPutNotification.cs" />
+    <Compile Include="Notifications\WFPostNotification.cs" />
+    <Compile Include="Notifications\WFPutNotificationType.cs" />
+    <Compile Include="Notifications\WFPostNotificationType.cs" />
+    <Compile Include="Notifications\WFSendNotificationTemplate.cs" />
+    <Compile Include="Notifications\WFSendNotificationTemplateDraft.cs" />
+    <Compile Include="Notifications\WFSendNotificationHigh.cs" />
+    <Compile Include="Notifications\WFSendNotificationMedium.cs" />
+    <Compile Include="Notifications\WFSendNotificationLow.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Releases\Operations\OPDeleteReleaseNotification.cs" />
+    <Compile Include="Releases\Operations\OPDeleteRelease.cs" />
+    <Compile Include="Releases\Operations\OPPostReleaseNotification.cs" />
+    <Compile Include="Releases\Operations\OPPutRelease.cs" />
+    <Compile Include="Releases\Operations\OPPostRelease.cs" />
+    <Compile Include="Releases\WFDeleteReleaseNotification.cs" />
+    <Compile Include="Releases\WFDeleteRelease.cs" />
+    <Compile Include="Releases\WFPostReleaseNotification.cs" />
+    <Compile Include="Releases\WFPutRelease.cs" />
+    <Compile Include="Releases\WFPostRelease.cs" />
+    <Compile Include="ServiceTypes\Operations\OPDeleteServiceTypeUser.cs" />
+    <Compile Include="ServiceTypes\Operations\OPDeleteServiceType.cs" />
+    <Compile Include="ServiceTypes\Operations\OPPostServiceTypeUser.cs" />
+    <Compile Include="ServiceTypes\Operations\OPPutServiceType.cs" />
+    <Compile Include="ServiceTypes\Operations\OPPostServiceType.cs" />
+    <Compile Include="ServiceTypes\WFDeleteServiceTypeUser.cs" />
+    <Compile Include="ServiceTypes\WFDeleteServiceType.cs" />
+    <Compile Include="ServiceTypes\WFPostServiceTypeUser.cs" />
+    <Compile Include="ServiceTypes\WFPostServiceType.cs" />
+    <Compile Include="ServiceTypes\WFPutServiceType.cs" />
+    <Compile Include="Sync\Operations\OPCopyDeliveryDataToMongoDB.cs" />
+    <Compile Include="Sync\Operations\OPTakeDeliveryDataSnapshot.cs" />
+    <Compile Include="Sync\WFDeliveryDataSync.cs" />
+    <Compile Include="UserDevices\Operations\OPUnsubscribeFromTopic.cs" />
+    <Compile Include="UserDevices\Operations\OPSubscribeToTopic.cs" />
+    <Compile Include="UserDevices\WFUnsubscribeFromTopic.cs" />
+    <Compile Include="UserDevices\WFSubscribeToTopic.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Aruba.Workflow.Notifications.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Aruba.Business.Infrastructure.Model\Aruba.Business.Infrastructure.Model.csproj">
+      <Project>{FD216BDB-EC39-4D59-BC1B-CD8A1EE13936}</Project>
+      <Name>Aruba.Business.Infrastructure.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Aruba.Interfaces.DeliveryProvider\Aruba.Interfaces.DeliveryProvider.csproj">
+      <Project>{E1FF1E06-7C5F-4551-A570-980462E937BA}</Project>
+      <Name>Aruba.Interfaces.DeliveryProvider</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Aruba.Interfaces.Infrastructure.Model\Aruba.Interfaces.Infrastructure.Model.csproj">
+      <Project>{d7e181fe-d065-4cc9-a38b-017241f069b8}</Project>
+      <Name>Aruba.Interfaces.Infrastructure.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Aruba.Technorail.DAL\Aruba.Technorail.DAL.csproj">
+      <Project>{87ac1031-f870-4a64-9692-2ef99fed27ec}</Project>
+      <Name>Aruba.Technorail.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.DAL.Common\Aruba.DAL.Common.csproj">
+      <Project>{b6e39e06-9f6b-4b5a-bed0-c1165b5b98ae}</Project>
+      <Name>Aruba.DAL.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35d52aef-8844-42f3-9403-b4009c5d31e8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2c4c261c-98e3-4e8c-86c0-cb66d6b65c57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.Notifications.Model\Aruba.Business.Notifications.Model.csproj">
+      <Project>{a2303979-4942-41ff-a935-13a6acbf976a}</Project>
+      <Name>Aruba.Business.Notifications.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.ReadModel\Aruba.Business.ReadModel.csproj">
+      <Project>{67aae350-0f6b-4731-b91d-177c9a3c523e}</Project>
+      <Name>Aruba.Business.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{aa608eec-3e50-4120-a995-92a67d3bd31f}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Common\Aruba.Interfaces.Common.csproj">
+      <Project>{5330d4da-3ef0-4811-a15b-1d38b88e2c30}</Project>
+      <Name>Aruba.Interfaces.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Model\Aruba.Interfaces.Model.csproj">
+      <Project>{d2b5669d-a496-4656-8877-2efcf66f0ed0}</Project>
+      <Name>Aruba.Interfaces.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Notifications.Model\Aruba.Interfaces.Notifications.Model.csproj">
+      <Project>{966177a5-0f69-4224-9e1e-a9794c5c37a9}</Project>
+      <Name>Aruba.Interfaces.Notifications.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.ReadModel\Aruba.Interfaces.ReadModel.csproj">
+      <Project>{11863d4b-7476-4c60-8bb1-70c86953a3a3}</Project>
+      <Name>Aruba.Interfaces.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Managment\Aruba.Managment.DAL\Aruba.Managment.DAL.csproj">
+      <Project>{2dffb2de-6cea-4f11-bb35-073d4b53ef82}</Project>
+      <Name>Aruba.Managment.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{a857dc0d-8d0f-434a-856d-c7aee2ecbe39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\ServiceReferences\Aruba.ServiceReferences\Aruba.ServiceReferences.csproj">
+      <Project>{c308ab2b-2453-43df-bc6f-e1f3a17cd6d2}</Project>
+      <Name>Aruba.ServiceReferences</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.WebApi.Client\Aruba.WebApi.Client.csproj">
+      <Project>{49e4b7b8-66fe-4689-aa49-90d1eb22892f}</Project>
+      <Name>Aruba.WebApi.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Workflow\Aruba.Workflow\Aruba.Workflow.csproj">
+      <Project>{d99e3488-925a-4c98-b5b1-4a27b24efae2}</Project>
+      <Name>Aruba.Workflow</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Aruba.Workflow.ArubaWF\Aruba.Workflow.ArubaWF.csproj">
+      <Project>{4ee29c02-9ac7-4f32-92e1-a24bf795b36a}</Project>
+      <Name>Aruba.Workflow.ArubaWF</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

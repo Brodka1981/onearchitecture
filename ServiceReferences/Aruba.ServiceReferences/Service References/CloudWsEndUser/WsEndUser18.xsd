@@ -1,0 +1,927 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Json" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Json" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" />
+  <xs:complexType name="GetUserAuthenticationTokenRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="OtpValue" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetUserAuthenticationTokenRequest" nillable="true" type="tns:GetUserAuthenticationTokenRequest" />
+  <xs:complexType name="JsonRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonHeader">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="JsonRequest" nillable="true" type="tns:JsonRequest" />
+  <xs:complexType name="JsonHeader">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ApplicationId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RequestId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SessionId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="JsonHeader" nillable="true" type="tns:JsonHeader" />
+  <xs:complexType name="GetServersRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="StatusId" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetServersRequest" nillable="true" type="tns:GetServersRequest" />
+  <xs:complexType name="GetServersListRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LightData" type="xs:boolean" />
+          <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ServerStatuses" nillable="true" type="q1:ArrayOfServerStatus" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetServersListRequest" nillable="true" type="tns:GetServersListRequest" />
+  <xs:complexType name="ServerRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ServerId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ServerRequest" nillable="true" type="tns:ServerRequest" />
+  <xs:complexType name="SetEnqueueServerCreationRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Server" nillable="true" type="q2:NewServer" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueServerCreationRequest" nillable="true" type="tns:SetEnqueueServerCreationRequest" />
+  <xs:complexType name="SetEnqueueServerUpdateRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Server" nillable="true" type="q3:ServerUpdate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueServerUpdateRequest" nillable="true" type="tns:SetEnqueueServerUpdateRequest" />
+  <xs:complexType name="SetEnqueueServerSnapshotRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ServerRequest">
+        <xs:sequence>
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="SnapshotOperation" type="q4:SnapshotOperationTypes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueServerSnapshotRequest" nillable="true" type="tns:SetEnqueueServerSnapshotRequest" />
+  <xs:complexType name="SetEnqueueVirtualDiskExportRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Disk" nillable="true" type="q5:ExportVirtualDisk" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueVirtualDiskExportRequest" nillable="true" type="tns:SetEnqueueVirtualDiskExportRequest" />
+  <xs:complexType name="GetCompanyByUrlRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Url" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetCompanyByUrlRequest" nillable="true" type="tns:GetCompanyByUrlRequest" />
+  <xs:complexType name="GetHypervisorDetailsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="HypervisorType" type="q6:HypervisorTypes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetHypervisorDetailsRequest" nillable="true" type="tns:GetHypervisorDetailsRequest" />
+  <xs:complexType name="GetLogsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="From" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ServerId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="To" nillable="true" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetLogsRequest" nillable="true" type="tns:GetLogsRequest" />
+  <xs:complexType name="GetCustomVirtualDisksRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="HypervisorType" type="q7:HypervisorTypes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetCustomVirtualDisksRequest" nillable="true" type="tns:GetCustomVirtualDisksRequest" />
+  <xs:complexType name="GetNewsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Language" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetNewsRequest" nillable="true" type="tns:GetNewsRequest" />
+  <xs:complexType name="SetEnqueueServerRestoreRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Server" nillable="true" type="q8:ServerRestore" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueServerRestoreRequest" nillable="true" type="tns:SetEnqueueServerRestoreRequest" />
+  <xs:complexType name="SetRenameServerRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ServerRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ServerName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetRenameServerRequest" nillable="true" type="tns:SetRenameServerRequest" />
+  <xs:complexType name="SetEnqueueMountDvdIsoRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Iso" nillable="true" type="q9:NewIso" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueMountDvdIsoRequest" nillable="true" type="tns:SetEnqueueMountDvdIsoRequest" />
+  <xs:complexType name="SetEnqueueVirtualDiskManageRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ServerRequest">
+        <xs:sequence>
+          <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Disk" nillable="true" type="q10:VirtualDiskUpdate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueVirtualDiskManageRequest" nillable="true" type="tns:SetEnqueueVirtualDiskManageRequest" />
+  <xs:complexType name="SetEnqueueHardwareUpdateRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ServerRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CpuQuantity" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="RamQuantity" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="RestartAfterExecuted" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueHardwareUpdateRequest" nillable="true" type="tns:SetEnqueueHardwareUpdateRequest" />
+  <xs:complexType name="SetChangeNoteServerRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ServerRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetChangeNoteServerRequest" nillable="true" type="tns:SetChangeNoteServerRequest" />
+  <xs:complexType name="SetPurchaseIpAddressRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ClusterGroupTypeId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="PublicVLanId" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetPurchaseIpAddressRequest" nillable="true" type="tns:SetPurchaseIpAddressRequest" />
+  <xs:complexType name="SetRemoveIpAddressRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IpAddressResourceId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetRemoveIpAddressRequest" nillable="true" type="tns:SetRemoveIpAddressRequest" />
+  <xs:complexType name="SetEnqueueAssociateIpAddressRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="IpRequest" nillable="true" type="q11:IpAddressesRequest" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueAssociateIpAddressRequest" nillable="true" type="tns:SetEnqueueAssociateIpAddressRequest" />
+  <xs:complexType name="SetEnqueueDeassociateIpAddressRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="IpRequest" nillable="true" type="q12:IpAddressesRequest" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueDeassociateIpAddressRequest" nillable="true" type="tns:SetEnqueueDeassociateIpAddressRequest" />
+  <xs:complexType name="SetPurchaseVLanRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ClusterGroupTypeID" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="VLanName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetPurchaseVLanRequest" nillable="true" type="tns:SetPurchaseVLanRequest" />
+  <xs:complexType name="SetRemoveVLanRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="VLanResourceId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetRemoveVLanRequest" nillable="true" type="tns:SetRemoveVLanRequest" />
+  <xs:complexType name="SetRenameVLanRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="VLanName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="VLanResourceId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetRenameVLanRequest" nillable="true" type="tns:SetRenameVLanRequest" />
+  <xs:complexType name="SetEnqueueAssociateVLanRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="VLanRequest" nillable="true" type="q13:SetVlanRequest" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueAssociateVLanRequest" nillable="true" type="tns:SetEnqueueAssociateVLanRequest" />
+  <xs:complexType name="SetEnqueueDeassociateVLanRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="VLanRequest" nillable="true" type="q14:VlanRequest" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueDeassociateVLanRequest" nillable="true" type="tns:SetEnqueueDeassociateVLanRequest" />
+  <xs:complexType name="SetEnqueueResizeFTPAccountRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="FtpSize" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueResizeFTPAccountRequest" nillable="true" type="tns:SetEnqueueResizeFTPAccountRequest" />
+  <xs:complexType name="SetReadNewsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="NewsID" type="xs:int" />
+          <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="SenderType" type="q15:NewsSenderTypes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetReadNewsRequest" nillable="true" type="tns:SetReadNewsRequest" />
+  <xs:complexType name="SetAddVDCGraphRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="JsonSerialization" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetAddVDCGraphRequest" nillable="true" type="tns:SetAddVDCGraphRequest" />
+  <xs:complexType name="SetUpdateVDCGraphRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="JsonSerialization" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetUpdateVDCGraphRequest" nillable="true" type="tns:SetUpdateVDCGraphRequest" />
+  <xs:complexType name="GetSystemStatusHistoryRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="FromDate" type="xs:dateTime" />
+          <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="GroupBy" type="q16:GroupBy" />
+          <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="MonitoringResource" type="q17:MonitoringResourceType" />
+          <xs:element minOccurs="0" name="ServerID" type="xs:int" />
+          <xs:element minOccurs="0" name="ToDate" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetSystemStatusHistoryRequest" nillable="true" type="tns:GetSystemStatusHistoryRequest" />
+  <xs:complexType name="GetRemoteAccessUrlRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="VirtualMachineId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetRemoteAccessUrlRequest" nillable="true" type="tns:GetRemoteAccessUrlRequest" />
+  <xs:complexType name="GetScheduledOperationRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EndDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetScheduledOperationRequest" nillable="true" type="tns:GetScheduledOperationRequest" />
+  <xs:complexType name="GetServerSchedulesLogsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ServerID" type="xs:int" />
+          <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetServerSchedulesLogsRequest" nillable="true" type="tns:GetServerSchedulesLogsRequest" />
+  <xs:complexType name="SetAddScheduledOperationRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="NewSchedulePlan" nillable="true" type="q18:SchedulePlan" />
+          <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="OperationType" type="q19:ScheduledOperationTypes" />
+          <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="OperationsParameters" nillable="true" type="q20:ArrayOfOperationParameters" />
+          <xs:element minOccurs="0" name="ServerID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetAddScheduledOperationRequest" nillable="true" type="tns:SetAddScheduledOperationRequest" />
+  <xs:complexType name="SetUpdateScheduledOperationRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="OperationType" type="q21:ScheduledOperationTypes" />
+          <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="OperationsParameters" nillable="true" type="q22:ArrayOfOperationParameters" />
+          <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="SchedulePlan" nillable="true" type="q23:SchedulePlan" />
+          <xs:element minOccurs="0" name="ScheduledOperationId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetUpdateScheduledOperationRequest" nillable="true" type="tns:SetUpdateScheduledOperationRequest" />
+  <xs:complexType name="SetRemoveScheduledOperationRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ScheduledOperationId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetRemoveScheduledOperationRequest" nillable="true" type="tns:SetRemoveScheduledOperationRequest" />
+  <xs:complexType name="GetScheduleOccurrencesRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ScheduleEndDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ScheduleStartDate" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetScheduleOccurrencesRequest" nillable="true" type="tns:GetScheduleOccurrencesRequest" />
+  <xs:complexType name="GetTemplateDetailsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="TemplateID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetTemplateDetailsRequest" nillable="true" type="tns:GetTemplateDetailsRequest" />
+  <xs:complexType name="SetEnqueuePersonalTemplateCreationRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="PersonalTemplate" nillable="true" type="q24:NewPersonalTemplate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueuePersonalTemplateCreationRequest" nillable="true" type="tns:SetEnqueuePersonalTemplateCreationRequest" />
+  <xs:complexType name="SetUpdatePersonalTemplateRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="PersonalTemplate" nillable="true" type="q25:UpdatePersonalTemplate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetUpdatePersonalTemplateRequest" nillable="true" type="tns:SetUpdatePersonalTemplateRequest" />
+  <xs:complexType name="SetRemovePersonalTemplateRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="TemplateID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetRemovePersonalTemplateRequest" nillable="true" type="tns:SetRemovePersonalTemplateRequest" />
+  <xs:complexType name="SetControlToolActiveRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Token" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetControlToolActiveRequest" nillable="true" type="tns:SetControlToolActiveRequest" />
+  <xs:complexType name="SetControlToolActivationRequestRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q26="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServerIDs" nillable="true" type="q26:ArrayOfint" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetControlToolActivationRequestRequest" nillable="true" type="tns:SetControlToolActivationRequestRequest" />
+  <xs:complexType name="GetNetworkAdapterConfigurationRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ServerRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="NetworkAdapter" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetNetworkAdapterConfigurationRequest" nillable="true" type="tns:GetNetworkAdapterConfigurationRequest" />
+  <xs:complexType name="GetSerialCommandResultRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ServerRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Command" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetSerialCommandResultRequest" nillable="true" type="tns:GetSerialCommandResultRequest" />
+  <xs:complexType name="UpdateAssistanceRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AssistanceRequestBody" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AssistanceRequestID" type="xs:int" />
+          <xs:element minOccurs="0" name="AssistanceRequestSubject" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CustomerEmail" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CustomerFullName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CustomerPhoneNumber" nillable="true" type="xs:string" />
+          <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Language" type="q27:Languages" />
+          <xs:element minOccurs="0" name="VirtualMachineID" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UpdateAssistanceRequest" nillable="true" type="tns:UpdateAssistanceRequest" />
+  <xs:complexType name="AssistanceRequestIdentifier">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="RequestID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AssistanceRequestIdentifier" nillable="true" type="tns:AssistanceRequestIdentifier" />
+  <xs:complexType name="AssistanceQuotationAcceptance">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="QuotationGUID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="QuotationID" type="xs:int" />
+          <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Status" type="q28:AssistanceRequestQuotationAcceptanceStatus" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AssistanceQuotationAcceptance" nillable="true" type="tns:AssistanceQuotationAcceptance" />
+  <xs:complexType name="NewAssistanceRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AssistanceRequestBody" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AssistanceRequestSubject" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CustomerEmail" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CustomerFullName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CustomerPhoneNumber" nillable="true" type="xs:string" />
+          <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Language" type="q29:Languages" />
+          <xs:element minOccurs="0" name="VirtualMachineID" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="NewAssistanceRequest" nillable="true" type="tns:NewAssistanceRequest" />
+  <xs:complexType name="UserAssistanceRequestsFilter">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="DateEnd" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="DateStart" nillable="true" type="xs:dateTime" />
+          <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Status" nillable="true" type="q30:AssistanceRequestStatus" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UserAssistanceRequestsFilter" nillable="true" type="tns:UserAssistanceRequestsFilter" />
+  <xs:complexType name="SetEnqueueLoadBalancerCreationRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="HealthCheckNotification" type="xs:boolean" />
+          <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="Instance" nillable="true" type="q31:ArrayOfLoadBalancerInstance" />
+          <xs:element xmlns:q32="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="IpAddressResourceId" nillable="true" type="q32:ArrayOfint" />
+          <xs:element minOccurs="0" name="LoadBalancerClassOfServiceID" type="xs:int" />
+          <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+          <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="NotificationContacts" nillable="true" type="q33:ArrayOfNotificationContact" />
+          <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="Rules" nillable="true" type="q34:ArrayOfLoadBalancerRule" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueLoadBalancerCreationRequest" nillable="true" type="tns:SetEnqueueLoadBalancerCreationRequest" />
+  <xs:complexType name="SetEnqueueLoadBalancerDeletionRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LoadBalancerId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueLoadBalancerDeletionRequest" nillable="true" type="tns:SetEnqueueLoadBalancerDeletionRequest" />
+  <xs:complexType name="SetEnqueueLoadBalancerPowerOffRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LoadBalancerId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueLoadBalancerPowerOffRequest" nillable="true" type="tns:SetEnqueueLoadBalancerPowerOffRequest" />
+  <xs:complexType name="SetEnqueueLoadBalancerStartRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LoadBalancerId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueLoadBalancerStartRequest" nillable="true" type="tns:SetEnqueueLoadBalancerStartRequest" />
+  <xs:complexType name="GetLoadBalancersRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="Filter" nillable="true" type="q35:LoadBalancersFilter" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetLoadBalancersRequest" nillable="true" type="tns:GetLoadBalancersRequest" />
+  <xs:complexType name="GetLoadBalancerNotificationsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+          <xs:element minOccurs="0" name="LoadBalancerRuleID" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetLoadBalancerNotificationsRequest" nillable="true" type="tns:GetLoadBalancerNotificationsRequest" />
+  <xs:complexType name="GetLoadBalancerLoadsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+          <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetLoadBalancerLoadsRequest" nillable="true" type="tns:GetLoadBalancerLoadsRequest" />
+  <xs:complexType name="GetLoadBalancerRuleStatisticsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="LoadBalancerRuleID" type="xs:int" />
+          <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetLoadBalancerRuleStatisticsRequest" nillable="true" type="tns:GetLoadBalancerRuleStatisticsRequest" />
+  <xs:complexType name="SetAddLoadBalancerContactsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+          <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="NotificationContacts" nillable="true" type="q36:ArrayOfNotificationContact" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetAddLoadBalancerContactsRequest" nillable="true" type="tns:SetAddLoadBalancerContactsRequest" />
+  <xs:complexType name="SetRemoveLoadBalancerContactsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q37="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="LoadBalancerContactsID" nillable="true" type="q37:ArrayOfint" />
+          <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetRemoveLoadBalancerContactsRequest" nillable="true" type="tns:SetRemoveLoadBalancerContactsRequest" />
+  <xs:complexType name="SetEnqueueLoadBalancerAddInstancesRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="Instances" nillable="true" type="q38:ArrayOfLoadBalancerInstance" />
+          <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueLoadBalancerAddInstancesRequest" nillable="true" type="tns:SetEnqueueLoadBalancerAddInstancesRequest" />
+  <xs:complexType name="SetEnqueueLoadBalancerRemoveInstancesRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="Instances" nillable="true" type="q39:ArrayOfLoadBalancerInstance" />
+          <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueLoadBalancerRemoveInstancesRequest" nillable="true" type="tns:SetEnqueueLoadBalancerRemoveInstancesRequest" />
+  <xs:complexType name="SetModifyLoadBalancerRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="HealthCheckNotification" type="xs:boolean" />
+          <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+          <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetModifyLoadBalancerRequest" nillable="true" type="tns:SetModifyLoadBalancerRequest" />
+  <xs:complexType name="SetAddLoadBalancerRuleRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+          <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="NewLoadBalancerRule" nillable="true" type="q40:LoadBalancerRule" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetAddLoadBalancerRuleRequest" nillable="true" type="tns:SetAddLoadBalancerRuleRequest" />
+  <xs:complexType name="SetRemoveLoadBalancerRuleRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="LoadBalancerRuleID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetRemoveLoadBalancerRuleRequest" nillable="true" type="tns:SetRemoveLoadBalancerRuleRequest" />
+  <xs:complexType name="GetPreConfiguredPackagesRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="HypervisorType" type="q41:HypervisorTypes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetPreConfiguredPackagesRequest" nillable="true" type="tns:GetPreConfiguredPackagesRequest" />
+  <xs:complexType name="ReinitializeServerRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AdministratorPassword" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ConfigureIPv6" type="xs:boolean" />
+          <xs:element minOccurs="0" name="OSTemplateId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="ServerId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ReinitializeServerRequest" nillable="true" type="tns:ReinitializeServerRequest" />
+  <xs:complexType name="SetEnqueuePurchaseSharedStorageRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+          <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" minOccurs="0" name="SharedStorageIQNs" nillable="true" type="q42:ArrayOfSharedStorageIQN" />
+          <xs:element minOccurs="0" name="SharedStorageName" nillable="true" type="xs:string" />
+          <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="SharedStorageProtocolType" type="q43:SharedStorageProtocolType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueuePurchaseSharedStorageRequest" nillable="true" type="tns:SetEnqueuePurchaseSharedStorageRequest" />
+  <xs:complexType name="SetEnqueueRemoveSharedStorageRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueRemoveSharedStorageRequest" nillable="true" type="tns:SetEnqueueRemoveSharedStorageRequest" />
+  <xs:complexType name="SetEnqueueModifySharedStorageRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+          <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueModifySharedStorageRequest" nillable="true" type="tns:SetEnqueueModifySharedStorageRequest" />
+  <xs:complexType name="SetEnqueueAddIQNSharedStorageRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+          <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" minOccurs="0" name="SharedStorageIQNs" nillable="true" type="q44:ArrayOfSharedStorageIQN" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueAddIQNSharedStorageRequest" nillable="true" type="tns:SetEnqueueAddIQNSharedStorageRequest" />
+  <xs:complexType name="SetEnqueueRemoveIQNSharedStorageRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+          <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" minOccurs="0" name="SharedStorageIQNs" nillable="true" type="q45:ArrayOfSharedStorageIQN" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueRemoveIQNSharedStorageRequest" nillable="true" type="tns:SetEnqueueRemoveIQNSharedStorageRequest" />
+  <xs:complexType name="SetRenameSharedStorageRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+          <xs:element minOccurs="0" name="SharedStorageName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetRenameSharedStorageRequest" nillable="true" type="tns:SetRenameSharedStorageRequest" />
+  <xs:complexType name="GetAdditionalServicesRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CloudReferenceType" type="q46:CloudReferenceType" />
+          <xs:element minOccurs="0" name="LanguageID" type="xs:int" />
+          <xs:element xmlns:q47="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ProductId" nillable="true" type="q47:ArrayOfint" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetAdditionalServicesRequest" nillable="true" type="tns:GetAdditionalServicesRequest" />
+  <xs:complexType name="GetPurchasedAdditionalServicesRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CloudReferenceId" nillable="true" type="xs:int" />
+          <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CloudReferenceType" type="q48:CloudReferenceType" />
+          <xs:element minOccurs="0" name="LanguageID" type="xs:int" />
+          <xs:element xmlns:q49="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ProductId" nillable="true" type="q49:ArrayOfint" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetPurchasedAdditionalServicesRequest" nillable="true" type="tns:GetPurchasedAdditionalServicesRequest" />
+  <xs:complexType name="SetPurchasedAdditionalServicesRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" minOccurs="0" name="AdditionalServices" nillable="true" type="q50:ArrayOfAdditionalService" />
+          <xs:element minOccurs="0" name="CloudReferenceId" type="xs:int" />
+          <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CloudReferenceType" type="q51:CloudReferenceType" />
+          <xs:element minOccurs="0" name="EmailAddress" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TelephoneNumber" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetPurchasedAdditionalServicesRequest" nillable="true" type="tns:SetPurchasedAdditionalServicesRequest" />
+  <xs:complexType name="SetEnqueueSetReverseDnsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q52="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Hosts" nillable="true" type="q52:ArrayOfstring" />
+          <xs:element minOccurs="0" name="IP" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueSetReverseDnsRequest" nillable="true" type="tns:SetEnqueueSetReverseDnsRequest" />
+  <xs:complexType name="SetEnqueueResetReverseDnsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q53="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="IPs" nillable="true" type="q53:ArrayOfstring" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetEnqueueResetReverseDnsRequest" nillable="true" type="tns:SetEnqueueResetReverseDnsRequest" />
+  <xs:complexType name="GetReverseDnsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:JsonRequest">
+        <xs:sequence>
+          <xs:element xmlns:q54="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="IPs" nillable="true" type="q54:ArrayOfstring" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetReverseDnsRequest" nillable="true" type="tns:GetReverseDnsRequest" />
+</xs:schema>

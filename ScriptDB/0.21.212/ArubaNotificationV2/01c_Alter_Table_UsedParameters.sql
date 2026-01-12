@@ -1,0 +1,31 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+
+USE [ArubaNotificationV2]
+GO
+
+IF NOT EXISTS(SELECT * FROM INFORMATION_SCHEMA.COLUMNS 
+	WHERE TABLE_NAME = 'UsedParameters'
+	AND COLUMN_NAME = 'ParameterTypeID')
+BEGIN
+
+	ALTER TABLE [dbo].[UsedParameters] ADD
+		[ParameterTypeID] INT NOT NULL DEFAULT(0)
+
+
+	ALTER TABLE [dbo].[UsedParameters]	DROP CONSTRAINT [PK_UsedParameters]
+	ALTER TABLE dbo.UsedParameters ADD CONSTRAINT [PK_UsedParameters] PRIMARY KEY CLUSTERED 
+	(
+		[NotificationID] ASC,
+		[LanguageID] ASC,
+		[ChannelID] ASC,
+		[ParameterName] ASC,
+		[ParameterTypeID] ASC
+	)
+	WITH (STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+
+END
+GO
+
+COMMIT
+GO

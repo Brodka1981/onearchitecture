@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.JelasticManager.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.JelasticManager.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="JelasticAccountPricingType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activated" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IsTrial" type="xs:boolean" />
+      <xs:element minOccurs="0" name="JelasticAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="JelasticAccountPricingTypesID" type="xs:int" />
+      <xs:element minOccurs="0" name="JelasticPricingType" nillable="true" type="tns:JelasticPricingType" />
+      <xs:element minOccurs="0" name="JelasticPricingTypeDescriptions" nillable="true" type="tns:ArrayOfJelasticPricingTypeDescription" />
+      <xs:element minOccurs="0" name="JelasticPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="Pricing" nillable="true" type="tns:PricingElement" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element minOccurs="0" name="TypeCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="JelasticAccountPricingType" nillable="true" type="tns:JelasticAccountPricingType" />
+  <xs:complexType name="JelasticPricingType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Available" type="xs:boolean" />
+      <xs:element minOccurs="0" name="JelasticPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="JelasticPricingTypeResources" nillable="true" type="tns:ArrayOfJelasticPricingTypeResource" />
+      <xs:element minOccurs="0" name="MaxEnvironments" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Pricing" nillable="true" type="tns:PricingElement" />
+      <xs:element minOccurs="0" name="PricingTypeDescriptions" nillable="true" type="tns:ArrayOfJelasticPricingTypeDescription" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Trial" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TypeCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserOffer" nillable="true" type="tns:UserOffer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="JelasticPricingType" nillable="true" type="tns:JelasticPricingType" />
+  <xs:complexType name="ArrayOfJelasticPricingTypeResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="JelasticPricingTypeResource" nillable="true" type="tns:JelasticPricingTypeResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfJelasticPricingTypeResource" nillable="true" type="tns:ArrayOfJelasticPricingTypeResource" />
+  <xs:complexType name="JelasticPricingTypeResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AllowOverQuota" type="xs:boolean" />
+      <xs:element minOccurs="0" name="JelasticPayPerUseTiers" nillable="true" type="tns:ArrayOfJelasticPayPerUseTier" />
+      <xs:element minOccurs="0" name="Limit" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="JelasticPricingTypeResource" nillable="true" type="tns:JelasticPricingTypeResource" />
+  <xs:complexType name="ArrayOfJelasticPayPerUseTier">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="JelasticPayPerUseTier" nillable="true" type="tns:JelasticPayPerUseTier" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfJelasticPayPerUseTier" nillable="true" type="tns:ArrayOfJelasticPayPerUseTier" />
+  <xs:complexType name="JelasticPayPerUseTier">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="JelasticPayPerUseTierID" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxValue" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="MinValue" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Pricing" nillable="true" type="tns:PricingElement" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="JelasticPayPerUseTier" nillable="true" type="tns:JelasticPayPerUseTier" />
+  <xs:complexType name="PricingElement">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="BillingType" type="q1:BillingTypes" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PricingElement" nillable="true" type="tns:PricingElement" />
+  <xs:complexType name="ArrayOfJelasticPricingTypeDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="JelasticPricingTypeDescription" nillable="true" type="tns:JelasticPricingTypeDescription" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfJelasticPricingTypeDescription" nillable="true" type="tns:ArrayOfJelasticPricingTypeDescription" />
+  <xs:complexType name="JelasticPricingTypeDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="JelasticPricingTypeDescriptionID" type="xs:int" />
+      <xs:element minOccurs="0" name="JelasticPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="LanguageID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="JelasticPricingTypeDescription" nillable="true" type="tns:JelasticPricingTypeDescription" />
+  <xs:complexType name="UserOffer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descriptions" nillable="true" type="tns:ArrayOfLocalizedText" />
+      <xs:element minOccurs="0" name="Duration" type="xs:int" />
+      <xs:element minOccurs="0" name="PeriodA" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PeriodFrom" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserOffer" nillable="true" type="tns:UserOffer" />
+  <xs:complexType name="ArrayOfLocalizedText">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LocalizedText" nillable="true" type="tns:LocalizedText" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLocalizedText" nillable="true" type="tns:ArrayOfLocalizedText" />
+  <xs:complexType name="LocalizedText">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LanguageDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LanguageID" type="xs:int" />
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocalizedText" nillable="true" type="tns:LocalizedText" />
+  <xs:simpleType name="Enums.OverLimitBehavior">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Rate">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Disable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Restrict">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="PayPerUse">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Enums.OverLimitBehavior" nillable="true" type="tns:Enums.OverLimitBehavior" />
+</xs:schema>

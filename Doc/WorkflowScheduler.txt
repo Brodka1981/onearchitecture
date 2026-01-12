@@ -1,0 +1,27 @@
+
+The Workflow Scheduler is a subsystem that automatically enqueues asynchronous workflows for execution at given dates/times.
+
+How to configure it?
+
+Insert a row in ArubaMessageBroker..Scheduler table
+- Name: name of the task
+- ConsoleID: 1 for now
+- CompanyID
+- BrandID
+- WorkflowClassAssembly
+- WorkflowClassName
+- MessageBrokerRequest: JSON-serialized input data (you can copy from ArubaMessageBroker..MessageQueue - MessageBrokerRequest)
+- Enabled: 1 to enable the task, 0 to disable it
+- InitialDate: date and time of the first execution
+- UM: H, D, W, M, Y (hour, day, week, month, year)
+- NextQuantity: intervals in UM
+
+Examples:
+- to schedule a workflow every 3 days at midnight:
+	- InitialDate: '2014/11/18 00:00:00'
+	- UM: D
+	- NextQuantity: 3
+- to schedule a workflow every 2 hours:
+	- InitialDate: '2014/11/18 00:00:00'
+	- UM: H
+	- NextQuantity: 2

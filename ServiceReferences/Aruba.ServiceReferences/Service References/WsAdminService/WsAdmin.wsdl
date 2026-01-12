@@ -1,0 +1,1832 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="https://api.central.computing.cloud.it/WsAdmin" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="http://services.central.cloud.it/WCFBilling/Billing.svc" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WsAdmin" targetNamespace="https://api.central.computing.cloud.it/WsAdmin" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://services.central.cloud.it/WCFBilling/Billing.svc" location="http://localhost:16423/WsAdmin.svc?wsdl=wsdl0" />
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://api.central.computing.cloud.it/WsAdmin/Imports">
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd0" namespace="https://api.central.computing.cloud.it/WsAdmin" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CustomProduct" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd10" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsCommon.Business.Entities" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" />
+      <xsd:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IWsAdmin_GetCloudServicesStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudServicesStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudServicesStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudServicesStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPrivateClouds_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateClouds" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPrivateClouds_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CanCreateCompanyManagedPrivateCloud_InputMessage">
+    <wsdl:part name="parameters" element="tns:CanCreateCompanyManagedPrivateCloud" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CanCreateCompanyManagedPrivateCloud_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CanCreateCompanyManagedPrivateCloudResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCustomProductResources_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomProductResources" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCustomProductResources_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomProductResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateCustomProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateCustomProduct" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateCustomProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateCustomProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetModifyCustomProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetModifyCustomProduct" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetModifyCustomProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetModifyCustomProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDeleteCustomProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeleteCustomProduct" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDeleteCustomProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeleteCustomProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCustomProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomProducts" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCustomProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPreConfiguredPackages_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPreConfiguredPackages" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPreConfiguredPackages_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPreConfiguredPackagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeactivateUserOtp_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeactivateUserOtp" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeactivateUserOtp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeactivateUserOtpResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupAccounts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupAccounts" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupAccounts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupAccountsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupPricingTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupPricingTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupPricingTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupPricingTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupUserSummary_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupUserSummary" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupUserSummary_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupUserSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupAccountServers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupAccountServers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupAccountServers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupAccountServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupAccount" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetUpgradeCloudBackupAccountPlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpgradeCloudBackupAccountPlan" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetUpgradeCloudBackupAccountPlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpgradeCloudBackupAccountPlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetBackupAccountStatusAsSuspended_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsSuspended" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetBackupAccountStatusAsSuspended_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsSuspendedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetBackupAccountStatusAsActive_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsActive" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetBackupAccountStatusAsActive_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsActiveResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetBackupAccountStatusAsDisabled_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsDisabled" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetBackupAccountStatusAsDisabled_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsDisabledResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetChangeCloudBackupAccountPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeCloudBackupAccountPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetChangeCloudBackupAccountPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeCloudBackupAccountPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupJobs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupJobs" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupJobs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupJobsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupRegions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupRegions" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudBackupRegions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudBackupRegionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetResetBackupAccountPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetResetBackupAccountPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetResetBackupAccountPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetResetBackupAccountPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DisableUserResources_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableUserResources" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DisableUserResources_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableUserResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetTotalBillingAmountByResources_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTotalBillingAmountByResources" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetTotalBillingAmountByResources_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTotalBillingAmountByResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_AddMonthlyOverdraftForProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddMonthlyOverdraftForProducts" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_AddMonthlyOverdraftForProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddMonthlyOverdraftForProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetResourcesByProductID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetResourcesByProductID" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetResourcesByProductID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetResourcesByProductIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetActiveResources_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveResources" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetActiveResources_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_BalancePaidResources_InputMessage">
+    <wsdl:part name="parameters" element="tns:BalancePaidResources" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_BalancePaidResources_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BalancePaidResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DisableCloudUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableCloudUser" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DisableCloudUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableCloudUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ValidateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateUser" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ValidateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserStandardAuthenticationToken_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserStandardAuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserStandardAuthenticationToken_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserStandardAuthenticationTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CheckResourcesForReport_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckResourcesForReport" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CheckResourcesForReport_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckResourcesForReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersByEmailAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByEmailAddress" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersByEmailAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByEmailAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetServerInformations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServerInformations" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetServerInformations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServerInformationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetTotalBilledAmountPerDataCenter_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTotalBilledAmountPerDataCenter" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetTotalBilledAmountPerDataCenter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTotalBilledAmountPerDataCenterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetIpHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIpHistory" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetIpHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIpHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersByUserExternalId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByUserExternalId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersByUserExternalId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByUserExternalIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetJobsOperationStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobsOperationStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetJobsOperationStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobsOperationStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetEnqueueDeleteCloudResources_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueDeleteCloudResources" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetEnqueueDeleteCloudResources_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueDeleteCloudResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetEnqueueModifyPrivateCloudResources_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueModifyPrivateCloudResources" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetEnqueueModifyPrivateCloudResources_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueModifyPrivateCloudResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetEnqueuePurchasePrivateCloud_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueuePurchasePrivateCloud" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetEnqueuePurchasePrivateCloud_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueuePurchasePrivateCloudResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CheckCloudBilledResources_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCloudBilledResources" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CheckCloudBilledResources_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCloudBilledResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPrivateCloudProductList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudProductList" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPrivateCloudProductList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudProductListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPrivateCloudDataList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudDataList" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPrivateCloudDataList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudDataListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_LockVirtualMachine_InputMessage">
+    <wsdl:part name="parameters" element="tns:LockVirtualMachine" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_LockVirtualMachine_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LockVirtualMachineResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UnlockVirtualMachine_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnlockVirtualMachine" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UnlockVirtualMachine_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnlockVirtualMachineResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_AddLockNote_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddLockNote" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_AddLockNote_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddLockNoteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetActiveVirtualMachineLocks_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveVirtualMachineLocks" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetActiveVirtualMachineLocks_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveVirtualMachineLocksResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetOffers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOffers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetOffers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOffersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SubscribeOffer_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeOffer" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SubscribeOffer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeOfferResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetBillingOperationsByUserId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillingOperationsByUserId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetBillingOperationsByUserId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillingOperationsByUserIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CheckAdminAuthentication_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAdminAuthentication" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CheckAdminAuthentication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAdminAuthenticationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPurchasedLicensesByUserID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedLicensesByUserID" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPurchasedLicensesByUserID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedLicensesByUserIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanySettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanySettings" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanySettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanySettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateCompanySetting_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCompanySetting" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateCompanySetting_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCompanySettingResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyRelatedPricelist_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyRelatedPricelist" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyRelatedPricelist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyRelatedPricelistResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateCompanyRoot_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateCompanyRoot" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateCompanyRoot_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateCompanyRootResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompany" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyDefaultProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyDefaultProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyDefaultProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyDefaultProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetCompanyDefaultProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetCompanyDefaultProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetCompanyDefaultProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetCompanyDefaultProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ResetCompanyDefaultProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResetCompanyDefaultProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ResetCompanyDefaultProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResetCompanyDefaultProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetRootCompanies_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRootCompanies" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetRootCompanies_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRootCompaniesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetChildrenCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChildrenCompany" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetChildrenCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChildrenCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetChildrenCompanyWithAdminMaster_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChildrenCompanyWithAdminMaster" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetChildrenCompanyWithAdminMaster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChildrenCompanyWithAdminMasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyLastHourCost_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyLastHourCost" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyLastHourCost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyLastHourCostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateCompanyPriceList_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCompanyPriceList" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateCompanyPriceList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCompanyPriceListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetCompanyStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetCompanyStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetCompanyStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetCompanyStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeleteCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCompany" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeleteCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateCompanyThresholdCredit_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCompanyThresholdCredit" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateCompanyThresholdCredit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCompanyThresholdCreditResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCompany" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_InsertPlatformNews_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPlatformNews" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_InsertPlatformNews_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPlatformNewsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPlatformNews_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlatformNews" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPlatformNews_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlatformNewsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDeletedPlatformNews_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeletedPlatformNews" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDeletedPlatformNews_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeletedPlatformNewsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetProfiles_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProfiles" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetProfiles_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProfilesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_InsertPermissionProfiles_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPermissionProfiles" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_InsertPermissionProfiles_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPermissionProfilesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeletePermissionsProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePermissionsProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeletePermissionsProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePermissionsProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeleteProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeleteProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CloneProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:CloneProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CloneProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CloneProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetAssociateUsersProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetAssociateUsersProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetAssociateUsersProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetAssociateUsersProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDeassociateUsersProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeassociateUsersProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDeassociateUsersProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeassociateUsersProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ChangeUsersProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeUsersProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ChangeUsersProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeUsersProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersProfiles_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersProfiles" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersProfiles_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersProfilesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersByProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersByProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetAssociateProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetAssociateProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetAssociateProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetAssociateProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDeassociateProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeassociateProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDeassociateProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeassociateProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPermissions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPermissions" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPermissions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPermissionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyAvailablePremiumTemplates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyAvailablePremiumTemplates" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyAvailablePremiumTemplates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyAvailablePremiumTemplatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyTemplates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyTemplates" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyTemplates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyTemplatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SellPersonalTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:SellPersonalTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SellPersonalTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SellPersonalTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateSoldPersonalTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateSoldPersonalTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateSoldPersonalTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateSoldPersonalTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageAccounts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageAccounts" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageAccounts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageAccountsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageRegions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageRegions" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageRegions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageRegionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageAccountsUsage_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageAccountsUsage" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageAccountsUsage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageAccountsUsageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageAccountByUsernameAndRegion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageAccountByUsernameAndRegion" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudStorageAccountByUsernameAndRegion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudStorageAccountByUsernameAndRegionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyEmailSignature_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyEmailSignature" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyEmailSignature_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyEmailSignatureResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetCompanyEmailSignature_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetCompanyEmailSignature" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetCompanyEmailSignature_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetCompanyEmailSignatureResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetAssistanceRequests_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceRequests" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetAssistanceRequests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetSharedStorages_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSharedStorages" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetSharedStorages_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSharedStoragesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDomainsTlDS_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainsTlDS" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDomainsTlDS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainsTlDSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDomainInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainInfo" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDomainInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDomains_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomains" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDomains_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDomainsLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainsLog" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDomainsLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainsLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDnsTLDs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDnsTLDs" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDnsTLDs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDnsTLDsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudDns_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudDns" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCloudDns_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudDnsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDnsLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDnsLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDnsLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDnsLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetLoadBalancers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetLoadBalancers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyPublicIPAssociations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyPublicIPAssociations" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyPublicIPAssociations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyPublicIPAssociationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyVirtualServers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyVirtualServers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyVirtualServers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyVirtualServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetMonitoringServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMonitoringServices" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetMonitoringServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMonitoringServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetMonitoringLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMonitoringLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetMonitoringLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMonitoringLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetMonitoringClassOfServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMonitoringClassOfServices" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetMonitoringClassOfServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMonitoringClassOfServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsConfiguration_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsConfiguration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsCompanyLastPeriodCost_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsCompanyLastPeriodCost" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsCompanyLastPeriodCost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsCompanyLastPeriodCostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsResourceTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsResourceTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsResourceTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsResourceTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsCompanyCosts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsCompanyCosts" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsCompanyCosts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsCompanyCostsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsCompanyCostsDetailed_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsCompanyCostsDetailed" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetStatisticsCompanyCostsDetailed_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetStatisticsCompanyCostsDetailedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetUserStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUserStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetUserStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUserStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserById" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetAdministratorsByCompanyId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAdministratorsByCompanyId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetAdministratorsByCompanyId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAdministratorsByCompanyIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByCompanyId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByCompanyId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByCompanyId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByCompanyIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByCompanyIdWithoutPriceList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByCompanyIdWithoutPriceList" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByCompanyIdWithoutPriceList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByCompanyIdWithoutPriceListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByExternalId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByExternalId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByExternalId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByExternalIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByUserName_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByUserName" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByUserName_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByUserNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersByPricelist_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByPricelist" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersByPricelist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByPricelistResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUser" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUser" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetUserPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUserPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetUserPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUserPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ResetPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResetPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ResetPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResetPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeleteUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUser" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeleteUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetNegativeBalanceUsers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNegativeBalanceUsers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetNegativeBalanceUsers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNegativeBalanceUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetNegativeBalanceUsersByCompanies_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNegativeBalanceUsersByCompanies" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetNegativeBalanceUsersByCompanies_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNegativeBalanceUsersByCompaniesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetInactiveAccountUsers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetInactiveAccountUsers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetInactiveAccountUsers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetInactiveAccountUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ChangeUserPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeUserPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_ChangeUserPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeUserPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserAuthenticationToken_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserAuthenticationToken_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAuthenticationTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateReseller_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateReseller" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateReseller_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateResellerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_InsertUserContact_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertUserContact" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_InsertUserContact_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertUserContactResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserContacts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserContacts" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserContacts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserContactsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByContactId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByContactId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserByContactId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserByContactIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeleteUserContacts_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUserContacts" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeleteUserContacts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUserContactsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPricelistById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPricelistById" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPricelistById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPricelistByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreatePricelist_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreatePricelist" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreatePricelist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreatePricelistResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CloneAndCreatePricelist_InputMessage">
+    <wsdl:part name="parameters" element="tns:CloneAndCreatePricelist" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CloneAndCreatePricelist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CloneAndCreatePricelistResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateArubaResellerBasePriceList_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateArubaResellerBasePriceList" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_CreateArubaResellerBasePriceList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateArubaResellerBasePriceListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdatePricelist_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePricelist" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdatePricelist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePricelistResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeletePricelist_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePricelist" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DeletePricelist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePricelistResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDefaultPricelist_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDefaultPricelist" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_SetDefaultPricelist_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDefaultPricelistResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCurrencies_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrencies" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCurrencies_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrenciesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetProductPriceLists_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductPriceLists" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetProductPriceLists_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductPriceListsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_AddProductToPriceLists_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddProductToPriceLists" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_AddProductToPriceLists_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddProductToPriceListsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RemoveProductFromPriceLists_InputMessage">
+    <wsdl:part name="parameters" element="tns:RemoveProductFromPriceLists" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RemoveProductFromPriceLists_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RemoveProductFromPriceListsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RemoveProductFromMarket_InputMessage">
+    <wsdl:part name="parameters" element="tns:RemoveProductFromMarket" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RemoveProductFromMarket_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RemoveProductFromMarketResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetMarketProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMarketProducts" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetMarketProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMarketProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetBillingTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillingTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetBillingTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillingTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDatacenterConfigurations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDatacenterConfigurations" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDatacenterConfigurations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDatacenterConfigurationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDataCenterResourceByUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDataCenterResourceByUser" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDataCenterResourceByUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDataCenterResourceByUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDataCenterResourceByCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDataCenterResourceByCompany" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetDataCenterResourceByCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDataCenterResourceByCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetServers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetServers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetIpAddressesByUserId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIpAddressesByUserId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetIpAddressesByUserId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIpAddressesByUserIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPublicIpAssociations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublicIpAssociations" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetPublicIpAssociations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublicIpAssociationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetVLansByUserId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVLansByUserId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetVLansByUserId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVLansByUserIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetVLanHistories_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVLanHistories" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetVLanHistories_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVLanHistoriesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserCredit_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserCredit" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUserCredit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserCreditResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyCredit_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyCredit" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetCompanyCredit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyCreditResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RechargeResellerAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeResellerAccount" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RechargeResellerAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeResellerAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DebitResellerAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:DebitResellerAccount" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DebitResellerAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DebitResellerAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RechargeUserAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeUserAccount" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RechargeUserAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeUserAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RechargeUserAccount2_InputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeUserAccount2" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RechargeUserAccount2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeUserAccount2Response" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RechargeResellerAccount2_InputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeResellerAccount2" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_RechargeResellerAccount2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeResellerAccount2Response" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DebitUserAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:DebitUserAccount" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_DebitUserAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DebitUserAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateOverdraftForCompanyId_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateOverdraftForCompanyId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateOverdraftForCompanyId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateOverdraftForCompanyIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateOverdraftForUserId_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateOverdraftForUserId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateOverdraftForUserId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateOverdraftForUserIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateOverdraftForIntranet_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateOverdraftForIntranet" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_UpdateOverdraftForIntranet_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateOverdraftForIntranetResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersTotalCredit_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersTotalCredit" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdmin_GetUsersTotalCredit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersTotalCreditResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IWsAdmin">
+    <wsdl:operation name="GetCloudServicesStatus">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudServicesStatus" message="tns:IWsAdmin_GetCloudServicesStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudServicesStatusResponse" message="tns:IWsAdmin_GetCloudServicesStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivateClouds">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPrivateClouds" message="tns:IWsAdmin_GetPrivateClouds_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPrivateCloudsResponse" message="tns:IWsAdmin_GetPrivateClouds_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CanCreateCompanyManagedPrivateCloud">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CanCreateCompanyManagedPrivateCloud" message="tns:IWsAdmin_CanCreateCompanyManagedPrivateCloud_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CanCreateCompanyManagedPrivateCloudResponse" message="tns:IWsAdmin_CanCreateCompanyManagedPrivateCloud_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomProductResources">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCustomProductResources" message="tns:IWsAdmin_GetCustomProductResources_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCustomProductResourcesResponse" message="tns:IWsAdmin_GetCustomProductResources_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateCustomProduct">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateCustomProduct" message="tns:IWsAdmin_CreateCustomProduct_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateCustomProductResponse" message="tns:IWsAdmin_CreateCustomProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetModifyCustomProduct">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetModifyCustomProduct" message="tns:IWsAdmin_SetModifyCustomProduct_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetModifyCustomProductResponse" message="tns:IWsAdmin_SetModifyCustomProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDeleteCustomProduct">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDeleteCustomProduct" message="tns:IWsAdmin_SetDeleteCustomProduct_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDeleteCustomProductResponse" message="tns:IWsAdmin_SetDeleteCustomProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomProducts">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCustomProducts" message="tns:IWsAdmin_GetCustomProducts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCustomProductsResponse" message="tns:IWsAdmin_GetCustomProducts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPreConfiguredPackages">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPreConfiguredPackages" message="tns:IWsAdmin_GetPreConfiguredPackages_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPreConfiguredPackagesResponse" message="tns:IWsAdmin_GetPreConfiguredPackages_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeactivateUserOtp">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeactivateUserOtp" message="tns:IWsAdmin_DeactivateUserOtp_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeactivateUserOtpResponse" message="tns:IWsAdmin_DeactivateUserOtp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudBackupAccounts">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupAccounts" message="tns:IWsAdmin_GetCloudBackupAccounts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupAccountsResponse" message="tns:IWsAdmin_GetCloudBackupAccounts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudBackupPricingTypes">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupPricingTypes" message="tns:IWsAdmin_GetCloudBackupPricingTypes_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupPricingTypesResponse" message="tns:IWsAdmin_GetCloudBackupPricingTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudBackupUserSummary">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupUserSummary" message="tns:IWsAdmin_GetCloudBackupUserSummary_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupUserSummaryResponse" message="tns:IWsAdmin_GetCloudBackupUserSummary_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudBackupAccountServers">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupAccountServers" message="tns:IWsAdmin_GetCloudBackupAccountServers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupAccountServersResponse" message="tns:IWsAdmin_GetCloudBackupAccountServers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudBackupAccount">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupAccount" message="tns:IWsAdmin_GetCloudBackupAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupAccountResponse" message="tns:IWsAdmin_GetCloudBackupAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUpgradeCloudBackupAccountPlan">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetUpgradeCloudBackupAccountPlan" message="tns:IWsAdmin_SetUpgradeCloudBackupAccountPlan_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetUpgradeCloudBackupAccountPlanResponse" message="tns:IWsAdmin_SetUpgradeCloudBackupAccountPlan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudBackupLogs">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupLogs" message="tns:IWsAdmin_GetCloudBackupLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupLogsResponse" message="tns:IWsAdmin_GetCloudBackupLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountStatusAsSuspended">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetBackupAccountStatusAsSuspended" message="tns:IWsAdmin_SetBackupAccountStatusAsSuspended_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetBackupAccountStatusAsSuspendedResponse" message="tns:IWsAdmin_SetBackupAccountStatusAsSuspended_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountStatusAsActive">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetBackupAccountStatusAsActive" message="tns:IWsAdmin_SetBackupAccountStatusAsActive_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetBackupAccountStatusAsActiveResponse" message="tns:IWsAdmin_SetBackupAccountStatusAsActive_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountStatusAsDisabled">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetBackupAccountStatusAsDisabled" message="tns:IWsAdmin_SetBackupAccountStatusAsDisabled_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetBackupAccountStatusAsDisabledResponse" message="tns:IWsAdmin_SetBackupAccountStatusAsDisabled_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeCloudBackupAccountPassword">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetChangeCloudBackupAccountPassword" message="tns:IWsAdmin_SetChangeCloudBackupAccountPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetChangeCloudBackupAccountPasswordResponse" message="tns:IWsAdmin_SetChangeCloudBackupAccountPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudBackupJobs">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupJobs" message="tns:IWsAdmin_GetCloudBackupJobs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupJobsResponse" message="tns:IWsAdmin_GetCloudBackupJobs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudBackupRegions">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupRegions" message="tns:IWsAdmin_GetCloudBackupRegions_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudBackupRegionsResponse" message="tns:IWsAdmin_GetCloudBackupRegions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetResetBackupAccountPassword">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetResetBackupAccountPassword" message="tns:IWsAdmin_SetResetBackupAccountPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetResetBackupAccountPasswordResponse" message="tns:IWsAdmin_SetResetBackupAccountPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableUserResources">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DisableUserResources" message="tns:IWsAdmin_DisableUserResources_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DisableUserResourcesResponse" message="tns:IWsAdmin_DisableUserResources_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTotalBillingAmountByResources">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetTotalBillingAmountByResources" message="tns:IWsAdmin_GetTotalBillingAmountByResources_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetTotalBillingAmountByResourcesResponse" message="tns:IWsAdmin_GetTotalBillingAmountByResources_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddMonthlyOverdraftForProducts">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/AddMonthlyOverdraftForProducts" message="tns:IWsAdmin_AddMonthlyOverdraftForProducts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/AddMonthlyOverdraftForProductsResponse" message="tns:IWsAdmin_AddMonthlyOverdraftForProducts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetResourcesByProductID">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetResourcesByProductID" message="tns:IWsAdmin_GetResourcesByProductID_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetResourcesByProductIDResponse" message="tns:IWsAdmin_GetResourcesByProductID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveResources">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetActiveResources" message="tns:IWsAdmin_GetActiveResources_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetActiveResourcesResponse" message="tns:IWsAdmin_GetActiveResources_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BalancePaidResources">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/BalancePaidResources" message="tns:IWsAdmin_BalancePaidResources_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/BalancePaidResourcesResponse" message="tns:IWsAdmin_BalancePaidResources_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableCloudUser">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DisableCloudUser" message="tns:IWsAdmin_DisableCloudUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DisableCloudUserResponse" message="tns:IWsAdmin_DisableCloudUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateUser">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ValidateUser" message="tns:IWsAdmin_ValidateUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ValidateUserResponse" message="tns:IWsAdmin_ValidateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserStandardAuthenticationToken">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserStandardAuthenticationToken" message="tns:IWsAdmin_GetUserStandardAuthenticationToken_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserStandardAuthenticationTokenResponse" message="tns:IWsAdmin_GetUserStandardAuthenticationToken_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckResourcesForReport">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CheckResourcesForReport" message="tns:IWsAdmin_CheckResourcesForReport_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CheckResourcesForReportResponse" message="tns:IWsAdmin_CheckResourcesForReport_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersByEmailAddress">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersByEmailAddress" message="tns:IWsAdmin_GetUsersByEmailAddress_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersByEmailAddressResponse" message="tns:IWsAdmin_GetUsersByEmailAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerInformations">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetServerInformations" message="tns:IWsAdmin_GetServerInformations_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetServerInformationsResponse" message="tns:IWsAdmin_GetServerInformations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTotalBilledAmountPerDataCenter">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetTotalBilledAmountPerDataCenter" message="tns:IWsAdmin_GetTotalBilledAmountPerDataCenter_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetTotalBilledAmountPerDataCenterResponse" message="tns:IWsAdmin_GetTotalBilledAmountPerDataCenter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIpHistory">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetIpHistory" message="tns:IWsAdmin_GetIpHistory_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetIpHistoryResponse" message="tns:IWsAdmin_GetIpHistory_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersByUserExternalId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersByUserExternalId" message="tns:IWsAdmin_GetUsersByUserExternalId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersByUserExternalIdResponse" message="tns:IWsAdmin_GetUsersByUserExternalId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJobsOperationStatus">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetJobsOperationStatus" message="tns:IWsAdmin_GetJobsOperationStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetJobsOperationStatusResponse" message="tns:IWsAdmin_GetJobsOperationStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueDeleteCloudResources">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetEnqueueDeleteCloudResources" message="tns:IWsAdmin_SetEnqueueDeleteCloudResources_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetEnqueueDeleteCloudResourcesResponse" message="tns:IWsAdmin_SetEnqueueDeleteCloudResources_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueModifyPrivateCloudResources">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetEnqueueModifyPrivateCloudResources" message="tns:IWsAdmin_SetEnqueueModifyPrivateCloudResources_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetEnqueueModifyPrivateCloudResourcesResponse" message="tns:IWsAdmin_SetEnqueueModifyPrivateCloudResources_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueuePurchasePrivateCloud">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetEnqueuePurchasePrivateCloud" message="tns:IWsAdmin_SetEnqueuePurchasePrivateCloud_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetEnqueuePurchasePrivateCloudResponse" message="tns:IWsAdmin_SetEnqueuePurchasePrivateCloud_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckCloudBilledResources">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CheckCloudBilledResources" message="tns:IWsAdmin_CheckCloudBilledResources_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CheckCloudBilledResourcesResponse" message="tns:IWsAdmin_CheckCloudBilledResources_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivateCloudProductList">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPrivateCloudProductList" message="tns:IWsAdmin_GetPrivateCloudProductList_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPrivateCloudProductListResponse" message="tns:IWsAdmin_GetPrivateCloudProductList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivateCloudDataList">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPrivateCloudDataList" message="tns:IWsAdmin_GetPrivateCloudDataList_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPrivateCloudDataListResponse" message="tns:IWsAdmin_GetPrivateCloudDataList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LockVirtualMachine">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/LockVirtualMachine" message="tns:IWsAdmin_LockVirtualMachine_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/LockVirtualMachineResponse" message="tns:IWsAdmin_LockVirtualMachine_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnlockVirtualMachine">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UnlockVirtualMachine" message="tns:IWsAdmin_UnlockVirtualMachine_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UnlockVirtualMachineResponse" message="tns:IWsAdmin_UnlockVirtualMachine_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddLockNote">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/AddLockNote" message="tns:IWsAdmin_AddLockNote_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/AddLockNoteResponse" message="tns:IWsAdmin_AddLockNote_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveVirtualMachineLocks">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetActiveVirtualMachineLocks" message="tns:IWsAdmin_GetActiveVirtualMachineLocks_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetActiveVirtualMachineLocksResponse" message="tns:IWsAdmin_GetActiveVirtualMachineLocks_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOffers">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetOffers" message="tns:IWsAdmin_GetOffers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetOffersResponse" message="tns:IWsAdmin_GetOffers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeOffer">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SubscribeOffer" message="tns:IWsAdmin_SubscribeOffer_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SubscribeOfferResponse" message="tns:IWsAdmin_SubscribeOffer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBillingOperationsByUserId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetBillingOperationsByUserId" message="tns:IWsAdmin_GetBillingOperationsByUserId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetBillingOperationsByUserIdResponse" message="tns:IWsAdmin_GetBillingOperationsByUserId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAdminAuthentication">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CheckAdminAuthentication" message="tns:IWsAdmin_CheckAdminAuthentication_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CheckAdminAuthenticationResponse" message="tns:IWsAdmin_CheckAdminAuthentication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPurchasedLicensesByUserID">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPurchasedLicensesByUserID" message="tns:IWsAdmin_GetPurchasedLicensesByUserID_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPurchasedLicensesByUserIDResponse" message="tns:IWsAdmin_GetPurchasedLicensesByUserID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanySettings">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanySettings" message="tns:IWsAdmin_GetCompanySettings_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanySettingsResponse" message="tns:IWsAdmin_GetCompanySettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCompanySetting">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateCompanySetting" message="tns:IWsAdmin_UpdateCompanySetting_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateCompanySettingResponse" message="tns:IWsAdmin_UpdateCompanySetting_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyRelatedPricelist">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyRelatedPricelist" message="tns:IWsAdmin_GetCompanyRelatedPricelist_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyRelatedPricelistResponse" message="tns:IWsAdmin_GetCompanyRelatedPricelist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateCompanyRoot">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateCompanyRoot" message="tns:IWsAdmin_CreateCompanyRoot_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateCompanyRootResponse" message="tns:IWsAdmin_CreateCompanyRoot_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompany">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompany" message="tns:IWsAdmin_GetCompany_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyResponse" message="tns:IWsAdmin_GetCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyDefaultProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyDefaultProfile" message="tns:IWsAdmin_GetCompanyDefaultProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyDefaultProfileResponse" message="tns:IWsAdmin_GetCompanyDefaultProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCompanyDefaultProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetCompanyDefaultProfile" message="tns:IWsAdmin_SetCompanyDefaultProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetCompanyDefaultProfileResponse" message="tns:IWsAdmin_SetCompanyDefaultProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetCompanyDefaultProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ResetCompanyDefaultProfile" message="tns:IWsAdmin_ResetCompanyDefaultProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ResetCompanyDefaultProfileResponse" message="tns:IWsAdmin_ResetCompanyDefaultProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRootCompanies">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetRootCompanies" message="tns:IWsAdmin_GetRootCompanies_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetRootCompaniesResponse" message="tns:IWsAdmin_GetRootCompanies_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChildrenCompany">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetChildrenCompany" message="tns:IWsAdmin_GetChildrenCompany_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetChildrenCompanyResponse" message="tns:IWsAdmin_GetChildrenCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChildrenCompanyWithAdminMaster">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetChildrenCompanyWithAdminMaster" message="tns:IWsAdmin_GetChildrenCompanyWithAdminMaster_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetChildrenCompanyWithAdminMasterResponse" message="tns:IWsAdmin_GetChildrenCompanyWithAdminMaster_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyLastHourCost">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyLastHourCost" message="tns:IWsAdmin_GetCompanyLastHourCost_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyLastHourCostResponse" message="tns:IWsAdmin_GetCompanyLastHourCost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCompanyPriceList">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateCompanyPriceList" message="tns:IWsAdmin_UpdateCompanyPriceList_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateCompanyPriceListResponse" message="tns:IWsAdmin_UpdateCompanyPriceList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCompanyStatus">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetCompanyStatus" message="tns:IWsAdmin_SetCompanyStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetCompanyStatusResponse" message="tns:IWsAdmin_SetCompanyStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCompany">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeleteCompany" message="tns:IWsAdmin_DeleteCompany_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeleteCompanyResponse" message="tns:IWsAdmin_DeleteCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCompanyThresholdCredit">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateCompanyThresholdCredit" message="tns:IWsAdmin_UpdateCompanyThresholdCredit_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateCompanyThresholdCreditResponse" message="tns:IWsAdmin_UpdateCompanyThresholdCredit_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCompany">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateCompany" message="tns:IWsAdmin_UpdateCompany_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateCompanyResponse" message="tns:IWsAdmin_UpdateCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPlatformNews">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/InsertPlatformNews" message="tns:IWsAdmin_InsertPlatformNews_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/InsertPlatformNewsResponse" message="tns:IWsAdmin_InsertPlatformNews_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlatformNews">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPlatformNews" message="tns:IWsAdmin_GetPlatformNews_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPlatformNewsResponse" message="tns:IWsAdmin_GetPlatformNews_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDeletedPlatformNews">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDeletedPlatformNews" message="tns:IWsAdmin_SetDeletedPlatformNews_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDeletedPlatformNewsResponse" message="tns:IWsAdmin_SetDeletedPlatformNews_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateProfile" message="tns:IWsAdmin_CreateProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateProfileResponse" message="tns:IWsAdmin_CreateProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProfiles">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetProfiles" message="tns:IWsAdmin_GetProfiles_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetProfilesResponse" message="tns:IWsAdmin_GetProfiles_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateProfile" message="tns:IWsAdmin_UpdateProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateProfileResponse" message="tns:IWsAdmin_UpdateProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPermissionProfiles">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/InsertPermissionProfiles" message="tns:IWsAdmin_InsertPermissionProfiles_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/InsertPermissionProfilesResponse" message="tns:IWsAdmin_InsertPermissionProfiles_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePermissionsProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeletePermissionsProfile" message="tns:IWsAdmin_DeletePermissionsProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeletePermissionsProfileResponse" message="tns:IWsAdmin_DeletePermissionsProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeleteProfile" message="tns:IWsAdmin_DeleteProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeleteProfileResponse" message="tns:IWsAdmin_DeleteProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CloneProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CloneProfile" message="tns:IWsAdmin_CloneProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CloneProfileResponse" message="tns:IWsAdmin_CloneProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAssociateUsersProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetAssociateUsersProfile" message="tns:IWsAdmin_SetAssociateUsersProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetAssociateUsersProfileResponse" message="tns:IWsAdmin_SetAssociateUsersProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDeassociateUsersProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDeassociateUsersProfile" message="tns:IWsAdmin_SetDeassociateUsersProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDeassociateUsersProfileResponse" message="tns:IWsAdmin_SetDeassociateUsersProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeUsersProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ChangeUsersProfile" message="tns:IWsAdmin_ChangeUsersProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ChangeUsersProfileResponse" message="tns:IWsAdmin_ChangeUsersProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersProfiles">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersProfiles" message="tns:IWsAdmin_GetUsersProfiles_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersProfilesResponse" message="tns:IWsAdmin_GetUsersProfiles_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersByProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersByProfile" message="tns:IWsAdmin_GetUsersByProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersByProfileResponse" message="tns:IWsAdmin_GetUsersByProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAssociateProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetAssociateProfile" message="tns:IWsAdmin_SetAssociateProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetAssociateProfileResponse" message="tns:IWsAdmin_SetAssociateProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDeassociateProfile">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDeassociateProfile" message="tns:IWsAdmin_SetDeassociateProfile_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDeassociateProfileResponse" message="tns:IWsAdmin_SetDeassociateProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPermissions">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPermissions" message="tns:IWsAdmin_GetPermissions_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPermissionsResponse" message="tns:IWsAdmin_GetPermissions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyAvailablePremiumTemplates">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyAvailablePremiumTemplates" message="tns:IWsAdmin_GetCompanyAvailablePremiumTemplates_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyAvailablePremiumTemplatesResponse" message="tns:IWsAdmin_GetCompanyAvailablePremiumTemplates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyTemplates">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyTemplates" message="tns:IWsAdmin_GetCompanyTemplates_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyTemplatesResponse" message="tns:IWsAdmin_GetCompanyTemplates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SellPersonalTemplate">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SellPersonalTemplate" message="tns:IWsAdmin_SellPersonalTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SellPersonalTemplateResponse" message="tns:IWsAdmin_SellPersonalTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSoldPersonalTemplate">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateSoldPersonalTemplate" message="tns:IWsAdmin_UpdateSoldPersonalTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateSoldPersonalTemplateResponse" message="tns:IWsAdmin_UpdateSoldPersonalTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudStorageAccounts">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageAccounts" message="tns:IWsAdmin_GetCloudStorageAccounts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageAccountsResponse" message="tns:IWsAdmin_GetCloudStorageAccounts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudStorageRegions">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageRegions" message="tns:IWsAdmin_GetCloudStorageRegions_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageRegionsResponse" message="tns:IWsAdmin_GetCloudStorageRegions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudStorageAccountsUsage">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageAccountsUsage" message="tns:IWsAdmin_GetCloudStorageAccountsUsage_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageAccountsUsageResponse" message="tns:IWsAdmin_GetCloudStorageAccountsUsage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudStorageLogs">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageLogs" message="tns:IWsAdmin_GetCloudStorageLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageLogsResponse" message="tns:IWsAdmin_GetCloudStorageLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudStorageAccountByUsernameAndRegion">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageAccountByUsernameAndRegion" message="tns:IWsAdmin_GetCloudStorageAccountByUsernameAndRegion_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudStorageAccountByUsernameAndRegionResponse" message="tns:IWsAdmin_GetCloudStorageAccountByUsernameAndRegion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyEmailSignature">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyEmailSignature" message="tns:IWsAdmin_GetCompanyEmailSignature_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyEmailSignatureResponse" message="tns:IWsAdmin_GetCompanyEmailSignature_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCompanyEmailSignature">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetCompanyEmailSignature" message="tns:IWsAdmin_SetCompanyEmailSignature_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetCompanyEmailSignatureResponse" message="tns:IWsAdmin_SetCompanyEmailSignature_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAssistanceRequests">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetAssistanceRequests" message="tns:IWsAdmin_GetAssistanceRequests_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetAssistanceRequestsResponse" message="tns:IWsAdmin_GetAssistanceRequests_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSharedStorages">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetSharedStorages" message="tns:IWsAdmin_GetSharedStorages_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetSharedStoragesResponse" message="tns:IWsAdmin_GetSharedStorages_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainsTlDS">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDomainsTlDS" message="tns:IWsAdmin_GetDomainsTlDS_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDomainsTlDSResponse" message="tns:IWsAdmin_GetDomainsTlDS_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainInfo">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDomainInfo" message="tns:IWsAdmin_GetDomainInfo_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDomainInfoResponse" message="tns:IWsAdmin_GetDomainInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomains">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDomains" message="tns:IWsAdmin_GetDomains_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDomainsResponse" message="tns:IWsAdmin_GetDomains_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainsLog">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDomainsLog" message="tns:IWsAdmin_GetDomainsLog_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDomainsLogResponse" message="tns:IWsAdmin_GetDomainsLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDnsTLDs">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDnsTLDs" message="tns:IWsAdmin_GetDnsTLDs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDnsTLDsResponse" message="tns:IWsAdmin_GetDnsTLDs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudDns">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudDns" message="tns:IWsAdmin_GetCloudDns_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCloudDnsResponse" message="tns:IWsAdmin_GetCloudDns_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDnsLogs">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDnsLogs" message="tns:IWsAdmin_GetDnsLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDnsLogsResponse" message="tns:IWsAdmin_GetDnsLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoadBalancers">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetLoadBalancers" message="tns:IWsAdmin_GetLoadBalancers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetLoadBalancersResponse" message="tns:IWsAdmin_GetLoadBalancers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyPublicIPAssociations">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyPublicIPAssociations" message="tns:IWsAdmin_GetCompanyPublicIPAssociations_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyPublicIPAssociationsResponse" message="tns:IWsAdmin_GetCompanyPublicIPAssociations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyVirtualServers">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyVirtualServers" message="tns:IWsAdmin_GetCompanyVirtualServers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyVirtualServersResponse" message="tns:IWsAdmin_GetCompanyVirtualServers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMonitoringServices">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetMonitoringServices" message="tns:IWsAdmin_GetMonitoringServices_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetMonitoringServicesResponse" message="tns:IWsAdmin_GetMonitoringServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMonitoringLogs">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetMonitoringLogs" message="tns:IWsAdmin_GetMonitoringLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetMonitoringLogsResponse" message="tns:IWsAdmin_GetMonitoringLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMonitoringClassOfServices">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetMonitoringClassOfServices" message="tns:IWsAdmin_GetMonitoringClassOfServices_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetMonitoringClassOfServicesResponse" message="tns:IWsAdmin_GetMonitoringClassOfServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetStatisticsConfiguration">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsConfiguration" message="tns:IWsAdmin_GetStatisticsConfiguration_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsConfigurationResponse" message="tns:IWsAdmin_GetStatisticsConfiguration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetStatisticsCompanyLastPeriodCost">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsCompanyLastPeriodCost" message="tns:IWsAdmin_GetStatisticsCompanyLastPeriodCost_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsCompanyLastPeriodCostResponse" message="tns:IWsAdmin_GetStatisticsCompanyLastPeriodCost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetStatisticsResourceTypes">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsResourceTypes" message="tns:IWsAdmin_GetStatisticsResourceTypes_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsResourceTypesResponse" message="tns:IWsAdmin_GetStatisticsResourceTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetStatisticsCompanyCosts">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsCompanyCosts" message="tns:IWsAdmin_GetStatisticsCompanyCosts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsCompanyCostsResponse" message="tns:IWsAdmin_GetStatisticsCompanyCosts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetStatisticsCompanyCostsDetailed">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsCompanyCostsDetailed" message="tns:IWsAdmin_GetStatisticsCompanyCostsDetailed_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetStatisticsCompanyCostsDetailedResponse" message="tns:IWsAdmin_GetStatisticsCompanyCostsDetailed_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsers">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsers" message="tns:IWsAdmin_GetUsers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersResponse" message="tns:IWsAdmin_GetUsers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUserStatus">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetUserStatus" message="tns:IWsAdmin_SetUserStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetUserStatusResponse" message="tns:IWsAdmin_SetUserStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserById">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserById" message="tns:IWsAdmin_GetUserById_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByIdResponse" message="tns:IWsAdmin_GetUserById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAdministratorsByCompanyId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetAdministratorsByCompanyId" message="tns:IWsAdmin_GetAdministratorsByCompanyId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetAdministratorsByCompanyIdResponse" message="tns:IWsAdmin_GetAdministratorsByCompanyId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByCompanyId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByCompanyId" message="tns:IWsAdmin_GetUserByCompanyId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByCompanyIdResponse" message="tns:IWsAdmin_GetUserByCompanyId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByCompanyIdWithoutPriceList">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByCompanyIdWithoutPriceList" message="tns:IWsAdmin_GetUserByCompanyIdWithoutPriceList_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByCompanyIdWithoutPriceListResponse" message="tns:IWsAdmin_GetUserByCompanyIdWithoutPriceList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByExternalId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByExternalId" message="tns:IWsAdmin_GetUserByExternalId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByExternalIdResponse" message="tns:IWsAdmin_GetUserByExternalId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByUserName">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByUserName" message="tns:IWsAdmin_GetUserByUserName_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByUserNameResponse" message="tns:IWsAdmin_GetUserByUserName_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersByPricelist">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersByPricelist" message="tns:IWsAdmin_GetUsersByPricelist_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersByPricelistResponse" message="tns:IWsAdmin_GetUsersByPricelist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateUser">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateUser" message="tns:IWsAdmin_CreateUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateUserResponse" message="tns:IWsAdmin_CreateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUser">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateUser" message="tns:IWsAdmin_UpdateUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateUserResponse" message="tns:IWsAdmin_UpdateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUserPassword">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetUserPassword" message="tns:IWsAdmin_SetUserPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetUserPasswordResponse" message="tns:IWsAdmin_SetUserPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetPassword">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ResetPassword" message="tns:IWsAdmin_ResetPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ResetPasswordResponse" message="tns:IWsAdmin_ResetPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeleteUser" message="tns:IWsAdmin_DeleteUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeleteUserResponse" message="tns:IWsAdmin_DeleteUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNegativeBalanceUsers">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetNegativeBalanceUsers" message="tns:IWsAdmin_GetNegativeBalanceUsers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetNegativeBalanceUsersResponse" message="tns:IWsAdmin_GetNegativeBalanceUsers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNegativeBalanceUsersByCompanies">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetNegativeBalanceUsersByCompanies" message="tns:IWsAdmin_GetNegativeBalanceUsersByCompanies_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetNegativeBalanceUsersByCompaniesResponse" message="tns:IWsAdmin_GetNegativeBalanceUsersByCompanies_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInactiveAccountUsers">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetInactiveAccountUsers" message="tns:IWsAdmin_GetInactiveAccountUsers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetInactiveAccountUsersResponse" message="tns:IWsAdmin_GetInactiveAccountUsers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeUserPassword">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ChangeUserPassword" message="tns:IWsAdmin_ChangeUserPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/ChangeUserPasswordResponse" message="tns:IWsAdmin_ChangeUserPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAuthenticationToken">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserAuthenticationToken" message="tns:IWsAdmin_GetUserAuthenticationToken_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserAuthenticationTokenResponse" message="tns:IWsAdmin_GetUserAuthenticationToken_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateReseller">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateReseller" message="tns:IWsAdmin_CreateReseller_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateResellerResponse" message="tns:IWsAdmin_CreateReseller_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertUserContact">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/InsertUserContact" message="tns:IWsAdmin_InsertUserContact_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/InsertUserContactResponse" message="tns:IWsAdmin_InsertUserContact_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserContacts">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserContacts" message="tns:IWsAdmin_GetUserContacts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserContactsResponse" message="tns:IWsAdmin_GetUserContacts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByContactId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByContactId" message="tns:IWsAdmin_GetUserByContactId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserByContactIdResponse" message="tns:IWsAdmin_GetUserByContactId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUserContacts">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeleteUserContacts" message="tns:IWsAdmin_DeleteUserContacts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeleteUserContactsResponse" message="tns:IWsAdmin_DeleteUserContacts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPricelistById">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPricelistById" message="tns:IWsAdmin_GetPricelistById_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPricelistByIdResponse" message="tns:IWsAdmin_GetPricelistById_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePricelist">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreatePricelist" message="tns:IWsAdmin_CreatePricelist_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreatePricelistResponse" message="tns:IWsAdmin_CreatePricelist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CloneAndCreatePricelist">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CloneAndCreatePricelist" message="tns:IWsAdmin_CloneAndCreatePricelist_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CloneAndCreatePricelistResponse" message="tns:IWsAdmin_CloneAndCreatePricelist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateArubaResellerBasePriceList">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateArubaResellerBasePriceList" message="tns:IWsAdmin_CreateArubaResellerBasePriceList_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/CreateArubaResellerBasePriceListResponse" message="tns:IWsAdmin_CreateArubaResellerBasePriceList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePricelist">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdatePricelist" message="tns:IWsAdmin_UpdatePricelist_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdatePricelistResponse" message="tns:IWsAdmin_UpdatePricelist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePricelist">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeletePricelist" message="tns:IWsAdmin_DeletePricelist_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DeletePricelistResponse" message="tns:IWsAdmin_DeletePricelist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDefaultPricelist">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDefaultPricelist" message="tns:IWsAdmin_SetDefaultPricelist_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/SetDefaultPricelistResponse" message="tns:IWsAdmin_SetDefaultPricelist_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrencies">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCurrencies" message="tns:IWsAdmin_GetCurrencies_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCurrenciesResponse" message="tns:IWsAdmin_GetCurrencies_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProductPriceLists">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetProductPriceLists" message="tns:IWsAdmin_GetProductPriceLists_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetProductPriceListsResponse" message="tns:IWsAdmin_GetProductPriceLists_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddProductToPriceLists">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/AddProductToPriceLists" message="tns:IWsAdmin_AddProductToPriceLists_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/AddProductToPriceListsResponse" message="tns:IWsAdmin_AddProductToPriceLists_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveProductFromPriceLists">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RemoveProductFromPriceLists" message="tns:IWsAdmin_RemoveProductFromPriceLists_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RemoveProductFromPriceListsResponse" message="tns:IWsAdmin_RemoveProductFromPriceLists_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveProductFromMarket">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RemoveProductFromMarket" message="tns:IWsAdmin_RemoveProductFromMarket_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RemoveProductFromMarketResponse" message="tns:IWsAdmin_RemoveProductFromMarket_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMarketProducts">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetMarketProducts" message="tns:IWsAdmin_GetMarketProducts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetMarketProductsResponse" message="tns:IWsAdmin_GetMarketProducts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBillingTypes">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetBillingTypes" message="tns:IWsAdmin_GetBillingTypes_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetBillingTypesResponse" message="tns:IWsAdmin_GetBillingTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDatacenterConfigurations">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDatacenterConfigurations" message="tns:IWsAdmin_GetDatacenterConfigurations_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDatacenterConfigurationsResponse" message="tns:IWsAdmin_GetDatacenterConfigurations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDataCenterResourceByUser">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDataCenterResourceByUser" message="tns:IWsAdmin_GetDataCenterResourceByUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDataCenterResourceByUserResponse" message="tns:IWsAdmin_GetDataCenterResourceByUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDataCenterResourceByCompany">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDataCenterResourceByCompany" message="tns:IWsAdmin_GetDataCenterResourceByCompany_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetDataCenterResourceByCompanyResponse" message="tns:IWsAdmin_GetDataCenterResourceByCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServers">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetServers" message="tns:IWsAdmin_GetServers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetServersResponse" message="tns:IWsAdmin_GetServers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetLogs" message="tns:IWsAdmin_GetLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetLogsResponse" message="tns:IWsAdmin_GetLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIpAddressesByUserId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetIpAddressesByUserId" message="tns:IWsAdmin_GetIpAddressesByUserId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetIpAddressesByUserIdResponse" message="tns:IWsAdmin_GetIpAddressesByUserId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublicIpAssociations">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPublicIpAssociations" message="tns:IWsAdmin_GetPublicIpAssociations_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetPublicIpAssociationsResponse" message="tns:IWsAdmin_GetPublicIpAssociations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVLansByUserId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetVLansByUserId" message="tns:IWsAdmin_GetVLansByUserId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetVLansByUserIdResponse" message="tns:IWsAdmin_GetVLansByUserId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVLanHistories">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetVLanHistories" message="tns:IWsAdmin_GetVLanHistories_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetVLanHistoriesResponse" message="tns:IWsAdmin_GetVLanHistories_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserCredit">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserCredit" message="tns:IWsAdmin_GetUserCredit_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUserCreditResponse" message="tns:IWsAdmin_GetUserCredit_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyCredit">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyCredit" message="tns:IWsAdmin_GetCompanyCredit_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetCompanyCreditResponse" message="tns:IWsAdmin_GetCompanyCredit_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RechargeResellerAccount">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RechargeResellerAccount" message="tns:IWsAdmin_RechargeResellerAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RechargeResellerAccountResponse" message="tns:IWsAdmin_RechargeResellerAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DebitResellerAccount">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DebitResellerAccount" message="tns:IWsAdmin_DebitResellerAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DebitResellerAccountResponse" message="tns:IWsAdmin_DebitResellerAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RechargeUserAccount">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RechargeUserAccount" message="tns:IWsAdmin_RechargeUserAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RechargeUserAccountResponse" message="tns:IWsAdmin_RechargeUserAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RechargeUserAccount2">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RechargeUserAccount2" message="tns:IWsAdmin_RechargeUserAccount2_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RechargeUserAccount2Response" message="tns:IWsAdmin_RechargeUserAccount2_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RechargeResellerAccount2">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RechargeResellerAccount2" message="tns:IWsAdmin_RechargeResellerAccount2_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/RechargeResellerAccount2Response" message="tns:IWsAdmin_RechargeResellerAccount2_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DebitUserAccount">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DebitUserAccount" message="tns:IWsAdmin_DebitUserAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/DebitUserAccountResponse" message="tns:IWsAdmin_DebitUserAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateOverdraftForCompanyId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateOverdraftForCompanyId" message="tns:IWsAdmin_UpdateOverdraftForCompanyId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateOverdraftForCompanyIdResponse" message="tns:IWsAdmin_UpdateOverdraftForCompanyId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateOverdraftForUserId">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateOverdraftForUserId" message="tns:IWsAdmin_UpdateOverdraftForUserId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateOverdraftForUserIdResponse" message="tns:IWsAdmin_UpdateOverdraftForUserId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateOverdraftForIntranet">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateOverdraftForIntranet" message="tns:IWsAdmin_UpdateOverdraftForIntranet_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/UpdateOverdraftForIntranetResponse" message="tns:IWsAdmin_UpdateOverdraftForIntranet_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersTotalCredit">
+      <wsdl:input wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersTotalCredit" message="tns:IWsAdmin_GetUsersTotalCredit_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.central.computing.cloud.it/WsAdmin/IWsAdmin/GetUsersTotalCreditResponse" message="tns:IWsAdmin_GetUsersTotalCredit_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:service name="WsAdmin">
+    <wsdl:port name="ClearUsername" binding="i0:ClearUsername">
+      <soap12:address location="http://localhost:16423/WsAdmin.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

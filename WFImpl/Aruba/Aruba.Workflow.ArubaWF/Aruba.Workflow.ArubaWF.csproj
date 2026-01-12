@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\..\..\packages\librdkafka.redist.1.6.1\build\librdkafka.redist.props" Condition="Exists('..\..\..\packages\librdkafka.redist.1.6.1\build\librdkafka.redist.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4EE29C02-9AC7-4F32-92E1-A24BF795B36A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Workflow.ArubaWF</RootNamespace>
+    <AssemblyName>Aruba.Workflow.ArubaWF</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Confluent.Kafka, Version=1.6.3.0, Culture=neutral, PublicKeyToken=12c514ca49093d1e, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Confluent.Kafka.1.6.3\lib\net45\Confluent.Kafka.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Newtonsoft.Json.5.0.6\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Buffers.4.4.0\lib\netstandard1.1\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Memory, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Memory.4.5.0\lib\netstandard1.1\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Runtime.CompilerServices.Unsafe.4.5.0\lib\netstandard1.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\AutoRenewUtilities.cs" />
+    <Compile Include="Common\ProcessingErrorUtility.cs" />
+    <Compile Include="CustomerDocument\Helpers\DocFlyDocument.cs" />
+    <Compile Include="CustomerDocument\Helpers\DocFlyPackageMetadata.cs" />
+    <Compile Include="CustomerDocument\Helpers\DocFlyProcessingHelper.cs" />
+    <Compile Include="CustomerDocument\Helpers\JiraNotificationHelper.cs" />
+    <Compile Include="CustomerDocument\OPConfirmCustomerDocumentChanges.cs" />
+    <Compile Include="CustomerDocument\OPDeleteCustomerDocument.cs" />
+    <Compile Include="CustomerDocument\OPCustomerDocumentConservation.cs" />
+    <Compile Include="CustomerDocument\OPProcessDocFlyUpdateStatus.cs" />
+    <Compile Include="CustomerDocument\OPProcessDocumentRemoval.cs" />
+    <Compile Include="CustomerDocument\OPSetCustomerDocumentFileStatus.cs" />
+    <Compile Include="CustomerDocument\OPSetCustomerDocumentMISEStatus.cs" />
+    <Compile Include="CustomerDocument\OPSetCustomerDocumentStatus.cs" />
+    <Compile Include="CustomerDocument\OPUpdateCustomerDocument.cs" />
+    <Compile Include="CustomerDocument\WFConfirmCustomerDocumentChanges.cs" />
+    <Compile Include="CustomerDocument\WFConfirmCustomerDocumentChangesValidator.cs" />
+    <Compile Include="CustomerDocument\WFCreateCustomerDocumentValidator.cs" />
+    <Compile Include="CustomerDocument\WFDeleteCustomerDocument.cs" />
+    <Compile Include="CustomerDocument\WFCustomerDocumentConservation.cs" />
+    <Compile Include="CustomerDocument\WFProcessDocFlyUpdateStatus.cs" />
+    <Compile Include="CustomerDocument\WFSetCustomerDocumentFileStatus.cs" />
+    <Compile Include="CustomerDocument\WFSetCustomerDocumentFileStatusValidator.cs" />
+    <Compile Include="CustomerDocument\WFSetCustomerDocumentMISEStatus.cs" />
+    <Compile Include="CustomerDocument\WFSetCustomerDocumentMISEStatusValidator.cs" />
+    <Compile Include="CustomerDocument\WFUpdateCustomerDocument.cs" />
+    <Compile Include="CustomerDocument\WFUpdateCustomerDocumentValidator.cs" />
+    <Compile Include="WFBlacklist\Operations\OPImportCreateBlacklistItems.cs" />
+    <Compile Include="WFBlacklist\Operations\OPEnableBlacklistItem.cs" />
+    <Compile Include="WFBlacklist\Operations\OPDeleteBlacklistItem.cs" />
+    <Compile Include="WFBlacklist\Operations\OPCreateBlacklistItem.cs" />
+    <Compile Include="WFBlacklist\Operations\OPEnqueueBlacklistImportOperation.cs" />
+    <Compile Include="WFBlacklist\Operations\OPImportGetBlacklistItems.cs" />
+    <Compile Include="WFBlacklist\Helpers\SimpleHttpClient.cs" />
+    <Compile Include="WFBlacklist\Validators\DeleteBlacklistItemOperationValidator.cs" />
+    <Compile Include="WFBlacklist\Validators\EnableBlacklistItemOperationValidator.cs" />
+    <Compile Include="WFBlacklist\Validators\CreateBlacklistItemOperationValidator.cs" />
+    <Compile Include="WFBlacklist\WFEnableBlacklistItem.cs" />
+    <Compile Include="WFBlacklist\WFEnqueueBlacklistImportOperation.cs" />
+    <Compile Include="WFBlacklist\WFImportBlacklistItems.cs" />
+    <Compile Include="WFBlacklist\WFDeleteBlacklistItem.cs" />
+    <Compile Include="WFBlacklist\WFCreateBlacklistItem.cs" />
+    <Compile Include="WFContract\OPSaveGDPRContractSignatures.cs" />
+    <Compile Include="WFCustomer\BonificaAnagrafiche\AnagraficaUtility.cs" />
+    <Compile Include="WFCustomer\BonificaAnagrafiche\OPBonificaTipoGiuridico.cs" />
+    <Compile Include="WFCustomer\BonificaAnagrafiche\WFBonificaTipoGiuridico.cs" />
+    <Compile Include="WFCustomer\CreateLoginValidator.cs" />
+    <Compile Include="WFCustomer\Disconoscimento\OPProcessDisconoscimentoQueue.cs" />
+    <Compile Include="WFCustomer\Disconoscimento\OPRestoreDataDisconoscimento.cs" />
+    <Compile Include="WFCustomer\Disconoscimento\OPSendDisconoscimentoNotification.cs" />
+    <Compile Include="WFCustomer\Disconoscimento\WFProcessDisconoscimentoQueue.cs" />
+    <Compile Include="WFCustomer\Disconoscimento\WFRestoreDataDisconoscimento.cs" />
+    <Compile Include="WFCustomer\EnableNewLoginValidator.cs" />
+    <Compile Include="CustomerDocument\OPSetCustomerDocument.cs" />
+    <Compile Include="WFCustomer\OPCreateLogin.cs" />
+    <Compile Include="WFCustomer\OPAddOrUpdateVIESVatNumberValidation.cs" />
+    <Compile Include="WFCustomer\OPCompanyDirectoryCervedSearch.cs" />
+    <Compile Include="WFCustomer\OPCreateUserServiceNote.cs" />
+    <Compile Include="WFCustomer\OPDeleteUserServiceNote.cs" />
+    <Compile Include="CustomerDocument\OPCreateCustomerDocument.cs" />
+    <Compile Include="WFCustomer\OPMailBoxResetPassword.cs" />
+    <Compile Include="WFCustomer\OPEnableNewEmail.cs" />
+    <Compile Include="WFCustomer\OPCreateSimpleCustomer.cs" />
+    <Compile Include="WFCustomer\OPRelocateLoginAnagrafica.cs" />
+    <Compile Include="WFCustomer\OPSendMailForCreateLogin.cs" />
+    <Compile Include="WFCustomer\OPUpdateAnagraficaExtendedWithServices.cs" />
+    <Compile Include="WFCustomer\OPUpdateAnagrafica.cs" />
+    <Compile Include="WFCustomer\OPUpdateCustomerCore.cs" />
+    <Compile Include="WFCustomer\OPUpdateCustomerBirthData.cs" />
+    <Compile Include="WFCustomer\OPUpdateCustomerDefaultLanguage.cs" />
+    <Compile Include="WFCustomer\OPUpdateServiceBillingData.cs" />
+    <Compile Include="WFCustomer\OPUpdateServiceOwnerData.cs" />
+    <Compile Include="WFCustomer\OPUpdateUserServiceNote.cs" />
+    <Compile Include="WFCustomer\SimpleCustomerValidator.cs" />
+    <Compile Include="WFCustomer\UpdateCustomerDefaultLanguageValidator.cs" />
+    <Compile Include="CustomerDocument\WFProcessDocumentRemoval.cs" />
+    <Compile Include="CustomerDocument\WFSetCustomerDocumentStatusValidator.cs" />
+    <Compile Include="CustomerDocument\WFSetCustomerDocumentStatus.cs" />
+    <Compile Include="WFCustomer\WFCreateLogin.cs" />
+    <Compile Include="WFCustomer\WFCreateUserServiceNote.cs" />
+    <Compile Include="WFCustomer\WFCustomerBase.cs" />
+    <Compile Include="WFCustomer\WFDeleteUserServiceNote.cs" />
+    <Compile Include="CustomerDocument\WFCreateCustomerDocument.cs" />
+    <Compile Include="WFCustomer\Disconoscimento\WFSendDisconoscimentoNotification.cs" />
+    <Compile Include="WFCustomer\WFMailBoxResetPassword.cs" />
+    <Compile Include="WFCustomer\WFEnableNewEmail.cs" />
+    <Compile Include="WFCustomer\WFCompanyDirectoryCervedSearch.cs" />
+    <Compile Include="WFCustomer\WFRegisterSimpleCustomer.cs" />
+    <Compile Include="WFCustomer\WFRelocateLoginAnagrafica.cs" />
+    <Compile Include="WFCustomer\WFUpdateAnagraficaExtendedWithServices.cs" />
+    <Compile Include="WFCustomer\WFUpdateAnagrafica.cs" />
+    <Compile Include="WFCustomer\WFUpdateCustomerCore.cs" />
+    <Compile Include="WFCustomer\WFUpdateCustomerBirthData.cs" />
+    <Compile Include="WFCustomer\WFUpdateCustomerDefaultLanguage.cs" />
+    <Compile Include="WFCustomer\WFAddOrUpdateVIESVatNumberValidation.cs" />
+    <Compile Include="WFCustomer\WFUpdateServiceBillingData.cs" />
+    <Compile Include="WFCustomer\WFUpdateServiceOwnerData.cs" />
+    <Compile Include="WFCustomer\WFUpdateUserServiceNote.cs" />
+    <Compile Include="WFDummy\NewDummyValidator.cs" />
+    <Compile Include="WFDummy\OPCreateDummy.cs" />
+    <Compile Include="WFDummy\OPCreateDummy2.cs" />
+    <Compile Include="WFDummy\OPCreateDummyMail.cs" />
+    <Compile Include="WFDummy\OPDummyEvent.cs" />
+    <Compile Include="WFDummy\OPDummyEvent2.cs" />
+    <Compile Include="WFDummy\WFCreateDummMail.cs" />
+    <Compile Include="WFDummy\WFCreateDummy.cs" />
+    <Compile Include="WFDummy\WFDummyEvent.cs" />
+    <Compile Include="WFDummy\WFDummyEvent2.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="WFContract\OPInsertContractSignatures.cs" />
+    <Compile Include="WFContract\OPAlertExpiringContracts.cs" />
+    <Compile Include="WFContract\OPCreateServices.cs" />
+    <Compile Include="WFContract\OPMapContractElementsWithServices.cs" />
+    <Compile Include="WFContract\WFAlertExpiringContracts.cs" />
+    <Compile Include="WFContract\WFInsertContractSignatures.cs" />
+    <Compile Include="WFCustomer\ImportCustomerValidator.cs" />
+    <Compile Include="WFCustomer\OPCreateCbaAccount.cs" />
+    <Compile Include="WFCustomer\OPImportCustomerRegisterUser.cs" />
+    <Compile Include="WFCustomer\OPRemindUsernames.cs" />
+    <Compile Include="WFAuthentication\OPPasswordResetRequestNewArch.cs" />
+    <Compile Include="WFAuthentication\OPPasswordResetRequest.cs" />
+    <Compile Include="WFAuthentication\PasswordResetRequestValidator.cs" />
+    <Compile Include="WFAuthentication\WFPasswordResetRequest.cs" />
+    <Compile Include="WFCustomer\WFImportCustomer.cs" />
+    <Compile Include="WFCustomer\WFRemindUserNames.cs" />
+    <Compile Include="WFAuthentication\WFPasswordResetRequestNewArch.cs" />
+    <Compile Include="WFBrand\OPUpdateBrandPriceList.cs" />
+    <Compile Include="WFBrand\UpdateBrandPriceListValidator.cs" />
+    <Compile Include="WFContract\OPPrivacySaveApproval.cs" />
+    <Compile Include="WFCustomer\CustomerCommonOperations.cs" />
+    <Compile Include="WFCustomer\OPCreateCustomerRegisterCerberoUser.cs" />
+    <Compile Include="WFCustomer\OPCreateCustomerRegisterUser.cs" />
+    <Compile Include="WFCustomer\OPCreateCustomerNewArch.cs" />
+    <Compile Include="WFCustomer\OPCreateCustomer.cs" />
+    <Compile Include="WFCustomer\OPRegisterCustomerHintsRequest.cs" />
+    <Compile Include="WFCustomer\OPUpdateCustomerNewArch.cs" />
+    <Compile Include="WFCustomer\OPUpdateCustomer.cs" />
+    <Compile Include="WFCustomer\OPUpdateCustomerPriceList.cs" />
+    <Compile Include="WFCustomer\OPUpdatePreferences.cs" />
+    <Compile Include="WFCustomer\RegisterCerberoUserValidator.cs" />
+    <Compile Include="WFCustomer\RegisterCustomerHintsValidator.cs" />
+    <Compile Include="WFCustomer\RegisterCustomerValidator.cs" />
+    <Compile Include="WFCustomer\UpdateCustomerPriceListValidator.cs" />
+    <Compile Include="WFCustomer\UpdateCustomerValidator.cs" />
+    <Compile Include="WFCustomer\UpdatePreferencesValidator.cs" />
+    <Compile Include="WFCustomer\WFRegisterCustomerHintsRequest.cs" />
+    <Compile Include="WFCustomer\WFRegisterCustomerNewArch.cs" />
+    <Compile Include="WFCustomer\WFRegisterCustomer.cs" />
+    <Compile Include="WFBrand\WFUpdateBrandPriceList.cs" />
+    <Compile Include="WFCustomer\WFUpdateCustomerNewArch.cs" />
+    <Compile Include="WFCustomer\WFUpdateCustomer.cs" />
+    <Compile Include="WFCustomer\WFUpdateCustomerPriceList.cs" />
+    <Compile Include="WFContract\OPActivateContract.cs" />
+    <Compile Include="WFFormContact\OPAddFormContact.cs" />
+    <Compile Include="WFFormContact\WFAddFormContact.cs" />
+    <Compile Include="WFGeography\CreateCityValidator.cs" />
+    <Compile Include="WFGeography\OPCreateCity.cs" />
+    <Compile Include="WFGeography\OPUpdateCity.cs" />
+    <Compile Include="WFGeography\UpdateCityValidator.cs" />
+    <Compile Include="WFGeography\WFPostCity.cs" />
+    <Compile Include="WFGeography\WFUpdateCity.cs" />
+    <Compile Include="WFInvoice\OPSetCustomerAreaInvoiceData.cs" />
+    <Compile Include="WFInvoice\OPSetInvoiceData.cs" />
+    <Compile Include="WFInvoice\WFSetCustomerAreaInvoiceData.cs" />
+    <Compile Include="WFInvoice\WFSetInvoiceData.cs" />
+    <Compile Include="WFLegalContract\OPSetLegalContract.cs" />
+    <Compile Include="WFLegalContract\WFSetLegalContractValidator.cs" />
+    <Compile Include="WFLegalContract\WFSetLegalContract.cs" />
+    <Compile Include="WFMonitor\OPPing.cs" />
+    <Compile Include="WFMonitor\WFPing.cs" />
+    <Compile Include="WFNotification\NotificationValidator.cs" />
+    <Compile Include="WFPayment\OPDeleteCbaDevice.cs" />
+    <Compile Include="WFPayment\OPDeleteDevice.cs" />
+    <Compile Include="WFPayment\OPCancelPaymentOrderSdd.cs" />
+    <Compile Include="WFPayment\OPPostCreateMandateSdd.cs" />
+    <Compile Include="WFPayment\OPPostDeviceAutomaticPaymentsAuthorization.cs" />
+    <Compile Include="WFPayment\OPReplaceDevicePayment.cs" />
+    <Compile Include="WFPayment\PostDeviceAutomaticPaymentsAuthorizationValidator.cs" />
+    <Compile Include="WFPayment\WFDeleteDevice.cs" />
+    <Compile Include="WFPayment\WFPostCreateMandateSddValidator.cs" />
+    <Compile Include="WFPayment\WFPostDeviceAutomaticPaymentsAuthorization.cs" />
+    <Compile Include="WFPayment\WFPostCreateMandateSdd.cs" />
+    <Compile Include="WFPayment\WFCancelPaymentOrderSdd.cs" />
+    <Compile Include="WFPayment\WFReplaceDevicePayment.cs" />
+    <Compile Include="WFChangePassword\OPChangePassword.cs" />
+    <Compile Include="WFChangePassword\WFChangePassword.cs" />
+    <Compile Include="WFSSO\OPCreateEsecuritySsoCrypt.cs" />
+    <Compile Include="WFSSO\OPCreateHostingSsoCrypt.cs" />
+    <Compile Include="WFSSO\WFCreateEsecuritySsoCrypt.cs" />
+    <Compile Include="WFSSO\WFCreateHostingSsoCrypt.cs" />
+    <Compile Include="WFSupportRequest\OPPostSupportRequest.cs" />
+    <Compile Include="WFSupportRequest\OPPostSupportRequestComment.cs" />
+    <Compile Include="WFNotification\OPSendNotificationEvent.cs" />
+    <Compile Include="WFNotification\SmtpClientWrapper.cs" />
+    <Compile Include="WFSupportRequest\WFPostSupportRequest.cs" />
+    <Compile Include="WFSupportRequest\WFPostSupportRequestComment.cs" />
+    <Compile Include="WFNotification\WFSendNotificationEvent.cs" />
+    <Compile Include="WFOrderPayment\OPSetArubaOrderPayed.cs" />
+    <Compile Include="WFOrderPayment\WFSetArubaOrderPayed.cs" />
+    <Compile Include="WFOrder\CancelUnpaidOrderValidator.cs" />
+    <Compile Include="WFOrder\ModifyOrderValidator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="WFPayment\OPPostDevicePayment.cs" />
+    <Compile Include="WFPayment\OPRechargeCbaCreditAccount.cs" />
+    <Compile Include="WFOrder\OPRaiseInsertOrderBillingEvent.cs" />
+    <Compile Include="WFOrder\OPChargeCbaCreditAccount.cs" />
+    <Compile Include="WFOrder\OPModifyOrder.cs" />
+    <Compile Include="WFOrder\WFModifyOrder.cs" />
+    <Compile Include="WFOrder\WFProcessOrder.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="WFPayment\OPModifyPayment.cs" />
+    <Compile Include="WFOrder\OPOrderPaymentRemind.cs" />
+    <Compile Include="WFOrder\OPCancelUnpaidOrder.cs" />
+    <Compile Include="WFOrder\OPCreateOrderAddresses.cs" />
+    <Compile Include="WFOrder\OPCreateOrder.cs" />
+    <Compile Include="WFContract\WFActivateContract.cs" />
+    <Compile Include="WFOrder\WFCancelUnpaidOrders.cs" />
+    <Compile Include="WFOrder\WFOrderPaymentRemind.cs" />
+    <Compile Include="WFOrder\WFRegisterOrder.cs" />
+    <Compile Include="WFPayment\OPDeleteCreditCard.cs" />
+    <Compile Include="WFPayment\OPPostCreditCardPayment.cs" />
+    <Compile Include="WFPayment\DeleteCreditCardValidator.cs" />
+    <Compile Include="WFPayment\OPProcessPaymentFile.cs" />
+    <Compile Include="WFPayment\OPPostPaymentFile.cs" />
+    <Compile Include="WFPayment\OPPostSignalledPayment.cs" />
+    <Compile Include="WFPayment\OPPostPayment.cs" />
+    <Compile Include="WFPayment\OPRaiseInsertOrderPaymentBillingEvent.cs" />
+    <Compile Include="WFPayment\OPUpdateAutomaticRenewal.cs" />
+    <Compile Include="WFPayment\OPUpdateOrderPaymentStatus.cs" />
+    <Compile Include="WFPayment\PostCreditCardPaymentValidator.cs" />
+    <Compile Include="WFPayment\PostPaymentFileValidator.cs" />
+    <Compile Include="WFPayment\ProcessPaymentFileValidator.cs" />
+    <Compile Include="WFPayment\PostSignalledPaymentValidator.cs" />
+    <Compile Include="WFPayment\PostPaymentValidator.cs" />
+    <Compile Include="WFPayment\WFDeleteCreditCard.cs" />
+    <Compile Include="WFPayment\WFModifyPayment.cs" />
+    <Compile Include="WFPayment\WFPostDevicePayment.cs" />
+    <Compile Include="WFPayment\WFPostCreditCardPayment.cs" />
+    <Compile Include="WFPayment\WFPutAutomaticRenewal.cs" />
+    <Compile Include="WFPayment\WFRechargeCbaCreditAccount.cs" />
+    <Compile Include="WFPayment\WFProcessPaymentFile.cs" />
+    <Compile Include="WFPayment\WFPostPaymentFile.cs" />
+    <Compile Include="WFPayment\WFSignalledPostPayment.cs" />
+    <Compile Include="WFPayment\WFPostPayment.cs" />
+    <Compile Include="WFResetPassword\OPResetPassword.cs" />
+    <Compile Include="WFResetPassword\PutPasswordResetValidator.cs" />
+    <Compile Include="WFResetPassword\WFResetPassword.cs" />
+    <Compile Include="WFSales\OPPostPriceList.cs" />
+    <Compile Include="WFNotification\WFUpdatePreferences.cs" />
+    <Compile Include="WFNotification\OPPutReadNotificationEvent.cs" />
+    <Compile Include="WFNotification\ReadNotificationDetailsValidator.cs" />
+    <Compile Include="WFNotification\WFPutReadNotificationEvent.cs" />
+    <Compile Include="WFSales\OPPostPriceListElement.cs" />
+    <Compile Include="WFSales\OPDeletePriceListElement.cs" />
+    <Compile Include="WFSales\OPPutPriceModifierRule.cs" />
+    <Compile Include="WFSales\OPPostPriceModifierRuleElement.cs" />
+    <Compile Include="WFSales\OPPutPriceList.cs" />
+    <Compile Include="WFSales\OPPutPriceListElement.cs" />
+    <Compile Include="WFSales\PostPriceListElementValidator.cs" />
+    <Compile Include="WFSales\DeletePriceListElementValidator.cs" />
+    <Compile Include="WFSales\PutPriceModifierRuleValidator.cs" />
+    <Compile Include="WFSales\PostPriceModifierRuleValidator.cs" />
+    <Compile Include="WFSales\PutPriceListValidator.cs" />
+    <Compile Include="WFSales\PutPriceListElementValidator.cs" />
+    <Compile Include="WFSales\WFPostPriceListElement.cs" />
+    <Compile Include="WFSales\PostPriceListValidator.cs" />
+    <Compile Include="WFSales\WFPostPriceList.cs" />
+    <Compile Include="WFSales\WFDeletePriceListElement.cs" />
+    <Compile Include="WFSales\WFPutPriceModifierRule.cs" />
+    <Compile Include="WFSales\WFPostPriceModifierRule.cs" />
+    <Compile Include="WFSales\WFPutPriceList.cs" />
+    <Compile Include="WFSales\WFPutPriceListElement.cs" />
+    <Compile Include="WFServiceContract\OPCheckContractStatus.cs" />
+    <Compile Include="WFServiceContract\OPProcessOrder.cs" />
+    <Compile Include="WFServiceContract\OPPutServiceContractElementStatusAdmin.cs" />
+    <Compile Include="WFServiceContract\OPPostServiceContractNoteAdmin.cs" />
+    <Compile Include="WFServiceContract\OPPutServiceContractStatusAdmin.cs" />
+    <Compile Include="WFServiceContract\WFPutServiceContractElementStatusAdmin.cs" />
+    <Compile Include="WFServiceContract\WFPostServiceContractNoteAdmin.cs" />
+    <Compile Include="WFServiceContract\WFPutServiceContractStatusAdmin.cs" />
+    <Compile Include="WFSSO\OPCreatePaymentSsoCryptParameter.cs" />
+    <Compile Include="WFSSO\OPCreatePecSsoCrypt.cs" />
+    <Compile Include="WFSSO\OPCreateSsoCrypt.cs" />
+    <Compile Include="WFSSO\OPCreateFreeInternetResetPasswordToken.cs" />
+    <Compile Include="WFSSO\OPCreateWebmailSessionID.cs" />
+    <Compile Include="WFSSO\OPCreateSsoToken.cs" />
+    <Compile Include="WFSSO\WFCreatePaymentSsoCryptParameter.cs" />
+    <Compile Include="WFSSO\WFCreatePecSsoCrypt.cs" />
+    <Compile Include="WFSSO\WFCreateSsoCrypt.cs" />
+    <Compile Include="WFSSO\WFCreateFreeInternetResetPasswordToken.cs" />
+    <Compile Include="WFSSO\WFCreateWebmailSessionID.cs" />
+    <Compile Include="WFSSO\WFCreateSsoToken.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Aruba.Business.Billing.DTO\Aruba.Business.Billing.DTO.csproj">
+      <Project>{d73badd3-4242-4919-86d9-b044fe1cfc63}</Project>
+      <Name>Aruba.Business.Billing.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Aruba.Technorail.DAL\Aruba.Technorail.DAL.csproj">
+      <Project>{87ac1031-f870-4a64-9692-2ef99fed27ec}</Project>
+      <Name>Aruba.Technorail.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\ArubaConfig\Aruba.Config.Entities\Aruba.Config.Entities.csproj">
+      <Project>{135045c3-cae7-4f99-b4c8-3de242c5035f}</Project>
+      <Name>Aruba.Config.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Business.Entities.Mapping\Aruba.Business.Entities.Mapping.csproj">
+      <Project>{019E35F3-A153-44E3-A38A-0A22AC1C8E85}</Project>
+      <Name>Aruba.Business.Entities.Mapping</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.DAL.Common\Aruba.DAL.Common.csproj">
+      <Project>{b6e39e06-9f6b-4b5a-bed0-c1165b5b98ae}</Project>
+      <Name>Aruba.DAL.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35d52aef-8844-42f3-9403-b4009c5d31e8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2c4c261c-98e3-4e8c-86c0-cb66d6b65c57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.ReadModel\Aruba.Business.ReadModel.csproj">
+      <Project>{67aae350-0f6b-4731-b91d-177c9a3c523e}</Project>
+      <Name>Aruba.Business.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{aa608eec-3e50-4120-a995-92a67d3bd31f}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Askme\Aruba.Interfaces.Askme.csproj">
+      <Project>{5d4c1bff-5a9f-46d8-bc19-d45c7ca79d20}</Project>
+      <Name>Aruba.Interfaces.Askme</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Common\Aruba.Interfaces.Common.csproj">
+      <Project>{5330d4da-3ef0-4811-a15b-1d38b88e2c30}</Project>
+      <Name>Aruba.Interfaces.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Helpers\Aruba.Interfaces.Helpers.csproj">
+      <Project>{F9AD483F-5B46-4707-B9A5-3DC935DBF429}</Project>
+      <Name>Aruba.Interfaces.Helpers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.ImportPaymentProvider\Aruba.Interfaces.ImportPaymentProvider.csproj">
+      <Project>{ec7c680a-34ee-4784-bea3-988b0772bebd}</Project>
+      <Name>Aruba.Interfaces.ImportPaymentProvider</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Model\Aruba.Interfaces.Model.csproj">
+      <Project>{d2b5669d-a496-4656-8877-2efcf66f0ed0}</Project>
+      <Name>Aruba.Interfaces.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.ReadModel\Aruba.Interfaces.ReadModel.csproj">
+      <Project>{11863d4b-7476-4c60-8bb1-70c86953a3a3}</Project>
+      <Name>Aruba.Interfaces.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Managment\Aruba.Managment.DAL\Aruba.Managment.DAL.csproj">
+      <Project>{2dffb2de-6cea-4f11-bb35-073d4b53ef82}</Project>
+      <Name>Aruba.Managment.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{a857dc0d-8d0f-434a-856d-c7aee2ecbe39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\ServiceReferences\Aruba.ServiceReferences\Aruba.ServiceReferences.csproj">
+      <Project>{c308ab2b-2453-43df-bc6f-e1f3a17cd6d2}</Project>
+      <Name>Aruba.ServiceReferences</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.WebApi.Client\Aruba.WebApi.Client.csproj">
+      <Project>{49e4b7b8-66fe-4689-aa49-90d1eb22892f}</Project>
+      <Name>Aruba.WebApi.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.Workflow.WebApi.Common\Aruba.Workflow.WebApi.Common.csproj">
+      <Project>{4e82b9e4-8467-4016-8a7b-134de370ca6b}</Project>
+      <Name>Aruba.Workflow.WebApi.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.Workflow.WebApi.Entities\Aruba.Workflow.WebApi.Entities.csproj">
+      <Project>{43204437-df7a-4f89-a851-8b9ed3edca00}</Project>
+      <Name>Aruba.Workflow.WebApi.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Workflow\Aruba.Workflow\Aruba.Workflow.csproj">
+      <Project>{d99e3488-925a-4c98-b5b1-4a27b24efae2}</Project>
+      <Name>Aruba.Workflow</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Aruba.Workflow.ArubaWF.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="ClassDiagram1.cd" />
+    <None Include="packages.config" />
+    <None Include="Properties\DataSources\Aruba.Workflow.CerberoService.Response.datasource" />
+    <None Include="Properties\DataSources\Aruba.Workflow.CerberoService.ResponseOfAddServicePasswordResponse.datasource" />
+    <None Include="Properties\DataSources\Aruba.Workflow.CerberoService.ResponseOfChangePasswordResponse.datasource" />
+    <None Include="Properties\DataSources\Aruba.Workflow.CerberoService.ResponseOfChangeServicePasswordResponse.datasource" />
+    <None Include="Properties\DataSources\Aruba.Workflow.CerberoService.ResponseOfCheckHashResponse.datasource" />
+    <None Include="Properties\DataSources\Aruba.Workflow.CerberoService.ResponseOfCheckUserSsoTokenResponse.datasource" />
+    <None Include="Properties\DataSources\Aruba.Workflow.CerberoService.ResponseOfConvertToHashedResponse.datasource" />
+    <None Include="Properties\DataSources\Aruba.Workflow.CerberoService.ResponseOfCreateServiceResponse.datasource" />
+    <None Include="Properties\DataSources\Aruba.Workflow.CerberoService.ResponseOfCreateUserSsoTokenResponse.datasource" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+    <Error Condition="!Exists('..\..\..\packages\librdkafka.redist.1.6.1\build\librdkafka.redist.props')" Text="$([System.String]::Format('$(ErrorText)', '..\..\..\packages\librdkafka.redist.1.6.1\build\librdkafka.redist.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,47 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aruba.Business.DTO.Enums
+{
+    public enum ActivationProblemType
+    {
+        A_B_FUORI_SLA = 1,
+        ATTESA_PERMESSO = 2,
+        C_D_FUORI_SLA = 3,
+        CIVICO_NON_PRESENTE_SU_DB_ARUBA = 4,
+        CIVICO_NON_PRESENTE_SU_DB_OF = 5,
+        CONFIGURAZIONE_ERRATA_VLAN = 6,
+        CONFIGURAZIONE_ROUTER_LIBERO = 7,
+        CPE_GUASTA = 8,
+        DAC_ERRATA = 9,
+        DISDETTA_PER_CAMBIO_DOMICILIO = 10,
+        DOPPIA_LINEA = 11,
+        ERRATA_CONFIGURAZIONE_CPE_ARUBA = 12,
+        ERRORE_CIVICO_SU_DB_OF = 13,
+        ERRORE_CONFIGURAZIONE_CVLAN2_OF = 14,
+        ERRORE_INSTALLAZIONE_FISICA = 15,
+        ERRORE_INVIO_SVLAN_DA_ARUBA = 16,
+        ERRORE_ORDINE_CLIENTE = 17,
+        ERRORE_SVLAN_SU_DB_OF = 18,
+        FALSO_ESPLETATO = 19,
+        LAMENTELA_SERVIZIO_OF = 20,
+        LUNGA_ATTESA_DAC = 21,
+        MANCANZA_PERMESSI = 22,
+        MANCATA_CONFIGURAZIONE_CPE_ARUBA = 23,
+        MANCATA_CONSEGNA_ROUTER_GIORNO_ATTIVAZIONE = 24,
+        MANCATO_APPUNTAMENTO = 25,
+        MANCATO_TEST_NAVIGAZIONE = 26,
+        NESSUNA = 27,
+        PROBLEMA_SU_ACS_ARUBA_DHCP = 28,
+        RECESSO_DOPO_CONFERMA_DAC = 29,
+        REMOTE_ID_NON_INVIATO_DA_OF = 30,
+        RETROCESSIONE_TECNICA_BUILDING = 31,
+        RIFIUTO_CLIENTE = 32,
+        RIMODULAZIONE_GIORNO_DAC_CLIENTE = 33,
+        SOSPENSIONE_GIORNO_DAC = 34,
+        TEST = 35
+    }
+}

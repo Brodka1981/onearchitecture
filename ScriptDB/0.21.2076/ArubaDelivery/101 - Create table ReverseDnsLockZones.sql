@@ -1,0 +1,21 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N'ReverseDnsLockZones')
+BEGIN
+
+    CREATE TABLE ReverseDnsLockZones
+    (
+        [Zone] [NVARCHAR](100) NOT NULL,
+        [IP] [NVARCHAR](50) NOT NULL,
+        [ProcessStartedOnUtc] DATETIME NOT NULL
+    CONSTRAINT PK_ReverseDnsLockZones PRIMARY KEY CLUSTERED (Zone ASC)
+    )
+
+END

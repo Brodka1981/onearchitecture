@@ -1,0 +1,371 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaNotificationModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="DeliverData">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="NotificationEventID" Type="int" Nullable="false" />
+          <Property Name="StatusID" Type="int" Nullable="false" />
+          <Property Name="ChannelID" Type="int" Nullable="false" />
+          <Property Name="Recipient" Type="varchar" MaxLength="254" Nullable="false" />
+          <Property Name="Sender" Type="varchar" MaxLength="255" />
+          <Property Name="CreatedOnUtc" Type="datetime" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="IsCopy" Type="bit" />
+          <Property Name="LanguageID" Type="int" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Content" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Notification">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+          </Key>
+          <Property Name="NotificationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="CompanyID" Type="int" />
+          <Property Name="NotificationTypeID" Type="int" Nullable="false" />
+          <Property Name="ProductFamilyID" Type="int" />
+          <Property Name="ProductID" Type="int" />
+          <Property Name="CreatedOnUtc" Type="datetime" />
+          <Property Name="CreatedBy" Type="varchar" MaxLength="64" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="varchar" MaxLength="64" />
+          <Property Name="ServiceTypeID" Type="int" />
+          <Property Name="BrandID" Type="int" Nullable="false" />
+          <Property Name="DefaultSender" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="NotificationEvent">
+          <Key>
+            <PropertyRef Name="NotificationEventID" />
+          </Key>
+          <Property Name="NotificationEventID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NotificationID" Type="int" Nullable="false" />
+          <Property Name="CompanyID" Type="int" />
+          <Property Name="CustomerID" Type="int" Nullable="false" />
+          <Property Name="NotifiedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="IsRead" Type="bit" Nullable="false" />
+          <Property Name="IsExpired" Type="bit" Nullable="false" />
+          <Property Name="OrderID" Type="int" />
+          <Property Name="ServiceID" Type="int" />
+          <Property Name="ReadOnUtc" Type="datetime" />
+          <Property Name="CreatedOnUtc" Type="datetime" />
+          <Property Name="CreatedBy" Type="varchar" MaxLength="64" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="varchar" MaxLength="64" />
+          <Property Name="ContractCode" Type="varchar" MaxLength="50" />
+          <Property Name="UniqueContextCode" Type="varchar" MaxLength="50" />
+          <Property Name="OrderCode" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="NotificationEventParameters">
+          <Key>
+            <PropertyRef Name="NotificationEventID" />
+            <PropertyRef Name="ParameterName" />
+          </Key>
+          <Property Name="NotificationEventID" Type="int" Nullable="false" />
+          <Property Name="NotificationID" Type="int" Nullable="false" />
+          <Property Name="ParameterName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ParameterValue" Type="nvarchar(max)" />
+          <Property Name="CreatedOnUtc" Type="datetime" />
+          <Property Name="CreatedBy" Type="varchar" MaxLength="64" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="varchar" MaxLength="64" />
+        </EntityType>
+        <Association Name="FK_DeliverData_NotificationEvent">
+          <End Role="NotificationEvent" Type="Self.NotificationEvent" Multiplicity="1" />
+          <End Role="DeliverData" Type="Self.DeliverData" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationEvent">
+              <PropertyRef Name="NotificationEventID" />
+            </Principal>
+            <Dependent Role="DeliverData">
+              <PropertyRef Name="NotificationEventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NotificationEvent_Notification">
+          <End Role="Notification" Type="Self.Notification" Multiplicity="1" />
+          <End Role="NotificationEvent" Type="Self.NotificationEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Notification">
+              <PropertyRef Name="NotificationID" />
+            </Principal>
+            <Dependent Role="NotificationEvent">
+              <PropertyRef Name="NotificationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NotificationEventParameters_NotificationEvent">
+          <End Role="NotificationEvent" Type="Self.NotificationEvent" Multiplicity="1" />
+          <End Role="NotificationEventParameters" Type="Self.NotificationEventParameters" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationEvent">
+              <PropertyRef Name="NotificationEventID" />
+            </Principal>
+            <Dependent Role="NotificationEventParameters">
+              <PropertyRef Name="NotificationEventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ArubaNotificationModelStoreContainer">
+          <EntitySet Name="DeliverData" EntityType="Self.DeliverData" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Notification" EntityType="Self.Notification" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NotificationEvent" EntityType="Self.NotificationEvent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NotificationEventParameters" EntityType="Self.NotificationEventParameters" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_DeliverData_NotificationEvent" Association="Self.FK_DeliverData_NotificationEvent">
+            <End Role="NotificationEvent" EntitySet="NotificationEvent" />
+            <End Role="DeliverData" EntitySet="DeliverData" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NotificationEvent_Notification" Association="Self.FK_NotificationEvent_Notification">
+            <End Role="Notification" EntitySet="Notification" />
+            <End Role="NotificationEvent" EntitySet="NotificationEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NotificationEventParameters_NotificationEvent" Association="Self.FK_NotificationEventParameters_NotificationEvent">
+            <End Role="NotificationEvent" EntitySet="NotificationEvent" />
+            <End Role="NotificationEventParameters" EntitySet="NotificationEventParameters" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="NotificationsV1" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="NotificationEvent">
+          <Key>
+            <PropertyRef Name="NotificationEventID" />
+          </Key>
+          <Property Name="NotificationEventID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NotificationID" Type="Int32" Nullable="false" />
+          <Property Name="CompanyID" Type="Int32" />
+          <Property Name="CustomerID" Type="Int32" Nullable="false" />
+          <Property Name="NotifiedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsRead" Type="Boolean" Nullable="false" />
+          <Property Name="IsExpired" Type="Boolean" Nullable="false" />
+          <Property Name="OrderID" Type="Int32" />
+          <Property Name="ServiceID" Type="Int32" />
+          <Property Name="ReadOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="ContractCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UniqueContextCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OrderCode" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="NotificationEventParameters" Relationship="Self.FK_NotificationEventParameters_NotificationEvent" FromRole="NotificationEvent" ToRole="NotificationEventParameters" />
+          <NavigationProperty Name="Notification" Relationship="NotificationsV1.FK_NotificationEvent_Notification" FromRole="NotificationEvent" ToRole="Notification" />
+          <NavigationProperty Name="DeliverDatas" Relationship="NotificationsV1.FK_DeliverData_NotificationEvent" FromRole="NotificationEvent" ToRole="DeliverData" />
+        </EntityType>
+        <EntityType Name="NotificationEventParameter">
+          <Key>
+            <PropertyRef Name="NotificationEventID" />
+            <PropertyRef Name="ParameterName" />
+          </Key>
+          <Property Name="NotificationEventID" Type="Int32" Nullable="false" />
+          <Property Name="NotificationID" Type="Int32" Nullable="false" />
+          <Property Name="ParameterName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ParameterValue" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="NotificationEvent" Relationship="Self.FK_NotificationEventParameters_NotificationEvent" FromRole="NotificationEventParameters" ToRole="NotificationEvent" />
+        </EntityType>
+        <Association Name="FK_NotificationEventParameters_NotificationEvent">
+          <End Role="NotificationEvent" Type="Self.NotificationEvent" Multiplicity="1" />
+          <End Role="NotificationEventParameters" Type="Self.NotificationEventParameter" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationEvent">
+              <PropertyRef Name="NotificationEventID" />
+            </Principal>
+            <Dependent Role="NotificationEventParameters">
+              <PropertyRef Name="NotificationEventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NotificationsV1Context" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="NotificationEvents" EntityType="Self.NotificationEvent" />
+          <EntitySet Name="NotificationEventParameters" EntityType="Self.NotificationEventParameter" />
+          <AssociationSet Name="FK_NotificationEventParameters_NotificationEvent" Association="Self.FK_NotificationEventParameters_NotificationEvent">
+            <End Role="NotificationEvent" EntitySet="NotificationEvents" />
+            <End Role="NotificationEventParameters" EntitySet="NotificationEventParameters" />
+          </AssociationSet>
+          <EntitySet Name="Notifications" EntityType="NotificationsV1.Notification" />
+          <AssociationSet Name="FK_NotificationEvent_Notification" Association="NotificationsV1.FK_NotificationEvent_Notification">
+            <End Role="Notification" EntitySet="Notifications" />
+            <End Role="NotificationEvent" EntitySet="NotificationEvents" />
+          </AssociationSet>
+          <EntitySet Name="DeliverDatas" EntityType="NotificationsV1.DeliverData" />
+          <AssociationSet Name="FK_DeliverData_NotificationEvent" Association="NotificationsV1.FK_DeliverData_NotificationEvent">
+            <End Role="NotificationEvent" EntitySet="NotificationEvents" />
+            <End Role="DeliverData" EntitySet="DeliverDatas" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Notification">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+          </Key>
+          <Property Name="NotificationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="CompanyID" Type="Int32" />
+          <Property Name="NotificationTypeID" Type="Int32" Nullable="false" />
+          <Property Name="ProductFamilyID" Type="Int32" />
+          <Property Name="ProductID" Type="Int32" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="ServiceTypeID" Type="Int32" />
+          <Property Name="BrandID" Type="Int32" Nullable="false" />
+          <Property Name="DefaultSender" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="NotificationEvents" Relationship="NotificationsV1.FK_NotificationEvent_Notification" FromRole="Notification" ToRole="NotificationEvent" />
+        </EntityType>
+        <Association Name="FK_NotificationEvent_Notification">
+          <End Type="NotificationsV1.Notification" Role="Notification" Multiplicity="1" />
+          <End Type="NotificationsV1.NotificationEvent" Role="NotificationEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Notification">
+              <PropertyRef Name="NotificationID" />
+            </Principal>
+            <Dependent Role="NotificationEvent">
+              <PropertyRef Name="NotificationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="DeliverData">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="NotificationEventID" Type="Int32" Nullable="false" />
+          <Property Name="StatusID" Type="Int32" Nullable="false" />
+          <Property Name="ChannelID" Type="Int32" Nullable="false" />
+          <Property Name="Recipient" Type="String" Nullable="false" MaxLength="254" FixedLength="false" Unicode="false" />
+          <Property Name="Sender" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="IsCopy" Type="Boolean" />
+          <Property Name="LanguageID" Type="Int32" Nullable="false" />
+          <Property Name="Title" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Content" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="NotificationEvent" Relationship="NotificationsV1.FK_DeliverData_NotificationEvent" FromRole="DeliverData" ToRole="NotificationEvent" />
+        </EntityType>
+        <Association Name="FK_DeliverData_NotificationEvent">
+          <End Type="NotificationsV1.NotificationEvent" Role="NotificationEvent" Multiplicity="1" />
+          <End Type="NotificationsV1.DeliverData" Role="DeliverData" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationEvent">
+              <PropertyRef Name="NotificationEventID" />
+            </Principal>
+            <Dependent Role="DeliverData">
+              <PropertyRef Name="NotificationEventID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaNotificationModelStoreContainer" CdmEntityContainer="NotificationsV1Context">
+          <EntitySetMapping Name="NotificationEvents">
+            <EntityTypeMapping TypeName="NotificationsV1.NotificationEvent">
+              <MappingFragment StoreEntitySet="NotificationEvent">
+                <ScalarProperty Name="NotificationEventID" ColumnName="NotificationEventID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="NotifiedOnUtc" ColumnName="NotifiedOnUtc" />
+                <ScalarProperty Name="IsRead" ColumnName="IsRead" />
+                <ScalarProperty Name="IsExpired" ColumnName="IsExpired" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+                <ScalarProperty Name="ReadOnUtc" ColumnName="ReadOnUtc" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ContractCode" ColumnName="ContractCode" />
+                <ScalarProperty Name="UniqueContextCode" ColumnName="UniqueContextCode" />
+                <ScalarProperty Name="OrderCode" ColumnName="OrderCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NotificationEventParameters">
+            <EntityTypeMapping TypeName="NotificationsV1.NotificationEventParameter">
+              <MappingFragment StoreEntitySet="NotificationEventParameters">
+                <ScalarProperty Name="NotificationEventID" ColumnName="NotificationEventID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="ParameterName" ColumnName="ParameterName" />
+                <ScalarProperty Name="ParameterValue" ColumnName="ParameterValue" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Notifications">
+            <EntityTypeMapping TypeName="NotificationsV1.Notification">
+              <MappingFragment StoreEntitySet="Notification">
+                <ScalarProperty Name="DefaultSender" ColumnName="DefaultSender" />
+                <ScalarProperty Name="BrandID" ColumnName="BrandID" />
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="ProductFamilyID" ColumnName="ProductFamilyID" />
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeliverDatas">
+            <EntityTypeMapping TypeName="NotificationsV1.DeliverData">
+              <MappingFragment StoreEntitySet="DeliverData">
+                <ScalarProperty Name="Content" ColumnName="Content" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="IsCopy" ColumnName="IsCopy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="Sender" ColumnName="Sender" />
+                <ScalarProperty Name="Recipient" ColumnName="Recipient" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="NotificationEventID" ColumnName="NotificationEventID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

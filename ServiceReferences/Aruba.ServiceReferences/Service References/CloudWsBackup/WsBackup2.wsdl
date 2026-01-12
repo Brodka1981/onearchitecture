@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="https://api.services.cloud.it/wsbackup" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="https://api.services.cloud.it/wsbackup/json" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WsBackup" targetNamespace="https://api.services.cloud.it/wsbackup" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="HttpsEndpoint_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+            <sp:IncludeTimestamp />
+          </wsp:Policy>
+        </sp:TransportBinding>
+        <sp:SignedSupportingTokens xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:UsernameToken sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient">
+              <wsp:Policy>
+                <sp:WssUsernameToken10 />
+              </wsp:Policy>
+            </sp:UsernameToken>
+          </wsp:Policy>
+        </sp:SignedSupportingTokens>
+        <sp:Wss11 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy />
+        </sp:Wss11>
+        <sp:Trust10 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:MustSupportIssuedTokens />
+            <sp:RequireClientEntropy />
+            <sp:RequireServerEntropy />
+          </wsp:Policy>
+        </sp:Trust10>
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsp:Policy wsu:Id="BasicHttpsEndpoint_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Lax />
+              </wsp:Policy>
+            </sp:Layout>
+            <sp:IncludeTimestamp />
+          </wsp:Policy>
+        </sp:TransportBinding>
+        <sp:SignedSupportingTokens xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:UsernameToken sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient">
+              <wsp:Policy>
+                <sp:WssUsernameToken10 />
+              </wsp:Policy>
+            </sp:UsernameToken>
+          </wsp:Policy>
+        </sp:SignedSupportingTokens>
+        <sp:Wss10 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy />
+        </sp:Wss10>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:import namespace="https://api.services.cloud.it/wsbackup/json" location="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?wsdl=wsdl1" />
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://api.services.cloud.it/wsbackup/Imports">
+      <xsd:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd0" namespace="https://api.services.cloud.it/wsbackup" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IWsBackup_GetBackupAccounts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupAccounts" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupAccounts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupAccountsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetRegions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRegions" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetRegions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRegionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetCreateBackupAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetCreateBackupAccount" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetCreateBackupAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetCreateBackupAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetCreateBackupAccountExt_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetCreateBackupAccountExt" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetCreateBackupAccountExt_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetCreateBackupAccountExtResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupPricingTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupPricingTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupPricingTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupPricingTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetBackupAccountStatusAsDeleted_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsDeleted" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetBackupAccountStatusAsDeleted_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsDeletedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetChangeBackupAccountPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeBackupAccountPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetChangeBackupAccountPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeBackupAccountPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetResetBackupAccountPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetResetBackupAccountPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetResetBackupAccountPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetResetBackupAccountPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetUpgradeBackupAccountPlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpgradeBackupAccountPlan" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetUpgradeBackupAccountPlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpgradeBackupAccountPlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetChangeBackupAccountOverLimitBehavior_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeBackupAccountOverLimitBehavior" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetChangeBackupAccountOverLimitBehavior_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeBackupAccountOverLimitBehaviorResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupUserSummary_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupUserSummary" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupUserSummary_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupUserSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupAccount" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetBackupAccountStatusAsActive_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsActive" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetBackupAccountStatusAsActive_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountStatusAsActiveResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetBackupAccountAutoRenewal_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountAutoRenewal" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetBackupAccountAutoRenewal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetBackupAccountAutoRenewalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetJobs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobs" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetJobs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetAccountsCost_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountsCost" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetAccountsCost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountsCostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetSubscribers_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetSubscribers" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SetSubscribers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetSubscribersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetSubscribers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscribers" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetSubscribers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscribersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupAccountStatistics_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupAccountStatistics" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupAccountStatistics_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupAccountStatisticsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupAccountCOMMVault_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupAccountCOMMVault" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_GetBackupAccountCOMMVault_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupAccountCOMMVaultResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SearchBackupAccounts_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchBackupAccounts" />
+  </wsdl:message>
+  <wsdl:message name="IWsBackup_SearchBackupAccounts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchBackupAccountsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IWsBackup">
+    <wsdl:operation name="GetBackupAccounts">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccounts" message="tns:IWsBackup_GetBackupAccounts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountsResponse" message="tns:IWsBackup_GetBackupAccounts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRegions">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetRegions" message="tns:IWsBackup_GetRegions_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetRegionsResponse" message="tns:IWsBackup_GetRegions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCreateBackupAccount">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetCreateBackupAccount" message="tns:IWsBackup_SetCreateBackupAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetCreateBackupAccountResponse" message="tns:IWsBackup_SetCreateBackupAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCreateBackupAccountExt">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetCreateBackupAccountExt" message="tns:IWsBackup_SetCreateBackupAccountExt_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetCreateBackupAccountExtResponse" message="tns:IWsBackup_SetCreateBackupAccountExt_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupPricingTypes">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupPricingTypes" message="tns:IWsBackup_GetBackupPricingTypes_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupPricingTypesResponse" message="tns:IWsBackup_GetBackupPricingTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountStatusAsDeleted">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountStatusAsDeleted" message="tns:IWsBackup_SetBackupAccountStatusAsDeleted_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountStatusAsDeletedResponse" message="tns:IWsBackup_SetBackupAccountStatusAsDeleted_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeBackupAccountPassword">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetChangeBackupAccountPassword" message="tns:IWsBackup_SetChangeBackupAccountPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetChangeBackupAccountPasswordResponse" message="tns:IWsBackup_SetChangeBackupAccountPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetResetBackupAccountPassword">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetResetBackupAccountPassword" message="tns:IWsBackup_SetResetBackupAccountPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetResetBackupAccountPasswordResponse" message="tns:IWsBackup_SetResetBackupAccountPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUpgradeBackupAccountPlan">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetUpgradeBackupAccountPlan" message="tns:IWsBackup_SetUpgradeBackupAccountPlan_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetUpgradeBackupAccountPlanResponse" message="tns:IWsBackup_SetUpgradeBackupAccountPlan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeBackupAccountOverLimitBehavior">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetChangeBackupAccountOverLimitBehavior" message="tns:IWsBackup_SetChangeBackupAccountOverLimitBehavior_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetChangeBackupAccountOverLimitBehaviorResponse" message="tns:IWsBackup_SetChangeBackupAccountOverLimitBehavior_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupUserSummary">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupUserSummary" message="tns:IWsBackup_GetBackupUserSummary_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupUserSummaryResponse" message="tns:IWsBackup_GetBackupUserSummary_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupAccount">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccount" message="tns:IWsBackup_GetBackupAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountResponse" message="tns:IWsBackup_GetBackupAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountStatusAsActive">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountStatusAsActive" message="tns:IWsBackup_SetBackupAccountStatusAsActive_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountStatusAsActiveResponse" message="tns:IWsBackup_SetBackupAccountStatusAsActive_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountAutoRenewal">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountAutoRenewal" message="tns:IWsBackup_SetBackupAccountAutoRenewal_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountAutoRenewalResponse" message="tns:IWsBackup_SetBackupAccountAutoRenewal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetLogs" message="tns:IWsBackup_GetLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetLogsResponse" message="tns:IWsBackup_GetLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJobs">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetJobs" message="tns:IWsBackup_GetJobs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetJobsResponse" message="tns:IWsBackup_GetJobs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountsCost">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetAccountsCost" message="tns:IWsBackup_GetAccountsCost_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetAccountsCostResponse" message="tns:IWsBackup_GetAccountsCost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetSubscribers">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetSubscribers" message="tns:IWsBackup_SetSubscribers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SetSubscribersResponse" message="tns:IWsBackup_SetSubscribers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscribers">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetSubscribers" message="tns:IWsBackup_GetSubscribers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetSubscribersResponse" message="tns:IWsBackup_GetSubscribers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupAccountStatistics">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountStatistics" message="tns:IWsBackup_GetBackupAccountStatistics_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountStatisticsResponse" message="tns:IWsBackup_GetBackupAccountStatistics_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupAccountCOMMVault">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountCOMMVault" message="tns:IWsBackup_GetBackupAccountCOMMVault_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountCOMMVaultResponse" message="tns:IWsBackup_GetBackupAccountCOMMVault_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchBackupAccounts">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SearchBackupAccounts" message="tns:IWsBackup_SearchBackupAccounts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/wsbackup/IWsBackup/SearchBackupAccountsResponse" message="tns:IWsBackup_SearchBackupAccounts_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="HttpsEndpoint" type="tns:IWsBackup">
+    <wsp:PolicyReference URI="#HttpsEndpoint_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetBackupAccounts">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccounts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRegions">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetRegions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCreateBackupAccount">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetCreateBackupAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCreateBackupAccountExt">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetCreateBackupAccountExt" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupPricingTypes">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupPricingTypes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountStatusAsDeleted">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountStatusAsDeleted" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeBackupAccountPassword">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetChangeBackupAccountPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetResetBackupAccountPassword">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetResetBackupAccountPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetUpgradeBackupAccountPlan">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetUpgradeBackupAccountPlan" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeBackupAccountOverLimitBehavior">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetChangeBackupAccountOverLimitBehavior" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupUserSummary">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupUserSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupAccount">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountStatusAsActive">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountStatusAsActive" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountAutoRenewal">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountAutoRenewal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetLogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJobs">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetJobs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountsCost">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetAccountsCost" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetSubscribers">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetSubscribers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscribers">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetSubscribers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupAccountStatistics">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountStatistics" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupAccountCOMMVault">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountCOMMVault" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchBackupAccounts">
+      <soap12:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SearchBackupAccounts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="BasicHttpsEndpoint" type="tns:IWsBackup">
+    <wsp:PolicyReference URI="#BasicHttpsEndpoint_policy" />
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetBackupAccounts">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccounts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRegions">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetRegions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCreateBackupAccount">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetCreateBackupAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCreateBackupAccountExt">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetCreateBackupAccountExt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupPricingTypes">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupPricingTypes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountStatusAsDeleted">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountStatusAsDeleted" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeBackupAccountPassword">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetChangeBackupAccountPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetResetBackupAccountPassword">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetResetBackupAccountPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetUpgradeBackupAccountPlan">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetUpgradeBackupAccountPlan" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeBackupAccountOverLimitBehavior">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetChangeBackupAccountOverLimitBehavior" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupUserSummary">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupUserSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupAccount">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountStatusAsActive">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountStatusAsActive" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetBackupAccountAutoRenewal">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetBackupAccountAutoRenewal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetLogs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJobs">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetJobs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountsCost">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetAccountsCost" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetSubscribers">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SetSubscribers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscribers">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetSubscribers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupAccountStatistics">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountStatistics" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupAccountCOMMVault">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/GetBackupAccountCOMMVault" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchBackupAccounts">
+      <soap:operation soapAction="https://api.services.cloud.it/wsbackup/IWsBackup/SearchBackupAccounts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WsBackup">
+    <wsdl:port name="HttpsEndpoint" binding="tns:HttpsEndpoint">
+      <soap12:address location="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+    <wsdl:port name="BasicHttpsEndpoint" binding="tns:BasicHttpsEndpoint">
+      <soap:address location="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc/soap11" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

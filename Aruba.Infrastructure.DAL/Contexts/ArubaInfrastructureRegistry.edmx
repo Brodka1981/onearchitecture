@@ -1,0 +1,381 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaInfrastructureRegistryModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="Infrastructure_AddPermission" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Description" Type="varchar" Mode="In" />
+          <Parameter Name="OperationIDs" Type="varchar(max)" Mode="In" />
+          <Parameter Name="PermissionID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Infrastructure_AddRole" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Description" Type="varchar" Mode="In" />
+          <Parameter Name="PermissionIDs" Type="varchar(max)" Mode="In" />
+          <Parameter Name="RoleID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Infrastructure_AddUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserName" Type="varchar" Mode="In" />
+          <Parameter Name="SubjectId" Type="int" Mode="In" />
+          <Parameter Name="CreatedBy" Type="varchar" Mode="In" />
+          <Parameter Name="CreatedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="UserId" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Infrastructure_DeleteUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ModifyOnUtc" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="Infrastructure_EnableUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+          <Parameter Name="Enable" Type="bit" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ModifyOnUtc" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="Infrastructure_GetOperations" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Contains" Type="nvarchar" Mode="In" />
+          <Parameter Name="OperationId" Type="int" Mode="In" />
+          <Parameter Name="PermissionId" Type="int" Mode="In" />
+          <Parameter Name="UserId" Type="int" Mode="In" />
+          <Parameter Name="RoleId" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Infrastructure_GetPermissions" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Contains" Type="nvarchar" Mode="In" />
+          <Parameter Name="PermissionId" Type="int" Mode="In" />
+          <Parameter Name="OperationId" Type="int" Mode="In" />
+          <Parameter Name="RoleId" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Infrastructure_GetRoles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Contains" Type="nvarchar" Mode="In" />
+          <Parameter Name="RoleId" Type="int" Mode="In" />
+          <Parameter Name="PermissionId" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Infrastructure_GetUserById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Infrastructure_GetUserByUsername" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Username" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Infrastructure_GetUserRoles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserIds" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="Infrastructure_GetUsers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="SubjectIDs" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="Contains" Type="nvarchar" Mode="In" />
+          <Parameter Name="UserId" Type="int" Mode="In" />
+          <Parameter Name="StatusId" Type="int" Mode="In" />
+          <Parameter Name="RoleId" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Infrastructure_UpdateOperationPermissions" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="OperationID" Type="int" Mode="In" />
+          <Parameter Name="PermissionIDs" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="Infrastructure_UpdatePermission" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="PermissionID" Type="int" Mode="In" />
+          <Parameter Name="Description" Type="varchar" Mode="In" />
+          <Parameter Name="OperationIDs" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="Infrastructure_UpdateRole" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RoleID" Type="int" Mode="In" />
+          <Parameter Name="Description" Type="varchar" Mode="In" />
+          <Parameter Name="PermissionIDs" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="Infrastructure_UpdateUserRoles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserID" Type="int" Mode="In" />
+          <Parameter Name="RoleIDs" Type="varchar(max)" Mode="In" />
+        </Function>
+        <EntityContainer Name="ArubaInfrastructureRegistryModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaInfrastructureRegistryModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaInfrastructureRegistryEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="Infrastructure_AddUser">
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="SubjectId" Mode="In" Type="Int32" />
+            <Parameter Name="CreatedBy" Mode="In" Type="String" />
+            <Parameter Name="CreatedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="UserId" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_DeleteUser">
+            <Parameter Name="UserId" Mode="In" Type="Int32" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+            <Parameter Name="ModifyOnUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_EnableUser">
+            <Parameter Name="UserId" Mode="In" Type="Int32" />
+            <Parameter Name="Enable" Mode="In" Type="Boolean" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+            <Parameter Name="ModifyOnUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_GetUserById" ReturnType="Collection(ArubaInfrastructureRegistryModel.Infrastructure_GetUserById_Result)">
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_GetUserByUsername" ReturnType="Collection(ArubaInfrastructureRegistryModel.Infrastructure_GetUserByUsername_Result)">
+          <Parameter Name="Username" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_UpdateUserRoles">
+            <Parameter Name="UserID" Mode="In" Type="Int32" />
+            <Parameter Name="RoleIDs" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_GetUserRoles" ReturnType="Collection(ArubaInfrastructureRegistryModel.Infrastructure_GetUserRoles_Result)">
+          <Parameter Name="UserIds" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_AddPermission">
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="OperationIDs" Mode="In" Type="String" />
+            <Parameter Name="PermissionID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_AddRole">
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="PermissionIDs" Mode="In" Type="String" />
+            <Parameter Name="RoleID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_UpdatePermission">
+            <Parameter Name="PermissionID" Mode="In" Type="Int32" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="OperationIDs" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_UpdateRole">
+            <Parameter Name="RoleID" Mode="In" Type="Int32" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="PermissionIDs" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_UpdateOperationPermissions">
+            <Parameter Name="OperationID" Mode="In" Type="Int32" />
+            <Parameter Name="PermissionIDs" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_GetPermissions" ReturnType="Collection(ArubaInfrastructureRegistryModel.Infrastructure_GetPermissions_Result)">
+            <Parameter Name="Contains" Mode="In" Type="String" />
+            <Parameter Name="PermissionId" Mode="In" Type="Int32" />
+            <Parameter Name="OperationId" Mode="In" Type="Int32" />
+            <Parameter Name="RoleId" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_GetOperations" ReturnType="Collection(ArubaInfrastructureRegistryModel.Infrastructure_GetOperations_Result)">
+            <Parameter Name="Contains" Mode="In" Type="String" />
+            <Parameter Name="OperationId" Mode="In" Type="Int32" />
+            <Parameter Name="PermissionId" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="Int32" />
+            <Parameter Name="RoleId" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_GetUsers" ReturnType="Collection(ArubaInfrastructureRegistryModel.Infrastructure_GetUsers_Result)">
+            <Parameter Name="SubjectIDs" Mode="In" Type="String" />
+            <Parameter Name="Contains" Mode="In" Type="String" />
+            <Parameter Name="UserId" Mode="In" Type="Int32" />
+            <Parameter Name="StatusId" Mode="In" Type="Int32" />
+            <Parameter Name="RoleId" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Infrastructure_GetRoles" ReturnType="Collection(ArubaInfrastructureRegistryModel.Infrastructure_GetRoles_Result)">
+            <Parameter Name="Contains" Mode="In" Type="String" />
+            <Parameter Name="RoleId" Mode="In" Type="Int32" />
+            <Parameter Name="PermissionId" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="Infrastructure_GetUserById_Result">
+          <Property Type="Int32" Name="UserId" Nullable="false" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="CompanyId" Nullable="false" />
+          <Property Type="Int32" Name="StatusId" Nullable="false" />
+          <Property Type="Int32" Name="SubjectId" Nullable="true" />
+          <Property Type="Boolean" Name="UserDefined" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Infrastructure_GetUserByUsername_Result">
+          <Property Type="Int32" Name="UserId" Nullable="false" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="CompanyId" Nullable="false" />
+          <Property Type="Int32" Name="StatusId" Nullable="false" />
+          <Property Type="Int32" Name="SubjectId" Nullable="true" />
+          <Property Type="Boolean" Name="UserDefined" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Infrastructure_GetUserRoles_Result">
+          <Property Type="Int32" Name="UserId" Nullable="true" />
+          <Property Type="Int32" Name="RoleID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="64" />
+          <Property Type="Boolean" Name="UserDefined" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Infrastructure_GetPermissions_Result">
+          <Property Type="Int32" Name="PermissionID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="64" />
+          <Property Type="Boolean" Name="UserDefined" Nullable="false" />
+          <Property Type="Int64" Name="RowNum" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Infrastructure_GetOperations_Result">
+          <Property Type="Int32" Name="OperationID" Nullable="false" />
+          <Property Type="String" Name="ServiceName" Nullable="false" MaxLength="64" />
+          <Property Type="String" Name="OperationName" Nullable="false" MaxLength="64" />
+        </ComplexType>
+        <ComplexType Name="Infrastructure_GetUsers_Result">
+          <Property Type="Int32" Name="UserId" Nullable="false" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="SubjectId" Nullable="true" />
+          <Property Type="Int32" Name="StatusId" Nullable="false" />
+          <Property Type="Int32" Name="CompanyId" Nullable="false" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="false" MaxLength="64" />
+          <Property Type="DateTime" Name="ModifyOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="false" MaxLength="64" />
+          <Property Type="Boolean" Name="UserDefined" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Infrastructure_GetRoles_Result">
+          <Property Type="Int32" Name="RoleID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="64" />
+          <Property Type="Boolean" Name="UserDefined" Nullable="false" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaInfrastructureRegistryModelStoreContainer" CdmEntityContainer="ArubaInfrastructureRegistryEntities" >
+          <FunctionImportMapping FunctionImportName="Infrastructure_AddUser" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_AddUser" />
+          <FunctionImportMapping FunctionImportName="Infrastructure_DeleteUser" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_DeleteUser" />
+          <FunctionImportMapping FunctionImportName="Infrastructure_EnableUser" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_EnableUser" />
+          <FunctionImportMapping FunctionImportName="Infrastructure_GetUserById" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_GetUserById">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureRegistryModel.Infrastructure_GetUserById_Result">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="SubjectId" ColumnName="SubjectId" />
+                <ScalarProperty Name="UserDefined" ColumnName="UserDefined" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Infrastructure_GetUserByUsername" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_GetUserByUsername">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureRegistryModel.Infrastructure_GetUserByUsername_Result">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="SubjectId" ColumnName="SubjectId" />
+                <ScalarProperty Name="UserDefined" ColumnName="UserDefined" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Infrastructure_UpdateUserRoles" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_UpdateUserRoles" />
+          <FunctionImportMapping FunctionImportName="Infrastructure_GetUserRoles" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_GetUserRoles">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureRegistryModel.Infrastructure_GetUserRoles_Result">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="UserDefined" ColumnName="UserDefined" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Infrastructure_AddPermission" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_AddPermission" />
+          <FunctionImportMapping FunctionImportName="Infrastructure_AddRole" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_AddRole" />
+          <FunctionImportMapping FunctionImportName="Infrastructure_UpdatePermission" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_UpdatePermission" />
+          <FunctionImportMapping FunctionImportName="Infrastructure_UpdateRole" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_UpdateRole" />
+          <FunctionImportMapping FunctionImportName="Infrastructure_UpdateOperationPermissions" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_UpdateOperationPermissions" />
+          <FunctionImportMapping FunctionImportName="Infrastructure_GetPermissions" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_GetPermissions">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureRegistryModel.Infrastructure_GetPermissions_Result">
+                <ScalarProperty Name="PermissionID" ColumnName="PermissionID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="UserDefined" ColumnName="UserDefined" />
+                <ScalarProperty Name="RowNum" ColumnName="RowNum" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Infrastructure_GetOperations" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_GetOperations">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureRegistryModel.Infrastructure_GetOperations_Result">
+                <ScalarProperty Name="OperationID" ColumnName="OperationID" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+                <ScalarProperty Name="OperationName" ColumnName="OperationName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Infrastructure_GetUsers" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_GetUsers">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureRegistryModel.Infrastructure_GetUsers_Result">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="SubjectId" ColumnName="SubjectId" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifyOnUtc" ColumnName="ModifyOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="UserDefined" ColumnName="UserDefined" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Infrastructure_GetRoles" FunctionName="ArubaInfrastructureRegistryModel.Store.Infrastructure_GetRoles">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureRegistryModel.Infrastructure_GetRoles_Result">
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="UserDefined" ColumnName="UserDefined" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

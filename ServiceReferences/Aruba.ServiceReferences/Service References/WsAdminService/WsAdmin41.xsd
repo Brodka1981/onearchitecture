@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:complexType name="PlannedChange">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EffectiveDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NewProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="Status" nillable="true" type="q1:EnumValue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlannedChange" nillable="true" type="tns:PlannedChange" />
+  <xs:complexType name="PrivateCloudEntityBase">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Autorenewal" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CPUQuantity" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DisksQuantity" type="xs:int" />
+      <xs:element minOccurs="0" name="Elastic" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PricingTypeCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PricingTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PrivateCloudInstanceID" type="xs:int" />
+      <xs:element minOccurs="0" name="RAMQuantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="Status" nillable="true" type="q2:EnumValue" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PrivateCloudEntityBase" nillable="true" type="tns:PrivateCloudEntityBase" />
+  <xs:complexType name="ArrayOfCPUEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CPUEntity" nillable="true" type="tns:CPUEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCPUEntity" nillable="true" type="tns:ArrayOfCPUEntity" />
+  <xs:complexType name="CPUEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CPUEntity" nillable="true" type="tns:CPUEntity" />
+  <xs:complexType name="ResourceBaseEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="FreeQuantity" type="xs:int" />
+      <xs:element minOccurs="0" name="IsEncrypted" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NewQuantity" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ProductInfo" nillable="true" type="q3:ProductInfo" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceProductType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ResourceBaseEntity" nillable="true" type="tns:ResourceBaseEntity" />
+  <xs:complexType name="ArrayOfDiskEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DiskEntity" nillable="true" type="tns:DiskEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDiskEntity" nillable="true" type="tns:ArrayOfDiskEntity" />
+  <xs:complexType name="DiskEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DiskEntity" nillable="true" type="tns:DiskEntity" />
+  <xs:complexType name="IPEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="IPEntity" nillable="true" type="tns:IPEntity" />
+  <xs:complexType name="RAMEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RAMEntity" nillable="true" type="tns:RAMEntity" />
+  <xs:complexType name="VLanEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="VLanEntity" nillable="true" type="tns:VLanEntity" />
+  <xs:complexType name="PrivateCloudEntityDetails">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PrivateCloudEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CellOrg" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="DataCenterOrg" type="xs:int" />
+          <xs:element minOccurs="0" name="EmailOrg" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="EndValidBillingDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="IDOrg" type="xs:int" />
+          <xs:element minOccurs="0" name="NameOrg" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TelephoneOrg" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UserCanEditOrg" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PrivateCloudEntityDetails" nillable="true" type="tns:PrivateCloudEntityDetails" />
+  <xs:complexType name="PrivateCloudEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PrivateCloudEntityBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AdditionalServices" nillable="true" type="tns:ArrayOfAdditionalService" />
+          <xs:element minOccurs="0" name="CPU" nillable="true" type="tns:ResourceBaseEntity" />
+          <xs:element minOccurs="0" name="CustomProducts" nillable="true" type="tns:ArrayOfCloudCustomProduct" />
+          <xs:element minOccurs="0" name="DedicatedNetworks" nillable="true" type="tns:ArrayOfPrivateCloudDedicatedNetwork" />
+          <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Disks" nillable="true" type="tns:ArrayOfResourceBaseEntity" />
+          <xs:element minOccurs="0" name="PricingType" nillable="true" type="tns:PrivateCloudPricingType" />
+          <xs:element minOccurs="0" name="RAM" nillable="true" type="tns:ResourceBaseEntity" />
+          <xs:element minOccurs="0" name="RAM_DR" nillable="true" type="tns:ResourceBaseEntity" />
+          <xs:element minOccurs="0" name="SharedNetwork" nillable="true" type="tns:PrivateCloudSharedNetwork" />
+          <xs:element minOccurs="0" name="VLan" nillable="true" type="tns:ResourceBaseEntity" />
+          <xs:element minOccurs="0" name="WindowsCore" nillable="true" type="tns:WindowsCore" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PrivateCloudEntity" nillable="true" type="tns:PrivateCloudEntity" />
+  <xs:complexType name="ArrayOfAdditionalService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdditionalService" nillable="true" type="tns:AdditionalService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdditionalService" nillable="true" type="tns:ArrayOfAdditionalService" />
+  <xs:complexType name="AdditionalService">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CustomPriceListBaseEntity">
+        <xs:sequence>
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Descriptions" nillable="true" type="q4:ArrayOfLocalizedText" />
+          <xs:element minOccurs="0" name="ProductFeatures" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AdditionalService" nillable="true" type="tns:AdditionalService" />
+  <xs:complexType name="CustomPriceListBaseEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PlannedChange" nillable="true" type="tns:PlannedChange" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ProductInfo" nillable="true" type="q5:ProductInfo" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ResourceType" nillable="true" type="q6:EnumValue" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="Status" nillable="true" type="q7:EnumValue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomPriceListBaseEntity" nillable="true" type="tns:CustomPriceListBaseEntity" />
+  <xs:complexType name="CloudCustomProduct">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:CustomPriceListBaseEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CustomProductName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CloudCustomProduct" nillable="true" type="tns:CloudCustomProduct" />
+  <xs:complexType name="PrivateCloudDedicatedNetwork">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:AdditionalService">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CAP" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CognomeReferente" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Comune" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ConnectionTypeID" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="CountryID" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="Firewall" nillable="true" type="tns:AdditionalService" />
+          <xs:element minOccurs="0" name="Indirizzo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IndirizzoEmailPerAbusi" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="NomeReferente" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="NumeroDiFax" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="NumeroDiTelefono" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Provincia" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RagioneSociale" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Subnet" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PrivateCloudDedicatedNetwork" nillable="true" type="tns:PrivateCloudDedicatedNetwork" />
+  <xs:complexType name="ArrayOfCloudCustomProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudCustomProduct" nillable="true" type="tns:CloudCustomProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudCustomProduct" nillable="true" type="tns:ArrayOfCloudCustomProduct" />
+  <xs:complexType name="ArrayOfPrivateCloudDedicatedNetwork">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PrivateCloudDedicatedNetwork" nillable="true" type="tns:PrivateCloudDedicatedNetwork" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPrivateCloudDedicatedNetwork" nillable="true" type="tns:ArrayOfPrivateCloudDedicatedNetwork" />
+  <xs:complexType name="ArrayOfResourceBaseEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ResourceBaseEntity" nillable="true" type="tns:ResourceBaseEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfResourceBaseEntity" nillable="true" type="tns:ArrayOfResourceBaseEntity" />
+  <xs:complexType name="PrivateCloudPricingType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Available" type="xs:boolean" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="Descriptions" nillable="true" type="q8:ArrayOfLanguageDescription" />
+      <xs:element minOccurs="0" name="PrivateCloudPricingTypeID" type="xs:int" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ProductInfo" nillable="true" type="q9:ProductInfo" />
+      <xs:element minOccurs="0" name="SubTypeCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TypeCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PrivateCloudPricingType" nillable="true" type="tns:PrivateCloudPricingType" />
+  <xs:complexType name="PrivateCloudSharedNetwork">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Firewall" nillable="true" type="tns:AdditionalService" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PrivateCloudSharedNetwork" nillable="true" type="tns:PrivateCloudSharedNetwork" />
+  <xs:complexType name="WindowsCore">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RunningCoreQuantity" type="xs:int" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="Status" nillable="true" type="q10:EnumValue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WindowsCore" nillable="true" type="tns:WindowsCore" />
+  <xs:complexType name="GetPrivateCloudResourcesTypesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IncludeNotAllowedCloudAdditionalServices" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IncludeNotAvailableResourcesProducts" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LanguageID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PrivateCloudPricingTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PromoCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetPrivateCloudResourcesTypesRequest" nillable="true" type="tns:GetPrivateCloudResourcesTypesRequest" />
+  <xs:complexType name="ArrayOfPrivateCloudResurcesTypes">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PrivateCloudResurcesTypes" nillable="true" type="tns:PrivateCloudResurcesTypes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPrivateCloudResurcesTypes" nillable="true" type="tns:ArrayOfPrivateCloudResurcesTypes" />
+  <xs:complexType name="PrivateCloudResurcesTypes">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudAdditionalServiceResourcesProducts" nillable="true" type="tns:ArrayOfCloudAdditionalServiceResourcesProduct" />
+      <xs:element minOccurs="0" name="MinimumCpuRamRatio" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PrivateCloudPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="PrivateCloudResourcesProducts" nillable="true" type="tns:ArrayOfPrivateCloudResourcesProduct" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ProductInfo" nillable="true" type="q11:ProductInfo" />
+      <xs:element minOccurs="0" name="TypeCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PrivateCloudResurcesTypes" nillable="true" type="tns:PrivateCloudResurcesTypes" />
+  <xs:complexType name="ArrayOfCloudAdditionalServiceResourcesProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudAdditionalServiceResourcesProduct" nillable="true" type="tns:CloudAdditionalServiceResourcesProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudAdditionalServiceResourcesProduct" nillable="true" type="tns:ArrayOfCloudAdditionalServiceResourcesProduct" />
+  <xs:complexType name="CloudAdditionalServiceResourcesProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Allowed" type="xs:boolean" />
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Description" nillable="true" type="q12:ArrayOfLocalizedText" />
+      <xs:element minOccurs="0" name="ProductFeatures" nillable="true" type="xs:string" />
+      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ProductInfo" nillable="true" type="q13:ProductInfo" />
+      <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ResourceType" nillable="true" type="q14:EnumValue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudAdditionalServiceResourcesProduct" nillable="true" type="tns:CloudAdditionalServiceResourcesProduct" />
+  <xs:complexType name="ArrayOfPrivateCloudResourcesProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PrivateCloudResourcesProduct" nillable="true" type="tns:PrivateCloudResourcesProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPrivateCloudResourcesProduct" nillable="true" type="tns:ArrayOfPrivateCloudResourcesProduct" />
+  <xs:complexType name="PrivateCloudResourcesProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Available" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FreeQuantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="IsEncrypted" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MaxBound" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="MinCreateBound" type="xs:int" />
+      <xs:element minOccurs="0" name="MinUpgradeBound" type="xs:int" />
+      <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ProductInfo" nillable="true" type="q15:ProductInfo" />
+      <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ResourceType" nillable="true" type="q16:EnumValue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PrivateCloudResourcesProduct" nillable="true" type="tns:PrivateCloudResourcesProduct" />
+</xs:schema>

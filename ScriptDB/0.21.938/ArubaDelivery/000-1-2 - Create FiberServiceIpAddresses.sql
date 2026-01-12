@@ -1,0 +1,22 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N'FiberServiceIpAddresses')
+BEGIN
+
+	CREATE TABLE FiberServiceIpAddresses(
+		IpAddress VARCHAR(50) NOT NULL,
+		IpAddressTypeId INT NOT NULL,
+		Geocode CHAR(2) NULL,
+		FiberServiceId INT NULL,
+		[Order] INT NULL,
+		FreedOnUtc DATETIME NULL
+	CONSTRAINT [PK_FiberServiceIpAddresses] PRIMARY KEY CLUSTERED (IpAddress ASC))
+
+END

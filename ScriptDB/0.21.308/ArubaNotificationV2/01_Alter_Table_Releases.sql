@@ -1,0 +1,22 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+
+USE [ArubaNotificationV2]
+GO
+
+IF NOT EXISTS(SELECT TOP 1 1 FROM INFORMATION_SCHEMA.COLUMNS 
+	WHERE TABLE_NAME = 'Releases'
+	AND COLUMN_NAME = 'ScriptVersion')
+BEGIN
+	
+	ALTER TABLE [dbo].[Releases] ADD 
+		[ScriptVersion] [INT] NOT NULL CONSTRAINT [DF_Releases_ScriptVersion] DEFAULT 0
+
+	ALTER TABLE [dbo].[Releases] DROP CONSTRAINT [DF_Releases_ScriptVersion]
+
+END
+GO
+
+
+COMMIT
+GO

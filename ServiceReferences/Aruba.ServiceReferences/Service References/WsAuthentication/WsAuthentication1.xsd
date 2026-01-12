@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Auth.Business" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Auth.Business" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.central.computing.cloud.it/WsAuthentication/WsAuthentication.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:complexType name="GetNewUserTokenRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="OtpValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Reference" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetNewUserTokenRequest" nillable="true" type="tns:GetNewUserTokenRequest" />
+  <xs:complexType name="ValidateUserTokenRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Token" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="TokenType" nillable="true" type="q1:TokenType" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ValidateUserTokenRequest" nillable="true" type="tns:ValidateUserTokenRequest" />
+  <xs:complexType name="RevokeUserTokenRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Token" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RevokeUserTokenRequest" nillable="true" type="tns:RevokeUserTokenRequest" />
+  <xs:complexType name="RevokeTokenRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Token" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RevokeTokenRequest" nillable="true" type="tns:RevokeTokenRequest" />
+</xs:schema>

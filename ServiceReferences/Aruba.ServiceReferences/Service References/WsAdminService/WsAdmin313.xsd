@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd10" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="ArrayOfOfferData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="OfferData" nillable="true" type="tns:OfferData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfOfferData" nillable="true" type="tns:ArrayOfOfferData" />
+  <xs:complexType name="OfferData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BeginValidity" type="xs:dateTime" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DataCenterIDs" nillable="true" type="q1:ArrayOfint" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EndValidity" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OfferID" type="xs:int" />
+      <xs:element minOccurs="0" name="OfferingProduct" nillable="true" type="tns:OfferProductItem" />
+      <xs:element minOccurs="0" name="PriceLists" nillable="true" type="tns:ArrayOfOfferPriceListItem" />
+      <xs:element minOccurs="0" name="Product" nillable="true" type="tns:OfferProductItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OfferData" nillable="true" type="tns:OfferData" />
+  <xs:complexType name="OfferProductItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CurrencyID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OfferProductItem" nillable="true" type="tns:OfferProductItem" />
+  <xs:complexType name="ArrayOfOfferPriceListItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="OfferPriceListItem" nillable="true" type="tns:OfferPriceListItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfOfferPriceListItem" nillable="true" type="tns:ArrayOfOfferPriceListItem" />
+  <xs:complexType name="OfferPriceListItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CurrencyID" type="xs:int" />
+      <xs:element minOccurs="0" name="OfferingProductPrice" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PriceListName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PricelistID" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="SubscribedAt" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OfferPriceListItem" nillable="true" type="tns:OfferPriceListItem" />
+  <xs:simpleType name="PriceListElementStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Available">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="NotAvailable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PriceListElementStatus" nillable="true" type="tns:PriceListElementStatus" />
+  <xs:complexType name="ArrayOfCurrencyData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CurrencyData" nillable="true" type="tns:CurrencyData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCurrencyData" nillable="true" type="tns:ArrayOfCurrencyData" />
+  <xs:complexType name="CurrencyData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CurrencyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CurrencyName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CurrencyData" nillable="true" type="tns:CurrencyData" />
+  <xs:simpleType name="ProductStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Available">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="NotAvailable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ProductStatus" nillable="true" type="tns:ProductStatus" />
+  <xs:complexType name="ProductData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="OwnerCompanyID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReleaseDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Status" type="tns:ProductStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProductData" nillable="true" type="tns:ProductData" />
+  <xs:complexType name="ArrayOfBillingTypesData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BillingTypesData" nillable="true" type="tns:BillingTypesData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBillingTypesData" nillable="true" type="tns:ArrayOfBillingTypesData" />
+  <xs:complexType name="BillingTypesData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingPeriod" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="BillingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="BillingTypeName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BillingTypesData" nillable="true" type="tns:BillingTypesData" />
+</xs:schema>

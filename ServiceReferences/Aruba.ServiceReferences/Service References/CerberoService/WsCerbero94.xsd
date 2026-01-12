@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.EntitiesRequest" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.EntitiesRequest" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" />
+  <xs:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" />
+  <xs:complexType name="GenerateServicePinRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q1:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Action" type="q2:PinAction" />
+          <xs:element minOccurs="0" name="ExpiresInMinutes" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="ExternalServiceID" type="xs:int" />
+          <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Type" type="q3:PinType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GenerateServicePinRequest" nillable="true" type="tns:GenerateServicePinRequest" />
+  <xs:complexType name="CheckServicePinRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q4:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Action" type="q5:PinAction" />
+          <xs:element minOccurs="0" name="ExternalServiceID" type="xs:int" />
+          <xs:element minOccurs="0" name="Pin" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+          <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.CerberoEntity.Enums" minOccurs="0" name="Type" type="q6:PinType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckServicePinRequest" nillable="true" type="tns:CheckServicePinRequest" />
+</xs:schema>

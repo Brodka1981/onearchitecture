@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/services/privacy/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/services/privacy/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/services/privacy/">
+      <s:element name="SaveApproval">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="isFlagActive" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipaddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveApprovalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveApprovalResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateApproval">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listOfEmail" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateApprovalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateApprovalResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="HasApproval">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="HasApprovalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HasApprovalResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="InsertNewsletter">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listOfEmail" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertNewsletterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertNewsletterResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteNewsLetter">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listOfEmail" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteNewsLetterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteNewsLetterResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteFromSubscribersList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listOfEmail" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteFromSubscribersListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteFromSubscribersListResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUnprocessedApproval">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetUnprocessedApprovalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUnprocessedApprovalResult" type="tns:WebServiceResultOfListOfApproval" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfApproval">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfApproval" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfApproval">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Approval" nillable="true" type="tns:Approval" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Approval">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagActive" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetUnprocessedUnsubscriber">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetUnprocessedUnsubscriberResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUnprocessedUnsubscriberResult" type="tns:WebServiceResultOfListOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfString" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="WebServiceResult" nillable="true" type="tns:WebServiceResult" />
+      <s:element name="WebServiceResultOfInt32" nillable="true" type="tns:WebServiceResultOfInt32" />
+      <s:element name="WebServiceResultOfListOfApproval" nillable="true" type="tns:WebServiceResultOfListOfApproval" />
+      <s:element name="WebServiceResultOfListOfString" nillable="true" type="tns:WebServiceResultOfListOfString" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SaveApprovalSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveApproval" />
+  </wsdl:message>
+  <wsdl:message name="SaveApprovalSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveApprovalResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateApprovalSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateApproval" />
+  </wsdl:message>
+  <wsdl:message name="UpdateApprovalSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateApprovalResponse" />
+  </wsdl:message>
+  <wsdl:message name="HasApprovalSoapIn">
+    <wsdl:part name="parameters" element="tns:HasApproval" />
+  </wsdl:message>
+  <wsdl:message name="HasApprovalSoapOut">
+    <wsdl:part name="parameters" element="tns:HasApprovalResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertNewsletterSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertNewsletter" />
+  </wsdl:message>
+  <wsdl:message name="InsertNewsletterSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertNewsletterResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteNewsLetterSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteNewsLetter" />
+  </wsdl:message>
+  <wsdl:message name="DeleteNewsLetterSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteNewsLetterResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteFromSubscribersListSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteFromSubscribersList" />
+  </wsdl:message>
+  <wsdl:message name="DeleteFromSubscribersListSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteFromSubscribersListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUnprocessedApprovalSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUnprocessedApproval" />
+  </wsdl:message>
+  <wsdl:message name="GetUnprocessedApprovalSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUnprocessedApprovalResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUnprocessedUnsubscriberSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUnprocessedUnsubscriber" />
+  </wsdl:message>
+  <wsdl:message name="GetUnprocessedUnsubscriberSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUnprocessedUnsubscriberResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveApprovalHttpGetIn">
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="isFlagActive" type="s:string" />
+    <wsdl:part name="ipaddress" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SaveApprovalHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="HasApprovalHttpGetIn">
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="HasApprovalHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetUnprocessedApprovalHttpGetIn" />
+  <wsdl:message name="GetUnprocessedApprovalHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfApproval" />
+  </wsdl:message>
+  <wsdl:message name="GetUnprocessedUnsubscriberHttpGetIn" />
+  <wsdl:message name="GetUnprocessedUnsubscriberHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfString" />
+  </wsdl:message>
+  <wsdl:message name="SaveApprovalHttpPostIn">
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="isFlagActive" type="s:string" />
+    <wsdl:part name="ipaddress" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SaveApprovalHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="HasApprovalHttpPostIn">
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="HasApprovalHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetUnprocessedApprovalHttpPostIn" />
+  <wsdl:message name="GetUnprocessedApprovalHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfApproval" />
+  </wsdl:message>
+  <wsdl:message name="GetUnprocessedUnsubscriberHttpPostIn" />
+  <wsdl:message name="GetUnprocessedUnsubscriberHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfString" />
+  </wsdl:message>
+  <wsdl:portType name="PrivacySoap">
+    <wsdl:operation name="SaveApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Save Approval for the requested Email</wsdl:documentation>
+      <wsdl:input message="tns:SaveApprovalSoapIn" />
+      <wsdl:output message="tns:SaveApprovalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update Approval for the requested list of Email</wsdl:documentation>
+      <wsdl:input message="tns:UpdateApprovalSoapIn" />
+      <wsdl:output message="tns:UpdateApprovalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HasApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if the Email has an Approval. Ritorna  0-false; 1-true; 2-non esiste ancora</wsdl:documentation>
+      <wsdl:input message="tns:HasApprovalSoapIn" />
+      <wsdl:output message="tns:HasApprovalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertNewsletter">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update the table Subscribers with the list of email received in input</wsdl:documentation>
+      <wsdl:input message="tns:InsertNewsletterSoapIn" />
+      <wsdl:output message="tns:InsertNewsletterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteNewsLetter">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"> Delete the email in input from the table of subscribers</wsdl:documentation>
+      <wsdl:input message="tns:DeleteNewsLetterSoapIn" />
+      <wsdl:output message="tns:DeleteNewsLetterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteFromSubscribersList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete for each mail as input the subscriber from the subscriberslist</wsdl:documentation>
+      <wsdl:input message="tns:DeleteFromSubscribersListSoapIn" />
+      <wsdl:output message="tns:DeleteFromSubscribersListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve a list of unprocessed approvals</wsdl:documentation>
+      <wsdl:input message="tns:GetUnprocessedApprovalSoapIn" />
+      <wsdl:output message="tns:GetUnprocessedApprovalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedUnsubscriber">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve a list of unprocessed unsubscribers</wsdl:documentation>
+      <wsdl:input message="tns:GetUnprocessedUnsubscriberSoapIn" />
+      <wsdl:output message="tns:GetUnprocessedUnsubscriberSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="PrivacyHttpGet">
+    <wsdl:operation name="SaveApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Save Approval for the requested Email</wsdl:documentation>
+      <wsdl:input message="tns:SaveApprovalHttpGetIn" />
+      <wsdl:output message="tns:SaveApprovalHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HasApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if the Email has an Approval. Ritorna  0-false; 1-true; 2-non esiste ancora</wsdl:documentation>
+      <wsdl:input message="tns:HasApprovalHttpGetIn" />
+      <wsdl:output message="tns:HasApprovalHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve a list of unprocessed approvals</wsdl:documentation>
+      <wsdl:input message="tns:GetUnprocessedApprovalHttpGetIn" />
+      <wsdl:output message="tns:GetUnprocessedApprovalHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedUnsubscriber">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve a list of unprocessed unsubscribers</wsdl:documentation>
+      <wsdl:input message="tns:GetUnprocessedUnsubscriberHttpGetIn" />
+      <wsdl:output message="tns:GetUnprocessedUnsubscriberHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="PrivacyHttpPost">
+    <wsdl:operation name="SaveApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Save Approval for the requested Email</wsdl:documentation>
+      <wsdl:input message="tns:SaveApprovalHttpPostIn" />
+      <wsdl:output message="tns:SaveApprovalHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HasApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if the Email has an Approval. Ritorna  0-false; 1-true; 2-non esiste ancora</wsdl:documentation>
+      <wsdl:input message="tns:HasApprovalHttpPostIn" />
+      <wsdl:output message="tns:HasApprovalHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedApproval">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve a list of unprocessed approvals</wsdl:documentation>
+      <wsdl:input message="tns:GetUnprocessedApprovalHttpPostIn" />
+      <wsdl:output message="tns:GetUnprocessedApprovalHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedUnsubscriber">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve a list of unprocessed unsubscribers</wsdl:documentation>
+      <wsdl:input message="tns:GetUnprocessedUnsubscriberHttpPostIn" />
+      <wsdl:output message="tns:GetUnprocessedUnsubscriberHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PrivacySoap" type="tns:PrivacySoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SaveApproval">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/SaveApproval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApproval">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/UpdateApproval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasApproval">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/HasApproval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertNewsletter">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/InsertNewsletter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteNewsLetter">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/DeleteNewsLetter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteFromSubscribersList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/DeleteFromSubscribersList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedApproval">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/GetUnprocessedApproval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedUnsubscriber">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/GetUnprocessedUnsubscriber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PrivacySoap12" type="tns:PrivacySoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SaveApproval">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/SaveApproval" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApproval">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/UpdateApproval" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasApproval">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/HasApproval" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertNewsletter">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/InsertNewsletter" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteNewsLetter">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/DeleteNewsLetter" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteFromSubscribersList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/DeleteFromSubscribersList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedApproval">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/GetUnprocessedApproval" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedUnsubscriber">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/privacy/GetUnprocessedUnsubscriber" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PrivacyHttpGet" type="tns:PrivacyHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="SaveApproval">
+      <http:operation location="/SaveApproval" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasApproval">
+      <http:operation location="/HasApproval" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedApproval">
+      <http:operation location="/GetUnprocessedApproval" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedUnsubscriber">
+      <http:operation location="/GetUnprocessedUnsubscriber" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PrivacyHttpPost" type="tns:PrivacyHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="SaveApproval">
+      <http:operation location="/SaveApproval" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasApproval">
+      <http:operation location="/HasApproval" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedApproval">
+      <http:operation location="/GetUnprocessedApproval" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUnprocessedUnsubscriber">
+      <http:operation location="/GetUnprocessedUnsubscriber" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Privacy">
+    <wsdl:port name="PrivacySoap" binding="tns:PrivacySoap">
+      <soap:address location="http://private.ws.aruba.it/aruba/services/privacy/privacy.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PrivacySoap12" binding="tns:PrivacySoap12">
+      <soap12:address location="http://private.ws.aruba.it/aruba/services/privacy/privacy.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PrivacyHttpGet" binding="tns:PrivacyHttpGet">
+      <http:address location="http://private.ws.aruba.it/aruba/services/privacy/privacy.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PrivacyHttpPost" binding="tns:PrivacyHttpPost">
+      <http:address location="http://private.ws.aruba.it/aruba/services/privacy/privacy.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

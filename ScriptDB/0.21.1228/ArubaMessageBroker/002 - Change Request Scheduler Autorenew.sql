@@ -1,0 +1,59 @@
+use ArubaMessageBroker
+
+update Scheduler
+set MessageBrokerRequest =  '{
+	"IsAsync" : false,
+	"MessageId" : null,
+	"ParentMessageId" : null,
+	"WorkflowClassAssembly" : null,
+	"WorkflowClassName" : null,
+	"QueueConfigName" : null,
+	"WorkflowParameters": [{
+		"Name": "SchedulerDcServiceAutoRenewParameter",
+		"Value": {
+			"$type": "Aruba.Business.DTO.SchedulerDcServiceAutoRenewParameter, Aruba.Business.DTO",
+			"DaysBeforeExpire": 7,
+			"DaysBeforeAutoRenewReminder": 10,
+			"DaysBeforeExpireSdd": 15,
+			"DaysBeforeAutoRenewReminderSdd": 5,
+			"IsAsync": false
+		}
+	}],
+	"ReferenceId" : null,
+	"ReferenceValue" : null,
+	"ClientIP" : "127.0.0.1",
+	"AppName" : "Unit Test",
+	"SessionID" : "4edc34ae-54a8-4632-a400-fff91ef5ed49",
+	"RequestID" : "48597afe-50bb-4bf4-ac2c-1b1578e5814e",
+	"Controller" : null,
+	"Action" : null,
+	"Version" : "0.1.23",
+	"UserContext" : {
+		"UserID" : 23,
+		"UserName" : "admin-cart@aruba.it",
+		"UserStatus" : 1,
+		"Provider" : null,
+		"ProviderLogin" : null,
+		"SubjectID" : 1,
+		"SubjectCode" : "ARUBA",
+		"SubjectTypeID" : 2,
+		"SubjectType" : 2,
+		"SubjectStatusID" : 1,
+		"CompanyID" : 1,
+		"CompanyCode" : "ARUBA",
+		"CompanyTypeID" : 2,
+		"CompanyType" : 2,
+		"CompanyStatusID" : 1,
+		"CompanyCompatibilityLevelId" : 2,
+		"CompanyCompatibilityLevel" : 2,
+		"CompanyCerberoCompanyId" : 1,
+		"ParentCompanyBrandID" : 0,
+		"ParentCompanyBrandCode" : "PLATFORM",
+		"IDAnagraficaTechnorail" : null,
+		"IDLoginTechnorail" : null,
+		"UseCache" : false
+	},
+	"Login" : "admin-cart@aruba.it",
+	"CompanyID" : 1
+}'
+where Name = 'DCSERVICE_MAKE_AUTORENEWS'

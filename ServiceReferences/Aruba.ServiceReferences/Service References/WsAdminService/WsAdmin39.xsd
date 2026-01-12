@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:16423/WsAdmin.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:complexType name="ArrayOfServiceStatusEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ServiceStatusEntity" nillable="true" type="tns:ServiceStatusEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfServiceStatusEntity" nillable="true" type="tns:ArrayOfServiceStatusEntity" />
+  <xs:complexType name="ServiceStatusEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataceterID" type="xs:int" />
+      <xs:element minOccurs="0" name="InUse" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ServiceEnabled" type="xs:boolean" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ServiceType" type="q1:ServiceTypes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceStatusEntity" nillable="true" type="tns:ServiceStatusEntity" />
+  <xs:complexType name="ArrayOfMonitoringServiceEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MonitoringServiceEntity" nillable="true" type="tns:MonitoringServiceEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMonitoringServiceEntity" nillable="true" type="tns:ArrayOfMonitoringServiceEntity" />
+  <xs:complexType name="MonitoringServiceEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LastUpdateDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MaxHourNotification" type="xs:int" />
+      <xs:element minOccurs="0" name="MonitoringChecks" nillable="true" type="tns:ArrayOfMonitoringCheckEntity" />
+      <xs:element minOccurs="0" name="MonitoringClassOfServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="MonitoringServiceID" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="MonitoringServiceStatus" type="q2:MonitoringServiceStatus" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MonitoringServiceEntity" nillable="true" type="tns:MonitoringServiceEntity" />
+  <xs:complexType name="ArrayOfMonitoringCheckEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MonitoringCheckEntity" nillable="true" type="tns:MonitoringCheckEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMonitoringCheckEntity" nillable="true" type="tns:ArrayOfMonitoringCheckEntity" />
+  <xs:complexType name="MonitoringCheckEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BaseMonitoringCheckEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="MonitoringCheckContacts" nillable="true" type="tns:ArrayOfMonitoringCheckContactEntity" />
+          <xs:element minOccurs="0" name="MonitoringCheckID" type="xs:int" />
+          <xs:element minOccurs="0" name="MonitoringCheckRegions" nillable="true" type="tns:ArrayOfMonitoringCheckRegionEntity" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="MonitoringCheckEntity" nillable="true" type="tns:MonitoringCheckEntity" />
+  <xs:complexType name="BaseMonitoringCheckEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BaseFrequency" type="xs:int" />
+      <xs:element minOccurs="0" name="CallbackOk" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CheckResponse" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CredentialPassword" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CredentialUserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HasMailNotification" type="xs:boolean" />
+      <xs:element minOccurs="0" name="HasSmsNotification" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Host" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MonitoringCheckType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MonitoringCheckTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="MonitoringServiceID" type="xs:int" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="MonitoringStatus" type="q3:MonitoringServiceStatus" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NotCheckResponse" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NotificationConsecutiveFailures" type="xs:int" />
+      <xs:element minOccurs="0" name="Port" type="xs:int" />
+      <xs:element minOccurs="0" name="SendData" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TSL" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TimeOut" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BaseMonitoringCheckEntity" nillable="true" type="tns:BaseMonitoringCheckEntity" />
+  <xs:complexType name="ArrayOfMonitoringCheckContactEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MonitoringCheckContactEntity" nillable="true" type="tns:MonitoringCheckContactEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMonitoringCheckContactEntity" nillable="true" type="tns:ArrayOfMonitoringCheckContactEntity" />
+  <xs:complexType name="MonitoringCheckContactEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ContactValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MonitoringCheckContactID" type="xs:int" />
+      <xs:element minOccurs="0" name="NotificationTypeID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MonitoringCheckContactEntity" nillable="true" type="tns:MonitoringCheckContactEntity" />
+  <xs:complexType name="ArrayOfMonitoringCheckRegionEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MonitoringCheckRegionEntity" nillable="true" type="tns:MonitoringCheckRegionEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMonitoringCheckRegionEntity" nillable="true" type="tns:ArrayOfMonitoringCheckRegionEntity" />
+  <xs:complexType name="MonitoringCheckRegionEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AssociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MonitoringCheckRegionEntity" nillable="true" type="tns:MonitoringCheckRegionEntity" />
+  <xs:complexType name="ArrayOfMonitoringLogEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MonitoringLogEntity" nillable="true" type="tns:MonitoringLogEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMonitoringLogEntity" nillable="true" type="tns:ArrayOfMonitoringLogEntity" />
+  <xs:complexType name="MonitoringLogEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:MonitoringJobBaseEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ErrorCodeID" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="LogDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="LogLastUpdateDate" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="MonitoringLogEntity" nillable="true" type="tns:MonitoringLogEntity" />
+  <xs:complexType name="MonitoringJobBaseEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="JobID" nillable="true" type="xs:int" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Jobstatus" type="q4:JobStatus" />
+      <xs:element minOccurs="0" name="MonitoringCOSName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MonitoringCheckID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="MonitoringCheckName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MonitoringServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="MonitoringServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperatorUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MonitoringJobBaseEntity" nillable="true" type="tns:MonitoringJobBaseEntity" />
+  <xs:complexType name="ArrayOfMonitoringClassOfServiceEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MonitoringClassOfServiceEntity" nillable="true" type="tns:MonitoringClassOfServiceEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMonitoringClassOfServiceEntity" nillable="true" type="tns:ArrayOfMonitoringClassOfServiceEntity" />
+  <xs:complexType name="MonitoringClassOfServiceEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ClassNum" type="xs:int" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Enable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Free" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MaxChecks" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxRegions" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxTimeout" type="xs:int" />
+      <xs:element minOccurs="0" name="MinFrequency" type="xs:int" />
+      <xs:element minOccurs="0" name="MonitoringCheckTypes" nillable="true" type="tns:ArrayOfMonitoringCheckTypeEntity" />
+      <xs:element minOccurs="0" name="MonitoringClassOfServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="NotificationTypes" nillable="true" type="tns:ArrayOfNotificationTypeEntity" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MonitoringClassOfServiceEntity" nillable="true" type="tns:MonitoringClassOfServiceEntity" />
+  <xs:complexType name="ArrayOfMonitoringCheckTypeEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MonitoringCheckTypeEntity" nillable="true" type="tns:MonitoringCheckTypeEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMonitoringCheckTypeEntity" nillable="true" type="tns:ArrayOfMonitoringCheckTypeEntity" />
+  <xs:complexType name="MonitoringCheckTypeEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MonitoringCheckTypeID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MonitoringCheckTypeEntity" nillable="true" type="tns:MonitoringCheckTypeEntity" />
+  <xs:complexType name="ArrayOfNotificationTypeEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NotificationTypeEntity" nillable="true" type="tns:NotificationTypeEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNotificationTypeEntity" nillable="true" type="tns:ArrayOfNotificationTypeEntity" />
+  <xs:complexType name="NotificationTypeEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MonitoringNotificationTypeID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NotificationTypeEntity" nillable="true" type="tns:NotificationTypeEntity" />
+</xs:schema>

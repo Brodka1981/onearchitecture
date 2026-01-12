@@ -1,0 +1,1178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Aruba.Procedure_Interne.DAL.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="USP_ChangeDataNoAuthOnline_Add_SetIdsTransaction" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdsTransactionId" Type="int" Mode="In" />
+          <Parameter Name="transactionStatus" Type="nvarchar" Mode="In" />
+          <Parameter Name="IdsIdentificationUrl" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="transactionType" Type="nvarchar" Mode="In" />
+          <Parameter Name="DossierGuid" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="SuccessRet" Type="bit" Mode="InOut" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_CreateDossier" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DossierType" Type="nvarchar" Mode="In" />
+          <Parameter Name="SalesChannel" Type="nvarchar" Mode="In" />
+          <Parameter Name="SubjectType" Type="nvarchar" Mode="In" />
+          <Parameter Name="FirstName" Type="nvarchar" Mode="In" />
+          <Parameter Name="LastName" Type="nvarchar" Mode="In" />
+          <Parameter Name="BusinessName" Type="nvarchar" Mode="In" />
+          <Parameter Name="FiscalCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="VatCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Pec" Type="nvarchar" Mode="In" />
+          <Parameter Name="PecHolderIdentified" Type="bit" Mode="In" />
+          <Parameter Name="Email" Type="nvarchar" Mode="In" />
+          <Parameter Name="MobilePhone" Type="nvarchar" Mode="In" />
+          <Parameter Name="NewEmail" Type="nvarchar" Mode="In" />
+          <Parameter Name="NewEmailValidationUtcDate" Type="datetime2" Mode="In" />
+          <Parameter Name="NewMobilePhone" Type="nvarchar" Mode="In" />
+          <Parameter Name="NewMobilePhoneValidationUtcDate" Type="datetime2" Mode="In" />
+          <Parameter Name="NewOtpSerialNumber" Type="nvarchar" Mode="In" />
+          <Parameter Name="NewOtpValidationUtcDate" Type="datetime2" Mode="In" />
+          <Parameter Name="DossierGuidRet" Type="uniqueidentifier" Mode="InOut" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_CreateTransaction" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DossierId" Type="int" Mode="In" />
+          <Parameter Name="IdsIdentificationUrl" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="IdsStatus" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="IdsStatusChangedUtcDate" Type="datetime2" Mode="In" />
+          <Parameter Name="DossierGuidRet" Type="bit" Mode="InOut" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_EliminateDossier" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="HoursElapsed" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_GetDossier" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DossierGuid" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Pec" Type="nvarchar" Mode="In" />
+          <Parameter Name="Status" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="StatusId" Type="int" Mode="In" />
+          <Parameter Name="IdsTransactionId" Type="int" Mode="In" />
+          <Parameter Name="DossierType" Type="nvarchar" Mode="In" />
+          <Parameter Name="IdsStatus" Type="nvarchar(max)" Mode="In" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_GetDossiersToSendCommunications" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DossierType" Type="nvarchar" Mode="In" />
+          <Parameter Name="StatusCode" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="IdsStatusElapsedHours" Type="int" Mode="In" />
+          <Parameter Name="LastSentCommunicationElapsedDays" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_GetTransactionIdByDossierId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DossierGuid" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_GetTransactionIdsStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdsTransactionId" Type="int" Mode="In" />
+          <Parameter Name="SuccessRet" Type="bit" Mode="InOut" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_SetIdsTransactionStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdsTransactionId" Type="int" Mode="In" />
+          <Parameter Name="transactionStatus" Type="nvarchar" Mode="In" />
+          <Parameter Name="transactionType" Type="nvarchar" Mode="In" />
+          <Parameter Name="SuccessRet" Type="bit" Mode="InOut" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_UpdateChangeDataNotAuthenticatedDossiers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DossierGuid" Type="nvarchar" Mode="In" />
+          <Parameter Name="NewLastSentCommunication" Type="nvarchar" Mode="In" />
+          <Parameter Name="SuccessRet" Type="bit" Mode="InOut" />
+        </Function>
+        <Function Name="USP_ChangeDataNoAuthOnline_UpdateDossier" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DossierGuid" Type="nvarchar" Mode="In" />
+          <Parameter Name="NewEmail" Type="nvarchar" Mode="In" />
+          <Parameter Name="NewEmailValidationUtcDate" Type="datetime2" Mode="In" />
+          <Parameter Name="NewMobilePhone" Type="nvarchar" Mode="In" />
+          <Parameter Name="NewMobilePhoneValidationUtcDate" Type="datetime2" Mode="In" />
+          <Parameter Name="NewOtpSerialNumber" Type="nvarchar" Mode="In" />
+          <Parameter Name="NewOtpValidationUtcDate" Type="datetime2" Mode="In" />
+          <Parameter Name="NewStatus" Type="nvarchar" Mode="In" />
+          <Parameter Name="SuccessRet" Type="bit" Mode="InOut" />
+        </Function>
+        <Function Name="USP_InsertSpedizioni" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Operatore" Type="varchar" Mode="In" />
+          <Parameter Name="Note" Type="varchar" Mode="In" />
+          <Parameter Name="InsertDate" Type="datetime" Mode="In" />
+          <Parameter Name="ReturnValue" Type="int" Mode="InOut" />
+          <Parameter Name="DescError" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="USP_InsertSpedizioniOrdini" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDSpedizione" Type="int" Mode="In" />
+          <Parameter Name="IDStato" Type="int" Mode="In" />
+          <Parameter Name="IDOrdine" Type="int" Mode="In" />
+          <Parameter Name="IDMultiOrdine" Type="varchar" Mode="In" />
+          <Parameter Name="InsertDate" Type="datetime" Mode="In" />
+          <Parameter Name="ReturnValue" Type="int" Mode="InOut" />
+          <Parameter Name="DescError" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="USP_IsPasswordResetTokenValid" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Token" Type="varchar" Mode="In" />
+          <Parameter Name="IsValidToken" Type="bit" Mode="InOut" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_AddCustomerIds" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="IdAnagrafica" Type="int" Mode="In" />
+          <Parameter Name="IdLogin" Type="int" Mode="In" />
+          <Parameter Name="Login" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_AddNote" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Testo" Type="nvarchar" Mode="In" />
+          <Parameter Name="Operatore" Type="varchar" Mode="In" />
+          <Parameter Name="OperatoreSocieta" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_AddRequestAttachment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Nome" Type="varchar" Mode="In" />
+          <Parameter Name="PathShare" Type="nvarchar" Mode="In" />
+          <Parameter Name="Dimensione" Type="int" Mode="In" />
+          <Parameter Name="IdAllegatoRet" Type="int" Mode="InOut" />
+          <Parameter Name="IDObjectStorage" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_CheckAndReloadDocuments" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="InserimentoData" Type="datetime" Mode="In" />
+          <Parameter Name="ListIdPratiche" Type="nvarchar(max)" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_CreateOrUpdateRequestDraft" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="TipoRichiesta" Type="tinyint" Mode="In" />
+          <Parameter Name="Nome" Type="varchar" Mode="In" />
+          <Parameter Name="Cognome" Type="varchar" Mode="In" />
+          <Parameter Name="CodiceFiscale" Type="varchar" Mode="In" />
+          <Parameter Name="Nazione" Type="varchar" Mode="In" />
+          <Parameter Name="CodiceNazione" Type="varchar" Mode="In" />
+          <Parameter Name="Provincia" Type="varchar" Mode="In" />
+          <Parameter Name="CodiceProvincia" Type="varchar" Mode="In" />
+          <Parameter Name="Comune" Type="varchar" Mode="In" />
+          <Parameter Name="CodiceComune" Type="varchar" Mode="In" />
+          <Parameter Name="Indirizzo" Type="varchar" Mode="In" />
+          <Parameter Name="CAP" Type="varchar" Mode="In" />
+          <Parameter Name="TipoUtente" Type="tinyint" Mode="In" />
+          <Parameter Name="PartitaIVA" Type="varchar" Mode="In" />
+          <Parameter Name="RagioneSociale" Type="varchar" Mode="In" />
+          <Parameter Name="Cellulare" Type="varchar" Mode="In" />
+          <Parameter Name="PEC" Type="varchar" Mode="In" />
+          <Parameter Name="Email" Type="varchar" Mode="In" />
+          <Parameter Name="IPClient" Type="varchar" Mode="In" />
+          <Parameter Name="UserAgentClient" Type="varchar" Mode="In" />
+          <Parameter Name="Username" Type="varchar" Mode="In" />
+          <Parameter Name="IdRichiestaRet" Type="uniqueidentifier" Mode="InOut" />
+          <Parameter Name="OTPDisplaySerialNumber" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_DeleteRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Nome" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachmentToProcessDocFly" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestDetail" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_GetRequests" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Stato" Type="tinyint" Mode="In" />
+          <Parameter Name="FlagEscalation" Type="bit" Mode="In" />
+          <Parameter Name="TipoUtente" Type="tinyint" Mode="In" />
+          <Parameter Name="DataInsFrom" Type="datetime" Mode="In" />
+          <Parameter Name="DataInsTo" Type="datetime" Mode="In" />
+          <Parameter Name="DataModFrom" Type="datetime" Mode="In" />
+          <Parameter Name="DataModTo" Type="datetime" Mode="In" />
+          <Parameter Name="Login" Type="varchar" Mode="In" />
+          <Parameter Name="CodiceFiscale" Type="varchar" Mode="In" />
+          <Parameter Name="PartitaIva" Type="varchar" Mode="In" />
+          <Parameter Name="Nome" Type="varchar" Mode="In" />
+          <Parameter Name="Cognome" Type="varchar" Mode="In" />
+          <Parameter Name="RagioneSociale" Type="varchar" Mode="In" />
+          <Parameter Name="Email" Type="varchar" Mode="In" />
+          <Parameter Name="Cellulare" Type="varchar" Mode="In" />
+          <Parameter Name="Note" Type="nvarchar" Mode="In" />
+          <Parameter Name="OperatoreMod" Type="nvarchar" Mode="In" />
+          <Parameter Name="OperatoreModSocieta" Type="nvarchar" Mode="In" />
+          <Parameter Name="IncludiStati" Type="varchar" Mode="In" />
+          <Parameter Name="EscludiStati" Type="varchar" Mode="In" />
+          <Parameter Name="TipiRichiesta" Type="varchar" Mode="In" />
+          <Parameter Name="IdPratica" Type="varchar" Mode="In" />
+          <Parameter Name="Pec" Type="varchar" Mode="In" />
+          <Parameter Name="OrdinamentoCol" Type="varchar" Mode="In" />
+          <Parameter Name="OrdinamentoTipo" Type="varchar" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="PageNum" Type="int" Mode="In" />
+          <Parameter Name="UserName" Type="varchar" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestsDraftToDelete" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DurataOreMax" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_RemoveRequestAttachment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Nome" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_ResetExpiredRequestsInProgress" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DurataMinutiMax" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_SetEscalationFlag" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="FlagEscalation" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_SetOtpValidation" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="DataInsOTPSMSValido" Type="datetime" Mode="In" />
+          <Parameter Name="IPInsOTPSMSValido" Type="varchar" Mode="In" />
+          <Parameter Name="DataInsOTPEmailValido" Type="datetime" Mode="In" />
+          <Parameter Name="IPInsOTPEmailValido" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_SetRequestRejected" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="RagioneRifiuto" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_SetRequestState" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Stato" Type="tinyint" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_SubmitRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="DataInsOTPSMSValido" Type="datetime" Mode="In" />
+          <Parameter Name="IPInsOTPSMSValido" Type="varchar" Mode="In" />
+          <Parameter Name="DataInsOTPEmailValido" Type="datetime" Mode="In" />
+          <Parameter Name="IPInsOTPEmailValido" Type="varchar" Mode="In" />
+          <Parameter Name="InsOTPDisplayValidIP" Type="varchar" Mode="In" />
+          <Parameter Name="InsOTPDisplaylValidDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_TakeOverRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Operatore" Type="varchar" Mode="In" />
+          <Parameter Name="SocietaOperatore" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_RichiesteCambioDatiNonAutenticate_UpdateRequestAttachment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdRichiesta" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Nome" Type="varchar" Mode="In" />
+          <Parameter Name="PathShare" Type="nvarchar" Mode="In" />
+          <Parameter Name="PdaId" Type="nvarchar" Mode="In" />
+          <Parameter Name="DocNodeRef" Type="nvarchar" Mode="In" />
+          <Parameter Name="IdObjectStorage" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="USP_SD_AddRestartRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ServerID" Type="int" Mode="In" />
+          <Parameter Name="ServerType" Type="int" Mode="In" />
+          <Parameter Name="ClientIp" Type="varchar" Mode="In" />
+          <Parameter Name="ArubaLogin" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_SD_GetRestartOperationsCount" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ServerID" Type="int" Mode="In" />
+          <Parameter Name="ServerType" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_SearchSpedizioneOrdini" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDSpedizioni" Type="int" Mode="In" />
+          <Parameter Name="IDSpedizioniOrdini" Type="int" Mode="In" />
+          <Parameter Name="IDOrdine" Type="int" Mode="In" />
+          <Parameter Name="IDMultiOrdine" Type="varchar" Mode="In" />
+          <Parameter Name="IDStato" Type="int" Mode="In" />
+          <Parameter Name="Annullato" Type="bit" Mode="In" />
+          <Parameter Name="Operatore" Type="varchar" Mode="In" />
+          <Parameter Name="NumeroSpedizione" Type="varchar" Mode="In" />
+          <Parameter Name="DataInserimentoStart" Type="datetime" Mode="In" />
+          <Parameter Name="DataAggiornamentoStart" Type="datetime" Mode="In" />
+          <Parameter Name="DataGenerazioneStart" Type="datetime" Mode="In" />
+          <Parameter Name="DataElaborazioneStart" Type="datetime" Mode="In" />
+          <Parameter Name="DataInserimentoFinish" Type="datetime" Mode="In" />
+          <Parameter Name="DataAggiornamentoFinish" Type="datetime" Mode="In" />
+          <Parameter Name="DataGenerazioneFinish" Type="datetime" Mode="In" />
+          <Parameter Name="DataElaborazioneFinish" Type="datetime" Mode="In" />
+          <Parameter Name="DescError" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="USP_UpdatePasswordResetTokenStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Email" Type="nvarchar" Mode="In" />
+          <Parameter Name="Token" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="USP_UpdateSpedizioneOrdini" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDSpedizioniOrdini" Type="int" Mode="In" />
+          <Parameter Name="IDStato" Type="int" Mode="In" />
+          <Parameter Name="DataAggiornamento" Type="datetime" Mode="In" />
+          <Parameter Name="NumeroSpedizione" Type="nvarchar" Mode="In" />
+          <Parameter Name="Annullato" Type="bit" Mode="In" />
+          <Parameter Name="ReturnValue" Type="int" Mode="InOut" />
+          <Parameter Name="DescError" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <EntityContainer Name="ArubaProcedure_InterneDALStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Aruba.Procedure_Interne.DAL" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="Procedure_InterneEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="USP_SD_AddRestartRequest">
+            <Parameter Name="ServerID" Mode="In" Type="Int32" />
+            <Parameter Name="ServerType" Mode="In" Type="Int32" />
+            <Parameter Name="ClientIp" Mode="In" Type="String" />
+            <Parameter Name="ArubaLogin" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_SD_GetRestartOperationsCount" ReturnType="Collection(Int32)">
+            <Parameter Name="ServerID" Mode="In" Type="Int32" />
+            <Parameter Name="ServerType" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_InsertSpedizioni">
+            <Parameter Name="Operatore" Mode="In" Type="String" />
+            <Parameter Name="Note" Mode="In" Type="String" />
+            <Parameter Name="InsertDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ReturnValue" Mode="InOut" Type="Int32" />
+            <Parameter Name="DescError" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_InsertSpedizioniOrdini">
+            <Parameter Name="IDSpedizione" Mode="In" Type="Int32" />
+            <Parameter Name="IDStato" Mode="In" Type="Int32" />
+            <Parameter Name="IDOrdine" Mode="In" Type="Int32" />
+            <Parameter Name="IDMultiOrdine" Mode="In" Type="String" />
+            <Parameter Name="InsertDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ReturnValue" Mode="InOut" Type="Int32" />
+            <Parameter Name="DescError" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_UpdateSpedizioneOrdini">
+            <Parameter Name="IDSpedizioniOrdini" Mode="In" Type="Int32" />
+            <Parameter Name="IDStato" Mode="In" Type="Int32" />
+            <Parameter Name="DataAggiornamento" Mode="In" Type="DateTime" />
+            <Parameter Name="NumeroSpedizione" Mode="In" Type="String" />
+            <Parameter Name="Annullato" Mode="In" Type="Boolean" />
+            <Parameter Name="ReturnValue" Mode="InOut" Type="Int32" />
+            <Parameter Name="DescError" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_SearchSpedizioneOrdini" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_SearchSpedizioneOrdini_Result)">
+            <Parameter Name="IDSpedizioni" Mode="In" Type="Int32" />
+            <Parameter Name="IDSpedizioniOrdini" Mode="In" Type="Int32" />
+            <Parameter Name="IDOrdine" Mode="In" Type="Int32" />
+            <Parameter Name="IDMultiOrdine" Mode="In" Type="String" />
+            <Parameter Name="IDStato" Mode="In" Type="Int32" />
+            <Parameter Name="Annullato" Mode="In" Type="Boolean" />
+            <Parameter Name="Operatore" Mode="In" Type="String" />
+            <Parameter Name="NumeroSpedizione" Mode="In" Type="String" />
+            <Parameter Name="DataInserimentoStart" Mode="In" Type="DateTime" />
+            <Parameter Name="DataAggiornamentoStart" Mode="In" Type="DateTime" />
+            <Parameter Name="DataGenerazioneStart" Mode="In" Type="DateTime" />
+            <Parameter Name="DataElaborazioneStart" Mode="In" Type="DateTime" />
+            <Parameter Name="DataInserimentoFinish" Mode="In" Type="DateTime" />
+            <Parameter Name="DataAggiornamentoFinish" Mode="In" Type="DateTime" />
+            <Parameter Name="DataGenerazioneFinish" Mode="In" Type="DateTime" />
+            <Parameter Name="DataElaborazioneFinish" Mode="In" Type="DateTime" />
+            <Parameter Name="DescError" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_AddCustomerIds">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="IdAnagrafica" Mode="In" Type="Int32" />
+            <Parameter Name="IdLogin" Mode="In" Type="Int32" />
+            <Parameter Name="Login" Mode="In" Type="String" />
+          </FunctionImport>
+			<FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestDetail" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_GetRequestDetail_Result)">
+				<Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+			</FunctionImport>
+			<FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_RemoveRequestAttachment">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="Nome" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_SetEscalationFlag">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="FlagEscalation" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_SetOtpValidation">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="DataInsOTPSMSValido" Mode="In" Type="DateTime" />
+            <Parameter Name="IPInsOTPSMSValido" Mode="In" Type="String" />
+            <Parameter Name="DataInsOTPEmailValido" Mode="In" Type="DateTime" />
+            <Parameter Name="IPInsOTPEmailValido" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_SetRequestRejected">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="RagioneRifiuto" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_SetRequestState">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="Stato" Mode="In" Type="Byte" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_SubmitRequest">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="DataInsOTPSMSValido" Mode="In" Type="DateTime" />
+            <Parameter Name="IPInsOTPSMSValido" Mode="In" Type="String" />
+            <Parameter Name="DataInsOTPEmailValido" Mode="In" Type="DateTime" />
+            <Parameter Name="IPInsOTPEmailValido" Mode="In" Type="String" />
+            <Parameter Name="InsOTPDisplayValidIP" Mode="In" Type="String" />
+            <Parameter Name="InsOTPDisplaylValidDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_TakeOverRequest">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="Operatore" Mode="In" Type="String" />
+            <Parameter Name="SocietaOperatore" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_CreateOrUpdateRequestDraft">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="TipoRichiesta" Mode="In" Type="Byte" />
+            <Parameter Name="Nome" Mode="In" Type="String" />
+            <Parameter Name="Cognome" Mode="In" Type="String" />
+            <Parameter Name="CodiceFiscale" Mode="In" Type="String" />
+            <Parameter Name="Nazione" Mode="In" Type="String" />
+            <Parameter Name="CodiceNazione" Mode="In" Type="String" />
+            <Parameter Name="Provincia" Mode="In" Type="String" />
+            <Parameter Name="CodiceProvincia" Mode="In" Type="String" />
+            <Parameter Name="Comune" Mode="In" Type="String" />
+            <Parameter Name="CodiceComune" Mode="In" Type="String" />
+            <Parameter Name="Indirizzo" Mode="In" Type="String" />
+            <Parameter Name="CAP" Mode="In" Type="String" />
+            <Parameter Name="TipoUtente" Mode="In" Type="Byte" />
+            <Parameter Name="PartitaIVA" Mode="In" Type="String" />
+            <Parameter Name="RagioneSociale" Mode="In" Type="String" />
+            <Parameter Name="Cellulare" Mode="In" Type="String" />
+            <Parameter Name="PEC" Mode="In" Type="String" />
+            <Parameter Name="Email" Mode="In" Type="String" />
+            <Parameter Name="IPClient" Mode="In" Type="String" />
+            <Parameter Name="UserAgentClient" Mode="In" Type="String" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+            <Parameter Name="IdRichiestaRet" Mode="InOut" Type="Guid" />
+            <Parameter Name="OTPDisplaySerialNumber" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_AddNote">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="Testo" Mode="In" Type="String" />
+            <Parameter Name="Operatore" Mode="In" Type="String" />
+            <Parameter Name="OperatoreSocieta" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_ResetExpiredRequestsInProgress">
+          <Parameter Name="DurataMinutiMax" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_UpdateRequestAttachment">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="Nome" Mode="In" Type="String" />
+            <Parameter Name="PathShare" Mode="In" Type="String" />
+            <Parameter Name="PdaId" Mode="In" Type="String" />
+            <Parameter Name="DocNodeRef" Mode="In" Type="String" />
+            <Parameter Name="IdObjectStorage" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_DeleteRequest">
+          <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestsDraftToDelete" ReturnType="Collection(Guid)">
+          <Parameter Name="DurataOreMax" Mode="In" Type="Int32" />
+          </FunctionImport>
+					<FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_GetRequests" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_GetRequests_Result)">
+            <Parameter Name="Stato" Mode="In" Type="Byte" />
+            <Parameter Name="FlagEscalation" Mode="In" Type="Boolean" />
+            <Parameter Name="TipoUtente" Mode="In" Type="Byte" />
+            <Parameter Name="DataInsFrom" Mode="In" Type="DateTime" />
+            <Parameter Name="DataInsTo" Mode="In" Type="DateTime" />
+            <Parameter Name="DataModFrom" Mode="In" Type="DateTime" />
+            <Parameter Name="DataModTo" Mode="In" Type="DateTime" />
+            <Parameter Name="Login" Mode="In" Type="String" />
+            <Parameter Name="CodiceFiscale" Mode="In" Type="String" />
+            <Parameter Name="PartitaIva" Mode="In" Type="String" />
+            <Parameter Name="Nome" Mode="In" Type="String" />
+            <Parameter Name="Cognome" Mode="In" Type="String" />
+            <Parameter Name="RagioneSociale" Mode="In" Type="String" />
+            <Parameter Name="Email" Mode="In" Type="String" />
+            <Parameter Name="Cellulare" Mode="In" Type="String" />
+            <Parameter Name="Note" Mode="In" Type="String" />
+            <Parameter Name="OperatoreMod" Mode="In" Type="String" />
+            <Parameter Name="OperatoreModSocieta" Mode="In" Type="String" />
+            <Parameter Name="IncludiStati" Mode="In" Type="String" />
+            <Parameter Name="EscludiStati" Mode="In" Type="String" />
+            <Parameter Name="TipiRichiesta" Mode="In" Type="String" />
+            <Parameter Name="IdPratica" Mode="In" Type="String" />
+            <Parameter Name="Pec" Mode="In" Type="String" />
+            <Parameter Name="OrdinamentoCol" Mode="In" Type="String" />
+            <Parameter Name="OrdinamentoTipo" Mode="In" Type="String" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="PageNum" Mode="In" Type="Int32" />
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_IsPasswordResetTokenValid">
+            <Parameter Name="Token" Mode="In" Type="String" />
+            <Parameter Name="IsValidToken" Mode="InOut" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="USP_UpdatePasswordResetTokenStatus">
+            <Parameter Name="Email" Mode="In" Type="String" />
+            <Parameter Name="Token" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_CreateDossier">
+            <Parameter Name="DossierType" Mode="In" Type="String" />
+            <Parameter Name="SalesChannel" Mode="In" Type="String" />
+            <Parameter Name="SubjectType" Mode="In" Type="String" />
+            <Parameter Name="FirstName" Mode="In" Type="String" />
+            <Parameter Name="LastName" Mode="In" Type="String" />
+            <Parameter Name="BusinessName" Mode="In" Type="String" />
+            <Parameter Name="FiscalCode" Mode="In" Type="String" />
+            <Parameter Name="VatCode" Mode="In" Type="String" />
+            <Parameter Name="Pec" Mode="In" Type="String" />
+            <Parameter Name="PecHolderIdentified" Mode="In" Type="Boolean" />
+            <Parameter Name="Email" Mode="In" Type="String" />
+            <Parameter Name="MobilePhone" Mode="In" Type="String" />
+            <Parameter Name="NewEmail" Mode="In" Type="String" />
+            <Parameter Name="NewEmailValidationUtcDate" Mode="In" Type="DateTime" />
+            <Parameter Name="NewMobilePhone" Mode="In" Type="String" />
+            <Parameter Name="NewMobilePhoneValidationUtcDate" Mode="In" Type="DateTime" />
+            <Parameter Name="NewOtpSerialNumber" Mode="In" Type="String" />
+            <Parameter Name="NewOtpValidationUtcDate" Mode="In" Type="DateTime" />
+            <Parameter Name="DossierGuidRet" Mode="InOut" Type="Guid" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_GetDossier" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_ChangeDataNoAuthOnline_GetDossier_Result)">
+            <Parameter Name="DossierGuid" Mode="In" Type="Guid" />
+            <Parameter Name="Pec" Mode="In" Type="String" />
+            <Parameter Name="Status" Mode="In" Type="String" />
+            <Parameter Name="StatusId" Mode="In" Type="Int32" />
+            <Parameter Name="IdsTransactionId" Mode="In" Type="Int32" />
+            <Parameter Name="DossierType" Mode="In" Type="String" />
+            <Parameter Name="IdsStatus" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_UpdateDossier">
+            <Parameter Name="DossierGuid" Mode="In" Type="String" />
+            <Parameter Name="NewEmail" Mode="In" Type="String" />
+            <Parameter Name="NewEmailValidationUtcDate" Mode="In" Type="DateTime" />
+            <Parameter Name="NewMobilePhone" Mode="In" Type="String" />
+            <Parameter Name="NewMobilePhoneValidationUtcDate" Mode="In" Type="DateTime" />
+            <Parameter Name="NewOtpSerialNumber" Mode="In" Type="String" />
+            <Parameter Name="NewOtpValidationUtcDate" Mode="In" Type="DateTime" />
+            <Parameter Name="NewStatus" Mode="In" Type="String" />
+            <Parameter Name="SuccessRet" Mode="InOut" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_CreateTransaction">
+            <Parameter Name="DossierId" Mode="In" Type="Int32" />
+            <Parameter Name="IdsIdentificationUrl" Mode="In" Type="String" />
+            <Parameter Name="IdsStatus" Mode="In" Type="String" />
+            <Parameter Name="IdsStatusChangedUtcDate" Mode="In" Type="DateTime" />
+            <Parameter Name="DossierGuidRet" Mode="InOut" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_GetTransactionIdByDossierId" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_ChangeDataNoAuthOnline_GetTransactionIdByDossierId_Result)">
+          <Parameter Name="DossierGuid" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_Add_SetIdsTransaction">
+            <Parameter Name="IdsTransactionId" Mode="In" Type="Int32" />
+            <Parameter Name="transactionStatus" Mode="In" Type="String" />
+            <Parameter Name="IdsIdentificationUrl" Mode="In" Type="String" />
+            <Parameter Name="transactionType" Mode="In" Type="String" />
+            <Parameter Name="DossierGuid" Mode="In" Type="Guid" />
+            <Parameter Name="SuccessRet" Mode="InOut" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_SetIdsTransactionStatus">
+            <Parameter Name="IdsTransactionId" Mode="In" Type="Int32" />
+            <Parameter Name="transactionStatus" Mode="In" Type="String" />
+            <Parameter Name="transactionType" Mode="In" Type="String" />
+            <Parameter Name="SuccessRet" Mode="InOut" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_GetTransactionIdsStatus" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_ChangeDataNoAuthOnline_GetTransactionIdsStatus_Result)">
+            <Parameter Name="IdsTransactionId" Mode="In" Type="Int32" />
+            <Parameter Name="SuccessRet" Mode="InOut" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_GetDossiersToSendCommunications" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_ChangeDataNoAuthOnline_GetDossiersToSendCommunications_Result)">
+            <Parameter Name="DossierType" Mode="In" Type="String" />
+            <Parameter Name="StatusCode" Mode="In" Type="String" />
+            <Parameter Name="IdsStatusElapsedHours" Mode="In" Type="Int32" />
+            <Parameter Name="LastSentCommunicationElapsedDays" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_UpdateChangeDataNotAuthenticatedDossiers">
+            <Parameter Name="DossierGuid" Mode="In" Type="String" />
+            <Parameter Name="NewLastSentCommunication" Mode="In" Type="String" />
+            <Parameter Name="SuccessRet" Mode="InOut" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ChangeDataNoAuthOnline_EliminateDossier" ReturnType="Collection(Guid)">
+          <Parameter Name="HoursElapsed" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_CheckAndReloadDocuments" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_CheckAndReloadDocuments_Result)">
+            <Parameter Name="InserimentoData" Mode="In" Type="DateTime" />
+            <Parameter Name="ListIdPratiche" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_AddRequestAttachment">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="Nome" Mode="In" Type="String" />
+            <Parameter Name="PathShare" Mode="In" Type="String" />
+            <Parameter Name="Dimensione" Mode="In" Type="Int32" />
+            <Parameter Name="IdAllegatoRet" Mode="InOut" Type="Int32" />
+            <Parameter Name="IDObjectStorage" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachment" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachment_Result)">
+            <Parameter Name="IdRichiesta" Mode="In" Type="Guid" />
+            <Parameter Name="Nome" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachmentToProcessDocFly" ReturnType="Collection(Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachmentToProcessDocFly_Result)" />     
+        </EntityContainer>
+        <ComplexType Name="USP_SearchSpedizioneOrdini_Result">
+          <Property Type="Int32" Name="IdSpedizioniOrdini" Nullable="false" />
+          <Property Type="Boolean" Name="Annullato" Nullable="true" />
+          <Property Type="Int32" Name="IdSpedizioni" Nullable="false" />
+          <Property Type="Int32" Name="IdOrdine" Nullable="false" />
+          <Property Type="String" Name="IdMultiOrdine" Nullable="true" MaxLength="15" />
+          <Property Type="Int32" Name="IdStato" Nullable="false" />
+          <Property Type="String" Name="DescrizioneStato" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="NumeroSpedizione" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="Note" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="Operatore" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="DataInserimento" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="DataAggiornamento" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="DataGenerazione" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="DataElaborazione" Nullable="true" Precision="23" />
+        </ComplexType>
+		  <ComplexType Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestDetail_Result">
+			  <Property Type="Guid" Name="IdRichiesta" Nullable="true" />
+			  <Property Type="String" Name="IdPratica" Nullable="true" MaxLength="15" />
+			  <Property Type="Byte" Name="TipoRichiesta" Nullable="false" />
+			  <Property Type="DateTime" Name="DataIns" Nullable="false" Precision="23" />
+			  <Property Type="Int32" Name="TempoLavorazioneMinuti" Nullable="true" />
+			  <Property Type="String" Name="PartitaIVA" Nullable="true" MaxLength="16" />
+			  <Property Type="String" Name="CodiceFiscale" Nullable="true" MaxLength="16" />
+			  <Property Type="String" Name="RagioneSociale" Nullable="true" MaxLength="255" />
+			  <Property Type="String" Name="Nome" Nullable="true" MaxLength="100" />
+			  <Property Type="String" Name="Cognome" Nullable="true" MaxLength="255" />
+			  <Property Type="Byte" Name="TipoUtente" Nullable="true" />
+			  <Property Type="String" Name="Cellulare" Nullable="true" MaxLength="20" />
+			  <Property Type="String" Name="PEC" Nullable="true" MaxLength="100" />
+			  <Property Type="String" Name="Email" Nullable="true" MaxLength="100" />
+			  <Property Type="Byte" Name="Stato" Nullable="true" />
+			  <Property Type="Boolean" Name="FlagEscalation" Nullable="true" />
+			  <Property Type="String" Name="Nazione" Nullable="true" MaxLength="100" />
+			  <Property Type="String" Name="CodiceNazione" Nullable="true" MaxLength="2" />
+			  <Property Type="String" Name="Provincia" Nullable="true" MaxLength="50" />
+			  <Property Type="String" Name="CodiceProvincia" Nullable="true" MaxLength="2" />
+			  <Property Type="String" Name="Comune" Nullable="true" MaxLength="50" />
+			  <Property Type="String" Name="CodiceComune" Nullable="true" MaxLength="10" />
+			  <Property Type="String" Name="Indirizzo" Nullable="true" MaxLength="100" />
+			  <Property Type="String" Name="CAP" Nullable="true" MaxLength="10" />
+			  <Property Type="String" Name="OperatoreMod" Nullable="true" MaxLength="50" />
+			  <Property Type="DateTime" Name="OperatoreModData" Nullable="true" Precision="23" />
+			  <Property Type="String" Name="OperatoreModSocieta" Nullable="true" MaxLength="50" />
+			  <Property Type="String" Name="RagioneRifiuto" Nullable="true" MaxLength="500" />
+			  <Property Type="String" Name="UserName" Nullable="true" MaxLength="100" />
+			  <Property Type="Int32" Name="Note_IdNota" Nullable="true" />
+			  <Property Type="String" Name="Note_Testo" Nullable="true" MaxLength="1000" />
+			  <Property Type="DateTime" Name="Note_DataIns" Nullable="true" Precision="23" />
+			  <Property Type="String" Name="Note_Operatore" Nullable="true" MaxLength="50" />
+			  <Property Type="Int32" Name="Anagrafiche_IdAnagrafica" Nullable="true" />
+			  <Property Type="Int32" Name="Login_IdLogin" Nullable="true" />
+			  <Property Type="String" Name="Login_Login" Nullable="true" MaxLength="50" />
+			  <Property Type="Int32" Name="Allegati_IdAllegato" Nullable="true" />
+			  <Property Type="DateTime" Name="Allegati_DataIns" Nullable="true" Precision="23" />
+			  <Property Type="Int32" Name="Allegati_Dimensione" Nullable="true" />
+			  <Property Type="String" Name="Allegati_Nome" Nullable="true" MaxLength="255" />
+			  <Property Type="String" Name="Allegati_Uri" Nullable="true" MaxLength="1000" />
+			  <Property Type="String" Name="Allegati_PathShare" Nullable="true" MaxLength="1000" />
+			  <Property Type="String" Name="Allegati_PdaId" Nullable="true" MaxLength="500" />
+			  <Property Type="String" Name="IDObjectStorage" Nullable="true" MaxLength="100" />
+			  <Property Type="String" Name="IPClient" Nullable="true" MaxLength="16" />
+			  <Property Type="String" Name="UserAgentClient" Nullable="true" MaxLength="500" />
+			  <Property Type="DateTime" Name="DataInsOTPEmailValido" Nullable="true" Precision="23" />
+			  <Property Type="DateTime" Name="DataInsOTPSMSValido" Nullable="true" Precision="23" />
+			  <Property Type="String" Name="IpInsOTPEmailValido" Nullable="true" MaxLength="16" />
+			  <Property Type="String" Name="IpInsOTPSMSValido" Nullable="true" MaxLength="16" />
+			  <Property Type="String" Name="OTPDisplaySerialNumber" Nullable="true" MaxLength="50" />
+			  <Property Type="DateTime" Name="ValidOTPDisplayInsDate" Nullable="true" Precision="23" />
+			  <Property Type="String" Name="ValidOTPDisplayInsIP" Nullable="true" MaxLength="50" />
+		  </ComplexType>
+		  <ComplexType Name="USP_RichiesteCambioDatiNonAutenticate_GetRequests_Result">
+          <Property Type="Int32" Name="RankIdx" Nullable="true" />
+          <Property Type="Int32" Name="Idx" Nullable="true" />
+          <Property Type="Guid" Name="IdRichiesta" Nullable="true" />
+          <Property Type="String" Name="IdPratica" Nullable="true" MaxLength="15" />
+          <Property Type="Byte" Name="TipoRichiesta" Nullable="true" />
+          <Property Type="DateTime" Name="DataIns" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="TempoLavorazioneMinuti" Nullable="true" />
+          <Property Type="String" Name="PartitaIVA" Nullable="true" MaxLength="16" />
+          <Property Type="String" Name="CodiceFiscale" Nullable="true" MaxLength="16" />
+          <Property Type="String" Name="RagioneSociale" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Nome" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Cognome" Nullable="true" MaxLength="255" />
+          <Property Type="Byte" Name="TipoUtente" Nullable="true" />
+          <Property Type="String" Name="Cellulare" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="PEC" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="100" />
+          <Property Type="Byte" Name="Stato" Nullable="true" />
+          <Property Type="Boolean" Name="FlagEscalation" Nullable="true" />
+          <Property Type="String" Name="OperatoreMod" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="OperatoreModData" Nullable="true" Precision="23" />
+          <Property Type="String" Name="OperatoreModSocieta" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Note_IdNota" Nullable="true" />
+          <Property Type="String" Name="Note_Testo" Nullable="true" MaxLength="1000" />
+          <Property Type="DateTime" Name="Note_DataIns" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Note_Operatore" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Anagrafiche_IdAnagrafica" Nullable="true" />
+          <Property Type="Int32" Name="Login_IdLogin" Nullable="true" />
+          <Property Type="String" Name="Login_Login" Nullable="true" MaxLength="50" />
+					<Property Type="String" Name="UserName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="OTPDisplaySerialNumber" Nullable="true" MaxLength="50" />
+        </ComplexType>
+
+        <ComplexType Name="USP_ChangeDataNoAuthOnline_GetDossier_Result">
+          <Property Type="Guid" Name="DossierGuid" Nullable="true" />
+          <Property Type="String" Name="DossierType" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="SalesChannel" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Pec" Nullable="true" MaxLength="255" />
+          <Property Type="Boolean" Name="PecHolderIdentified" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="MobilePhone" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="NewEmail" Nullable="true" MaxLength="255" />
+          <Property Type="DateTime" Name="NewEmailValidationUtcDate" Nullable="true" />
+          <Property Type="String" Name="NewMobilePhone" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="NewMobilePhoneValidationUtcDate" Nullable="true" />
+		  <Property Type="String" Name="NewOtpSerialNumber" Nullable="true" MaxLength="50" />
+		  <Property Type="DateTime" Name="NewOtpValidationUtcDate" Nullable="true" />
+          <Property Type="DateTime" Name="CreationUtcDate" Nullable="true" />
+          <Property Type="DateTime" Name="EditUtcDate" Nullable="true" />
+          <Property Type="Int32" Name="StatusId" Nullable="true" />
+          <Property Type="Int32" Name="IdsTransactionId" Nullable="true" />
+          <Property Type="String" Name="IdsIdentificationUrl" Nullable="true" />
+          <Property Type="String" Name="IdsStatus" Nullable="true" />
+          <Property Type="DateTime" Name="IdsStatusChangedUtcDate" Nullable="true" />
+          <Property Type="String" Name="SubjectType" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="FirstName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="LastName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="BusinessName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="FiscalCode" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="VatCode" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Status" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_ChangeDataNoAuthOnline_GetTransactionIdByDossierId_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="DossierId" Nullable="true" />
+          <Property Type="Int32" Name="IdsTransactionId" Nullable="true" />
+          <Property Type="String" Name="IdsIdentificationUrl" Nullable="true" />
+          <Property Type="String" Name="IdsStatus" Nullable="true" />
+          <Property Type="DateTime" Name="IdsStatusChangedUtcDate" Nullable="true" />
+          </ComplexType>
+        <ComplexType Name="USP_ChangeDataNoAuthOnline_GetTransactionIdsStatus_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="DossierId" Nullable="true" />
+          <Property Type="Int32" Name="IdsTransactionId" Nullable="true" />
+          <Property Type="String" Name="IdsIdentificationUrl" Nullable="true" />
+          <Property Type="String" Name="IdsStatus" Nullable="true" />
+          <Property Type="DateTime" Name="IdsStatusChangedUtcDate" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_ChangeDataNoAuthOnline_GetDossiersToSendCommunications_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Guid" Name="DossierGuid" Nullable="true" />
+          <Property Type="String" Name="DossierType" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="SalesChannel" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Pec" Nullable="true" MaxLength="255" />
+          <Property Type="Boolean" Name="PecHolderIdentified" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="MobilePhone" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="NewEmail" Nullable="true" MaxLength="255" />
+          <Property Type="DateTime" Name="NewEmailValidationUtcDate" Nullable="true" />
+          <Property Type="String" Name="NewMobilePhone" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="NewMobilePhoneValidationUtcDate" Nullable="true" />
+          <Property Type="DateTime" Name="CreationUtcDate" Nullable="true" />
+          <Property Type="DateTime" Name="EditUtcDate" Nullable="true" />
+          <Property Type="Int32" Name="StatusId" Nullable="true" />
+          <Property Type="String" Name="LastSentCommunication" Nullable="true" />
+          <Property Type="DateTime" Name="LastSentCommunicationUtcDate" Nullable="true" />
+          <Property Type="String" Name="IdsStatus" Nullable="true" />
+          <Property Type="DateTime" Name="IdsStatusChangedUtcDate" Nullable="true" />
+          <Property Type="Int32" Name="IdsTransactionId" Nullable="true" />
+          <Property Type="String" Name="IdsIdentificationUrl" Nullable="true" />
+          <Property Type="String" Name="SubjectType" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="FirstName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="LastName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="BusinessName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="FiscalCode" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="VatCode" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Status" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_RichiesteCambioDatiNonAutenticate_CheckAndReloadDocuments_Result">
+          <Property Type="Guid" Name="IdRichiesta" Nullable="true" />
+          <Property Type="Byte" Name="TipoRichiesta" Nullable="false" />
+          <Property Type="DateTime" Name="DataIns" Nullable="false" Precision="23" />
+          <Property Type="String" Name="PartitaIVA" Nullable="true" MaxLength="16" />
+          <Property Type="String" Name="CodiceFiscale" Nullable="true" MaxLength="16" />
+          <Property Type="String" Name="RagioneSociale" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Nome" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Cognome" Nullable="true" MaxLength="255" />
+          <Property Type="Byte" Name="TipoUtente" Nullable="true" />
+          <Property Type="String" Name="Cellulare" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="PEC" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Email" Nullable="true" MaxLength="100" />
+          <Property Type="Byte" Name="Stato" Nullable="true" />
+          <Property Type="Boolean" Name="FlagEscalation" Nullable="true" />
+          <Property Type="String" Name="Nazione" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="CodiceNazione" Nullable="true" MaxLength="2" />
+          <Property Type="String" Name="Provincia" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CodiceProvincia" Nullable="true" MaxLength="2" />
+          <Property Type="String" Name="Comune" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="CodiceComune" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="Indirizzo" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="CAP" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="OperatoreMod" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="OperatoreModData" Nullable="true" Precision="23" />
+          <Property Type="String" Name="OperatoreModSocieta" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="IPClient" Nullable="true" MaxLength="16" />
+          <Property Type="String" Name="UserAgentClient" Nullable="true" MaxLength="500" />
+          <Property Type="DateTime" Name="DataInsOTPEmailValido" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="DataInsOTPSMSValido" Nullable="true" Precision="23" />
+          <Property Type="String" Name="IdPratica" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="RagioneRifiuto" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="IPInsOTPEmailValido" Nullable="true" MaxLength="16" />
+          <Property Type="String" Name="IPInsOTPSMSValido" Nullable="true" MaxLength="16" />
+          <Property Type="String" Name="OTPDisplaySerialNumber" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="ValidOTPDisplayInsDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ValidOTPDisplayInsIP" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Allegati_IdAllegato" Nullable="true" />
+          <Property Type="DateTime" Name="Allegati_DataIns" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="Allegati_Dimensione" Nullable="true" />
+          <Property Type="String" Name="Allegati_Nome" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Allegati_Uri" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="Allegati_PathShare" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="Allegati_PdaId" Nullable="true" MaxLength="500" />
+        </ComplexType>
+        <ComplexType Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachment_Result">
+          <Property Type="Int32" Name="IdAllegato" Nullable="false" />
+          <Property Type="String" Name="Nome" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="Uri" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="PathShare" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="PdaId" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="DocNodeRef" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="DataIns" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="Dimensione" Nullable="false" />
+          <Property Type="String" Name="IDObjectStorage" Nullable="true" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachmentToProcessDocFly_Result">
+          <Property Type="String" Name="IdPratica" Nullable="true" MaxLength="15" />
+          <Property Type="Guid" Name="IdRichiesta" Nullable="true" />
+          <Property Type="Byte" Name="TipoRichiesta" Nullable="false" />
+          <Property Type="String" Name="Nome" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="PathShare" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="PdaId" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="IdObjectStorage" Nullable="true" MaxLength="100" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaProcedure_InterneDALStoreContainer" CdmEntityContainer="Procedure_InterneEntities" >
+          <FunctionImportMapping FunctionImportName="USP_SD_AddRestartRequest" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_SD_AddRestartRequest" />
+          <FunctionImportMapping FunctionImportName="USP_SD_GetRestartOperationsCount" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_SD_GetRestartOperationsCount" />
+          <FunctionImportMapping FunctionImportName="USP_InsertSpedizioni" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_InsertSpedizioni" />
+          <FunctionImportMapping FunctionImportName="USP_InsertSpedizioniOrdini" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_InsertSpedizioniOrdini" />          
+          <FunctionImportMapping FunctionImportName="USP_UpdateSpedizioneOrdini" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_UpdateSpedizioneOrdini" />
+          <FunctionImportMapping FunctionImportName="USP_SearchSpedizioneOrdini" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_SearchSpedizioneOrdini">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_SearchSpedizioneOrdini_Result">
+                <ScalarProperty Name="IdSpedizioniOrdini" ColumnName="IdSpedizioniOrdini" />
+                <ScalarProperty Name="Annullato" ColumnName="Annullato" />
+                <ScalarProperty Name="IdSpedizioni" ColumnName="IdSpedizioni" />
+                <ScalarProperty Name="IdOrdine" ColumnName="IdOrdine" />
+                <ScalarProperty Name="IdMultiOrdine" ColumnName="IdMultiOrdine" />
+                <ScalarProperty Name="IdStato" ColumnName="IdStato" />
+                <ScalarProperty Name="DescrizioneStato" ColumnName="DescrizioneStato" />
+                <ScalarProperty Name="NumeroSpedizione" ColumnName="NumeroSpedizione" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="Operatore" ColumnName="Operatore" />
+                <ScalarProperty Name="DataInserimento" ColumnName="DataInserimento" />
+                <ScalarProperty Name="DataAggiornamento" ColumnName="DataAggiornamento" />
+                <ScalarProperty Name="DataGenerazione" ColumnName="DataGenerazione" />
+                <ScalarProperty Name="DataElaborazione" ColumnName="DataElaborazione" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_AddCustomerIds" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_AddCustomerIds" />
+			<FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_GetRequestDetail" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_GetRequestDetail">
+				<ResultMapping>
+					<ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_GetRequestDetail_Result">
+						<ScalarProperty Name="IdRichiesta" ColumnName="IdRichiesta" />
+						<ScalarProperty Name="IdPratica" ColumnName="IdPratica" />
+						<ScalarProperty Name="TipoRichiesta" ColumnName="TipoRichiesta" />
+						<ScalarProperty Name="DataIns" ColumnName="DataIns" />
+						<ScalarProperty Name="TempoLavorazioneMinuti" ColumnName="TempoLavorazioneMinuti" />
+						<ScalarProperty Name="PartitaIVA" ColumnName="PartitaIVA" />
+						<ScalarProperty Name="CodiceFiscale" ColumnName="CodiceFiscale" />
+						<ScalarProperty Name="RagioneSociale" ColumnName="RagioneSociale" />
+						<ScalarProperty Name="Nome" ColumnName="Nome" />
+						<ScalarProperty Name="Cognome" ColumnName="Cognome" />
+						<ScalarProperty Name="TipoUtente" ColumnName="TipoUtente" />
+						<ScalarProperty Name="Cellulare" ColumnName="Cellulare" />
+						<ScalarProperty Name="PEC" ColumnName="PEC" />
+						<ScalarProperty Name="Email" ColumnName="Email" />
+						<ScalarProperty Name="Stato" ColumnName="Stato" />
+						<ScalarProperty Name="FlagEscalation" ColumnName="FlagEscalation" />
+						<ScalarProperty Name="Nazione" ColumnName="Nazione" />
+						<ScalarProperty Name="CodiceNazione" ColumnName="CodiceNazione" />
+						<ScalarProperty Name="Provincia" ColumnName="Provincia" />
+						<ScalarProperty Name="CodiceProvincia" ColumnName="CodiceProvincia" />
+						<ScalarProperty Name="Comune" ColumnName="Comune" />
+						<ScalarProperty Name="CodiceComune" ColumnName="CodiceComune" />
+						<ScalarProperty Name="Indirizzo" ColumnName="Indirizzo" />
+						<ScalarProperty Name="CAP" ColumnName="CAP" />
+						<ScalarProperty Name="OperatoreMod" ColumnName="OperatoreMod" />
+						<ScalarProperty Name="OperatoreModData" ColumnName="OperatoreModData" />
+						<ScalarProperty Name="OperatoreModSocieta" ColumnName="OperatoreModSocieta" />
+						<ScalarProperty Name="RagioneRifiuto" ColumnName="RagioneRifiuto" />
+						<ScalarProperty Name="UserName" ColumnName="UserName" />
+						<ScalarProperty Name="Note_IdNota" ColumnName="Note_IdNota" />
+						<ScalarProperty Name="Note_Testo" ColumnName="Note_Testo" />
+						<ScalarProperty Name="Note_DataIns" ColumnName="Note_DataIns" />
+						<ScalarProperty Name="Note_Operatore" ColumnName="Note_Operatore" />
+						<ScalarProperty Name="Anagrafiche_IdAnagrafica" ColumnName="Anagrafiche_IdAnagrafica" />
+						<ScalarProperty Name="Login_IdLogin" ColumnName="Login_IdLogin" />
+						<ScalarProperty Name="Login_Login" ColumnName="Login_Login" />
+						<ScalarProperty Name="Allegati_IdAllegato" ColumnName="Allegati_IdAllegato" />
+						<ScalarProperty Name="Allegati_DataIns" ColumnName="Allegati_DataIns" />
+						<ScalarProperty Name="Allegati_Dimensione" ColumnName="Allegati_Dimensione" />
+						<ScalarProperty Name="Allegati_Nome" ColumnName="Allegati_Nome" />
+						<ScalarProperty Name="Allegati_Uri" ColumnName="Allegati_Uri" />
+						<ScalarProperty Name="Allegati_PathShare" ColumnName="Allegati_PathShare" />
+						<ScalarProperty Name="Allegati_PdaId" ColumnName="Allegati_PdaId" />
+						<ScalarProperty Name="IDObjectStorage" ColumnName="IDObjectStorage" />
+						<ScalarProperty Name="IPClient" ColumnName="IPClient" />
+						<ScalarProperty Name="UserAgentClient" ColumnName="UserAgentClient" />
+						<ScalarProperty Name="DataInsOTPEmailValido" ColumnName="DataInsOTPEmailValido" />
+						<ScalarProperty Name="DataInsOTPSMSValido" ColumnName="DataInsOTPSMSValido" />
+						<ScalarProperty Name="IpInsOTPEmailValido" ColumnName="IpInsOTPEmailValido" />
+						<ScalarProperty Name="IpInsOTPSMSValido" ColumnName="IpInsOTPSMSValido" />
+						<ScalarProperty Name="OTPDisplaySerialNumber" ColumnName="OTPDisplaySerialNumber" />
+						<ScalarProperty Name="ValidOTPDisplayInsDate" ColumnName="ValidOTPDisplayInsDate" />
+						<ScalarProperty Name="ValidOTPDisplayInsIP" ColumnName="ValidOTPDisplayInsIP" />
+					</ComplexTypeMapping>
+				</ResultMapping>
+			</FunctionImportMapping>
+			<FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_RemoveRequestAttachment" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_RemoveRequestAttachment" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_SetEscalationFlag" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_SetEscalationFlag" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_SetOtpValidation" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_SetOtpValidation" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_SetRequestRejected" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_SetRequestRejected" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_SetRequestState" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_SetRequestState" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_SubmitRequest" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_SubmitRequest" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_TakeOverRequest" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_TakeOverRequest" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_CreateOrUpdateRequestDraft" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_CreateOrUpdateRequestDraft" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_AddNote" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_AddNote" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_ResetExpiredRequestsInProgress" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_ResetExpiredRequestsInProgress" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_UpdateRequestAttachment" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_UpdateRequestAttachment" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_DeleteRequest" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_DeleteRequest" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_GetRequestsDraftToDelete" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_GetRequestsDraftToDelete" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_GetRequests" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_GetRequests">
+            <ResultMapping>
+							<ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_GetRequests_Result">
+                <ScalarProperty Name="RankIdx" ColumnName="RankIdx" />
+                <ScalarProperty Name="Idx" ColumnName="Idx" />
+                <ScalarProperty Name="IdRichiesta" ColumnName="IdRichiesta" />
+                <ScalarProperty Name="IdPratica" ColumnName="IdPratica" />
+                <ScalarProperty Name="TipoRichiesta" ColumnName="TipoRichiesta" />
+                <ScalarProperty Name="DataIns" ColumnName="DataIns" />
+                <ScalarProperty Name="TempoLavorazioneMinuti" ColumnName="TempoLavorazioneMinuti" />
+                <ScalarProperty Name="PartitaIVA" ColumnName="PartitaIVA" />
+                <ScalarProperty Name="CodiceFiscale" ColumnName="CodiceFiscale" />
+                <ScalarProperty Name="RagioneSociale" ColumnName="RagioneSociale" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+                <ScalarProperty Name="Cognome" ColumnName="Cognome" />
+                <ScalarProperty Name="TipoUtente" ColumnName="TipoUtente" />
+                <ScalarProperty Name="Cellulare" ColumnName="Cellulare" />
+                <ScalarProperty Name="PEC" ColumnName="PEC" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Stato" ColumnName="Stato" />
+                <ScalarProperty Name="FlagEscalation" ColumnName="FlagEscalation" />
+                <ScalarProperty Name="OperatoreMod" ColumnName="OperatoreMod" />
+                <ScalarProperty Name="OperatoreModData" ColumnName="OperatoreModData" />
+                <ScalarProperty Name="OperatoreModSocieta" ColumnName="OperatoreModSocieta" />
+                <ScalarProperty Name="Note_IdNota" ColumnName="Note_IdNota" />
+                <ScalarProperty Name="Note_Testo" ColumnName="Note_Testo" />
+                <ScalarProperty Name="Note_DataIns" ColumnName="Note_DataIns" />
+                <ScalarProperty Name="Note_Operatore" ColumnName="Note_Operatore" />
+                <ScalarProperty Name="Anagrafiche_IdAnagrafica" ColumnName="Anagrafiche_IdAnagrafica" />
+                <ScalarProperty Name="Login_IdLogin" ColumnName="Login_IdLogin" />
+                <ScalarProperty Name="Login_Login" ColumnName="Login_Login" />
+								<ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="OTPDisplaySerialNumber" ColumnName="OTPDisplaySerialNumber" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_IsPasswordResetTokenValid" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_IsPasswordResetTokenValid" />
+          <FunctionImportMapping FunctionImportName="USP_UpdatePasswordResetTokenStatus" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_UpdatePasswordResetTokenStatus" />
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_CreateDossier" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_CreateDossier" />
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_GetDossier" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_GetDossier">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_ChangeDataNoAuthOnline_GetDossier_Result">
+                <ScalarProperty Name="DossierGuid" ColumnName="DossierGuid" />
+                <ScalarProperty Name="DossierType" ColumnName="DossierType" />
+                <ScalarProperty Name="SalesChannel" ColumnName="SalesChannel" />
+                <ScalarProperty Name="Pec" ColumnName="Pec" />
+                <ScalarProperty Name="PecHolderIdentified" ColumnName="PecHolderIdentified" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="MobilePhone" ColumnName="MobilePhone" />
+                <ScalarProperty Name="NewEmail" ColumnName="NewEmail" />
+                <ScalarProperty Name="NewEmailValidationUtcDate" ColumnName="NewEmailValidationUtcDate" />
+                <ScalarProperty Name="NewMobilePhone" ColumnName="NewMobilePhone" />
+                <ScalarProperty Name="NewMobilePhoneValidationUtcDate" ColumnName="NewMobilePhoneValidationUtcDate" />
+				<ScalarProperty Name="NewOtpSerialNumber" ColumnName="NewOtpSerialNumber" />
+				<ScalarProperty Name="NewOtpValidationUtcDate" ColumnName="NewOtpValidationUtcDate" />
+                <ScalarProperty Name="CreationUtcDate" ColumnName="CreationUtcDate" />
+                <ScalarProperty Name="EditUtcDate" ColumnName="EditUtcDate" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="IdsTransactionId" ColumnName="IdsTransactionId" />
+                <ScalarProperty Name="IdsIdentificationUrl" ColumnName="IdsIdentificationUrl" />
+                <ScalarProperty Name="IdsStatus" ColumnName="IdsStatus" />
+                <ScalarProperty Name="IdsStatusChangedUtcDate" ColumnName="IdsStatusChangedUtcDate" />
+                <ScalarProperty Name="SubjectType" ColumnName="SubjectType" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="BusinessName" ColumnName="BusinessName" />
+                <ScalarProperty Name="FiscalCode" ColumnName="FiscalCode" />
+                <ScalarProperty Name="VatCode" ColumnName="VatCode" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_UpdateDossier" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_UpdateDossier" />
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_CreateTransaction" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_CreateTransaction" />
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_GetTransactionIdByDossierId" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_GetTransactionIdByDossierId">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_ChangeDataNoAuthOnline_GetTransactionIdByDossierId_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DossierId" ColumnName="DossierId" />
+                <ScalarProperty Name="IdsTransactionId" ColumnName="IdsTransactionId" />
+                <ScalarProperty Name="IdsIdentificationUrl" ColumnName="IdsIdentificationUrl" />
+                <ScalarProperty Name="IdsStatus" ColumnName="IdsStatus" />
+                <ScalarProperty Name="IdsStatusChangedUtcDate" ColumnName="IdsStatusChangedUtcDate" />
+                </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_Add_SetIdsTransaction" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_Add_SetIdsTransaction" />
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_SetIdsTransactionStatus" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_SetIdsTransactionStatus" />
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_GetTransactionIdsStatus" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_GetTransactionIdsStatus">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_ChangeDataNoAuthOnline_GetTransactionIdsStatus_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DossierId" ColumnName="DossierId" />
+                <ScalarProperty Name="IdsTransactionId" ColumnName="IdsTransactionId" />
+                <ScalarProperty Name="IdsIdentificationUrl" ColumnName="IdsIdentificationUrl" />
+                <ScalarProperty Name="IdsStatus" ColumnName="IdsStatus" />
+                <ScalarProperty Name="IdsStatusChangedUtcDate" ColumnName="IdsStatusChangedUtcDate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_GetDossiersToSendCommunications" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_GetDossiersToSendCommunications">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_ChangeDataNoAuthOnline_GetDossiersToSendCommunications_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DossierGuid" ColumnName="DossierGuid" />
+                <ScalarProperty Name="DossierType" ColumnName="DossierType" />
+                <ScalarProperty Name="SalesChannel" ColumnName="SalesChannel" />
+                <ScalarProperty Name="Pec" ColumnName="Pec" />
+                <ScalarProperty Name="PecHolderIdentified" ColumnName="PecHolderIdentified" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="MobilePhone" ColumnName="MobilePhone" />
+                <ScalarProperty Name="NewEmail" ColumnName="NewEmail" />
+                <ScalarProperty Name="NewEmailValidationUtcDate" ColumnName="NewEmailValidationUtcDate" />
+                <ScalarProperty Name="NewMobilePhone" ColumnName="NewMobilePhone" />
+                <ScalarProperty Name="NewMobilePhoneValidationUtcDate" ColumnName="NewMobilePhoneValidationUtcDate" />
+                <ScalarProperty Name="CreationUtcDate" ColumnName="CreationUtcDate" />
+                <ScalarProperty Name="EditUtcDate" ColumnName="EditUtcDate" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="LastSentCommunication" ColumnName="LastSentCommunication" />
+                <ScalarProperty Name="LastSentCommunicationUtcDate" ColumnName="LastSentCommunicationUtcDate" />
+                <ScalarProperty Name="IdsStatus" ColumnName="IdsStatus" />
+                <ScalarProperty Name="IdsStatusChangedUtcDate" ColumnName="IdsStatusChangedUtcDate" />
+                <ScalarProperty Name="IdsTransactionId" ColumnName="IdsTransactionId" />
+                <ScalarProperty Name="IdsIdentificationUrl" ColumnName="IdsIdentificationUrl" />
+                <ScalarProperty Name="SubjectType" ColumnName="SubjectType" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="BusinessName" ColumnName="BusinessName" />
+                <ScalarProperty Name="FiscalCode" ColumnName="FiscalCode" />
+                <ScalarProperty Name="VatCode" ColumnName="VatCode" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_UpdateChangeDataNotAuthenticatedDossiers" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_UpdateChangeDataNotAuthenticatedDossiers" />
+          <FunctionImportMapping FunctionImportName="USP_ChangeDataNoAuthOnline_EliminateDossier" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_ChangeDataNoAuthOnline_EliminateDossier" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_CheckAndReloadDocuments" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_CheckAndReloadDocuments">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_CheckAndReloadDocuments_Result">
+                <ScalarProperty Name="IdRichiesta" ColumnName="IdRichiesta" />
+                <ScalarProperty Name="TipoRichiesta" ColumnName="TipoRichiesta" />
+                <ScalarProperty Name="DataIns" ColumnName="DataIns" />
+                <ScalarProperty Name="PartitaIVA" ColumnName="PartitaIVA" />
+                <ScalarProperty Name="CodiceFiscale" ColumnName="CodiceFiscale" />
+                <ScalarProperty Name="RagioneSociale" ColumnName="RagioneSociale" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+                <ScalarProperty Name="Cognome" ColumnName="Cognome" />
+                <ScalarProperty Name="TipoUtente" ColumnName="TipoUtente" />
+                <ScalarProperty Name="Cellulare" ColumnName="Cellulare" />
+                <ScalarProperty Name="PEC" ColumnName="PEC" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Stato" ColumnName="Stato" />
+                <ScalarProperty Name="FlagEscalation" ColumnName="FlagEscalation" />
+                <ScalarProperty Name="Nazione" ColumnName="Nazione" />
+                <ScalarProperty Name="CodiceNazione" ColumnName="CodiceNazione" />
+                <ScalarProperty Name="Provincia" ColumnName="Provincia" />
+                <ScalarProperty Name="CodiceProvincia" ColumnName="CodiceProvincia" />
+                <ScalarProperty Name="Comune" ColumnName="Comune" />
+                <ScalarProperty Name="CodiceComune" ColumnName="CodiceComune" />
+                <ScalarProperty Name="Indirizzo" ColumnName="Indirizzo" />
+                <ScalarProperty Name="CAP" ColumnName="CAP" />
+                <ScalarProperty Name="OperatoreMod" ColumnName="OperatoreMod" />
+                <ScalarProperty Name="OperatoreModData" ColumnName="OperatoreModData" />
+                <ScalarProperty Name="OperatoreModSocieta" ColumnName="OperatoreModSocieta" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="IPClient" ColumnName="IPClient" />
+                <ScalarProperty Name="UserAgentClient" ColumnName="UserAgentClient" />
+                <ScalarProperty Name="DataInsOTPEmailValido" ColumnName="DataInsOTPEmailValido" />
+                <ScalarProperty Name="DataInsOTPSMSValido" ColumnName="DataInsOTPSMSValido" />
+                <ScalarProperty Name="IdPratica" ColumnName="IdPratica" />
+                <ScalarProperty Name="RagioneRifiuto" ColumnName="RagioneRifiuto" />
+                <ScalarProperty Name="IPInsOTPEmailValido" ColumnName="IPInsOTPEmailValido" />
+                <ScalarProperty Name="IPInsOTPSMSValido" ColumnName="IPInsOTPSMSValido" />
+                <ScalarProperty Name="OTPDisplaySerialNumber" ColumnName="OTPDisplaySerialNumber" />
+                <ScalarProperty Name="ValidOTPDisplayInsDate" ColumnName="ValidOTPDisplayInsDate" />
+                <ScalarProperty Name="ValidOTPDisplayInsIP" ColumnName="ValidOTPDisplayInsIP" />
+                <ScalarProperty Name="Allegati_IdAllegato" ColumnName="Allegati_IdAllegato" />
+                <ScalarProperty Name="Allegati_DataIns" ColumnName="Allegati_DataIns" />
+                <ScalarProperty Name="Allegati_Dimensione" ColumnName="Allegati_Dimensione" />
+                <ScalarProperty Name="Allegati_Nome" ColumnName="Allegati_Nome" />
+                <ScalarProperty Name="Allegati_Uri" ColumnName="Allegati_Uri" />
+                <ScalarProperty Name="Allegati_PathShare" ColumnName="Allegati_PathShare" />
+                <ScalarProperty Name="Allegati_PdaId" ColumnName="Allegati_PdaId" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_AddRequestAttachment" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_AddRequestAttachment" />
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachment" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachment">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachment_Result">
+                <ScalarProperty Name="IdAllegato" ColumnName="IdAllegato" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+                <ScalarProperty Name="Uri" ColumnName="Uri" />
+                <ScalarProperty Name="PathShare" ColumnName="PathShare" />
+                <ScalarProperty Name="PdaId" ColumnName="PdaId" />
+                <ScalarProperty Name="DocNodeRef" ColumnName="DocNodeRef" />
+                <ScalarProperty Name="DataIns" ColumnName="DataIns" />
+                <ScalarProperty Name="Dimensione" ColumnName="Dimensione" />
+                <ScalarProperty Name="IDObjectStorage" ColumnName="IDObjectStorage" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachmentToProcessDocFly" FunctionName="Aruba.Procedure_Interne.DAL.Store.USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachmentToProcessDocFly">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Aruba.Procedure_Interne.DAL.USP_RichiesteCambioDatiNonAutenticate_GetRequestAttachmentToProcessDocFly_Result">
+                <ScalarProperty Name="IdPratica" ColumnName="IdPratica" />
+                <ScalarProperty Name="IdRichiesta" ColumnName="IdRichiesta" />
+                <ScalarProperty Name="TipoRichiesta" ColumnName="TipoRichiesta" />
+                <ScalarProperty Name="Nome" ColumnName="Nome" />
+                <ScalarProperty Name="PathShare" ColumnName="PathShare" />
+                <ScalarProperty Name="PdaId" ColumnName="PdaId" />
+                <ScalarProperty Name="IdObjectStorage" ColumnName="IdObjectStorage" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

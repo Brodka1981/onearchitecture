@@ -1,0 +1,32 @@
+﻿using Aruba.MessageBrokerSystem.Entities;
+using Aruba.Workflow.Connectivity.MigrationKit.Operations;
+using Aruba.Workflow.Connectivity.MigrationKit.Validators;
+using System.Collections.ObjectModel;
+using DTO = Aruba.Business.DTO;
+using ReadModel = Aruba.Business.ReadModel;
+
+namespace Aruba.Workflow.Connectivity.MigrationKit
+{
+    public class WFExportMigrationListStatus : WorkflowBase<DTO.OnlyMigrationKitListId, ReadModel.MigrationKitExportCsvResponse, WFExportMigrationListStatusValidator>
+    {
+        public override bool CanReverse { get { return false; } }
+        public override bool CanRetry { get { return true; } }
+
+        public WFExportMigrationListStatus(MessageBrokerRequest message) : base(message) { }
+
+        public override ObservableCollection<IOperationBase> GetSteps()
+        {
+            var steps = new ObservableCollection<IOperationBase>
+            {
+                new OPExportMigrationListStatus(Parameter)
+            };
+
+            return steps;
+        }
+
+        public override void SetOperationParameter(IOperationBase operation, IOperationBase previousOperation)
+        {
+        }
+
+    }
+}

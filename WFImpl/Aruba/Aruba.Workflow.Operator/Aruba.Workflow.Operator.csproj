@@ -1,0 +1,556 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{34D75482-CDDB-40D6-827D-D13824492978}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Workflow.Operator</RootNamespace>
+    <AssemblyName>Aruba.Workflow.Operator</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AWSSDK.Core, Version=3.3.0.0, Culture=neutral, PublicKeyToken=885c28607f98e604, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\AWSSDK.Core.3.3.103.66\lib\net45\AWSSDK.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.Kinesis, Version=3.3.0.0, Culture=neutral, PublicKeyToken=885c28607f98e604, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\AWSSDK.Kinesis.3.3.100.101\lib\net45\AWSSDK.Kinesis.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.9.0.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Portable.BouncyCastle.1.9.0\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Logging, Version=3.4.1.0, Culture=neutral, PublicKeyToken=af08829b84f0328e, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Common.Logging.3.4.1\lib\net40\Common.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Logging.Core, Version=3.4.1.0, Culture=neutral, PublicKeyToken=af08829b84f0328e, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Common.Logging.Core.3.4.1\lib\net40\Common.Logging.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DiffieHellman">
+      <HintPath>..\..\..\packages\DiffieHellman.1.0.0\lib\net40\DiffieHellman.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetZip, Version=1.13.6.0, Culture=neutral, PublicKeyToken=6583c7c814667745, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\DotNetZip.1.13.6\lib\net40\DotNetZip.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\..\..\lib\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.barcodes, Version=7.1.19.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.7.1.19\lib\net45\itext.barcodes.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.forms, Version=7.1.19.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.7.1.19\lib\net45\itext.forms.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.io, Version=7.1.19.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.7.1.19\lib\net45\itext.io.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.kernel, Version=7.1.19.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.7.1.19\lib\net45\itext.kernel.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.layout, Version=7.1.19.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.7.1.19\lib\net45\itext.layout.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.licensekey, Version=3.1.6.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.licensekey.3.1.6\lib\net45\itext.licensekey.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.licensekey.volume, Version=3.1.6.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.licensekey.volume.3.1.6\lib\net45\itext.licensekey.volume.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.pdfa, Version=7.1.19.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.7.1.19\lib\net45\itext.pdfa.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.sign, Version=7.1.19.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.7.1.19\lib\net45\itext.sign.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.styledxmlparser, Version=7.1.19.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.7.1.19\lib\net45\itext.styledxmlparser.dll</HintPath>
+    </Reference>
+    <Reference Include="itext.svg, Version=7.1.19.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\itext7.7.1.19\lib\net45\itext.svg.dll</HintPath>
+    </Reference>
+    <Reference Include="MySqlConnector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d33d3e53aa5f8c92, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\MySqlConnector.2.2.6\lib\net471\MySqlConnector.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Diagnostics.DiagnosticSource.6.0.0\lib\net461\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks.Dataflow, Version=4.6.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Threading.Tasks.Dataflow.4.11.1\lib\portable-net45+win8+wpa81\System.Threading.Tasks.Dataflow.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CommercialContract\AutoRenewContractsExpiring\OPAutoRenewExpiringContracts.cs" />
+    <Compile Include="CommercialContract\AutoRenewContractsExpiring\WFAutoRenewExpiringContracts.cs" />
+    <Compile Include="CommercialContract\EasyFix\OPFixGatewayEdgeCommercialContract.cs" />
+    <Compile Include="CommercialContract\EasyFix\WFFixGatewayEdgeCommercialContract.cs" />
+    <Compile Include="CommercialContract\MigrateContract\OPMigrateContractFlexible.cs" />
+    <Compile Include="CommercialContract\MigrateContract\WFMigrateContractFlexible.cs" />
+    <Compile Include="CommercialContract\CancelMultiorder\OPCancelMultiorderCommercialContracts.cs" />
+    <Compile Include="CommercialContract\CancelMultiorder\CancelMultiorderCommercialContractsValidator.cs" />
+    <Compile Include="CommercialContract\CancelMultiorder\WFCancelMultiorderCommercialContracts.cs" />
+    <Compile Include="CommercialContract\common\CommercialContractUtilities.cs" />
+    <Compile Include="CommercialContract\Communications\InsertContractCommunicationValidator.cs" />
+    <Compile Include="CommercialContract\Communications\OPInsertContractCommunication.cs" />
+    <Compile Include="CommercialContract\Communications\OPSendEmailContractCommunication.cs" />
+    <Compile Include="CommercialContract\Communications\OPSendEmailMistakenContractCommunication.cs" />
+    <Compile Include="CommercialContract\Communications\OPSyncContractCommunications.cs" />
+    <Compile Include="CommercialContract\Communications\SendEmailContractCommunicationValidator.cs" />
+    <Compile Include="CommercialContract\Communications\WFInsertContractCommunication.cs" />
+    <Compile Include="CommercialContract\Communications\WFSendEmailContractCommunication.cs" />
+    <Compile Include="CommercialContract\Communications\WFSendEmailMistakenContractCommunication.cs" />
+    <Compile Include="CommercialContract\Communications\WFSyncContractCommunications.cs" />
+    <Compile Include="CommercialContract\DuplicateContract\DuplicateCommercialContractValidator.cs" />
+    <Compile Include="CommercialContract\EditContract\CommercialContractCompositionHelper.cs" />
+    <Compile Include="CommercialContract\EditContract\DeleteCommercialContractValidator.cs" />
+    <Compile Include="CommercialContract\EditContract\OPCommercialContractInvoicing.cs" />
+    <Compile Include="CommercialContract\EditContract\OPUpdateCommercialContractFlexible.cs" />
+    <Compile Include="CommercialContract\EditContract\OPUpdateCommercialContractInvoicingNote.cs" />
+    <Compile Include="CommercialContract\EditContract\UpdateCommercialContractInvoicingNoteValidator.cs" />
+    <Compile Include="CommercialContract\EditContract\UpdateCommercialContractStatusValidator.cs" />
+    <Compile Include="CommercialContract\common\CommercialContractHelpers.cs" />
+    <Compile Include="CommercialContract\common\CommercialContractExceptionHelper.cs" />
+    <Compile Include="CommercialContract\EditContract\InsertCommercialContractValidator.cs" />
+    <Compile Include="CommercialContract\EditContract\UpdateCommercialContractAttachmentAndNoteValidator.cs" />
+    <Compile Include="CommercialContract\EditContract\UpdateCommercialContractValidator.cs" />
+    <Compile Include="CommercialContract\EditContract\WFCommercialContractChangeToDraft.cs" />
+    <Compile Include="CommercialContract\EditContract\WFUpdateCommercialContractFlexible.cs" />
+    <Compile Include="CommercialContract\EditContract\WFUpdateCommercialContractInvoicingNote.cs" />
+    <Compile Include="CommercialContract\EvadeContract\CommercialContractEvasionHelper.cs" />
+    <Compile Include="CommercialContract\EvadeContract\InsertContractServiceMetadataValidator.cs" />
+    <Compile Include="CommercialContract\ExpiringContractsAlert\OPExpiringContractsAlertSummary.cs" />
+    <Compile Include="CommercialContract\ExpiringContractsAlert\WFExpiringContractsAlertSummary.cs" />
+    <Compile Include="CommercialContract\MigrateContract\CancelContractMigrationValidator.cs" />
+    <Compile Include="CommercialContract\MigrateContract\InsertContractMigrationValidator.cs" />
+    <Compile Include="CommercialContract\MigrateContract\MigrateContractValidator.cs" />
+    <Compile Include="CommercialContract\MigrateContract\OPMigrateContractExpired.cs" />
+    <Compile Include="CommercialContract\MigrateContract\OPCancelContractMigration.cs" />
+    <Compile Include="CommercialContract\MigrateContract\OPInsertContractMigration.cs" />
+    <Compile Include="CommercialContract\MigrateContract\OPMigrateContract.cs" />
+    <Compile Include="CommercialContract\MigrateContract\WFMigrateContractExpired.cs" />
+    <Compile Include="CommercialContract\MigrateContract\WFCancelContractMigration.cs" />
+    <Compile Include="CommercialContract\MigrateContract\WFInsertContractMigration.cs" />
+    <Compile Include="CommercialContract\MigrateContract\WFMigrateContract.cs" />
+    <Compile Include="CommercialContract\OperatorAddress\DeleteOperatorAddressValidator.cs" />
+    <Compile Include="CommercialContract\OperatorAddress\InsertOperatorAddressValidator.cs" />
+    <Compile Include="CommercialContract\OperatorAddress\UpdateOperatorAddressValidator.cs" />
+    <Compile Include="CommercialContract\common\CommercialContractAttachmentHelper.cs" />
+    <Compile Include="CommercialContract\PleskLicenses\OPPleskLicensesELS.cs" />
+    <Compile Include="CommercialContract\PleskLicenses\WFPleskLicensesELS.cs" />
+    <Compile Include="CommercialContract\RenewContract\ContractRenewValidator.cs" />
+    <Compile Include="CommercialContract\ExpiredContractsAlert\OPExpiredContractsAlert.cs" />
+    <Compile Include="CommercialContract\ExpiredContractsAlert\WFExpiredContractsAlert.cs" />
+    <Compile Include="CommercialContract\ExpiringContractsAlert\OPExpiringContractsAlert.cs" />
+    <Compile Include="CommercialContract\ExpiringContractsAlert\WFExpiringContractsAlert.cs" />
+    <Compile Include="CommercialContract\OperatorAddress\OPDeleteOperatorAddress.cs" />
+    <Compile Include="CommercialContract\OperatorAddress\OPInsertOperatorAddress.cs" />
+    <Compile Include="CommercialContract\OperatorAddress\OPUpdateOperatorAddress.cs" />
+    <Compile Include="CommercialContract\OperatorAddress\WFDeleteOperatorAddress.cs" />
+    <Compile Include="CommercialContract\OperatorAddress\WFInsertOperatorAddress.cs" />
+    <Compile Include="CommercialContract\OperatorAddress\WFUpdateOperatorAddress.cs" />
+    <Compile Include="CommercialContract\EvadeContract\OPInsertContractServiceMetadata.cs" />
+    <Compile Include="CommercialContract\EvadeContract\OPSubstituteServiceItemArticle.cs" />
+    <Compile Include="CommercialContract\RenewContract\OPSendContractCancelAutoRenewToCustomer.cs" />
+    <Compile Include="CommercialContract\RenewContract\OPSendContractCancelAutoRenewToSeller.cs" />
+    <Compile Include="CommercialContract\RenewContract\SetContractAutoRenewValidator.cs" />
+    <Compile Include="CommercialContract\RenewContract\WFSendContractCancelAutoRenewToCustomer.cs" />
+    <Compile Include="CommercialContract\RenewContract\WFSendContractCancelAutoRenewToSeller.cs" />
+    <Compile Include="CommercialContract\ReportActions\OPChangeServicesActivationStatuses.cs" />
+    <Compile Include="CommercialContract\ReportActions\OPCancelItem.cs" />
+    <Compile Include="CommercialContract\ReportActions\OPCancelService.cs" />
+    <Compile Include="CommercialContract\ReportActions\OPMarkItemExternal.cs" />
+    <Compile Include="CommercialContract\ReportActions\OPMarkServiceExternal.cs" />
+    <Compile Include="CommercialContract\ReportActions\WFCancelItem.cs" />
+    <Compile Include="CommercialContract\ReportActions\WFCancelService.cs" />
+    <Compile Include="CommercialContract\ReportActions\WFMarkItemExternal.cs" />
+    <Compile Include="CommercialContract\ReportActions\WFMarkServiceExternal.cs" />
+    <Compile Include="CommercialContract\saveorders\OPSendCommercialContractOrderInvoicingData.cs" />
+    <Compile Include="CommercialContract\saveorders\WFSendCommercialContractOrderInvoicingData.cs" />
+    <Compile Include="CommercialContract\SyncOrders\OPSendOrdersOceanoTechnorail.cs" />
+    <Compile Include="CommercialContract\SyncOrders\WFSendOrdersOceanoTechnorail.cs" />
+    <Compile Include="CommercialContract\EvadeContract\WFInsertContractServiceMetadata.cs" />
+    <Compile Include="CommercialContract\EvadeContract\WFSubstituteServiceItemArticle.cs" />
+    <Compile Include="CommercialContract\ReportActions\WFChangeServicesActivationStatuses.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\CommContractsSAPMaterialMappings.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\CommercialContractFromSAPDeleteRequestValidator.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\CommercialContractFromSAPSetRetryExecutionValidator.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\CommercialContractSAPHelpers.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\CommercialContractSAPResetPreparaValidator.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\CommercialContractSysIntSapS4Migration.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\InsertContractMigrationSAPValidator.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractFromSAPDeleteRequest.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractSAPExportCloud.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractSAPPrepara.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractDeleteSubentriPosizioniSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractFromSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractFromSAPSetRetryExecution.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractInsertServiceItemToEvadeSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractSAPExport.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractSAPPreparaUpdate.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommercialContractSAPResetPrepara.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPElaboraRichiesteCommContractsSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPCommContractsSAPFixContractDate.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPInsertContractMigrationSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\OPInviaEsitoRichiesteCommContractsSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommercialContractDeleteSubentriPosizioniSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommercialContractFromSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommercialContractFromSAPDeleteRequest.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommercialContractFromSAPSetRetryExecution.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommercialContractInsertServiceItemToEvadeSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommercialContractInvoicingSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommercialContractSAPPreparaExport.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommercialContractSAPPreparaUpdate.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommercialContractSAPResetPrepara.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFElaboraRichiesteCommContractsSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFCommContractsSAPFixContractDate.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFInsertContractMigrationSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFInviaEsitoRichiesteCommContractsSAP.cs" />
+    <Compile Include="CommercialContract\SysIntConnector\WFUpdateCommercialContractSAP.cs" />
+    <Compile Include="Common\ServiceExpiryHelper.cs" />
+    <Compile Include="GDPR\SetCustomerServiceContracts\OPAutoSetCustomerServicesContractsOFACTS.cs" />
+    <Compile Include="GDPR\SetCustomerServiceContracts\WFAutoSetCustomerServicesContractsOFACTS.cs" />
+    <Compile Include="PaymentReconciliation\OPPostReconciliation.cs" />
+    <Compile Include="PaymentReconciliation\WFPostReconciliation.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Schedulers\ConservationRemediation\OPConservationRemediationRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Schedulers\ConservationRemediation\WFConservationRemediationRequestChangeDataNoAuth.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Common\PdfFileUtility.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Common\RequestChangeDataNoAuthOnlineUtils.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Common\RespChangeContactPEC.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\CreateDossier\OPCreateDossier.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\CreateDossier\WFCreateDossier.cs" />
+    <Compile Include="RequestChangeDataNoAuth\AcceptRequestAuto\OPAcceptRequestAutoRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\AcceptRequestAuto\WFAcceptRequestAutoRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\AcceptRequestManual\OPAcceptRequestManualRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\AcceptRequestManual\WFAcceptRequestManualRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Common\StringExtensions.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Common\RequestChangeDataNoAuthUtils.cs" />
+    <Compile Include="RequestChangeDataNoAuth\InsertNote\OPInsertNoteRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\InsertNote\WFInsertNoteRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\RejectRequest\OPRejectRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\RejectRequest\WFRejectRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Schedulers\DeleteExpired\OPDeleteExpiredRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Schedulers\DeleteExpired\WFDeleteExpiredRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Schedulers\ProcessDocFlyRequestAttachments\OPProcessDocFlyRequestAttachmentsChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Schedulers\ProcessDocFlyRequestAttachments\WFProcessDocFlyRequestAttachmentsChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Schedulers\ResetProgressTimeRequest\OPResetProgressTimeRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\Schedulers\ResetProgressTimeRequest\WFResetProgressTimeRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\SetEscalationFlag\OPSetEscalationFlagRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\SetEscalationFlag\WFSetEscalationFlagRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\SubmitRequest\OPSubmitRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\DeleteRequestAttachment\OPDeleteRequestChangeDataNoAuthAttachment.cs" />
+    <Compile Include="RequestChangeDataNoAuth\CreateOrUpdateRequestDraft\OPCreateOrUpdateRequestChangeDataNoAuthDraft.cs" />
+    <Compile Include="RequestChangeDataNoAuth\SubmitRequest\WFSubmitRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\DeleteRequestAttachment\WFDeleteRequestChangeDataNoAuthAttachment.cs" />
+    <Compile Include="RequestChangeDataNoAuth\CreateOrUpdateRequestDraft\WFCreateOrUpdateRequestChangeDataNoAuthDraft.cs" />
+    <Compile Include="RequestChangeDataNoAuth\TakeOverRequest\OPTakeOverRequestChangeDataNoAuth.cs" />
+    <Compile Include="RequestChangeDataNoAuth\TakeOverRequest\WFTakeOverRequestChangeDataNoAuth.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPDeleteAvailableLanguage.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPDeleteChannelRecipient.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPDeleteChannel.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPDeleteConfiguration.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPDeleteWindow.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPostAvailableLanguage.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPostChannelRecipient.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPostChannel.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPostConfiguration.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPostWindow.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPutAvailableLanguage.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPutChannelRecipient.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPutChannel.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPutConfiguration.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Operations\OPPutWindow.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Validators\OPPostChannelValidator.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\Validators\OPPutChannelValidator.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFDeleteAvailableLanguage.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFDeleteChannelRecipient.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFDeleteChannel.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFDeleteConfiguration.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFDeleteWindow.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPostAvailableLanguage.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPostChannelRecipient.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPostChannel.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPostConfiguration.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPostWindow.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPutAvailableLanguage.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPutChannelRecipient.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPutChannel.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPutConfiguration.cs" />
+    <Compile Include="Infrastructure\WFServiceExpiry\WFPutWindow.cs" />
+    <Compile Include="ServiceExpiryNotification\OPGetServiceExpiryNotificationConfiguration.cs" />
+    <Compile Include="ServiceExpiryNotification\OPGetServicesToNotify.cs" />
+    <Compile Include="ServiceExpiryNotification\OPManageServicesToNotify.cs" />
+    <Compile Include="ServiceExpiryNotification\OPSendExpiryNotification.cs" />
+    <Compile Include="ServiceExpiryNotification\WFServiceExpiryExecuteWindow.cs" />
+    <Compile Include="ServiceExpiryNotification\WFServiceExpiryNotificationMaster.cs" />
+    <Compile Include="ImportIntranetOperators\OPImportIntranetOperators.cs" />
+    <Compile Include="ImportIntranetOperators\WFImportIntranetOperators.cs" />
+    <Compile Include="CommercialContract\EvadeContract\OPAssignCommercialContractServiceResources.cs" />
+    <Compile Include="CommercialContract\EvadeContract\OPContractEvasion.cs" />
+    <Compile Include="CommercialContract\RenewContract\OPContractRenew.cs" />
+    <Compile Include="CommercialContract\EditContract\OPDeleteCommercialContract.cs" />
+    <Compile Include="CommercialContract\DuplicateContract\OPDuplicateCommercialContract.cs" />
+    <Compile Include="CommercialContract\RenewContract\OPSetContractAutoRenew.cs" />
+    <Compile Include="CommercialContract\EditContract\OPUpdateCommercialContractAttachmentAndNote.cs" />
+    <Compile Include="CommercialContract\saveorders\OPInsertOrderItemsCommercialContract.cs" />
+    <Compile Include="CommercialContract\AutoRenewOrders\OPAutoRenewOrdersCommercialContracts.cs" />
+    <Compile Include="CommercialContract\saveorders\OPSaveOrderCommercialContractDedicatedServer.cs" />
+    <Compile Include="CommercialContract\saveorders\OPSendMailForCommercialContractsOrders.cs" />
+    <Compile Include="CommercialContract\saveorders\OPUnpickCommercialContract.cs" />
+    <Compile Include="CommercialContract\saveorders\OPPickCommercialContract.cs" />
+    <Compile Include="CommercialContract\saveorders\OPSaveOrderFinalizeCommercialContract.cs" />
+    <Compile Include="CommercialContract\saveorders\OPPrepareOrderCommercialContract.cs" />
+    <Compile Include="CommercialContract\saveorders\OPSaveOrderCommercialContractCloud.cs" />
+    <Compile Include="CommercialContract\saveorders\OPSaveOrderCommercialContractDiscount.cs" />
+    <Compile Include="CommercialContract\saveorders\SaveOrderCommercialContractValidator.cs" />
+    <Compile Include="CommercialContract\saveorders\WFSendMailForCommercialContractsOrders.cs" />
+    <Compile Include="CommercialContract\setpayed\OPAutoSetPayedCommercialContracts.cs" />
+    <Compile Include="CommercialContract\setpayed\WFAutoSetPayedCommercialContracts.cs" />
+    <Compile Include="CommercialContract\EditContract\OPInsertCommercialContract.cs" />
+    <Compile Include="CommercialContract\EditContract\OPUpdateCommercialContract.cs" />
+    <Compile Include="CommercialContract\EvadeContract\WFAssignCommercialContractServiceResources.cs" />
+    <Compile Include="CommercialContract\EvadeContract\WFContractEvasion.cs" />
+    <Compile Include="CommercialContract\RenewContract\WFContractRenew.cs" />
+    <Compile Include="CommercialContract\EditContract\WFDeleteCommercialContract.cs" />
+    <Compile Include="CommercialContract\DuplicateContract\WFDuplicateCommercialContract.cs" />
+    <Compile Include="CommercialContract\EditContract\WFInsertCommercialContract.cs" />
+    <Compile Include="CommercialContract\AutoRenewOrders\WFAutoRenewOrdersCommercialContracts.cs" />
+    <Compile Include="CommercialContract\saveorders\WFSaveOrderCommercialContract.cs" />
+    <Compile Include="CommercialContract\RenewContract\WFSetContractAutoRenew.cs" />
+    <Compile Include="CommercialContract\EditContract\WFUpdateCommercialContract.cs" />
+    <Compile Include="CommercialContract\EditContract\WFUpdateCommercialContractAttachmentAndNote.cs" />
+    <Compile Include="CommercialContract\EditContract\WFUpdateCommercialContractStatus.cs" />
+    <Compile Include="CommercialContract\EditContract\OPUpdateCommercialContractStatus.cs" />
+    <Compile Include="Infrastructure\WFNotification\Operations\OPCopyDeliveryDataToMongoDB.cs" />
+    <Compile Include="Infrastructure\WFNotification\Operations\OPPutTemplate.cs" />
+    <Compile Include="Infrastructure\WFNotification\Operations\OPTakeDeliveryDataSnapshot.cs" />
+    <Compile Include="Infrastructure\WFNotification\WFDeliveryDataSync.cs" />
+    <Compile Include="Infrastructure\WFNotification\WFPutTemplate.cs" />
+    <Compile Include="Infrastructure\WFOperator\Helpers\WFOperatorHelper.cs" />
+    <Compile Include="Infrastructure\WFOperator\Operations\OPPostOperatorCerbero.cs" />
+    <Compile Include="Infrastructure\WFOperator\Operations\OPPostOperatorCommSys.cs" />
+    <Compile Include="Infrastructure\WFOperator\Operations\OPPostOperatorRegistry.cs" />
+    <Compile Include="Infrastructure\WFOperator\Validators\PostOperatorOperationValidator.cs" />
+    <Compile Include="Infrastructure\WFOperator\Validators\PutOperatorRolesOperationValidator.cs" />
+    <Compile Include="Infrastructure\WFOperator\Validators\PutOperatorStatusOperationValidator.cs" />
+    <Compile Include="Infrastructure\WFPermission\Operations\OPPutOperationPermissions.cs" />
+    <Compile Include="Infrastructure\WFPermission\Operations\OPRefreshRolesAndOperationsCache.cs" />
+    <Compile Include="Infrastructure\WFPermission\Validators\PutOperationPermissionsValidator.cs" />
+    <Compile Include="Infrastructure\WFPermission\WFPutOperationPermissions.cs" />
+    <Compile Include="Intranet\SyncSFTPFiles\OPSyncSFTPFiles.cs" />
+    <Compile Include="Intranet\SyncSFTPFiles\WFSyncSFTPFiles.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Infrastructure\WFOperator\Operations\OPPutOperatorRoles.cs" />
+    <Compile Include="Infrastructure\WFOperator\Operations\OPPutOperatorStatus.cs" />
+    <Compile Include="Infrastructure\WFOperator\WFPutOperatorRoles.cs" />
+    <Compile Include="Infrastructure\WFOperator\WFPutOperatorStatus.cs" />
+    <Compile Include="Infrastructure\WFOperator\WFPostOperator.cs" />
+    <Compile Include="Infrastructure\WFPermission\Operations\OPPostPermission.cs" />
+    <Compile Include="Infrastructure\WFPermission\Operations\OPPutPermission.cs" />
+    <Compile Include="Infrastructure\WFPermission\Operations\OPPutRole.cs" />
+    <Compile Include="Infrastructure\WFPermission\Operations\OPPostRole.cs" />
+    <Compile Include="Infrastructure\WFPermission\WFPostPermission.cs" />
+    <Compile Include="Infrastructure\WFPermission\WFPutPermission.cs" />
+    <Compile Include="Infrastructure\WFPermission\WFPutRole.cs" />
+    <Compile Include="Infrastructure\WFPermission\WFPostRole.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\DeleteDossier\OPDeleteDossier.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\DeleteDossier\WFDeleteDossier.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Jobs\Communications\Communications_StringExtensions.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Jobs\DossierNotification.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Jobs\ChangeDataPEC\OPChangeDataPEC.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Jobs\ChangeDataPEC\WFChangeDataPEC.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Jobs\Communications\OPDossierCommunications.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Jobs\Communications\WFDossierCommunications.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Jobs\EliminateDossierDraft\OPEliminateDossierDraft.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\Jobs\EliminateDossierDraft\WFEliminateDossierDraft.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\SetIdsTransactionStatus\OPSetIdsTransactionStatus.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\SetIdsTransactionStatus\WFSetIdsTransactionStatus.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\UpdateDossier\OPUpdateDossier.cs" />
+    <Compile Include="WFChangeDataNoAuthOnline\UpdateDossier\WFUpdateDossier.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Aruba.Business.Infrastructure.Model\Aruba.Business.Infrastructure.Model.csproj">
+      <Project>{fd216bdb-ec39-4d59-bc1b-cd8a1ee13936}</Project>
+      <Name>Aruba.Business.Infrastructure.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Aruba.Interfaces.Infrastructure.Model\Aruba.Interfaces.Infrastructure.Model.csproj">
+      <Project>{d7e181fe-d065-4cc9-a38b-017241f069b8}</Project>
+      <Name>Aruba.Interfaces.Infrastructure.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Aruba.Technorail.DAL\Aruba.Technorail.DAL.csproj">
+      <Project>{87ac1031-f870-4a64-9692-2ef99fed27ec}</Project>
+      <Name>Aruba.Technorail.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.DAL.Common\Aruba.DAL.Common.csproj">
+      <Project>{b6e39e06-9f6b-4b5a-bed0-c1165b5b98ae}</Project>
+      <Name>Aruba.DAL.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35d52aef-8844-42f3-9403-b4009c5d31e8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2c4c261c-98e3-4e8c-86c0-cb66d6b65c57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.Notifications.Model\Aruba.Business.Notifications.Model.csproj">
+      <Project>{a2303979-4942-41ff-a935-13a6acbf976a}</Project>
+      <Name>Aruba.Business.Notifications.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.ReadModel\Aruba.Business.ReadModel.csproj">
+      <Project>{67aae350-0f6b-4731-b91d-177c9a3c523e}</Project>
+      <Name>Aruba.Business.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{aa608eec-3e50-4120-a995-92a67d3bd31f}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Common\Aruba.Interfaces.Common.csproj">
+      <Project>{5330d4da-3ef0-4811-a15b-1d38b88e2c30}</Project>
+      <Name>Aruba.Interfaces.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Helpers\Aruba.Interfaces.Helpers.csproj">
+      <Project>{f9ad483f-5b46-4707-b9a5-3dc935dbf429}</Project>
+      <Name>Aruba.Interfaces.Helpers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Model\Aruba.Interfaces.Model.csproj">
+      <Project>{d2b5669d-a496-4656-8877-2efcf66f0ed0}</Project>
+      <Name>Aruba.Interfaces.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.ReadModel\Aruba.Interfaces.ReadModel.csproj">
+      <Project>{11863d4b-7476-4c60-8bb1-70c86953a3a3}</Project>
+      <Name>Aruba.Interfaces.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Managment\Aruba.Managment.DAL\Aruba.Managment.DAL.csproj">
+      <Project>{2dffb2de-6cea-4f11-bb35-073d4b53ef82}</Project>
+      <Name>Aruba.Managment.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{a857dc0d-8d0f-434a-856d-c7aee2ecbe39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\ServiceReferences\Aruba.ServiceReferences\Aruba.ServiceReferences.csproj">
+      <Project>{c308ab2b-2453-43df-bc6f-e1f3a17cd6d2}</Project>
+      <Name>Aruba.ServiceReferences</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.WebApi.Client\Aruba.WebApi.Client.csproj">
+      <Project>{49e4b7b8-66fe-4689-aa49-90d1eb22892f}</Project>
+      <Name>Aruba.WebApi.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.WebApi.Operator\Aruba.WebApi.Operator.csproj">
+      <Project>{679d80f0-d8d1-42fe-94cc-b42f0f0171f8}</Project>
+      <Name>Aruba.WebApi.Operator</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.Workflow.WebApi.Common\Aruba.Workflow.WebApi.Common.csproj">
+      <Project>{4E82B9E4-8467-4016-8A7B-134DE370CA6B}</Project>
+      <Name>Aruba.Workflow.WebApi.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.Workflow.WebApi.Entities\Aruba.Workflow.WebApi.Entities.csproj">
+      <Project>{43204437-DF7A-4F89-A851-8B9ED3EDCA00}</Project>
+      <Name>Aruba.Workflow.WebApi.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.Workflow.WebApi\Aruba.Workflow.WebApi.csproj">
+      <Project>{9CC56219-03BF-4831-960B-988D53F2059F}</Project>
+      <Name>Aruba.Workflow.WebApi</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Workflow\Aruba.Workflow\Aruba.Workflow.csproj">
+      <Project>{d99e3488-925a-4c98-b5b1-4a27b24efae2}</Project>
+      <Name>Aruba.Workflow</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Aruba.Workflow.ArubaWF\Aruba.Workflow.ArubaWF.csproj">
+      <Project>{4ee29c02-9ac7-4f32-92e1-a24bf795b36a}</Project>
+      <Name>Aruba.Workflow.ArubaWF</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\lib\itextkey.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>false</Visible>
+    </None>
+    <None Include="app.config" />
+    <None Include="Aruba.Workflow.Operator.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Aruba\Business\DTO\" />
+    <Folder Include="Infrastructure\WFNotification\Validators\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="..\..\..\packages\AWSSDK.Kinesis.3.3.100.101\analyzers\dotnet\cs\AWSSDK.Kinesis.CodeAnalysis.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

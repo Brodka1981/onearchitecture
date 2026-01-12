@@ -1,0 +1,415 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Configuration;
+using System.Linq;
+using Aruba.Business.DTO;
+using Aruba.Business.DTO.Enums;
+using Aruba.Business.Entities.Mapping.Esecurity.Spid;
+using Aruba.Interfaces.Esecurity;
+using Aruba.Interfaces.Esecurity.Interfaces;
+using Aruba.MessageBrokerSystem.Entities;
+using Aruba.Workflow.ESecurity.Spid.Import;
+
+namespace Aruba.Workflow.ESecurity.Spid
+{
+    public class WFConversionSpidServices : WorkflowBase<WFPostImportSpidServiceRequest, WFConversionSpidServicesResult, WFConversionSpidServicesValidator>
+    {
+        private readonly ISpidBusinessLayer spidbl;
+        public override bool CanRetry { get { return false; } }
+
+        public override bool CanReverse { get { return false; } }
+
+        public override ObservableCollection<IOperationBase> GetSteps() { return new ObservableCollection<IOperationBase>(); }
+
+        public WFConversionSpidServices(MessageBrokerRequest message) : base(message)
+        {
+            spidbl = new SPIDBL(
+                new ProviderMapper(),
+                new BusinessMapper(),
+                UserContext,
+                new Business.ReadModel.SpidBusinessConfiguration(
+                    ConfigurationManager.AppSettings["Spid.Import.ConventionCodeImportBE"],
+                    ConfigurationManager.AppSettings["Spid.Import.ConventionCodeRenewImportBE"],
+                    int.Parse(ConfigurationManager.AppSettings["Spid.Renew.DaysBeforeExpire"])
+                    )
+                );
+
+            this.Steps.Add(new OPCheckData(new OPImportSpidCheckDataRequest()));
+            this.Steps.Add(new OPCustomer(spidbl, new OPImportSpidCustomerRequest()));
+            this.Steps.Add(new OPOrder(spidbl, new OPImportSpidOrderRequest()));
+            this.Steps.Add(new OPUpdateData(spidbl, new OPImportSpidUpdateDataRequest()));
+            this.Steps.Add(new OPDeleteDeliverySpidService(spidbl,
+                new DeleteSpidServiceRequest()
+                {
+                    ListOfServiceID = new List<int>()
+                })
+            );
+
+            if (spidbl != null && Parameter.IdentityService != null && !string.IsNullOrWhiteSpace(Parameter.IdentityService.IdentityID))
+            {
+                var service = spidbl.GetSpidCustomerDataByIdentityId(Parameter.IdentityService.IdentityID);
+                if (service != null && service.ServiceId > 0)
+                {
+                    var op = this.Steps.Last() as OPDeleteDeliverySpidService;
+                    op.Parameter.ListOfServiceID.Add(service.ServiceId);
+                }
+            }
+
+        }
+
+        public override void SetOperationParameter(IOperationBase operation, IOperationBase previousOperation)
+        {
+            switch (CurrentStepNumber)
+            {
+                case 1:
+                    ((OPCheckData)operation).Parameter.RequestClientIp = Parameter.RequestClientIp;
+                    ((OPCheckData)operation).Parameter.ConventionCode = Parameter.ConventionCode;
+
+                    if (Parameter.Contracts != null)
+                        ((OPCheckData)operation).Parameter.Contracts = CloneContracts();
+
+                    if (Parameter.OptServices != null)
+                        ((OPCheckData)operation).Parameter.OptServices = CloneOTP();
+
+                    if (Parameter.L3Services != null)
+                        ((OPCheckData)operation).Parameter.L3Services = CloneL3();
+
+                    if (Parameter.IdentityService != null)
+                        ((OPCheckData)operation).Parameter.IdentityService = CloneIdentity();
+
+                    if (Parameter.CustomerData != null)
+                        ((OPCheckData)operation).Parameter.CustomerData = CloneDemographicData();
+
+                    break;
+                case 2:
+
+                    if (((OPCheckData)previousOperation).Result.Severity > SeverityType.INFO)
+                        break;
+
+                    ((OPCustomer)operation).Parameter.SendMailNewCustomerCredentials = Parameter.SendMailNewCustomerCredentials;
+                    ((OPCustomer)operation).Parameter.UseCustomTemplateForNotifications = Parameter.UseCustomTemplateForNotifications;
+
+                    if (Parameter.CustomerData != null)
+                        ((OPCustomer)operation).Parameter.CustomerData = CloneDemographicData();
+
+                    if (Parameter.Contracts != null)
+                        ((OPCustomer)operation).Parameter.Contracts = CloneContracts();
+
+                    break;
+                case 3:
+
+                    if (((OPCustomer)previousOperation).Result.Severity > SeverityType.INFO)
+                        break;
+
+                    ((OPOrder)operation).Parameter.RequestClientIp = Parameter.RequestClientIp;
+                    ((OPOrder)operation).Parameter.ConventionCode = Parameter.ConventionCode;
+
+                    if (Parameter.Contracts != null)
+                        ((OPOrder)operation).Parameter.Contracts = CloneContracts();
+
+                    if (Parameter.OptServices != null)
+                        ((OPOrder)operation).Parameter.OptServices = CloneOTP();
+
+                    if (Parameter.L3Services != null)
+                        ((OPOrder)operation).Parameter.L3Services = CloneL3();
+
+                    if (Parameter.IdentityService != null)
+                        ((OPOrder)operation).Parameter.IdentityService = CloneIdentity();
+
+                    var getCustomerOperation = GetStepOperation<OPCustomer>();
+                    if (getCustomerOperation != null && getCustomerOperation.Result != null && getCustomerOperation.Result.CustomerData != null)
+                        ((OPOrder)operation).Parameter.CustomerData = CloneCustomerResult(getCustomerOperation.Result.CustomerData);
+
+                    break;
+                case 4:
+
+                    if (    ((OPOrder)previousOperation).Result.Severity > SeverityType.INFO
+                        && !((OPOrder)previousOperation).Result.OnImportRetrying
+                        )
+                        break;
+
+
+                    if (Parameter.OptServices != null)
+                        ((OPUpdateData)operation).Parameter.OptServices = CloneOTP();
+
+                    if (Parameter.L3Services != null)
+                        ((OPUpdateData)operation).Parameter.L3Services = CloneL3();
+
+                    if (Parameter.IdentityService != null)
+                        ((OPUpdateData)operation).Parameter.IdentityService = CloneIdentity();
+
+                    var customerOperation = GetStepOperation<OPCustomer>();
+                    if (customerOperation != null && customerOperation.Result != null && customerOperation.Result.CustomerData != null)
+                        ((OPUpdateData)operation).Parameter.CustomerID = customerOperation.Result.CustomerData.CustomerCode.ToInt();
+
+                    break;
+
+                case 5:
+                    // if previous operation has error, then skip this step
+                    
+
+                    if (((OPUpdateData)previousOperation).Result.Severity > SeverityType.INFO)
+                    {
+                        // get order id inserted before
+                        var opOrderResult = GetStepOperation<OPOrder>().Result;
+                        if(opOrderResult != null && !string.IsNullOrWhiteSpace(opOrderResult.OrderID))
+                        {
+                            // get identity service
+                            var order = spidbl.GetDeliveryServiceOrder(int.Parse(opOrderResult.OrderID));
+                            if(order != null && order.Lines != null && order.Lines.Any())
+                            {
+                                // get id
+                                var identity = order.Lines
+                                    .Where( s => s.ServiceLinkId.HasValue )
+                                    .OrderBy( h => h.ServiceLinkId.Value )
+                                    .Select( u => u.ServiceLinkId.Value )
+                                    .FirstOrDefault();
+                                var op = operation as OPDeleteDeliverySpidService;
+                                op.Parameter.ListOfServiceID = new List<int>() { identity };
+                                op.Parameter.ConventionCode = Parameter.ConventionCode;
+                            }
+                        }
+                    }
+                    break;
+            }
+        }
+
+        public override WFConversionSpidServicesResult GetResult()
+        {
+            var checkResult = GetStepOperation<OPCheckData>().Result;
+            var getCustomerResult = GetStepOperation<OPCustomer>().Result;
+            var getImportSpidOrderResult = GetStepOperation<OPOrder>().Result;
+            var updateDataResult = GetStepOperation<OPUpdateData>().Result;
+            var deleteDeliverySpidService = GetStepOperation<OPDeleteDeliverySpidService>().Result;
+
+            var response = new ConversionSpidServiceResponse();
+
+            var builder = new System.Text.StringBuilder();
+            SeverityType severity = SeverityType.NONE;
+
+            if (checkResult == null)
+            {
+                severity = SeverityType.ERROR;
+                builder.AppendLine("OPCheckDataResult is null");
+            }
+            else if (!checkResult.Severity.Equals(SeverityType.NONE))
+            {
+                builder.AppendLine("OPCheckData:" + checkResult.Message);
+                severity = checkResult.Severity;
+            }
+
+            if (getCustomerResult == null)
+            {
+                severity = SeverityType.ERROR;
+                builder.AppendLine("OPCustomerResult is null");
+            }
+            else if (!getCustomerResult.Severity.Equals(SeverityType.NONE))
+            {
+                builder.AppendLine("OPCustomer:" + getCustomerResult.Message);
+                severity = getCustomerResult.Severity;
+            }
+            else
+            {
+                response.CustomerID = getCustomerResult.CustomerData != null && !string.IsNullOrWhiteSpace(getCustomerResult.CustomerData.CustomerCode)
+                                      ? getCustomerResult.CustomerData.CustomerCode
+                                      : "0";
+                response.NewCustomerCreated = getCustomerResult.NewCustomerCreated;
+            }
+
+            if (getImportSpidOrderResult == null)
+            {
+                severity = SeverityType.ERROR;
+                builder.AppendLine("OPOrderResult is null");
+            }
+            else if (!getImportSpidOrderResult.Severity.Equals(SeverityType.NONE))
+            {
+                builder.AppendLine("OPOrder:" + getImportSpidOrderResult.Message);
+                if (getImportSpidOrderResult.Severity > severity)
+                    severity = getImportSpidOrderResult.Severity;
+            }
+            else
+            {
+                response.OrderID = getImportSpidOrderResult.OrderID;
+                response.IsRetry = getImportSpidOrderResult.OnImportRetrying;
+            }
+
+            if (updateDataResult == null)
+            {
+                severity = SeverityType.ERROR;
+                builder.AppendLine("OPOrderResult is null");
+            }
+            else if (!updateDataResult.Severity.Equals(SeverityType.NONE))
+            {
+                builder.AppendLine("OPUpdateData:" + updateDataResult.Message);
+                if (updateDataResult.Severity > severity)
+                    severity = updateDataResult.Severity;
+            }
+            else
+                response.UpdateServices = updateDataResult.Updated;
+
+
+            if (deleteDeliverySpidService == null)
+            {
+                severity = SeverityType.ERROR;
+                builder.AppendLine("OPDeleteDeliverySpidService is null");
+            }
+            else               
+            {
+                if (deleteDeliverySpidService.DeleteDeliveryService == null || !deleteDeliverySpidService.DeleteDeliveryService.Any())
+                    builder.AppendLine("OPDeleteDeliverySpidService: no deleted service");
+                else 
+                {
+                    response.ServiceDeleted = new List<Business.ReadModel.DeleteSpidService>();
+                    response.ServiceDeleted.AddRange(deleteDeliverySpidService.DeleteDeliveryService);
+                }
+            }
+
+            return new WFConversionSpidServicesResult
+            {
+                Severity = severity,
+                Success = severity.Equals(SeverityType.NONE) || severity.Equals(SeverityType.INFO),
+                Errors = builder.ToString(),
+                Result = response
+            };
+
+        }
+
+        private IdentityService CloneIdentity()
+        {
+            return new IdentityService()
+            {
+                ActivatedDate = Parameter.IdentityService.ActivatedDate,
+                DurationYears = Parameter.IdentityService.DurationYears,
+                EncryptedIdentityID = Parameter.IdentityService.EncryptedIdentityID,
+                ExpiresDate = Parameter.IdentityService.ExpiresDate,
+                IdentityID = Parameter.IdentityService.IdentityID,
+                IdentityTypeCode = Parameter.IdentityService.IdentityTypeCode,
+            };
+        }
+
+        private SpidImportDemographicData CloneDemographicData()
+        {
+            return new SpidImportDemographicData()
+            {
+                Address = Parameter.CustomerData.Address,
+                BirthDay = Parameter.CustomerData.BirthDay.HasValue ? Parameter.CustomerData.BirthDay.Value : new DateTime(1900, 1, 1),
+                BusinessName = Parameter.CustomerData.BusinessName,
+                CellPhoneNumber = Parameter.CustomerData.CellPhoneNumber,
+                City = Parameter.CustomerData.City,
+                CoutryCode = Parameter.CustomerData.CoutryCode,
+                CustomerType = Parameter.CustomerData.CustomerType,
+                Email = Parameter.CustomerData.Email,
+                FirstName = Parameter.CustomerData.FirstName,
+                FiscalCode = Parameter.CustomerData.FiscalCode,
+                LastName = Parameter.CustomerData.LastName,
+                PR = Parameter.CustomerData.PR,
+                TelNumber = Parameter.CustomerData.TelNumber,
+                VATNumber = Parameter.CustomerData.VATNumber,
+                ZIPCode = Parameter.CustomerData.ZIPCode,
+            };
+        }
+
+        private List<SpidOTPServices> CloneOTP()
+        {
+            List<SpidOTPServices> newList = null;
+            if (Parameter.OptServices != null && Parameter.OptServices.Any())
+            {
+                newList = new List<SpidOTPServices>();
+                foreach (var item in Parameter.OptServices)
+                {
+                    newList.Add(new SpidOTPServices()
+                    {
+                        ActivatedDate = item.ActivatedDate,
+                        ExpireDate = item.ExpireDate,
+                        CredentialID = item.CredentialID,
+                        DurationYears = item.DurationYears,
+                        OTPType = item.OTPType
+                    });
+                }
+            }
+            return newList;
+        }
+
+        private List<SpidL3Services> CloneL3()
+        {
+            List<SpidL3Services> newList = null;
+            if (Parameter.L3Services != null && Parameter.L3Services.Any())
+            {
+                newList = new List<SpidL3Services>();
+                foreach (var item in Parameter.L3Services)
+                {
+                    newList.Add(new SpidL3Services()
+                    {
+                        ActivatedDate = item.ActivatedDate,
+                        ExpireDate = item.ExpireDate,
+                        CredentialID = item.CredentialID,
+                        DurationYears = item.DurationYears,
+                        Type = item.Type
+                    });
+                }
+            }
+            return newList;
+        }
+
+        private List<ContractConsensus> CloneContracts()
+        {
+            List<ContractConsensus> newList = null;
+            if (Parameter.Contracts != null && Parameter.Contracts.Any())
+            {
+                newList = new List<ContractConsensus>();
+                foreach (var item in Parameter.Contracts)
+                {
+                    newList.Add(new ContractConsensus()
+                    {
+                        ChannelType = item.ChannelType,
+                        Consensus = item.Consensus,
+                        ContractId = item.ContractId,
+                        ContractTypeCode = item.ContractTypeCode,
+                    });
+                }
+            }
+            return newList;
+        }
+
+        private Business.ReadModel.CustomerResult CloneCustomerResult(Business.ReadModel.CustomerResult input)
+        {
+            return new Business.ReadModel.CustomerResult()
+            {
+                BrandName = input.BrandName,
+                CompanyName = input.CompanyName,
+                BrandCode = input.BrandCode,
+                CompanyCode = input.CompanyCode,
+                CustomerCode = input.CustomerCode,
+                SubjectLegalTypeID = input.SubjectLegalTypeID,
+                CustomerFirstName = input.CustomerFirstName,
+                CustomerLastName = input.CustomerLastName,
+                CustomerBusinessName = input.CustomerBusinessName,
+                UserName = input.UserName,
+                CloudUserName = input.CloudUserName,
+                FiscalCode = input.FiscalCode,
+                VatNumber1 = input.VatNumber1,
+                VatNumber2 = input.VatNumber2,
+                PhoneNumber = input.PhoneNumber,
+                MobilePhoneNumber = input.MobilePhoneNumber,
+                FaxNumber = input.FaxNumber,
+                Email = input.Email,
+                SecondaryEmail = input.SecondaryEmail,
+                HasHosting = input.HasHosting,
+                HasSignature = input.HasSignature,
+                HasTimeStamp = input.HasTimeStamp,
+                HasHousing = input.HasHousing,
+                HasPrivateCloud = input.HasPrivateCloud,
+                HasDefaultPriceList = input.HasDefaultPriceList,
+                PriceListCode = input.PriceListCode,
+                PriceListName = input.PriceListName,
+                StateCode = input.StateCode,
+                ProvinceCode = input.ProvinceCode,
+                Commune = input.Commune,
+                Address = input.Address,
+                IsCloudRetailer = input.IsCloudRetailer,
+                ZipCode = input.ZipCode,
+            };
+        }
+    }
+}

@@ -1,0 +1,1355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="createKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ips" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kaLogin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="keyType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="featurePlans" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="createKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="createKeyResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="returnValues">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="returnValue" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="createKey_overload">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ips" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kaLogin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="keyType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="featurePlans" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="creationParameters" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="additionalKeys" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="additionalCreationParameters" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="createKey_overloadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="createKey_overloadResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="createKey_MultiAcc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ips" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="keyType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="featurePlans" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="licenseType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="createKey_MultiAccResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="createKey_MultiAccResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="upgradeKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="upgradePlanName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="upgradeKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="upgradeKeyResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="downgradeKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="upgradePlanName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="downgradeKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="downgradeKeyResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="terminateKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="terminateKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="terminateKeyResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="retrieveKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="retrieveKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="retrieveKeyResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="retrieveKey_MultiAcc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="versionePrecedente" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="retrieveKey_MultiAccResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="retrieveKey_MultiAccResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="renewKey_MultiAcc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="renewKey_MultiAccResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="renewKey_MultiAccResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="attachKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="additionalKeyNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="attachKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="attachKeyResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="detachKey_MultiAcc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accountType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="detachKey_MultiAccResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="detachKey_MultiAccResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getAvailableUpgrades">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accountType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getAvailableUpgradesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="getAvailableUpgradesResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getXmlResult">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="xmlRes" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="xmlMetodo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getXmlResultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="getXmlResultResult" type="tns:returnValuesXmlRes" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="returnValuesXmlRes">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="resultCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="resultDesc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="mainKeyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="additionalKeyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="key" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="getKeyFileDecoded">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="keyEncode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getKeyFileDecodedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="getKeyFileDecodedResult" type="tns:returnValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getKeyInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getKeyInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="getKeyInfoResult" type="tns:returnKeyInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="returnKeyInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorDesc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="createDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="expirationTime" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="terminated" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="apiKeyType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Features" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AdditionalKeyTypes" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AdditionalKeyNumbers" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AdditionalKeyExpTime" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="keyNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="resultDesc" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="returnValues" type="tns:returnValues" />
+      <s:element name="returnValuesXmlRes" type="tns:returnValuesXmlRes" />
+      <s:element name="returnKeyInfo" type="tns:returnKeyInfo" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="createKeySoapIn">
+    <wsdl:part name="parameters" element="tns:createKey" />
+  </wsdl:message>
+  <wsdl:message name="createKeySoapOut">
+    <wsdl:part name="parameters" element="tns:createKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="createKey_overloadSoapIn">
+    <wsdl:part name="parameters" element="tns:createKey_overload" />
+  </wsdl:message>
+  <wsdl:message name="createKey_overloadSoapOut">
+    <wsdl:part name="parameters" element="tns:createKey_overloadResponse" />
+  </wsdl:message>
+  <wsdl:message name="createKey_MultiAccSoapIn">
+    <wsdl:part name="parameters" element="tns:createKey_MultiAcc" />
+  </wsdl:message>
+  <wsdl:message name="createKey_MultiAccSoapOut">
+    <wsdl:part name="parameters" element="tns:createKey_MultiAccResponse" />
+  </wsdl:message>
+  <wsdl:message name="upgradeKeySoapIn">
+    <wsdl:part name="parameters" element="tns:upgradeKey" />
+  </wsdl:message>
+  <wsdl:message name="upgradeKeySoapOut">
+    <wsdl:part name="parameters" element="tns:upgradeKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="downgradeKeySoapIn">
+    <wsdl:part name="parameters" element="tns:downgradeKey" />
+  </wsdl:message>
+  <wsdl:message name="downgradeKeySoapOut">
+    <wsdl:part name="parameters" element="tns:downgradeKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="terminateKeySoapIn">
+    <wsdl:part name="parameters" element="tns:terminateKey" />
+  </wsdl:message>
+  <wsdl:message name="terminateKeySoapOut">
+    <wsdl:part name="parameters" element="tns:terminateKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKeySoapIn">
+    <wsdl:part name="parameters" element="tns:retrieveKey" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKeySoapOut">
+    <wsdl:part name="parameters" element="tns:retrieveKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKey_MultiAccSoapIn">
+    <wsdl:part name="parameters" element="tns:retrieveKey_MultiAcc" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKey_MultiAccSoapOut">
+    <wsdl:part name="parameters" element="tns:retrieveKey_MultiAccResponse" />
+  </wsdl:message>
+  <wsdl:message name="renewKey_MultiAccSoapIn">
+    <wsdl:part name="parameters" element="tns:renewKey_MultiAcc" />
+  </wsdl:message>
+  <wsdl:message name="renewKey_MultiAccSoapOut">
+    <wsdl:part name="parameters" element="tns:renewKey_MultiAccResponse" />
+  </wsdl:message>
+  <wsdl:message name="attachKeySoapIn">
+    <wsdl:part name="parameters" element="tns:attachKey" />
+  </wsdl:message>
+  <wsdl:message name="attachKeySoapOut">
+    <wsdl:part name="parameters" element="tns:attachKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="detachKey_MultiAccSoapIn">
+    <wsdl:part name="parameters" element="tns:detachKey_MultiAcc" />
+  </wsdl:message>
+  <wsdl:message name="detachKey_MultiAccSoapOut">
+    <wsdl:part name="parameters" element="tns:detachKey_MultiAccResponse" />
+  </wsdl:message>
+  <wsdl:message name="getAvailableUpgradesSoapIn">
+    <wsdl:part name="parameters" element="tns:getAvailableUpgrades" />
+  </wsdl:message>
+  <wsdl:message name="getAvailableUpgradesSoapOut">
+    <wsdl:part name="parameters" element="tns:getAvailableUpgradesResponse" />
+  </wsdl:message>
+  <wsdl:message name="getXmlResultSoapIn">
+    <wsdl:part name="parameters" element="tns:getXmlResult" />
+  </wsdl:message>
+  <wsdl:message name="getXmlResultSoapOut">
+    <wsdl:part name="parameters" element="tns:getXmlResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="getKeyFileDecodedSoapIn">
+    <wsdl:part name="parameters" element="tns:getKeyFileDecoded" />
+  </wsdl:message>
+  <wsdl:message name="getKeyFileDecodedSoapOut">
+    <wsdl:part name="parameters" element="tns:getKeyFileDecodedResponse" />
+  </wsdl:message>
+  <wsdl:message name="getKeyInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:getKeyInfo" />
+  </wsdl:message>
+  <wsdl:message name="getKeyInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:getKeyInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="createKeyHttpGetIn">
+    <wsdl:part name="ips" type="s:string" />
+    <wsdl:part name="kaLogin" type="s:string" />
+    <wsdl:part name="keyType" type="s:string" />
+    <wsdl:part name="featurePlans" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="createKeyHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="createKey_overloadHttpGetIn">
+    <wsdl:part name="ips" type="s:string" />
+    <wsdl:part name="kaLogin" type="s:string" />
+    <wsdl:part name="keyType" type="s:string" />
+    <wsdl:part name="featurePlans" type="s:string" />
+    <wsdl:part name="creationParameters" type="s:string" />
+    <wsdl:part name="additionalKeys" type="s:string" />
+    <wsdl:part name="additionalCreationParameters" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="createKey_overloadHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="createKey_MultiAccHttpGetIn">
+    <wsdl:part name="ips" type="s:string" />
+    <wsdl:part name="accountType" type="s:string" />
+    <wsdl:part name="keyType" type="s:string" />
+    <wsdl:part name="featurePlans" type="s:string" />
+    <wsdl:part name="licenseType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="createKey_MultiAccHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="upgradeKeyHttpGetIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="upgradePlanName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="upgradeKeyHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="downgradeKeyHttpGetIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="upgradePlanName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="downgradeKeyHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="terminateKeyHttpGetIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="terminateKeyHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKeyHttpGetIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKeyHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKey_MultiAccHttpGetIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="accountType" type="s:string" />
+    <wsdl:part name="versionePrecedente" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKey_MultiAccHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="renewKey_MultiAccHttpGetIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="accountType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="renewKey_MultiAccHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="attachKeyHttpGetIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="additionalKeyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="attachKeyHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="detachKey_MultiAccHttpGetIn">
+    <wsdl:part name="accountType" type="s:string" />
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="detachKey_MultiAccHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="getAvailableUpgradesHttpGetIn">
+    <wsdl:part name="accountType" type="s:string" />
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="getAvailableUpgradesHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="getXmlResultHttpGetIn">
+    <wsdl:part name="xmlRes" type="s:string" />
+    <wsdl:part name="xmlMetodo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="getXmlResultHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValuesXmlRes" />
+  </wsdl:message>
+  <wsdl:message name="getKeyFileDecodedHttpGetIn">
+    <wsdl:part name="keyEncode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="getKeyFileDecodedHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="getKeyInfoHttpGetIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="getKeyInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:returnKeyInfo" />
+  </wsdl:message>
+  <wsdl:message name="createKeyHttpPostIn">
+    <wsdl:part name="ips" type="s:string" />
+    <wsdl:part name="kaLogin" type="s:string" />
+    <wsdl:part name="keyType" type="s:string" />
+    <wsdl:part name="featurePlans" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="createKeyHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="createKey_overloadHttpPostIn">
+    <wsdl:part name="ips" type="s:string" />
+    <wsdl:part name="kaLogin" type="s:string" />
+    <wsdl:part name="keyType" type="s:string" />
+    <wsdl:part name="featurePlans" type="s:string" />
+    <wsdl:part name="creationParameters" type="s:string" />
+    <wsdl:part name="additionalKeys" type="s:string" />
+    <wsdl:part name="additionalCreationParameters" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="createKey_overloadHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="createKey_MultiAccHttpPostIn">
+    <wsdl:part name="ips" type="s:string" />
+    <wsdl:part name="accountType" type="s:string" />
+    <wsdl:part name="keyType" type="s:string" />
+    <wsdl:part name="featurePlans" type="s:string" />
+    <wsdl:part name="licenseType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="createKey_MultiAccHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="upgradeKeyHttpPostIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="upgradePlanName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="upgradeKeyHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="downgradeKeyHttpPostIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="upgradePlanName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="downgradeKeyHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="terminateKeyHttpPostIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="terminateKeyHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKeyHttpPostIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKeyHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKey_MultiAccHttpPostIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="accountType" type="s:string" />
+    <wsdl:part name="versionePrecedente" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="retrieveKey_MultiAccHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="renewKey_MultiAccHttpPostIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="accountType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="renewKey_MultiAccHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="attachKeyHttpPostIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+    <wsdl:part name="additionalKeyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="attachKeyHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="detachKey_MultiAccHttpPostIn">
+    <wsdl:part name="accountType" type="s:string" />
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="detachKey_MultiAccHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="getAvailableUpgradesHttpPostIn">
+    <wsdl:part name="accountType" type="s:string" />
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="getAvailableUpgradesHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="getXmlResultHttpPostIn">
+    <wsdl:part name="xmlRes" type="s:string" />
+    <wsdl:part name="xmlMetodo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="getXmlResultHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValuesXmlRes" />
+  </wsdl:message>
+  <wsdl:message name="getKeyFileDecodedHttpPostIn">
+    <wsdl:part name="keyEncode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="getKeyFileDecodedHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnValues" />
+  </wsdl:message>
+  <wsdl:message name="getKeyInfoHttpPostIn">
+    <wsdl:part name="keyNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="getKeyInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:returnKeyInfo" />
+  </wsdl:message>
+  <wsdl:portType name="AttivazioniSoap">
+    <wsdl:operation name="createKey">
+      <wsdl:input message="tns:createKeySoapIn" />
+      <wsdl:output message="tns:createKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="createKey_overload">
+      <wsdl:input message="tns:createKey_overloadSoapIn" />
+      <wsdl:output message="tns:createKey_overloadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="createKey_MultiAcc">
+      <wsdl:input message="tns:createKey_MultiAccSoapIn" />
+      <wsdl:output message="tns:createKey_MultiAccSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="upgradeKey">
+      <wsdl:input message="tns:upgradeKeySoapIn" />
+      <wsdl:output message="tns:upgradeKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="downgradeKey">
+      <wsdl:input message="tns:downgradeKeySoapIn" />
+      <wsdl:output message="tns:downgradeKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="terminateKey">
+      <wsdl:input message="tns:terminateKeySoapIn" />
+      <wsdl:output message="tns:terminateKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey">
+      <wsdl:input message="tns:retrieveKeySoapIn" />
+      <wsdl:output message="tns:retrieveKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey_MultiAcc">
+      <wsdl:input message="tns:retrieveKey_MultiAccSoapIn" />
+      <wsdl:output message="tns:retrieveKey_MultiAccSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="renewKey_MultiAcc">
+      <wsdl:input message="tns:renewKey_MultiAccSoapIn" />
+      <wsdl:output message="tns:renewKey_MultiAccSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="attachKey">
+      <wsdl:input message="tns:attachKeySoapIn" />
+      <wsdl:output message="tns:attachKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="detachKey_MultiAcc">
+      <wsdl:input message="tns:detachKey_MultiAccSoapIn" />
+      <wsdl:output message="tns:detachKey_MultiAccSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getAvailableUpgrades">
+      <wsdl:input message="tns:getAvailableUpgradesSoapIn" />
+      <wsdl:output message="tns:getAvailableUpgradesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getXmlResult">
+      <wsdl:input message="tns:getXmlResultSoapIn" />
+      <wsdl:output message="tns:getXmlResultSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getKeyFileDecoded">
+      <wsdl:input message="tns:getKeyFileDecodedSoapIn" />
+      <wsdl:output message="tns:getKeyFileDecodedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getKeyInfo">
+      <wsdl:input message="tns:getKeyInfoSoapIn" />
+      <wsdl:output message="tns:getKeyInfoSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AttivazioniHttpGet">
+    <wsdl:operation name="createKey">
+      <wsdl:input message="tns:createKeyHttpGetIn" />
+      <wsdl:output message="tns:createKeyHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="createKey_overload">
+      <wsdl:input message="tns:createKey_overloadHttpGetIn" />
+      <wsdl:output message="tns:createKey_overloadHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="createKey_MultiAcc">
+      <wsdl:input message="tns:createKey_MultiAccHttpGetIn" />
+      <wsdl:output message="tns:createKey_MultiAccHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="upgradeKey">
+      <wsdl:input message="tns:upgradeKeyHttpGetIn" />
+      <wsdl:output message="tns:upgradeKeyHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="downgradeKey">
+      <wsdl:input message="tns:downgradeKeyHttpGetIn" />
+      <wsdl:output message="tns:downgradeKeyHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="terminateKey">
+      <wsdl:input message="tns:terminateKeyHttpGetIn" />
+      <wsdl:output message="tns:terminateKeyHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey">
+      <wsdl:input message="tns:retrieveKeyHttpGetIn" />
+      <wsdl:output message="tns:retrieveKeyHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey_MultiAcc">
+      <wsdl:input message="tns:retrieveKey_MultiAccHttpGetIn" />
+      <wsdl:output message="tns:retrieveKey_MultiAccHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="renewKey_MultiAcc">
+      <wsdl:input message="tns:renewKey_MultiAccHttpGetIn" />
+      <wsdl:output message="tns:renewKey_MultiAccHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="attachKey">
+      <wsdl:input message="tns:attachKeyHttpGetIn" />
+      <wsdl:output message="tns:attachKeyHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="detachKey_MultiAcc">
+      <wsdl:input message="tns:detachKey_MultiAccHttpGetIn" />
+      <wsdl:output message="tns:detachKey_MultiAccHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getAvailableUpgrades">
+      <wsdl:input message="tns:getAvailableUpgradesHttpGetIn" />
+      <wsdl:output message="tns:getAvailableUpgradesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getXmlResult">
+      <wsdl:input message="tns:getXmlResultHttpGetIn" />
+      <wsdl:output message="tns:getXmlResultHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getKeyFileDecoded">
+      <wsdl:input message="tns:getKeyFileDecodedHttpGetIn" />
+      <wsdl:output message="tns:getKeyFileDecodedHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getKeyInfo">
+      <wsdl:input message="tns:getKeyInfoHttpGetIn" />
+      <wsdl:output message="tns:getKeyInfoHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AttivazioniHttpPost">
+    <wsdl:operation name="createKey">
+      <wsdl:input message="tns:createKeyHttpPostIn" />
+      <wsdl:output message="tns:createKeyHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="createKey_overload">
+      <wsdl:input message="tns:createKey_overloadHttpPostIn" />
+      <wsdl:output message="tns:createKey_overloadHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="createKey_MultiAcc">
+      <wsdl:input message="tns:createKey_MultiAccHttpPostIn" />
+      <wsdl:output message="tns:createKey_MultiAccHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="upgradeKey">
+      <wsdl:input message="tns:upgradeKeyHttpPostIn" />
+      <wsdl:output message="tns:upgradeKeyHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="downgradeKey">
+      <wsdl:input message="tns:downgradeKeyHttpPostIn" />
+      <wsdl:output message="tns:downgradeKeyHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="terminateKey">
+      <wsdl:input message="tns:terminateKeyHttpPostIn" />
+      <wsdl:output message="tns:terminateKeyHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey">
+      <wsdl:input message="tns:retrieveKeyHttpPostIn" />
+      <wsdl:output message="tns:retrieveKeyHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey_MultiAcc">
+      <wsdl:input message="tns:retrieveKey_MultiAccHttpPostIn" />
+      <wsdl:output message="tns:retrieveKey_MultiAccHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="renewKey_MultiAcc">
+      <wsdl:input message="tns:renewKey_MultiAccHttpPostIn" />
+      <wsdl:output message="tns:renewKey_MultiAccHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="attachKey">
+      <wsdl:input message="tns:attachKeyHttpPostIn" />
+      <wsdl:output message="tns:attachKeyHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="detachKey_MultiAcc">
+      <wsdl:input message="tns:detachKey_MultiAccHttpPostIn" />
+      <wsdl:output message="tns:detachKey_MultiAccHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getAvailableUpgrades">
+      <wsdl:input message="tns:getAvailableUpgradesHttpPostIn" />
+      <wsdl:output message="tns:getAvailableUpgradesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getXmlResult">
+      <wsdl:input message="tns:getXmlResultHttpPostIn" />
+      <wsdl:output message="tns:getXmlResultHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getKeyFileDecoded">
+      <wsdl:input message="tns:getKeyFileDecodedHttpPostIn" />
+      <wsdl:output message="tns:getKeyFileDecodedHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getKeyInfo">
+      <wsdl:input message="tns:getKeyInfoHttpPostIn" />
+      <wsdl:output message="tns:getKeyInfoHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AttivazioniSoap" type="tns:AttivazioniSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="createKey">
+      <soap:operation soapAction="http://tempuri.org/createKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createKey_overload">
+      <soap:operation soapAction="http://tempuri.org/createKey_overload" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createKey_MultiAcc">
+      <soap:operation soapAction="http://tempuri.org/createKey_MultiAcc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="upgradeKey">
+      <soap:operation soapAction="http://tempuri.org/upgradeKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="downgradeKey">
+      <soap:operation soapAction="http://tempuri.org/downgradeKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="terminateKey">
+      <soap:operation soapAction="http://tempuri.org/terminateKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey">
+      <soap:operation soapAction="http://tempuri.org/retrieveKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey_MultiAcc">
+      <soap:operation soapAction="http://tempuri.org/retrieveKey_MultiAcc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="renewKey_MultiAcc">
+      <soap:operation soapAction="http://tempuri.org/renewKey_MultiAcc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="attachKey">
+      <soap:operation soapAction="http://tempuri.org/attachKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="detachKey_MultiAcc">
+      <soap:operation soapAction="http://tempuri.org/detachKey_MultiAcc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAvailableUpgrades">
+      <soap:operation soapAction="http://tempuri.org/getAvailableUpgrades" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getXmlResult">
+      <soap:operation soapAction="http://tempuri.org/getXmlResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKeyFileDecoded">
+      <soap:operation soapAction="http://tempuri.org/getKeyFileDecoded" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKeyInfo">
+      <soap:operation soapAction="http://tempuri.org/getKeyInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AttivazioniSoap12" type="tns:AttivazioniSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="createKey">
+      <soap12:operation soapAction="http://tempuri.org/createKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createKey_overload">
+      <soap12:operation soapAction="http://tempuri.org/createKey_overload" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createKey_MultiAcc">
+      <soap12:operation soapAction="http://tempuri.org/createKey_MultiAcc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="upgradeKey">
+      <soap12:operation soapAction="http://tempuri.org/upgradeKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="downgradeKey">
+      <soap12:operation soapAction="http://tempuri.org/downgradeKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="terminateKey">
+      <soap12:operation soapAction="http://tempuri.org/terminateKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey">
+      <soap12:operation soapAction="http://tempuri.org/retrieveKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey_MultiAcc">
+      <soap12:operation soapAction="http://tempuri.org/retrieveKey_MultiAcc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="renewKey_MultiAcc">
+      <soap12:operation soapAction="http://tempuri.org/renewKey_MultiAcc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="attachKey">
+      <soap12:operation soapAction="http://tempuri.org/attachKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="detachKey_MultiAcc">
+      <soap12:operation soapAction="http://tempuri.org/detachKey_MultiAcc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAvailableUpgrades">
+      <soap12:operation soapAction="http://tempuri.org/getAvailableUpgrades" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getXmlResult">
+      <soap12:operation soapAction="http://tempuri.org/getXmlResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKeyFileDecoded">
+      <soap12:operation soapAction="http://tempuri.org/getKeyFileDecoded" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKeyInfo">
+      <soap12:operation soapAction="http://tempuri.org/getKeyInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AttivazioniHttpGet" type="tns:AttivazioniHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="createKey">
+      <http:operation location="/createKey" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createKey_overload">
+      <http:operation location="/createKey_overload" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createKey_MultiAcc">
+      <http:operation location="/createKey_MultiAcc" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="upgradeKey">
+      <http:operation location="/upgradeKey" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="downgradeKey">
+      <http:operation location="/downgradeKey" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="terminateKey">
+      <http:operation location="/terminateKey" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey">
+      <http:operation location="/retrieveKey" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey_MultiAcc">
+      <http:operation location="/retrieveKey_MultiAcc" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="renewKey_MultiAcc">
+      <http:operation location="/renewKey_MultiAcc" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="attachKey">
+      <http:operation location="/attachKey" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="detachKey_MultiAcc">
+      <http:operation location="/detachKey_MultiAcc" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAvailableUpgrades">
+      <http:operation location="/getAvailableUpgrades" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getXmlResult">
+      <http:operation location="/getXmlResult" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKeyFileDecoded">
+      <http:operation location="/getKeyFileDecoded" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKeyInfo">
+      <http:operation location="/getKeyInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AttivazioniHttpPost" type="tns:AttivazioniHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="createKey">
+      <http:operation location="/createKey" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createKey_overload">
+      <http:operation location="/createKey_overload" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createKey_MultiAcc">
+      <http:operation location="/createKey_MultiAcc" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="upgradeKey">
+      <http:operation location="/upgradeKey" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="downgradeKey">
+      <http:operation location="/downgradeKey" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="terminateKey">
+      <http:operation location="/terminateKey" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey">
+      <http:operation location="/retrieveKey" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="retrieveKey_MultiAcc">
+      <http:operation location="/retrieveKey_MultiAcc" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="renewKey_MultiAcc">
+      <http:operation location="/renewKey_MultiAcc" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="attachKey">
+      <http:operation location="/attachKey" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="detachKey_MultiAcc">
+      <http:operation location="/detachKey_MultiAcc" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAvailableUpgrades">
+      <http:operation location="/getAvailableUpgrades" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getXmlResult">
+      <http:operation location="/getXmlResult" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKeyFileDecoded">
+      <http:operation location="/getKeyFileDecoded" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKeyInfo">
+      <http:operation location="/getKeyInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <!--<wsdl:service name="Attivazioni">
+    <wsdl:port name="AttivazioniSoap" binding="tns:AttivazioniSoap">
+      <soap:address location="http://localhost:61199/Attivazioni.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AttivazioniSoap12" binding="tns:AttivazioniSoap12">
+      <soap12:address location="http://localhost:61199/Attivazioni.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AttivazioniHttpGet" binding="tns:AttivazioniHttpGet">
+      <http:address location="http://localhost:61199/Attivazioni.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AttivazioniHttpPost" binding="tns:AttivazioniHttpPost">
+      <http:address location="http://localhost:61199/Attivazioni.asmx" />
+    </wsdl:port>
+  </wsdl:service>-->
+  <wsdl:service name="Attivazioni">
+    <wsdl:port name="AttivazioniSoap" binding="tns:AttivazioniSoap">
+      <soap:address location="http://localhost:63067/Attivazioni.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AttivazioniSoap12" binding="tns:AttivazioniSoap12">
+      <soap12:address location="http://localhost:63067/Attivazioni.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AttivazioniHttpGet" binding="tns:AttivazioniHttpGet">
+      <http:address location="http://localhost:63067/Attivazioni.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AttivazioniHttpPost" binding="tns:AttivazioniHttpPost">
+      <http:address location="http://localhost:63067/Attivazioni.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

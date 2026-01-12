@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{74D632A5-3EF1-4EFD-BFF7-7CEE9793B853}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>UnitTestInterface</RootNamespace>
+    <AssemblyName>UnitTestInterface</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+    <ReferencePath>$(ProgramFiles)\Common Files\microsoft shared\VSTT\$(VisualStudioVersion)\UITestExtensionPackages</ReferencePath>
+    <IsCodedUITest>False</IsCodedUITest>
+    <TestProjectType>UnitTest</TestProjectType>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\..\lib\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\..\lib\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.4.5.6\lib\net40\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebApi.Client.4.0.20710.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebApi.Core.4.0.30506.0\lib\net40\System.Web.Http.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Services" />
+  </ItemGroup>
+  <Choose>
+    <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
+      <ItemGroup>
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
+          <Private>False</Private>
+        </Reference>
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
+  <ItemGroup>
+    <Compile Include="BaseClasses\UnitTest_Interface_Base.cs" />
+    <Compile Include="Cloud\XML\UnitTest_XMLParamenters.cs" />
+    <Compile Include="Esecurity\SPIDBLFake.cs" />
+    <Compile Include="Esecurity\SpidImportHelper.cs" />
+    <Compile Include="Esecurity\ISpidBusinessFake.cs" />
+    <Compile Include="Esecurity\UnitTestInterfacesESecurity.cs" />
+    <Compile Include="Esecurity\UnitTestSpidExternalProvider.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SerializationTests.cs" />
+    <Compile Include="UnitTest_PATInterface.cs" />
+    <Compile Include="UnitTest_Interface_Connectivity.cs" />
+    <Compile Include="UnitTest_SERVICEEXPIRY_ReadModelInterface.cs" />
+    <Compile Include="UnitTest_Interface_Esecurity.cs" />
+    <Compile Include="UnitTest_AskmeInterface.cs" />
+    <Compile Include="UnitTest_COMM_ReadModelInterface.cs" />
+    <Compile Include="UnitTest_Interface_DnsProider.cs" />
+    <Compile Include="UnitTest_InterfaceUtils.cs" />
+    <Compile Include="UnitTest_Interface_ImportPaymentProvider.cs" />
+    <Compile Include="UnitTest_NOTIFICATIONV2_ReadModelInterface.cs" />
+    <Compile Include="UnitTest_ProcedureInterneModelInterface.cs" />
+    <Compile Include="UnitTest_ProcedureInterneReadModelInterface.cs" />
+    <Compile Include="UnitTest_ReadModelInterface.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Aruba.Business.Billing.DTO\Aruba.Business.Billing.DTO.csproj">
+      <Project>{d73badd3-4242-4919-86d9-b044fe1cfc63}</Project>
+      <Name>Aruba.Business.Billing.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Aruba.Business.Infrastructure.Model\Aruba.Business.Infrastructure.Model.csproj">
+      <Project>{FD216BDB-EC39-4D59-BC1B-CD8A1EE13936}</Project>
+      <Name>Aruba.Business.Infrastructure.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Aruba.Interfaces.BillingProvider\Aruba.Interfaces.BillingProvider.csproj">
+      <Project>{e8e90d5b-11e5-4f6d-8f21-b7d6332f206c}</Project>
+      <Name>Aruba.Interfaces.BillingProvider</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Aruba.Interfaces.Infrastructure.Model\Aruba.Interfaces.Infrastructure.Model.csproj">
+      <Project>{d7e181fe-d065-4cc9-a38b-017241f069b8}</Project>
+      <Name>Aruba.Interfaces.Infrastructure.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Aruba.Interfaces.PAT\Aruba.Interfaces.PAT.csproj">
+      <Project>{5CDA9B93-0A02-44EE-BE57-B0F7B5684739}</Project>
+      <Name>Aruba.Interfaces.PAT</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Aruba.Technorail.DAL\Aruba.Technorail.DAL.csproj">
+      <Project>{87AC1031-F870-4A64-9692-2EF99FED27EC}</Project>
+      <Name>Aruba.Technorail.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Common\Aruba.Business.Entities.Mapping\Aruba.Business.Entities.Mapping.csproj">
+      <Project>{019e35f3-a153-44e3-a38a-0a22ac1c8e85}</Project>
+      <Name>Aruba.Business.Entities.Mapping</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Common\Aruba.DAL.Common\Aruba.DAL.Common.csproj">
+      <Project>{B6E39E06-9F6B-4B5A-BED0-C1165B5B98AE}</Project>
+      <Name>Aruba.DAL.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35d52aef-8844-42f3-9403-b4009c5d31e8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2c4c261c-98e3-4e8c-86c0-cb66d6b65c57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.Business.Notifications.Model\Aruba.Business.Notifications.Model.csproj">
+      <Project>{A2303979-4942-41FF-A935-13A6ACBF976A}</Project>
+      <Name>Aruba.Business.Notifications.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.Business.ReadModel\Aruba.Business.ReadModel.csproj">
+      <Project>{67aae350-0f6b-4731-b91d-177c9a3c523e}</Project>
+      <Name>Aruba.Business.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{aa608eec-3e50-4120-a995-92a67d3bd31f}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.Askme\Aruba.Interfaces.Askme.csproj">
+      <Project>{5d4c1bff-5a9f-46d8-bc19-d45c7ca79d20}</Project>
+      <Name>Aruba.Interfaces.Askme</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.Cloud\Aruba.Interfaces.Cloud.csproj">
+      <Project>{89848306-5fa9-4d6d-8b78-cb63199a3da1}</Project>
+      <Name>Aruba.Interfaces.Cloud</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.Common\Aruba.Interfaces.Common.csproj">
+      <Project>{5330d4da-3ef0-4811-a15b-1d38b88e2c30}</Project>
+      <Name>Aruba.Interfaces.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.Connectivity\Aruba.Interfaces.Connectivity.csproj">
+      <Project>{51bb1c72-dc05-45de-86c3-da4c9937888d}</Project>
+      <Name>Aruba.Interfaces.Connectivity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.DnsProvider\Aruba.Interfaces.DnsProvider.csproj">
+      <Project>{37e2aee8-e103-4f83-8490-583cff43fca8}</Project>
+      <Name>Aruba.Interfaces.DnsProvider</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.Esecurity\Aruba.Interfaces.Esecurity.csproj">
+      <Project>{b80b4a72-4e55-46c1-a740-765959cd5625}</Project>
+      <Name>Aruba.Interfaces.Esecurity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.Helpers\Aruba.Interfaces.Helpers.csproj">
+      <Project>{f9ad483f-5b46-4707-b9a5-3dc935dbf429}</Project>
+      <Name>Aruba.Interfaces.Helpers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.ImportPaymentProvider\Aruba.Interfaces.ImportPaymentProvider.csproj">
+      <Project>{ec7c680a-34ee-4784-bea3-988b0772bebd}</Project>
+      <Name>Aruba.Interfaces.ImportPaymentProvider</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.Model\Aruba.Interfaces.Model.csproj">
+      <Project>{D2B5669D-A496-4656-8877-2EFCF66F0ED0}</Project>
+      <Name>Aruba.Interfaces.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.Notifications.Model\Aruba.Interfaces.Notifications.Model.csproj">
+      <Project>{966177A5-0F69-4224-9E1E-A9794C5C37A9}</Project>
+      <Name>Aruba.Interfaces.Notifications.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Interfaces\Aruba.Interfaces.ReadModel\Aruba.Interfaces.ReadModel.csproj">
+      <Project>{11863d4b-7476-4c60-8bb1-70c86953a3a3}</Project>
+      <Name>Aruba.Interfaces.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{a857dc0d-8d0f-434a-856d-c7aee2ecbe39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ServiceReferences\Aruba.ServiceReferences\Aruba.ServiceReferences.csproj">
+      <Project>{c308ab2b-2453-43df-bc6f-e1f3a17cd6d2}</Project>
+      <Name>Aruba.ServiceReferences</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WebApi\Aruba.Workflow.WebApi.Entities\Aruba.Workflow.WebApi.Entities.csproj">
+      <Project>{43204437-df7a-4f89-a851-8b9ed3edca00}</Project>
+      <Name>Aruba.Workflow.WebApi.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WFImpl\Aruba\Aruba.Workflow.ArubaWF.DcServices\Aruba.Workflow.ArubaWF.DcServices.csproj">
+      <Project>{7c74b518-eab9-4a24-bcf6-3341744811d0}</Project>
+      <Name>Aruba.Workflow.ArubaWF.DcServices</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WFImpl\Aruba\Aruba.Workflow.ArubaWF\Aruba.Workflow.ArubaWF.csproj">
+      <Project>{4ee29c02-9ac7-4f32-92e1-a24bf795b36a}</Project>
+      <Name>Aruba.Workflow.ArubaWF</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Workflow\Aruba.Workflow\Aruba.Workflow.csproj">
+      <Project>{d99e3488-925a-4c98-b5b1-4a27b24efae2}</Project>
+      <Name>Aruba.Workflow</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\UnitTest.Common\UnitTest.Common.csproj">
+      <Project>{8de0207c-de27-4a22-881c-d17aae604d22}</Project>
+      <Name>UnitTest.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="TestFiles\bancasella_full_test_ok.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="TestFiles\paypal_full_test_ok.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="TestFiles\paypal_amount_test_err.txt" />
+    <EmbeddedResource Include="TestFiles\paypal_date_test_err.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="TestFiles\bancasella_amount_test_err.txt" />
+    <EmbeddedResource Include="TestFiles\bancasella_date_test_err.txt" />
+  </ItemGroup>
+  <Choose>
+    <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
+      <ItemGroup>
+        <Reference Include="Microsoft.VisualStudio.QualityTools.CodedUITestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Extension, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITesting, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+      </ItemGroup>
+    </When>
+  </Choose>
+  <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.PublicWs.Common.Autentication" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.PublicWs.Common.Autentication" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" />
+  <xs:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:complexType name="AuthenticatedUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyPrefixCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OtpActive" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PriceListId" type="xs:int" />
+      <xs:element minOccurs="0" name="RequestUserId" nillable="true" type="xs:int" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" minOccurs="0" name="Role" type="q1:Role" />
+      <xs:element minOccurs="0" name="RootCompanyPrefixCode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="TokenType" type="q2:TokenType" />
+      <xs:element minOccurs="0" name="UserExternalID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="UserSettingsList" nillable="true" type="q3:ArrayOfUserSettings" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AuthenticatedUser" nillable="true" type="tns:AuthenticatedUser" />
+</xs:schema>

@@ -1,0 +1,5 @@
+USE [ArubaConfig]
+
+exec RefreshCache_Sys_RolesAndOperations;
+
+exec RefreshCache_Sys_MessageBrokerProducerConfigs;

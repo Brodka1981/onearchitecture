@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aruba.Business.ReadModel
+{
+    public class VDSOpenStackStopServerResult
+    {
+        public int ServerId { get; set; }
+        public bool Success { get; set; }
+        public string ProcessAction { get; set; }
+        public string Error { get; set; }
+    }
+}

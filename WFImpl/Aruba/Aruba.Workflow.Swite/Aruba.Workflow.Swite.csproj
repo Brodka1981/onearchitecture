@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0EA3D798-F1FC-42FC-B99B-DE950E0B57BE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Workflow.Swite</RootNamespace>
+    <AssemblyName>Aruba.Workflow.Swite</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Newtonsoft.Json.5.0.6\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\SwiteApiRequest.cs" />
+    <Compile Include="Classes\SwiteApiResponse.cs" />
+    <Compile Include="DTO\AddDomain.cs" />
+    <Compile Include="DTO\DeleteDomain.cs" />
+    <Compile Include="DTO\GetInternalStatus.cs" />
+    <Compile Include="DTO\GetStatus.cs" />
+    <Compile Include="DTO\GetUserToken.cs" />
+    <Compile Include="DTO\IsConfigured.cs" />
+    <Compile Include="DTO\SwiteAdded.cs" />
+    <Compile Include="DTO\SwiteAuth.cs" />
+    <Compile Include="Enums\SwiteStatus.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Provisioning\Operations\OPGetExpiredServices.cs" />
+    <Compile Include="Provisioning\Operations\OPMakeSwiteUnprovision.cs" />
+    <Compile Include="Provisioning\WFUnprovisionSwite.cs" />
+    <Compile Include="Provisioning\WFUnprovisionSwiteExpired.cs" />
+    <Compile Include="ServiceWrapper\SwiteServiceWrapper.cs" />
+    <Compile Include="ServiceWrapper\SwiteIntWebApiHelper.cs" />
+    <Compile Include="ServiceWrapper\SwiteWebApiCaller.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Aruba.Workflow.Swite.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Aruba.Technorail.DAL\Aruba.Technorail.DAL.csproj">
+      <Project>{87AC1031-F870-4A64-9692-2EF99FED27EC}</Project>
+      <Name>Aruba.Technorail.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2c4c261c-98e3-4e8c-86c0-cb66d6b65c57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.ReadModel\Aruba.Business.ReadModel.csproj">
+      <Project>{67aae350-0f6b-4731-b91d-177c9a3c523e}</Project>
+      <Name>Aruba.Business.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{AA608EEC-3E50-4120-A995-92A67D3BD31F}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Common\Aruba.Interfaces.Common.csproj">
+      <Project>{5330d4da-3ef0-4811-a15b-1d38b88e2c30}</Project>
+      <Name>Aruba.Interfaces.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Model\Aruba.Interfaces.Model.csproj">
+      <Project>{D2B5669D-A496-4656-8877-2EFCF66F0ED0}</Project>
+      <Name>Aruba.Interfaces.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{A857DC0D-8D0F-434A-856D-C7AEE2ECBE39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Workflow\Aruba.Workflow\Aruba.Workflow.csproj">
+      <Project>{d99e3488-925a-4c98-b5b1-4a27b24efae2}</Project>
+      <Name>Aruba.Workflow</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Aruba.Workflow.ArubaWF\Aruba.Workflow.ArubaWF.csproj">
+      <Project>{4ee29c02-9ac7-4f32-92e1-a24bf795b36a}</Project>
+      <Name>Aruba.Workflow.ArubaWF</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

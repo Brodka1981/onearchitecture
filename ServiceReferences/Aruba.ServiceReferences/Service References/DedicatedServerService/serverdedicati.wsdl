@@ -1,0 +1,3946 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/services/serverdedicati" xmlns:s1="http://microsoft.com/wsdl/types/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/services/serverdedicati" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/services/serverdedicati">
+      <s:import namespace="http://microsoft.com/wsdl/types/" />
+      <s:element name="PreactivateHardware">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idHardware" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idGruppo" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="posizione" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="operatoreAssegnazione" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipRequest" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cerberoUsr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cerberoKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PreactivateHardwareResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PreactivateHardwareResult" type="tns:WebServiceResultOfMagazzinoSD_Preattivazioni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfMagazzinoSD_Preattivazioni">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:MagazzinoSD_Preattivazioni" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MagazzinoSD_Preattivazioni">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdPreattivazione" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdAssegnazioneIP" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataCreazione" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAssegnazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdTabServizio" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTabServizio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Posizione" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataCessazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagOffline" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagSpianato" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RaseServer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPreattivazione" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RaseServerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RaseServerResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AssignPreactivationByiIDPreattivazione">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPreattivazione" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idTabServizio" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeTabServizio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AssignPreactivationByiIDPreattivazioneResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AssignPreactivationByiIDPreattivazioneResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AssignPreactivationByIDOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idTabServizio" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeTabServizio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AssignPreactivationByIDOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AssignPreactivationByIDOrderResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetOffline">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPreattivazione" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetOfflineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetOfflineResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOSList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetOSListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetOSListResult" type="tns:WebServiceResultOfListOfArticolo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfArticolo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfArticolo" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfArticolo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Articolo" nillable="true" type="tns:Articolo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Articolo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ArticoloInVendita" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Codice" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Costo" nillable="true" type="s:double" />
+          <s:element minOccurs="0" maxOccurs="1" name="DescrizioneArt" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DescrizioneFullArt" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Disponibile" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Durata" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagCostoPeriodico" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagFatturabile" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagOfferta" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagQuantitaPersonalizzabile" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDBrand" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDCategoria" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDSerialiArticoli" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDSottoCategoria" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoSalvataggio" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="LinkImmagine" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTabDettagli" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="OrdinamentoArticolo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PrezzoAttivazioneNoleggio" nillable="true" type="s:double" />
+          <s:element minOccurs="1" maxOccurs="1" name="PrezzoAttivazioneVendita" nillable="true" type="s:double" />
+          <s:element minOccurs="1" maxOccurs="1" name="PrezzoNoleggio" nillable="true" type="s:double" />
+          <s:element minOccurs="1" maxOccurs="1" name="PrezzoVendita" nillable="true" type="s:double" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetGroupTypeList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetGroupTypeListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGroupTypeListResult" type="tns:WebServiceResultOfListOfMagazzinoSD_TipoGruppi" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfMagazzinoSD_TipoGruppi">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfMagazzinoSD_TipoGruppi" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfMagazzinoSD_TipoGruppi">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="MagazzinoSD_TipoGruppi" nillable="true" type="tns:MagazzinoSD_TipoGruppi" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MagazzinoSD_TipoGruppi">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdTipoGruppo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeGruppo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArticoloSO" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Plesk" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetHardwareToPreactivateList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetHardwareToPreactivateListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHardwareToPreactivateListResult" type="tns:WebServiceResultOfListOfW_MagazzinoSD" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfW_MagazzinoSD">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfW_MagazzinoSD" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfW_MagazzinoSD">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="W_MagazzinoSD" nillable="true" type="tns:W_MagazzinoSD" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="W_MagazzinoSD">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdHardware" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArticolo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DescrizioneArt" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDtipoGruppo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Disponibile" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeGruppo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArticoloSO" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Plesk" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDServer" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdPreattivazione" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAssegnazioneIP" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataCreazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAssegnazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdTabServizio" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTabServizio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Posizione" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataCessazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagOffline" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagSpianato" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetHardwareToAssignList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetHardwareToAssignListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHardwareToAssignListResult" type="tns:WebServiceResultOfListOfW_MagazzinoSD" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSettingList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetSettingListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSettingListResult" type="tns:WebServiceResultOfListOfMagazzinoSD_Impostazioni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfMagazzinoSD_Impostazioni">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfMagazzinoSD_Impostazioni" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfMagazzinoSD_Impostazioni">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="MagazzinoSD_Impostazioni" nillable="true" type="tns:MagazzinoSD_Impostazioni" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MagazzinoSD_Impostazioni">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdImpostazione" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArticoloHardware" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArticoloSO" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SogliaAllarme" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetHardwareListByIDArticoloAndIDTipoGruppo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idArticolo" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idTipoGruppo" nillable="true" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHardwareListByIDArticoloAndIDTipoGruppoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHardwareListByIDArticoloAndIDTipoGruppoResult" type="tns:WebServiceResultOfListOfW_MagazzinoSD" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHardwareByIdHardware">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdHardware" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHardwareByIdHardwareResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHardwareByIdHardwareResult" type="tns:WebServiceResultOfMagazzinoSD_Hardware" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfMagazzinoSD_Hardware">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:MagazzinoSD_Hardware" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="MagazzinoSD_Hardware">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdHardware" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArticolo" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdTipoGruppo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Disponibile" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetIPAddressByIDAssegnazioneIP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idAssegnazioneIP" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIPAddressByIDAssegnazioneIPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetIPAddressByIDAssegnazioneIPResult" type="tns:WebServiceResultOfIPAddress" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfIPAddress">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:IPAddress" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="IPAddress">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDIPAddress" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IpAddress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTabServizio" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagDisponibile" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagSoloTranche" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ClassIPID" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ClassIP" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateGroupType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="groupType" type="tns:MagazzinoSD_TipoGruppi" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateGroupTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateGroupTypeResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHardware">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="hardware" type="tns:MagazzinoSD_Hardware" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHardwareResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateHardwareResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdatePreactivation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="preactivation" type="tns:MagazzinoSD_Preattivazioni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdatePreactivationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdatePreactivationResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateSetting">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="setting" type="tns:MagazzinoSD_Impostazioni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateSettingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateSettingResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertGroupType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="groupType" type="tns:MagazzinoSD_TipoGruppi" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertGroupTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertGroupTypeResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertHardWare">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="hardware" type="tns:MagazzinoSD_Hardware" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertHardWareResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertHardWareResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertSettings">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="settings" type="tns:MagazzinoSD_Impostazioni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertSettingsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertSettingsResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GenerateSupportOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idServer" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="supportArt" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="cost" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipAddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GenerateSupportOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GenerateSupportOrderResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetServerFarmList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServerFarmListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServerFarmListResult" type="tns:WebServiceResultOfListOfServerFarm" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfServerFarm">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfServerFarm" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfServerFarm">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ServerFarm" nillable="true" type="tns:ServerFarm" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ServerFarm">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Disposable">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="ServerFarmID" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Code" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Disposable" />
+      <s:element name="GetServerFarmByID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serverFarmID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServerFarmByIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServerFarmByIDResult" type="tns:WebServiceResultOfServerFarm" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfServerFarm">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ServerFarm" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetIslandByID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="islandID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIslandByIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetIslandByIDResult" type="tns:WebServiceResultOfIsland" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfIsland">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:Island" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Island">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Disposable">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="IslandID" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Code" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ServerFarmID" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetIslandsByServerFarmID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serverFarmID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIslandsByServerFarmIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetIslandsByServerFarmIDResult" type="tns:WebServiceResultOfListOfIsland" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfIsland">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfIsland" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfIsland">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Island" nillable="true" type="tns:Island" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetIslandsByServerFarmCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serverFarmCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIslandsByServerFarmCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetIslandsByServerFarmCodeResult" type="tns:WebServiceResultOfListOfIsland" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetClassIPByServiceTypeAndIsland">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceTypeID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="islandID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetClassIPByServiceTypeAndIslandResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetClassIPByServiceTypeAndIslandResult" type="tns:WebServiceResultOfListOfClassIP" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfClassIP">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfClassIP" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfClassIP">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ClassIP" nillable="true" type="tns:ClassIP" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ClassIP">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Disposable">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="ClassIDIP" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Class" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetClassIPByServiceTypeDescriptionAndIsland">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="islandID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetClassIPByServiceTypeDescriptionAndIslandResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetClassIPByServiceTypeDescriptionAndIslandResult" type="tns:WebServiceResultOfListOfClassIP" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFreeIPForClassIP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="classIPName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFreeIPForClassIPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFreeIPForClassIPResult" type="tns:WebServiceResultOfListOfIPAddress" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfIPAddress">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfIPAddress" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfIPAddress">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="IPAddress" nillable="true" type="tns:IPAddress" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="IsReserved">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ip" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="className" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsReservedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IsReservedResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfBoolean">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="IsAvailable">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dataLastIP" type="tns:IPAddress" />
+            <s:element minOccurs="0" maxOccurs="1" name="classIP" type="tns:ClassIP" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsAvailableResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IsAvailableResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFreePosition">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serverFarmID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="islandID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="positionInRack" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="rack" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="room" type="s1:char" />
+            <s:element minOccurs="1" maxOccurs="1" name="row" type="s1:char" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFreePositionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFreePositionResult" type="tns:WebServiceResultOfServerPositionDetails" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfServerPositionDetails">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ServerPositionDetails" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ServerPositionDetails">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ServerPosition">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="IslandID" nillable="true" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="IslandFriendlyName" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ServerFarmID" nillable="true" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="ServerFarmFriendlyName" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ServerPosition">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Disposable">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="ServerPositionID" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="PositionInRack" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Rack" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="Room" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Row" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="IDPreattivazione" nillable="true" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetServerDedicati_AvvisoScaduto">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="giorniDisattivato" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServerDedicati_AvvisoScadutoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServerDedicati_AvvisoScadutoResult" type="tns:WebServiceResultOfListOfW_ServerDedicati_Solleciti" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfW_ServerDedicati_Solleciti">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfW_ServerDedicati_Solleciti" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfW_ServerDedicati_Solleciti">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="W_ServerDedicati_Solleciti" nillable="true" type="tns:W_ServerDedicati_Solleciti" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="W_ServerDedicati_Solleciti">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Annullato" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagFat" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CognomeRs" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDPagamento" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoPagamenti" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDCollegamento" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Durata" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataOrdine" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="DescrizioneArt" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServerAttivo" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagInt" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDServerDedicato" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeServer" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizio" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAvvisoScadenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Giorni" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="GiorniInvio" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsCloud" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetServerDedicati_AvvisoScadenza">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServerDedicati_AvvisoScadenzaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServerDedicati_AvvisoScadenzaResult" type="tns:WebServiceResultOfListOfW_ServerDedicati_Solleciti" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateDataAvvisoScadenza">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idCollegamento" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="type" type="tns:ServerDedicatiType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ServerDedicatiType">
+        <s:restriction base="s:string">
+          <s:enumeration value="ServerDedicati" />
+          <s:enumeration value="Housing" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="UpdateDataAvvisoScadenzaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateDataAvvisoScadenzaResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendOptinEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="statusUpdate" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendOptinEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendOptinEmailResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendOptinReminderEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendOptinReminderEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendOptinReminderEmailResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendOptinWarningEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendOptinWarningEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendOptinWarningEmailResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EncryptOptinToken">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EncryptOptinTokenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EncryptOptinTokenResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="DecryptOptinToken">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DecryptOptinTokenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DecryptOptinTokenResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsRivenditoreByLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsRivenditoreByLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IsRivenditoreByLoginResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsRivenditoreByIDLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idLogin" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsRivenditoreByIDLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IsRivenditoreByIDLoginResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClienteRivenditore">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthenticateClienteRivenditoreResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuthenticateClienteRivenditoreResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSignInCookieInfoClienteRivenditore">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSignInCookieInfoClienteRivenditoreResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSignInCookieInfoClienteRivenditoreResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNetworkUsageStatistics">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serverName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="tns:DcServiceType" />
+            <s:element minOccurs="1" maxOccurs="1" name="from" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="to" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="density" type="tns:NetworkUsageDensity" />
+            <s:element minOccurs="1" maxOccurs="1" name="dataType" type="tns:NetworkUsageDataType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="DcServiceType">
+        <s:restriction base="s:string">
+          <s:enumeration value="DedicatedServer" />
+          <s:enumeration value="Housing" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="NetworkUsageDensity">
+        <s:restriction base="s:string">
+          <s:enumeration value="Low" />
+          <s:enumeration value="High" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="NetworkUsageDataType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Band" />
+          <s:enumeration value="Package" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetNetworkUsageStatisticsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetNetworkUsageStatisticsResult" type="tns:WebServiceResultOfNetworkUsageStatistics" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfNetworkUsageStatistics">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:NetworkUsageStatistics" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="NetworkUsageStatistics">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ItemCount" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Density" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Inbound" type="tns:ArrayOfMeasurement" />
+          <s:element minOccurs="0" maxOccurs="1" name="Outbound" type="tns:ArrayOfMeasurement" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfMeasurement">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Measurement" nillable="true" type="tns:Measurement" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Measurement">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Time" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Usage" type="s:double" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalUsage" type="s:double" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="WebServiceResultOfMagazzinoSD_Preattivazioni" nillable="true" type="tns:WebServiceResultOfMagazzinoSD_Preattivazioni" />
+      <s:element name="WebServiceResult" nillable="true" type="tns:WebServiceResult" />
+      <s:element name="WebServiceResultOfListOfArticolo" nillable="true" type="tns:WebServiceResultOfListOfArticolo" />
+      <s:element name="WebServiceResultOfListOfMagazzinoSD_TipoGruppi" nillable="true" type="tns:WebServiceResultOfListOfMagazzinoSD_TipoGruppi" />
+      <s:element name="WebServiceResultOfListOfW_MagazzinoSD" nillable="true" type="tns:WebServiceResultOfListOfW_MagazzinoSD" />
+      <s:element name="WebServiceResultOfListOfMagazzinoSD_Impostazioni" nillable="true" type="tns:WebServiceResultOfListOfMagazzinoSD_Impostazioni" />
+      <s:element name="WebServiceResultOfMagazzinoSD_Hardware" nillable="true" type="tns:WebServiceResultOfMagazzinoSD_Hardware" />
+      <s:element name="WebServiceResultOfIPAddress" nillable="true" type="tns:WebServiceResultOfIPAddress" />
+      <s:element name="WebServiceResultOfInt32" nillable="true" type="tns:WebServiceResultOfInt32" />
+      <s:element name="WebServiceResultOfListOfServerFarm" nillable="true" type="tns:WebServiceResultOfListOfServerFarm" />
+      <s:element name="WebServiceResultOfServerFarm" nillable="true" type="tns:WebServiceResultOfServerFarm" />
+      <s:element name="WebServiceResultOfIsland" nillable="true" type="tns:WebServiceResultOfIsland" />
+      <s:element name="WebServiceResultOfListOfIsland" nillable="true" type="tns:WebServiceResultOfListOfIsland" />
+      <s:element name="WebServiceResultOfListOfClassIP" nillable="true" type="tns:WebServiceResultOfListOfClassIP" />
+      <s:element name="WebServiceResultOfListOfIPAddress" nillable="true" type="tns:WebServiceResultOfListOfIPAddress" />
+      <s:element name="WebServiceResultOfBoolean" nillable="true" type="tns:WebServiceResultOfBoolean" />
+      <s:element name="WebServiceResultOfServerPositionDetails" nillable="true" type="tns:WebServiceResultOfServerPositionDetails" />
+      <s:element name="WebServiceResultOfListOfW_ServerDedicati_Solleciti" nillable="true" type="tns:WebServiceResultOfListOfW_ServerDedicati_Solleciti" />
+      <s:element name="WebServiceResultOfString" nillable="true" type="tns:WebServiceResultOfString" />
+      <s:element name="WebServiceResultOfNetworkUsageStatistics" nillable="true" type="tns:WebServiceResultOfNetworkUsageStatistics" />
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="char">
+        <s:restriction base="s:unsignedShort" />
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="PreactivateHardwareSoapIn">
+    <wsdl:part name="parameters" element="tns:PreactivateHardware" />
+  </wsdl:message>
+  <wsdl:message name="PreactivateHardwareSoapOut">
+    <wsdl:part name="parameters" element="tns:PreactivateHardwareResponse" />
+  </wsdl:message>
+  <wsdl:message name="RaseServerSoapIn">
+    <wsdl:part name="parameters" element="tns:RaseServer" />
+  </wsdl:message>
+  <wsdl:message name="RaseServerSoapOut">
+    <wsdl:part name="parameters" element="tns:RaseServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByiIDPreattivazioneSoapIn">
+    <wsdl:part name="parameters" element="tns:AssignPreactivationByiIDPreattivazione" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByiIDPreattivazioneSoapOut">
+    <wsdl:part name="parameters" element="tns:AssignPreactivationByiIDPreattivazioneResponse" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByIDOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:AssignPreactivationByIDOrder" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByIDOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:AssignPreactivationByIDOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetOfflineSoapIn">
+    <wsdl:part name="parameters" element="tns:SetOffline" />
+  </wsdl:message>
+  <wsdl:message name="SetOfflineSoapOut">
+    <wsdl:part name="parameters" element="tns:SetOfflineResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetOSListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetOSList" />
+  </wsdl:message>
+  <wsdl:message name="GetOSListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetOSListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupTypeListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGroupTypeList" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupTypeListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGroupTypeListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareToPreactivateListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHardwareToPreactivateList" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareToPreactivateListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHardwareToPreactivateListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareToAssignListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHardwareToAssignList" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareToAssignListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHardwareToAssignListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSettingListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSettingList" />
+  </wsdl:message>
+  <wsdl:message name="GetSettingListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSettingListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareListByIDArticoloAndIDTipoGruppoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHardwareListByIDArticoloAndIDTipoGruppo" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareListByIDArticoloAndIDTipoGruppoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHardwareListByIDArticoloAndIDTipoGruppoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareByIdHardwareSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHardwareByIdHardware" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareByIdHardwareSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHardwareByIdHardwareResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetIPAddressByIDAssegnazioneIPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetIPAddressByIDAssegnazioneIP" />
+  </wsdl:message>
+  <wsdl:message name="GetIPAddressByIDAssegnazioneIPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetIPAddressByIDAssegnazioneIPResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateGroupTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateGroupType" />
+  </wsdl:message>
+  <wsdl:message name="UpdateGroupTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateGroupTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHardwareSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateHardware" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHardwareSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateHardwareResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdatePreactivationSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdatePreactivation" />
+  </wsdl:message>
+  <wsdl:message name="UpdatePreactivationSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdatePreactivationResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateSettingSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateSetting" />
+  </wsdl:message>
+  <wsdl:message name="UpdateSettingSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateSettingResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertGroupTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertGroupType" />
+  </wsdl:message>
+  <wsdl:message name="InsertGroupTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertGroupTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertHardWareSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertHardWare" />
+  </wsdl:message>
+  <wsdl:message name="InsertHardWareSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertHardWareResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertSettingsSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertSettings" />
+  </wsdl:message>
+  <wsdl:message name="InsertSettingsSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GenerateSupportOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:GenerateSupportOrder" />
+  </wsdl:message>
+  <wsdl:message name="GenerateSupportOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:GenerateSupportOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerFarmList" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerFarmListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmByIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerFarmByID" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmByIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerFarmByIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandByIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetIslandByID" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandByIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetIslandByIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetIslandsByServerFarmID" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetIslandsByServerFarmIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetIslandsByServerFarmCode" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetIslandsByServerFarmCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeAndIslandSoapIn">
+    <wsdl:part name="parameters" element="tns:GetClassIPByServiceTypeAndIsland" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeAndIslandSoapOut">
+    <wsdl:part name="parameters" element="tns:GetClassIPByServiceTypeAndIslandResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeDescriptionAndIslandSoapIn">
+    <wsdl:part name="parameters" element="tns:GetClassIPByServiceTypeDescriptionAndIsland" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeDescriptionAndIslandSoapOut">
+    <wsdl:part name="parameters" element="tns:GetClassIPByServiceTypeDescriptionAndIslandResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFreeIPForClassIPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFreeIPForClassIP" />
+  </wsdl:message>
+  <wsdl:message name="GetFreeIPForClassIPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFreeIPForClassIPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsReservedSoapIn">
+    <wsdl:part name="parameters" element="tns:IsReserved" />
+  </wsdl:message>
+  <wsdl:message name="IsReservedSoapOut">
+    <wsdl:part name="parameters" element="tns:IsReservedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsAvailableSoapIn">
+    <wsdl:part name="parameters" element="tns:IsAvailable" />
+  </wsdl:message>
+  <wsdl:message name="IsAvailableSoapOut">
+    <wsdl:part name="parameters" element="tns:IsAvailableResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFreePositionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFreePosition" />
+  </wsdl:message>
+  <wsdl:message name="GetFreePositionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFreePositionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadutoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerDedicati_AvvisoScaduto" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadutoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerDedicati_AvvisoScadutoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadenzaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerDedicati_AvvisoScadenza" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadenzaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerDedicati_AvvisoScadenzaResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDataAvvisoScadenzaSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateDataAvvisoScadenza" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDataAvvisoScadenzaSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateDataAvvisoScadenzaResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:SendOptinEmail" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:SendOptinEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinReminderEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:SendOptinReminderEmail" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinReminderEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:SendOptinReminderEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinWarningEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:SendOptinWarningEmail" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinWarningEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:SendOptinWarningEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="EncryptOptinTokenSoapIn">
+    <wsdl:part name="parameters" element="tns:EncryptOptinToken" />
+  </wsdl:message>
+  <wsdl:message name="EncryptOptinTokenSoapOut">
+    <wsdl:part name="parameters" element="tns:EncryptOptinTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="DecryptOptinTokenSoapIn">
+    <wsdl:part name="parameters" element="tns:DecryptOptinToken" />
+  </wsdl:message>
+  <wsdl:message name="DecryptOptinTokenSoapOut">
+    <wsdl:part name="parameters" element="tns:DecryptOptinTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:IsRivenditoreByLogin" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:IsRivenditoreByLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByIDLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:IsRivenditoreByIDLogin" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByIDLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:IsRivenditoreByIDLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClienteRivenditoreSoapIn">
+    <wsdl:part name="parameters" element="tns:AuthenticateClienteRivenditore" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClienteRivenditoreSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateClienteRivenditoreResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSignInCookieInfoClienteRivenditoreSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSignInCookieInfoClienteRivenditore" />
+  </wsdl:message>
+  <wsdl:message name="GetSignInCookieInfoClienteRivenditoreSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSignInCookieInfoClienteRivenditoreResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNetworkUsageStatisticsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNetworkUsageStatistics" />
+  </wsdl:message>
+  <wsdl:message name="GetNetworkUsageStatisticsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNetworkUsageStatisticsResponse" />
+  </wsdl:message>
+  <wsdl:message name="PreactivateHardwareHttpGetIn">
+    <wsdl:part name="idHardware" type="s:string" />
+    <wsdl:part name="idGruppo" type="s:string" />
+    <wsdl:part name="posizione" type="s:string" />
+    <wsdl:part name="operatoreAssegnazione" type="s:string" />
+    <wsdl:part name="ipRequest" type="s:string" />
+    <wsdl:part name="cerberoUsr" type="s:string" />
+    <wsdl:part name="cerberoKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="PreactivateHardwareHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfMagazzinoSD_Preattivazioni" />
+  </wsdl:message>
+  <wsdl:message name="RaseServerHttpGetIn">
+    <wsdl:part name="idPreattivazione" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="RaseServerHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByiIDPreattivazioneHttpGetIn">
+    <wsdl:part name="idPreattivazione" type="s:string" />
+    <wsdl:part name="idTabServizio" type="s:string" />
+    <wsdl:part name="nomeTabServizio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByiIDPreattivazioneHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByIDOrderHttpGetIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="idTabServizio" type="s:string" />
+    <wsdl:part name="nomeTabServizio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByIDOrderHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="SetOfflineHttpGetIn">
+    <wsdl:part name="idPreattivazione" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetOfflineHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetOSListHttpGetIn" />
+  <wsdl:message name="GetOSListHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfArticolo" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupTypeListHttpGetIn" />
+  <wsdl:message name="GetGroupTypeListHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfMagazzinoSD_TipoGruppi" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareToPreactivateListHttpGetIn" />
+  <wsdl:message name="GetHardwareToPreactivateListHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_MagazzinoSD" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareToAssignListHttpGetIn" />
+  <wsdl:message name="GetHardwareToAssignListHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_MagazzinoSD" />
+  </wsdl:message>
+  <wsdl:message name="GetSettingListHttpGetIn" />
+  <wsdl:message name="GetSettingListHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfMagazzinoSD_Impostazioni" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareByIdHardwareHttpGetIn">
+    <wsdl:part name="IdHardware" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareByIdHardwareHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfMagazzinoSD_Hardware" />
+  </wsdl:message>
+  <wsdl:message name="GetIPAddressByIDAssegnazioneIPHttpGetIn">
+    <wsdl:part name="idAssegnazioneIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIPAddressByIDAssegnazioneIPHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfIPAddress" />
+  </wsdl:message>
+  <wsdl:message name="GenerateSupportOrderHttpGetIn">
+    <wsdl:part name="idServer" type="s:string" />
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="supportArt" type="s:string" />
+    <wsdl:part name="cost" type="s:string" />
+    <wsdl:part name="ipAddress" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GenerateSupportOrderHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmListHttpGetIn" />
+  <wsdl:message name="GetServerFarmListHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfServerFarm" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmByIDHttpGetIn">
+    <wsdl:part name="serverFarmID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmByIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfServerFarm" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandByIDHttpGetIn">
+    <wsdl:part name="islandID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandByIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfIsland" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmIDHttpGetIn">
+    <wsdl:part name="serverFarmID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfIsland" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmCodeHttpGetIn">
+    <wsdl:part name="serverFarmCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmCodeHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfIsland" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeAndIslandHttpGetIn">
+    <wsdl:part name="serviceTypeID" type="s:string" />
+    <wsdl:part name="islandID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeAndIslandHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfClassIP" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeDescriptionAndIslandHttpGetIn">
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="islandID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeDescriptionAndIslandHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfClassIP" />
+  </wsdl:message>
+  <wsdl:message name="GetFreeIPForClassIPHttpGetIn">
+    <wsdl:part name="classIPName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetFreeIPForClassIPHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfIPAddress" />
+  </wsdl:message>
+  <wsdl:message name="IsReservedHttpGetIn">
+    <wsdl:part name="ip" type="s:string" />
+    <wsdl:part name="className" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsReservedHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetFreePositionHttpGetIn">
+    <wsdl:part name="serverFarmID" type="s:string" />
+    <wsdl:part name="islandID" type="s:string" />
+    <wsdl:part name="positionInRack" type="s:string" />
+    <wsdl:part name="rack" type="s:string" />
+    <wsdl:part name="room" type="s:string" />
+    <wsdl:part name="row" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetFreePositionHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfServerPositionDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadutoHttpGetIn">
+    <wsdl:part name="giorniDisattivato" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadutoHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_ServerDedicati_Solleciti" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadenzaHttpGetIn" />
+  <wsdl:message name="GetServerDedicati_AvvisoScadenzaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_ServerDedicati_Solleciti" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDataAvvisoScadenzaHttpGetIn">
+    <wsdl:part name="idCollegamento" type="s:string" />
+    <wsdl:part name="type" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDataAvvisoScadenzaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinEmailHttpGetIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="statusUpdate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinEmailHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinReminderEmailHttpGetIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinReminderEmailHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinWarningEmailHttpGetIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinWarningEmailHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="EncryptOptinTokenHttpGetIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EncryptOptinTokenHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="DecryptOptinTokenHttpGetIn">
+    <wsdl:part name="token" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptOptinTokenHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByLoginHttpGetIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByLoginHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByIDLoginHttpGetIn">
+    <wsdl:part name="idLogin" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByIDLoginHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClienteRivenditoreHttpGetIn">
+    <wsdl:part name="login" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClienteRivenditoreHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetSignInCookieInfoClienteRivenditoreHttpGetIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetSignInCookieInfoClienteRivenditoreHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetNetworkUsageStatisticsHttpGetIn">
+    <wsdl:part name="serverName" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="from" type="s:string" />
+    <wsdl:part name="to" type="s:string" />
+    <wsdl:part name="density" type="s:string" />
+    <wsdl:part name="dataType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetNetworkUsageStatisticsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfNetworkUsageStatistics" />
+  </wsdl:message>
+  <wsdl:message name="PreactivateHardwareHttpPostIn">
+    <wsdl:part name="idHardware" type="s:string" />
+    <wsdl:part name="idGruppo" type="s:string" />
+    <wsdl:part name="posizione" type="s:string" />
+    <wsdl:part name="operatoreAssegnazione" type="s:string" />
+    <wsdl:part name="ipRequest" type="s:string" />
+    <wsdl:part name="cerberoUsr" type="s:string" />
+    <wsdl:part name="cerberoKey" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="PreactivateHardwareHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfMagazzinoSD_Preattivazioni" />
+  </wsdl:message>
+  <wsdl:message name="RaseServerHttpPostIn">
+    <wsdl:part name="idPreattivazione" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="RaseServerHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByiIDPreattivazioneHttpPostIn">
+    <wsdl:part name="idPreattivazione" type="s:string" />
+    <wsdl:part name="idTabServizio" type="s:string" />
+    <wsdl:part name="nomeTabServizio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByiIDPreattivazioneHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByIDOrderHttpPostIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="idTabServizio" type="s:string" />
+    <wsdl:part name="nomeTabServizio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AssignPreactivationByIDOrderHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="SetOfflineHttpPostIn">
+    <wsdl:part name="idPreattivazione" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetOfflineHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetOSListHttpPostIn" />
+  <wsdl:message name="GetOSListHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfArticolo" />
+  </wsdl:message>
+  <wsdl:message name="GetGroupTypeListHttpPostIn" />
+  <wsdl:message name="GetGroupTypeListHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfMagazzinoSD_TipoGruppi" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareToPreactivateListHttpPostIn" />
+  <wsdl:message name="GetHardwareToPreactivateListHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_MagazzinoSD" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareToAssignListHttpPostIn" />
+  <wsdl:message name="GetHardwareToAssignListHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_MagazzinoSD" />
+  </wsdl:message>
+  <wsdl:message name="GetSettingListHttpPostIn" />
+  <wsdl:message name="GetSettingListHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfMagazzinoSD_Impostazioni" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareByIdHardwareHttpPostIn">
+    <wsdl:part name="IdHardware" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHardwareByIdHardwareHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfMagazzinoSD_Hardware" />
+  </wsdl:message>
+  <wsdl:message name="GetIPAddressByIDAssegnazioneIPHttpPostIn">
+    <wsdl:part name="idAssegnazioneIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIPAddressByIDAssegnazioneIPHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfIPAddress" />
+  </wsdl:message>
+  <wsdl:message name="GenerateSupportOrderHttpPostIn">
+    <wsdl:part name="idServer" type="s:string" />
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="supportArt" type="s:string" />
+    <wsdl:part name="cost" type="s:string" />
+    <wsdl:part name="ipAddress" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GenerateSupportOrderHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmListHttpPostIn" />
+  <wsdl:message name="GetServerFarmListHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfServerFarm" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmByIDHttpPostIn">
+    <wsdl:part name="serverFarmID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServerFarmByIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfServerFarm" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandByIDHttpPostIn">
+    <wsdl:part name="islandID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandByIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfIsland" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmIDHttpPostIn">
+    <wsdl:part name="serverFarmID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfIsland" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmCodeHttpPostIn">
+    <wsdl:part name="serverFarmCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIslandsByServerFarmCodeHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfIsland" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeAndIslandHttpPostIn">
+    <wsdl:part name="serviceTypeID" type="s:string" />
+    <wsdl:part name="islandID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeAndIslandHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfClassIP" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeDescriptionAndIslandHttpPostIn">
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="islandID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetClassIPByServiceTypeDescriptionAndIslandHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfClassIP" />
+  </wsdl:message>
+  <wsdl:message name="GetFreeIPForClassIPHttpPostIn">
+    <wsdl:part name="classIPName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetFreeIPForClassIPHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfIPAddress" />
+  </wsdl:message>
+  <wsdl:message name="IsReservedHttpPostIn">
+    <wsdl:part name="ip" type="s:string" />
+    <wsdl:part name="className" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsReservedHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetFreePositionHttpPostIn">
+    <wsdl:part name="serverFarmID" type="s:string" />
+    <wsdl:part name="islandID" type="s:string" />
+    <wsdl:part name="positionInRack" type="s:string" />
+    <wsdl:part name="rack" type="s:string" />
+    <wsdl:part name="room" type="s:string" />
+    <wsdl:part name="row" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetFreePositionHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfServerPositionDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadutoHttpPostIn">
+    <wsdl:part name="giorniDisattivato" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadutoHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_ServerDedicati_Solleciti" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDedicati_AvvisoScadenzaHttpPostIn" />
+  <wsdl:message name="GetServerDedicati_AvvisoScadenzaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_ServerDedicati_Solleciti" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDataAvvisoScadenzaHttpPostIn">
+    <wsdl:part name="idCollegamento" type="s:string" />
+    <wsdl:part name="type" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDataAvvisoScadenzaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinEmailHttpPostIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="statusUpdate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinEmailHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinReminderEmailHttpPostIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinReminderEmailHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinWarningEmailHttpPostIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendOptinWarningEmailHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="EncryptOptinTokenHttpPostIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EncryptOptinTokenHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="DecryptOptinTokenHttpPostIn">
+    <wsdl:part name="token" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptOptinTokenHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByLoginHttpPostIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByLoginHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByIDLoginHttpPostIn">
+    <wsdl:part name="idLogin" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsRivenditoreByIDLoginHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClienteRivenditoreHttpPostIn">
+    <wsdl:part name="login" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AuthenticateClienteRivenditoreHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetSignInCookieInfoClienteRivenditoreHttpPostIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetSignInCookieInfoClienteRivenditoreHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetNetworkUsageStatisticsHttpPostIn">
+    <wsdl:part name="serverName" type="s:string" />
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="from" type="s:string" />
+    <wsdl:part name="to" type="s:string" />
+    <wsdl:part name="density" type="s:string" />
+    <wsdl:part name="dataType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetNetworkUsageStatisticsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfNetworkUsageStatistics" />
+  </wsdl:message>
+  <wsdl:portType name="ServerDedicatiSoap">
+    <wsdl:operation name="PreactivateHardware">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preattivazione di un Hardware assegnandogli un gruppo, una posizione e un indirizzo IP</wsdl:documentation>
+      <wsdl:input message="tns:PreactivateHardwareSoapIn" />
+      <wsdl:output message="tns:PreactivateHardwareSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RaseServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Imposta Flag Spianato a 1 e DataCessazione per un HardWare&lt;br/&gt;Preattivato passandogli in ingresso l' IDPreattivazione del Server</wsdl:documentation>
+      <wsdl:input message="tns:RaseServerSoapIn" />
+      <wsdl:output message="tns:RaseServerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByiIDPreattivazione">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Assegnazione di un HardWare Preattivato da IDPreattivazione</wsdl:documentation>
+      <wsdl:input message="tns:AssignPreactivationByiIDPreattivazioneSoapIn" />
+      <wsdl:output message="tns:AssignPreactivationByiIDPreattivazioneSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByIDOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Assegnazione di un HardWare Preattivato da IDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:AssignPreactivationByIDOrderSoapIn" />
+      <wsdl:output message="tns:AssignPreactivationByIDOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetOffline">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Imposta il FlagOffline per l'Hardware identificato &lt;br/&gt; dall'IDPreattivazione fornito</wsdl:documentation>
+      <wsdl:input message="tns:SetOfflineSoapIn" />
+      <wsdl:output message="tns:SetOfflineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOSList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei sistemi Operativi disponibili</wsdl:documentation>
+      <wsdl:input message="tns:GetOSListSoapIn" />
+      <wsdl:output message="tns:GetOSListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupTypeList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei TipoGruppi</wsdl:documentation>
+      <wsdl:input message="tns:GetGroupTypeListSoapIn" />
+      <wsdl:output message="tns:GetGroupTypeListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToPreactivateList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista degli HardWare da Preattivare</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareToPreactivateListSoapIn" />
+      <wsdl:output message="tns:GetHardwareToPreactivateListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToAssignList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista degli HardWare da Assegnare</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareToAssignListSoapIn" />
+      <wsdl:output message="tns:GetHardwareToAssignListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSettingList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Impostazioni dalla Tabella MagazzinoSD_Impostazioni</wsdl:documentation>
+      <wsdl:input message="tns:GetSettingListSoapIn" />
+      <wsdl:output message="tns:GetSettingListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareListByIDArticoloAndIDTipoGruppo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista degli HardWare filtrandoli per IDArticolo e IDTipoGruppo</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareListByIDArticoloAndIDTipoGruppoSoapIn" />
+      <wsdl:output message="tns:GetHardwareListByIDArticoloAndIDTipoGruppoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareByIdHardware">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera struttura della Tabella MagazzinoSD_Hardware&lt;br/&gt;dall'IDHardware di ingresso</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareByIdHardwareSoapIn" />
+      <wsdl:output message="tns:GetHardwareByIdHardwareSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIPAddressByIDAssegnazioneIP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera struttura della Tabella IPAddress&lt;br/&gt;dall'IDAssegnazioneIP di ingresso</wsdl:documentation>
+      <wsdl:input message="tns:GetIPAddressByIDAssegnazioneIPSoapIn" />
+      <wsdl:output message="tns:GetIPAddressByIDAssegnazioneIPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateGroupType">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update nella tabella MagazzinoSD_TipoGruppi&lt;br/&gt;Richiama Stored USP_MagazzinoSDUpdateMagazzinoSD_TipoGruppi</wsdl:documentation>
+      <wsdl:input message="tns:UpdateGroupTypeSoapIn" />
+      <wsdl:output message="tns:UpdateGroupTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHardware">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update nella tabella MagazzinoSD_Hardware&lt;br/&gt;Richiama Stored USP_MagazzinoSDUpdateMagazzinoSD_Hardware</wsdl:documentation>
+      <wsdl:input message="tns:UpdateHardwareSoapIn" />
+      <wsdl:output message="tns:UpdateHardwareSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePreactivation">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update nella tabella MagazzinoSD_Preattivazioni&lt;br/&gt;Richiama Stored USP_MagazzinoSDUpdateMagazzinoSD_Preattivazioni</wsdl:documentation>
+      <wsdl:input message="tns:UpdatePreactivationSoapIn" />
+      <wsdl:output message="tns:UpdatePreactivationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSetting">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update nella tabella MagazzinoSD_Impostazioni&lt;br/&gt;Richiama Stored USP_MagazzinoSDUpdateMagazzinoSD_Impostazioni</wsdl:documentation>
+      <wsdl:input message="tns:UpdateSettingSoapIn" />
+      <wsdl:output message="tns:UpdateSettingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertGroupType">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Insert nella tabella MagazzinoSD_TipoGruppi&lt;br/&gt;Richiama Stored USP_MagazzinoSDInsertMagazzinoSD_TipoGruppi</wsdl:documentation>
+      <wsdl:input message="tns:InsertGroupTypeSoapIn" />
+      <wsdl:output message="tns:InsertGroupTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertHardWare">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Insert nella tabella MagazzinoSD_Hardware&lt;br/&gt;Richiama Stored USP_MagazzinoSDInsertMagazzinoSD_Hardware</wsdl:documentation>
+      <wsdl:input message="tns:InsertHardWareSoapIn" />
+      <wsdl:output message="tns:InsertHardWareSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertSettings">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Insert nella tabella MagazzinoSD_Impostazioni&lt;br/&gt;Richiama Stored USP_MagazzinoSDInsertMagazzinoSD_Impostazioni</wsdl:documentation>
+      <wsdl:input message="tns:InsertSettingsSoapIn" />
+      <wsdl:output message="tns:InsertSettingsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateSupportOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Genera Ordini di supporto Una Tantum e accesso in WebFarm</wsdl:documentation>
+      <wsdl:input message="tns:GenerateSupportOrderSoapIn" />
+      <wsdl:output message="tns:GenerateSupportOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Server farms</wsdl:documentation>
+      <wsdl:input message="tns:GetServerFarmListSoapIn" />
+      <wsdl:output message="tns:GetServerFarmListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmByID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la Server Farm con il identificativo datto in input</wsdl:documentation>
+      <wsdl:input message="tns:GetServerFarmByIDSoapIn" />
+      <wsdl:output message="tns:GetServerFarmByIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandByID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la Isola con il identificativo datto in input</wsdl:documentation>
+      <wsdl:input message="tns:GetIslandByIDSoapIn" />
+      <wsdl:output message="tns:GetIslandByIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Isole correlate alla Server Farm</wsdl:documentation>
+      <wsdl:input message="tns:GetIslandsByServerFarmIDSoapIn" />
+      <wsdl:output message="tns:GetIslandsByServerFarmIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Isole correlate al codice della Server Farm</wsdl:documentation>
+      <wsdl:input message="tns:GetIslandsByServerFarmCodeSoapIn" />
+      <wsdl:output message="tns:GetIslandsByServerFarmCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeAndIsland">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle classeIP correlate a un servizio di una isola</wsdl:documentation>
+      <wsdl:input message="tns:GetClassIPByServiceTypeAndIslandSoapIn" />
+      <wsdl:output message="tns:GetClassIPByServiceTypeAndIslandSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeDescriptionAndIsland">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle classeIP correlate a un servizio di una isola</wsdl:documentation>
+      <wsdl:input message="tns:GetClassIPByServiceTypeDescriptionAndIslandSoapIn" />
+      <wsdl:output message="tns:GetClassIPByServiceTypeDescriptionAndIslandSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFreeIPForClassIP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle indirizzi IP liberi correlate alla classe IP</wsdl:documentation>
+      <wsdl:input message="tns:GetFreeIPForClassIPSoapIn" />
+      <wsdl:output message="tns:GetFreeIPForClassIPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsReserved">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un valore true se l'indirizzo IP è riservato per la classe Ip, false in caos contrario</wsdl:documentation>
+      <wsdl:input message="tns:IsReservedSoapIn" />
+      <wsdl:output message="tns:IsReservedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsAvailable">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un valore true se l'indirizzo IP è disponibile (cioè non assegnato a un server) nella classe Ip, false in caos contrario</wsdl:documentation>
+      <wsdl:input message="tns:IsAvailableSoapIn" />
+      <wsdl:output message="tns:IsAvailableSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFreePosition">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la posizione armadio disponibile piu vicina a i valore dei parametri in input</wsdl:documentation>
+      <wsdl:input message="tns:GetFreePositionSoapIn" />
+      <wsdl:output message="tns:GetFreePositionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScaduto">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei Server Dedicati a cui sarà inviata la mail di Avviso Scaduto</wsdl:documentation>
+      <wsdl:input message="tns:GetServerDedicati_AvvisoScadutoSoapIn" />
+      <wsdl:output message="tns:GetServerDedicati_AvvisoScadutoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScadenza">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei Server Dedicati a cui sarà inviata la mail di Avviso Scadenza</wsdl:documentation>
+      <wsdl:input message="tns:GetServerDedicati_AvvisoScadenzaSoapIn" />
+      <wsdl:output message="tns:GetServerDedicati_AvvisoScadenzaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDataAvvisoScadenza">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Aggiorna campo DataAvvisoScadenza nella tabella ServerDedicati o Housing in base all'IDCollegamento</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDataAvvisoScadenzaSoapIn" />
+      <wsdl:output message="tns:UpdateDataAvvisoScadenzaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Invio email procedura optin con proposta di contratto in allegato</wsdl:documentation>
+      <wsdl:input message="tns:SendOptinEmailSoapIn" />
+      <wsdl:output message="tns:SendOptinEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinReminderEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Invio email sollecito optin con proposta di contratto in allegato</wsdl:documentation>
+      <wsdl:input message="tns:SendOptinReminderEmailSoapIn" />
+      <wsdl:output message="tns:SendOptinReminderEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinWarningEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Invio email warning optin con proposta di contratto in allegato</wsdl:documentation>
+      <wsdl:input message="tns:SendOptinWarningEmailSoapIn" />
+      <wsdl:output message="tns:SendOptinWarningEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EncryptOptinToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Crypt Optin Token</wsdl:documentation>
+      <wsdl:input message="tns:EncryptOptinTokenSoapIn" />
+      <wsdl:output message="tns:EncryptOptinTokenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecryptOptinToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Decrypt Optin Token</wsdl:documentation>
+      <wsdl:input message="tns:DecryptOptinTokenSoapIn" />
+      <wsdl:output message="tns:DecryptOptinTokenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se la Login passata è di un rivenditore.</wsdl:documentation>
+      <wsdl:input message="tns:IsRivenditoreByLoginSoapIn" />
+      <wsdl:output message="tns:IsRivenditoreByLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByIDLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se l'IDLogin passato è di un rivenditore.</wsdl:documentation>
+      <wsdl:input message="tns:IsRivenditoreByIDLoginSoapIn" />
+      <wsdl:output message="tns:IsRivenditoreByIDLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClienteRivenditore">
+      <wsdl:input message="tns:AuthenticateClienteRivenditoreSoapIn" />
+      <wsdl:output message="tns:AuthenticateClienteRivenditoreSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSignInCookieInfoClienteRivenditore">
+      <wsdl:input message="tns:GetSignInCookieInfoClienteRivenditoreSoapIn" />
+      <wsdl:output message="tns:GetSignInCookieInfoClienteRivenditoreSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNetworkUsageStatistics">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return server statistics</wsdl:documentation>
+      <wsdl:input message="tns:GetNetworkUsageStatisticsSoapIn" />
+      <wsdl:output message="tns:GetNetworkUsageStatisticsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ServerDedicatiHttpGet">
+    <wsdl:operation name="PreactivateHardware">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preattivazione di un Hardware assegnandogli un gruppo, una posizione e un indirizzo IP</wsdl:documentation>
+      <wsdl:input message="tns:PreactivateHardwareHttpGetIn" />
+      <wsdl:output message="tns:PreactivateHardwareHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RaseServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Imposta Flag Spianato a 1 e DataCessazione per un HardWare&lt;br/&gt;Preattivato passandogli in ingresso l' IDPreattivazione del Server</wsdl:documentation>
+      <wsdl:input message="tns:RaseServerHttpGetIn" />
+      <wsdl:output message="tns:RaseServerHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByiIDPreattivazione">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Assegnazione di un HardWare Preattivato da IDPreattivazione</wsdl:documentation>
+      <wsdl:input message="tns:AssignPreactivationByiIDPreattivazioneHttpGetIn" />
+      <wsdl:output message="tns:AssignPreactivationByiIDPreattivazioneHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByIDOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Assegnazione di un HardWare Preattivato da IDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:AssignPreactivationByIDOrderHttpGetIn" />
+      <wsdl:output message="tns:AssignPreactivationByIDOrderHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetOffline">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Imposta il FlagOffline per l'Hardware identificato &lt;br/&gt; dall'IDPreattivazione fornito</wsdl:documentation>
+      <wsdl:input message="tns:SetOfflineHttpGetIn" />
+      <wsdl:output message="tns:SetOfflineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOSList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei sistemi Operativi disponibili</wsdl:documentation>
+      <wsdl:input message="tns:GetOSListHttpGetIn" />
+      <wsdl:output message="tns:GetOSListHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupTypeList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei TipoGruppi</wsdl:documentation>
+      <wsdl:input message="tns:GetGroupTypeListHttpGetIn" />
+      <wsdl:output message="tns:GetGroupTypeListHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToPreactivateList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista degli HardWare da Preattivare</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareToPreactivateListHttpGetIn" />
+      <wsdl:output message="tns:GetHardwareToPreactivateListHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToAssignList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista degli HardWare da Assegnare</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareToAssignListHttpGetIn" />
+      <wsdl:output message="tns:GetHardwareToAssignListHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSettingList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Impostazioni dalla Tabella MagazzinoSD_Impostazioni</wsdl:documentation>
+      <wsdl:input message="tns:GetSettingListHttpGetIn" />
+      <wsdl:output message="tns:GetSettingListHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareByIdHardware">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera struttura della Tabella MagazzinoSD_Hardware&lt;br/&gt;dall'IDHardware di ingresso</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareByIdHardwareHttpGetIn" />
+      <wsdl:output message="tns:GetHardwareByIdHardwareHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIPAddressByIDAssegnazioneIP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera struttura della Tabella IPAddress&lt;br/&gt;dall'IDAssegnazioneIP di ingresso</wsdl:documentation>
+      <wsdl:input message="tns:GetIPAddressByIDAssegnazioneIPHttpGetIn" />
+      <wsdl:output message="tns:GetIPAddressByIDAssegnazioneIPHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateSupportOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Genera Ordini di supporto Una Tantum e accesso in WebFarm</wsdl:documentation>
+      <wsdl:input message="tns:GenerateSupportOrderHttpGetIn" />
+      <wsdl:output message="tns:GenerateSupportOrderHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Server farms</wsdl:documentation>
+      <wsdl:input message="tns:GetServerFarmListHttpGetIn" />
+      <wsdl:output message="tns:GetServerFarmListHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmByID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la Server Farm con il identificativo datto in input</wsdl:documentation>
+      <wsdl:input message="tns:GetServerFarmByIDHttpGetIn" />
+      <wsdl:output message="tns:GetServerFarmByIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandByID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la Isola con il identificativo datto in input</wsdl:documentation>
+      <wsdl:input message="tns:GetIslandByIDHttpGetIn" />
+      <wsdl:output message="tns:GetIslandByIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Isole correlate alla Server Farm</wsdl:documentation>
+      <wsdl:input message="tns:GetIslandsByServerFarmIDHttpGetIn" />
+      <wsdl:output message="tns:GetIslandsByServerFarmIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Isole correlate al codice della Server Farm</wsdl:documentation>
+      <wsdl:input message="tns:GetIslandsByServerFarmCodeHttpGetIn" />
+      <wsdl:output message="tns:GetIslandsByServerFarmCodeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeAndIsland">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle classeIP correlate a un servizio di una isola</wsdl:documentation>
+      <wsdl:input message="tns:GetClassIPByServiceTypeAndIslandHttpGetIn" />
+      <wsdl:output message="tns:GetClassIPByServiceTypeAndIslandHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeDescriptionAndIsland">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle classeIP correlate a un servizio di una isola</wsdl:documentation>
+      <wsdl:input message="tns:GetClassIPByServiceTypeDescriptionAndIslandHttpGetIn" />
+      <wsdl:output message="tns:GetClassIPByServiceTypeDescriptionAndIslandHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFreeIPForClassIP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle indirizzi IP liberi correlate alla classe IP</wsdl:documentation>
+      <wsdl:input message="tns:GetFreeIPForClassIPHttpGetIn" />
+      <wsdl:output message="tns:GetFreeIPForClassIPHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsReserved">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un valore true se l'indirizzo IP è riservato per la classe Ip, false in caos contrario</wsdl:documentation>
+      <wsdl:input message="tns:IsReservedHttpGetIn" />
+      <wsdl:output message="tns:IsReservedHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFreePosition">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la posizione armadio disponibile piu vicina a i valore dei parametri in input</wsdl:documentation>
+      <wsdl:input message="tns:GetFreePositionHttpGetIn" />
+      <wsdl:output message="tns:GetFreePositionHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScaduto">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei Server Dedicati a cui sarà inviata la mail di Avviso Scaduto</wsdl:documentation>
+      <wsdl:input message="tns:GetServerDedicati_AvvisoScadutoHttpGetIn" />
+      <wsdl:output message="tns:GetServerDedicati_AvvisoScadutoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScadenza">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei Server Dedicati a cui sarà inviata la mail di Avviso Scadenza</wsdl:documentation>
+      <wsdl:input message="tns:GetServerDedicati_AvvisoScadenzaHttpGetIn" />
+      <wsdl:output message="tns:GetServerDedicati_AvvisoScadenzaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDataAvvisoScadenza">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Aggiorna campo DataAvvisoScadenza nella tabella ServerDedicati o Housing in base all'IDCollegamento</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDataAvvisoScadenzaHttpGetIn" />
+      <wsdl:output message="tns:UpdateDataAvvisoScadenzaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Invio email procedura optin con proposta di contratto in allegato</wsdl:documentation>
+      <wsdl:input message="tns:SendOptinEmailHttpGetIn" />
+      <wsdl:output message="tns:SendOptinEmailHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinReminderEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Invio email sollecito optin con proposta di contratto in allegato</wsdl:documentation>
+      <wsdl:input message="tns:SendOptinReminderEmailHttpGetIn" />
+      <wsdl:output message="tns:SendOptinReminderEmailHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinWarningEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Invio email warning optin con proposta di contratto in allegato</wsdl:documentation>
+      <wsdl:input message="tns:SendOptinWarningEmailHttpGetIn" />
+      <wsdl:output message="tns:SendOptinWarningEmailHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EncryptOptinToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Crypt Optin Token</wsdl:documentation>
+      <wsdl:input message="tns:EncryptOptinTokenHttpGetIn" />
+      <wsdl:output message="tns:EncryptOptinTokenHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecryptOptinToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Decrypt Optin Token</wsdl:documentation>
+      <wsdl:input message="tns:DecryptOptinTokenHttpGetIn" />
+      <wsdl:output message="tns:DecryptOptinTokenHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se la Login passata è di un rivenditore.</wsdl:documentation>
+      <wsdl:input message="tns:IsRivenditoreByLoginHttpGetIn" />
+      <wsdl:output message="tns:IsRivenditoreByLoginHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByIDLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se l'IDLogin passato è di un rivenditore.</wsdl:documentation>
+      <wsdl:input message="tns:IsRivenditoreByIDLoginHttpGetIn" />
+      <wsdl:output message="tns:IsRivenditoreByIDLoginHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClienteRivenditore">
+      <wsdl:input message="tns:AuthenticateClienteRivenditoreHttpGetIn" />
+      <wsdl:output message="tns:AuthenticateClienteRivenditoreHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSignInCookieInfoClienteRivenditore">
+      <wsdl:input message="tns:GetSignInCookieInfoClienteRivenditoreHttpGetIn" />
+      <wsdl:output message="tns:GetSignInCookieInfoClienteRivenditoreHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNetworkUsageStatistics">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return server statistics</wsdl:documentation>
+      <wsdl:input message="tns:GetNetworkUsageStatisticsHttpGetIn" />
+      <wsdl:output message="tns:GetNetworkUsageStatisticsHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ServerDedicatiHttpPost">
+    <wsdl:operation name="PreactivateHardware">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preattivazione di un Hardware assegnandogli un gruppo, una posizione e un indirizzo IP</wsdl:documentation>
+      <wsdl:input message="tns:PreactivateHardwareHttpPostIn" />
+      <wsdl:output message="tns:PreactivateHardwareHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RaseServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Imposta Flag Spianato a 1 e DataCessazione per un HardWare&lt;br/&gt;Preattivato passandogli in ingresso l' IDPreattivazione del Server</wsdl:documentation>
+      <wsdl:input message="tns:RaseServerHttpPostIn" />
+      <wsdl:output message="tns:RaseServerHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByiIDPreattivazione">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Assegnazione di un HardWare Preattivato da IDPreattivazione</wsdl:documentation>
+      <wsdl:input message="tns:AssignPreactivationByiIDPreattivazioneHttpPostIn" />
+      <wsdl:output message="tns:AssignPreactivationByiIDPreattivazioneHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByIDOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Assegnazione di un HardWare Preattivato da IDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:AssignPreactivationByIDOrderHttpPostIn" />
+      <wsdl:output message="tns:AssignPreactivationByIDOrderHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetOffline">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Imposta il FlagOffline per l'Hardware identificato &lt;br/&gt; dall'IDPreattivazione fornito</wsdl:documentation>
+      <wsdl:input message="tns:SetOfflineHttpPostIn" />
+      <wsdl:output message="tns:SetOfflineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOSList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei sistemi Operativi disponibili</wsdl:documentation>
+      <wsdl:input message="tns:GetOSListHttpPostIn" />
+      <wsdl:output message="tns:GetOSListHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupTypeList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei TipoGruppi</wsdl:documentation>
+      <wsdl:input message="tns:GetGroupTypeListHttpPostIn" />
+      <wsdl:output message="tns:GetGroupTypeListHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToPreactivateList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista degli HardWare da Preattivare</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareToPreactivateListHttpPostIn" />
+      <wsdl:output message="tns:GetHardwareToPreactivateListHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToAssignList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista degli HardWare da Assegnare</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareToAssignListHttpPostIn" />
+      <wsdl:output message="tns:GetHardwareToAssignListHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSettingList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Impostazioni dalla Tabella MagazzinoSD_Impostazioni</wsdl:documentation>
+      <wsdl:input message="tns:GetSettingListHttpPostIn" />
+      <wsdl:output message="tns:GetSettingListHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareByIdHardware">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera struttura della Tabella MagazzinoSD_Hardware&lt;br/&gt;dall'IDHardware di ingresso</wsdl:documentation>
+      <wsdl:input message="tns:GetHardwareByIdHardwareHttpPostIn" />
+      <wsdl:output message="tns:GetHardwareByIdHardwareHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIPAddressByIDAssegnazioneIP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera struttura della Tabella IPAddress&lt;br/&gt;dall'IDAssegnazioneIP di ingresso</wsdl:documentation>
+      <wsdl:input message="tns:GetIPAddressByIDAssegnazioneIPHttpPostIn" />
+      <wsdl:output message="tns:GetIPAddressByIDAssegnazioneIPHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateSupportOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Genera Ordini di supporto Una Tantum e accesso in WebFarm</wsdl:documentation>
+      <wsdl:input message="tns:GenerateSupportOrderHttpPostIn" />
+      <wsdl:output message="tns:GenerateSupportOrderHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Server farms</wsdl:documentation>
+      <wsdl:input message="tns:GetServerFarmListHttpPostIn" />
+      <wsdl:output message="tns:GetServerFarmListHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmByID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la Server Farm con il identificativo datto in input</wsdl:documentation>
+      <wsdl:input message="tns:GetServerFarmByIDHttpPostIn" />
+      <wsdl:output message="tns:GetServerFarmByIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandByID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la Isola con il identificativo datto in input</wsdl:documentation>
+      <wsdl:input message="tns:GetIslandByIDHttpPostIn" />
+      <wsdl:output message="tns:GetIslandByIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Isole correlate alla Server Farm</wsdl:documentation>
+      <wsdl:input message="tns:GetIslandsByServerFarmIDHttpPostIn" />
+      <wsdl:output message="tns:GetIslandsByServerFarmIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmCode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle Isole correlate al codice della Server Farm</wsdl:documentation>
+      <wsdl:input message="tns:GetIslandsByServerFarmCodeHttpPostIn" />
+      <wsdl:output message="tns:GetIslandsByServerFarmCodeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeAndIsland">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle classeIP correlate a un servizio di una isola</wsdl:documentation>
+      <wsdl:input message="tns:GetClassIPByServiceTypeAndIslandHttpPostIn" />
+      <wsdl:output message="tns:GetClassIPByServiceTypeAndIslandHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeDescriptionAndIsland">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle classeIP correlate a un servizio di una isola</wsdl:documentation>
+      <wsdl:input message="tns:GetClassIPByServiceTypeDescriptionAndIslandHttpPostIn" />
+      <wsdl:output message="tns:GetClassIPByServiceTypeDescriptionAndIslandHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFreeIPForClassIP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce l'intera lista delle indirizzi IP liberi correlate alla classe IP</wsdl:documentation>
+      <wsdl:input message="tns:GetFreeIPForClassIPHttpPostIn" />
+      <wsdl:output message="tns:GetFreeIPForClassIPHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsReserved">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un valore true se l'indirizzo IP è riservato per la classe Ip, false in caos contrario</wsdl:documentation>
+      <wsdl:input message="tns:IsReservedHttpPostIn" />
+      <wsdl:output message="tns:IsReservedHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFreePosition">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la posizione armadio disponibile piu vicina a i valore dei parametri in input</wsdl:documentation>
+      <wsdl:input message="tns:GetFreePositionHttpPostIn" />
+      <wsdl:output message="tns:GetFreePositionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScaduto">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei Server Dedicati a cui sarà inviata la mail di Avviso Scaduto</wsdl:documentation>
+      <wsdl:input message="tns:GetServerDedicati_AvvisoScadutoHttpPostIn" />
+      <wsdl:output message="tns:GetServerDedicati_AvvisoScadutoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScadenza">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce la lista dei Server Dedicati a cui sarà inviata la mail di Avviso Scadenza</wsdl:documentation>
+      <wsdl:input message="tns:GetServerDedicati_AvvisoScadenzaHttpPostIn" />
+      <wsdl:output message="tns:GetServerDedicati_AvvisoScadenzaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDataAvvisoScadenza">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Aggiorna campo DataAvvisoScadenza nella tabella ServerDedicati o Housing in base all'IDCollegamento</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDataAvvisoScadenzaHttpPostIn" />
+      <wsdl:output message="tns:UpdateDataAvvisoScadenzaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Invio email procedura optin con proposta di contratto in allegato</wsdl:documentation>
+      <wsdl:input message="tns:SendOptinEmailHttpPostIn" />
+      <wsdl:output message="tns:SendOptinEmailHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinReminderEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Invio email sollecito optin con proposta di contratto in allegato</wsdl:documentation>
+      <wsdl:input message="tns:SendOptinReminderEmailHttpPostIn" />
+      <wsdl:output message="tns:SendOptinReminderEmailHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinWarningEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Invio email warning optin con proposta di contratto in allegato</wsdl:documentation>
+      <wsdl:input message="tns:SendOptinWarningEmailHttpPostIn" />
+      <wsdl:output message="tns:SendOptinWarningEmailHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EncryptOptinToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Crypt Optin Token</wsdl:documentation>
+      <wsdl:input message="tns:EncryptOptinTokenHttpPostIn" />
+      <wsdl:output message="tns:EncryptOptinTokenHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecryptOptinToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Decrypt Optin Token</wsdl:documentation>
+      <wsdl:input message="tns:DecryptOptinTokenHttpPostIn" />
+      <wsdl:output message="tns:DecryptOptinTokenHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se la Login passata è di un rivenditore.</wsdl:documentation>
+      <wsdl:input message="tns:IsRivenditoreByLoginHttpPostIn" />
+      <wsdl:output message="tns:IsRivenditoreByLoginHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByIDLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se l'IDLogin passato è di un rivenditore.</wsdl:documentation>
+      <wsdl:input message="tns:IsRivenditoreByIDLoginHttpPostIn" />
+      <wsdl:output message="tns:IsRivenditoreByIDLoginHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClienteRivenditore">
+      <wsdl:input message="tns:AuthenticateClienteRivenditoreHttpPostIn" />
+      <wsdl:output message="tns:AuthenticateClienteRivenditoreHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSignInCookieInfoClienteRivenditore">
+      <wsdl:input message="tns:GetSignInCookieInfoClienteRivenditoreHttpPostIn" />
+      <wsdl:output message="tns:GetSignInCookieInfoClienteRivenditoreHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNetworkUsageStatistics">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return server statistics</wsdl:documentation>
+      <wsdl:input message="tns:GetNetworkUsageStatisticsHttpPostIn" />
+      <wsdl:output message="tns:GetNetworkUsageStatisticsHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServerDedicatiSoap" type="tns:ServerDedicatiSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PreactivateHardware">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/PreactivateHardware" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RaseServer">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/RaseServer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByiIDPreattivazione">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/AssignPreactivationByiIDPreattivazione" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByIDOrder">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/AssignPreactivationByIDOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetOffline">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/SetOffline" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOSList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetOSList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupTypeList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetGroupTypeList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToPreactivateList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetHardwareToPreactivateList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToAssignList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetHardwareToAssignList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSettingList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetSettingList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareListByIDArticoloAndIDTipoGruppo">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetHardwareListByIDArticoloAndIDTipoGruppo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareByIdHardware">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetHardwareByIdHardware" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIPAddressByIDAssegnazioneIP">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetIPAddressByIDAssegnazioneIP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateGroupType">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdateGroupType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHardware">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdateHardware" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePreactivation">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdatePreactivation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSetting">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdateSetting" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertGroupType">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/InsertGroupType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertHardWare">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/InsertHardWare" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertSettings">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/InsertSettings" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateSupportOrder">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GenerateSupportOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetServerFarmList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmByID">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetServerFarmByID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandByID">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetIslandByID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmID">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetIslandsByServerFarmID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmCode">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetIslandsByServerFarmCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeAndIsland">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetClassIPByServiceTypeAndIsland" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeDescriptionAndIsland">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetClassIPByServiceTypeDescriptionAndIsland" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFreeIPForClassIP">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetFreeIPForClassIP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsReserved">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/IsReserved" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsAvailable">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/IsAvailable" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFreePosition">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetFreePosition" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScaduto">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetServerDedicati_AvvisoScaduto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScadenza">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetServerDedicati_AvvisoScadenza" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDataAvvisoScadenza">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdateDataAvvisoScadenza" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinEmail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/SendOptinEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinReminderEmail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/SendOptinReminderEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinWarningEmail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/SendOptinWarningEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EncryptOptinToken">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/EncryptOptinToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecryptOptinToken">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/DecryptOptinToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByLogin">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/IsRivenditoreByLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByIDLogin">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/IsRivenditoreByIDLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClienteRivenditore">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/AuthenticateClienteRivenditore" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSignInCookieInfoClienteRivenditore">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetSignInCookieInfoClienteRivenditore" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNetworkUsageStatistics">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetNetworkUsageStatistics" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServerDedicatiSoap12" type="tns:ServerDedicatiSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PreactivateHardware">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/PreactivateHardware" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RaseServer">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/RaseServer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByiIDPreattivazione">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/AssignPreactivationByiIDPreattivazione" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByIDOrder">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/AssignPreactivationByIDOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetOffline">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/SetOffline" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOSList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetOSList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupTypeList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetGroupTypeList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToPreactivateList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetHardwareToPreactivateList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToAssignList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetHardwareToAssignList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSettingList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetSettingList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareListByIDArticoloAndIDTipoGruppo">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetHardwareListByIDArticoloAndIDTipoGruppo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareByIdHardware">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetHardwareByIdHardware" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIPAddressByIDAssegnazioneIP">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetIPAddressByIDAssegnazioneIP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateGroupType">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdateGroupType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHardware">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdateHardware" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePreactivation">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdatePreactivation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSetting">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdateSetting" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertGroupType">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/InsertGroupType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertHardWare">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/InsertHardWare" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertSettings">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/InsertSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateSupportOrder">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GenerateSupportOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetServerFarmList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmByID">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetServerFarmByID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandByID">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetIslandByID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmID">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetIslandsByServerFarmID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmCode">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetIslandsByServerFarmCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeAndIsland">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetClassIPByServiceTypeAndIsland" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeDescriptionAndIsland">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetClassIPByServiceTypeDescriptionAndIsland" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFreeIPForClassIP">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetFreeIPForClassIP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsReserved">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/IsReserved" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsAvailable">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/IsAvailable" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFreePosition">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetFreePosition" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScaduto">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetServerDedicati_AvvisoScaduto" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScadenza">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetServerDedicati_AvvisoScadenza" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDataAvvisoScadenza">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/UpdateDataAvvisoScadenza" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinEmail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/SendOptinEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinReminderEmail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/SendOptinReminderEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinWarningEmail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/SendOptinWarningEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EncryptOptinToken">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/EncryptOptinToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecryptOptinToken">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/DecryptOptinToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByLogin">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/IsRivenditoreByLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByIDLogin">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/IsRivenditoreByIDLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClienteRivenditore">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/AuthenticateClienteRivenditore" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSignInCookieInfoClienteRivenditore">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetSignInCookieInfoClienteRivenditore" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNetworkUsageStatistics">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/serverdedicati/GetNetworkUsageStatistics" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServerDedicatiHttpGet" type="tns:ServerDedicatiHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="PreactivateHardware">
+      <http:operation location="/PreactivateHardware" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RaseServer">
+      <http:operation location="/RaseServer" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByiIDPreattivazione">
+      <http:operation location="/AssignPreactivationByiIDPreattivazione" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByIDOrder">
+      <http:operation location="/AssignPreactivationByIDOrder" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetOffline">
+      <http:operation location="/SetOffline" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOSList">
+      <http:operation location="/GetOSList" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupTypeList">
+      <http:operation location="/GetGroupTypeList" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToPreactivateList">
+      <http:operation location="/GetHardwareToPreactivateList" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToAssignList">
+      <http:operation location="/GetHardwareToAssignList" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSettingList">
+      <http:operation location="/GetSettingList" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareByIdHardware">
+      <http:operation location="/GetHardwareByIdHardware" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIPAddressByIDAssegnazioneIP">
+      <http:operation location="/GetIPAddressByIDAssegnazioneIP" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateSupportOrder">
+      <http:operation location="/GenerateSupportOrder" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmList">
+      <http:operation location="/GetServerFarmList" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmByID">
+      <http:operation location="/GetServerFarmByID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandByID">
+      <http:operation location="/GetIslandByID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmID">
+      <http:operation location="/GetIslandsByServerFarmID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmCode">
+      <http:operation location="/GetIslandsByServerFarmCode" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeAndIsland">
+      <http:operation location="/GetClassIPByServiceTypeAndIsland" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeDescriptionAndIsland">
+      <http:operation location="/GetClassIPByServiceTypeDescriptionAndIsland" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFreeIPForClassIP">
+      <http:operation location="/GetFreeIPForClassIP" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsReserved">
+      <http:operation location="/IsReserved" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFreePosition">
+      <http:operation location="/GetFreePosition" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScaduto">
+      <http:operation location="/GetServerDedicati_AvvisoScaduto" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScadenza">
+      <http:operation location="/GetServerDedicati_AvvisoScadenza" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDataAvvisoScadenza">
+      <http:operation location="/UpdateDataAvvisoScadenza" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinEmail">
+      <http:operation location="/SendOptinEmail" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinReminderEmail">
+      <http:operation location="/SendOptinReminderEmail" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinWarningEmail">
+      <http:operation location="/SendOptinWarningEmail" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EncryptOptinToken">
+      <http:operation location="/EncryptOptinToken" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecryptOptinToken">
+      <http:operation location="/DecryptOptinToken" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByLogin">
+      <http:operation location="/IsRivenditoreByLogin" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByIDLogin">
+      <http:operation location="/IsRivenditoreByIDLogin" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClienteRivenditore">
+      <http:operation location="/AuthenticateClienteRivenditore" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSignInCookieInfoClienteRivenditore">
+      <http:operation location="/GetSignInCookieInfoClienteRivenditore" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNetworkUsageStatistics">
+      <http:operation location="/GetNetworkUsageStatistics" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServerDedicatiHttpPost" type="tns:ServerDedicatiHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="PreactivateHardware">
+      <http:operation location="/PreactivateHardware" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RaseServer">
+      <http:operation location="/RaseServer" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByiIDPreattivazione">
+      <http:operation location="/AssignPreactivationByiIDPreattivazione" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignPreactivationByIDOrder">
+      <http:operation location="/AssignPreactivationByIDOrder" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetOffline">
+      <http:operation location="/SetOffline" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOSList">
+      <http:operation location="/GetOSList" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGroupTypeList">
+      <http:operation location="/GetGroupTypeList" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToPreactivateList">
+      <http:operation location="/GetHardwareToPreactivateList" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareToAssignList">
+      <http:operation location="/GetHardwareToAssignList" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSettingList">
+      <http:operation location="/GetSettingList" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHardwareByIdHardware">
+      <http:operation location="/GetHardwareByIdHardware" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIPAddressByIDAssegnazioneIP">
+      <http:operation location="/GetIPAddressByIDAssegnazioneIP" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateSupportOrder">
+      <http:operation location="/GenerateSupportOrder" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmList">
+      <http:operation location="/GetServerFarmList" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerFarmByID">
+      <http:operation location="/GetServerFarmByID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandByID">
+      <http:operation location="/GetIslandByID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmID">
+      <http:operation location="/GetIslandsByServerFarmID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIslandsByServerFarmCode">
+      <http:operation location="/GetIslandsByServerFarmCode" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeAndIsland">
+      <http:operation location="/GetClassIPByServiceTypeAndIsland" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClassIPByServiceTypeDescriptionAndIsland">
+      <http:operation location="/GetClassIPByServiceTypeDescriptionAndIsland" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFreeIPForClassIP">
+      <http:operation location="/GetFreeIPForClassIP" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsReserved">
+      <http:operation location="/IsReserved" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFreePosition">
+      <http:operation location="/GetFreePosition" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScaduto">
+      <http:operation location="/GetServerDedicati_AvvisoScaduto" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDedicati_AvvisoScadenza">
+      <http:operation location="/GetServerDedicati_AvvisoScadenza" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDataAvvisoScadenza">
+      <http:operation location="/UpdateDataAvvisoScadenza" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinEmail">
+      <http:operation location="/SendOptinEmail" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinReminderEmail">
+      <http:operation location="/SendOptinReminderEmail" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendOptinWarningEmail">
+      <http:operation location="/SendOptinWarningEmail" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EncryptOptinToken">
+      <http:operation location="/EncryptOptinToken" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecryptOptinToken">
+      <http:operation location="/DecryptOptinToken" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByLogin">
+      <http:operation location="/IsRivenditoreByLogin" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRivenditoreByIDLogin">
+      <http:operation location="/IsRivenditoreByIDLogin" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthenticateClienteRivenditore">
+      <http:operation location="/AuthenticateClienteRivenditore" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSignInCookieInfoClienteRivenditore">
+      <http:operation location="/GetSignInCookieInfoClienteRivenditore" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNetworkUsageStatistics">
+      <http:operation location="/GetNetworkUsageStatistics" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ServerDedicati">
+    <wsdl:port name="ServerDedicatiSoap" binding="tns:ServerDedicatiSoap">
+      <soap:address location="http://private.ws.aruba.it/aruba/services/serverdedicati/serverdedicati.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServerDedicatiSoap12" binding="tns:ServerDedicatiSoap12">
+      <soap12:address location="http://private.ws.aruba.it/aruba/services/serverdedicati/serverdedicati.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServerDedicatiHttpGet" binding="tns:ServerDedicatiHttpGet">
+      <http:address location="http://private.ws.aruba.it/aruba/services/serverdedicati/serverdedicati.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServerDedicatiHttpPost" binding="tns:ServerDedicatiHttpPost">
+      <http:address location="http://private.ws.aruba.it/aruba/services/serverdedicati/serverdedicati.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

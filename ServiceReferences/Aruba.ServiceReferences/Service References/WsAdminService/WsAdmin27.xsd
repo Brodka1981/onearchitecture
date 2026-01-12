@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Requests" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Requests" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="GetBaasM365AccountsExtendedRequest">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q1:Pagination" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Sort" nillable="true" type="q2:Sorting" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetBaasM365AccountsExtendedRequest" nillable="true" type="tns:GetBaasM365AccountsExtendedRequest" />
+  <xs:complexType name="GetBaasM365OperationsLogRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ExecutionStatus" type="tns:ExecutionStatus" />
+      <xs:element minOccurs="0" name="From" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OperationId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="To" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetBaasM365OperationsLogRequest" nillable="true" type="tns:GetBaasM365OperationsLogRequest" />
+  <xs:simpleType name="ExecutionStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="All" />
+      <xs:enumeration value="InProgress" />
+      <xs:enumeration value="Completed" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ExecutionStatus" nillable="true" type="tns:ExecutionStatus" />
+  <xs:complexType name="GetSuspendedUsersRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:UserActivityBaseRequest">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetSuspendedUsersRequest" nillable="true" type="tns:GetSuspendedUsersRequest" />
+  <xs:complexType name="UserActivityBaseRequest">
+    <xs:sequence>
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Companies" nillable="true" type="q3:ArrayOfstring" />
+      <xs:element minOccurs="0" name="MinDays" type="xs:int" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q4:Pagination" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserActivityBaseRequest" nillable="true" type="tns:UserActivityBaseRequest" />
+  <xs:complexType name="GetFirstAccessUsersRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:UserActivityBaseRequest">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetFirstAccessUsersRequest" nillable="true" type="tns:GetFirstAccessUsersRequest" />
+  <xs:complexType name="GetCreditExhaustionUsersRequest">
+    <xs:sequence>
+      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CompanyIDs" nillable="true" type="q5:ArrayOfint" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q6:Pagination" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Sorting" nillable="true" type="q7:Sorting" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCreditExhaustionUsersRequest" nillable="true" type="tns:GetCreditExhaustionUsersRequest" />
+  <xs:complexType name="GetSleepingUsersRequest">
+    <xs:sequence>
+      <xs:element xmlns:q8="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Companies" nillable="true" type="q8:ArrayOfstring" />
+      <xs:element minOccurs="0" name="MinInactivityDays" type="xs:int" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q9:Pagination" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetSleepingUsersRequest" nillable="true" type="tns:GetSleepingUsersRequest" />
+  <xs:complexType name="GetUnresettedCreditUsersRequest">
+    <xs:sequence>
+      <xs:element xmlns:q10="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Companies" nillable="true" type="q10:ArrayOfstring" />
+      <xs:element minOccurs="0" name="MinDays" type="xs:int" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q11:Pagination" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUnresettedCreditUsersRequest" nillable="true" type="tns:GetUnresettedCreditUsersRequest" />
+  <xs:complexType name="GetVmLogsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DatacenterId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="From" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q12:Pagination" />
+      <xs:element minOccurs="0" name="ServerId" nillable="true" type="xs:int" />
+      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Sorting" nillable="true" type="q13:Sorting" />
+      <xs:element minOccurs="0" name="To" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetVmLogsRequest" nillable="true" type="tns:GetVmLogsRequest" />
+</xs:schema>

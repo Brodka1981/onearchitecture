@@ -1,0 +1,395 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaMessageBrokerModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="USP_Infrastructure_GetConfigQueues" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Name" Type="varchar" Mode="In" />
+          <Parameter Name="IsEnabled" Type="bit" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Infrastructure_GetFailedMessageQueues" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Hours" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Infrastructure_GetMessageQueueExecStats" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MinuteDeltaTime" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Infrastructure_GetReloadConfigCache" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="USP_Infrastructure_GetSchedulers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="SchedulerID" Type="int" Mode="In" />
+          <Parameter Name="Name" Type="varchar" Mode="In" />
+          <Parameter Name="Enabled" Type="bit" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Infrastructure_GetSlowMessageQueues" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Hours" Type="int" Mode="In" />
+          <Parameter Name="MaxSec" Type="int" Mode="In" />
+          <Parameter Name="MaxAsyncSec" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Infrastructure_PutConfigQueue" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Name" Type="varchar" Mode="In" />
+          <Parameter Name="ConsumerInstances" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_Infrastructure_PutReloadConfigCacheUpdate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="USP_Infrastructure_PutScheduler" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="SchedulerID" Type="int" Mode="In" />
+          <Parameter Name="Enabled" Type="bit" Mode="In" />
+          <Parameter Name="NextDate" Type="datetime" Mode="In" />
+          <Parameter Name="InitialDate" Type="datetime" Mode="In" />
+          <Parameter Name="NextQuantity" Type="int" Mode="In" />
+          <Parameter Name="UM" Type="char" Mode="In" />
+          <Parameter Name="ConsoleID" Type="int" Mode="In" />
+          <Parameter Name="ExpiryDate" Type="datetime" Mode="In" />
+        </Function>
+        <EntityContainer Name="ArubaMessageBrokerModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaMessageBrokerModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaInfrastructureMessageBrokerEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="USP_Infrastructure_GetConfigQueues" ReturnType="Collection(ArubaMessageBrokerModel.USP_Infrastructure_GetConfigQueues_Result)">
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="IsEnabled" Mode="In" Type="Boolean" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_GetSchedulers" ReturnType="Collection(ArubaMessageBrokerModel.USP_Infrastructure_GetSchedulers_Result)">
+            <Parameter Name="SchedulerID" Mode="In" Type="Int32" />
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="Enabled" Mode="In" Type="Boolean" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_PutConfigQueue">
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="ConsumerInstances" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_PutScheduler">
+            <Parameter Name="SchedulerID" Mode="In" Type="Int32" />
+            <Parameter Name="Enabled" Mode="In" Type="Boolean" />
+            <Parameter Name="NextDate" Mode="In" Type="DateTime" />
+            <Parameter Name="InitialDate" Mode="In" Type="DateTime" />
+            <Parameter Name="NextQuantity" Mode="In" Type="Int32" />
+            <Parameter Name="UM" Mode="In" Type="String" />
+            <Parameter Name="ConsoleID" Mode="In" Type="Int32" />
+            <Parameter Name="ExpiryDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_GetReloadConfigCache" ReturnType="Collection(ArubaMessageBrokerModel.USP_Infrastructure_GetReloadConfigCache_Result)" />
+          <FunctionImport Name="USP_Infrastructure_PutReloadConfigCacheUpdate" />
+          <FunctionImport Name="USP_Infrastructure_GetMessageQueueExecStats" ReturnType="Collection(ArubaMessageBrokerModel.USP_Infrastructure_GetMessageQueueExecStats_Result)">
+            <Parameter Name="MinuteDeltaTime" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_GetFailedMessageQueues" ReturnType="Collection(ArubaMessageBrokerModel.USP_Infrastructure_GetFailedMessageQueues_Result)">
+            <Parameter Name="Hours" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_GetSlowMessageQueues" ReturnType="Collection(ArubaMessageBrokerModel.USP_Infrastructure_GetSlowMessageQueues_Result)">
+            <Parameter Name="Hours" Mode="In" Type="Int32" />
+            <Parameter Name="MaxSec" Mode="In" Type="Int32" />
+            <Parameter Name="MaxAsyncSec" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="USP_Infrastructure_GetConfigQueues_Result">
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="50" />
+          <Property Type="Boolean" Name="IsEnabled" Nullable="false" />
+          <Property Type="Boolean" Name="IsDefault" Nullable="false" />
+          <Property Type="Int32" Name="ConsumerInstances" Nullable="false" />
+          <Property Type="String" Name="ExchangeName" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="QueueName" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="ExchangeNameDL" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="QueueNameDL" Nullable="false" MaxLength="255" />
+          <Property Type="Int32" Name="DeadLetterQueueTTLSec" Nullable="false" />
+          <Property Type="Int64" Name="RowNum" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetSchedulers_Result">
+          <Property Type="Int32" Name="SchedulerID" Nullable="false" />
+          <Property Type="String" Name="Name" Nullable="true" MaxLength="250" />
+          <Property Type="Int32" Name="ConsoleID" Nullable="false" />
+          <Property Type="Int32" Name="CompanyID" Nullable="false" />
+          <Property Type="Int32" Name="BrandID" Nullable="false" />
+          <Property Type="String" Name="Login" Nullable="true" MaxLength="64" />
+          <Property Type="String" Name="WorkflowClassAssembly" Nullable="false" MaxLength="250" />
+          <Property Type="String" Name="WorkflowClassName" Nullable="false" MaxLength="250" />
+          <Property Type="String" Name="MessageBrokerRequest" Nullable="true" />
+          <Property Type="Boolean" Name="Enabled" Nullable="false" />
+          <Property Type="DateTime" Name="InitialDate" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="NextDate" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="ExpiryDate" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="LastExecutionDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="UM" Nullable="true" MaxLength="2" />
+          <Property Type="Int32" Name="NextQuantity" Nullable="false" />
+          <Property Type="Boolean" Name="IsRunning" Nullable="true" />
+          <Property Type="Int32" Name="CurrentSchedulerExecutionsID" Nullable="true" />
+          <Property Type="Int32" Name="DeltaTryExecutionQuantity" Nullable="true" />
+          <Property Type="String" Name="DeltaTryExecutionUM" Nullable="true" MaxLength="2" />
+          <Property Type="DateTime" Name="UpdateDate" Nullable="true" Precision="23" />
+          <Property Type="Int64" Name="RowNum" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetReloadConfigCache_Result">
+          <Property Type="Int32" Name="ReloadConfigCacheID" Nullable="false" />
+          <Property Type="String" Name="ReloadCacheKey" Nullable="false" MaxLength="50" />
+          <Property Type="DateTime" Name="LastReloadDate" Nullable="true" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetMessageQueueExecStats_Result">
+          <Property Type="String" Name="WorkflowClassName" Nullable="true" MaxLength="250" />
+          <Property Type="Int32" Name="CountRows" Nullable="true" />
+          <Property Type="Double" Name="AvgQueueTime" Nullable="true" />
+          <Property Type="Double" Name="MaxQueueTime" Nullable="true" />
+          <Property Type="Double" Name="MinQueueTime" Nullable="true" />
+          <Property Type="Double" Name="AvgExecutionTime" Nullable="true" />
+          <Property Type="Double" Name="MaxExecutionTime" Nullable="true" />
+          <Property Type="Double" Name="MinExecutionTime" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetFailedMessageQueues_Result">
+          <Property Type="Int32" Name="MessageID" Nullable="false" />
+          <Property Type="String" Name="WorkflowClassAssembly" Nullable="false" MaxLength="250" />
+          <Property Type="String" Name="WorkflowClassName" Nullable="false" MaxLength="250" />
+          <Property Type="Boolean" Name="IsAsync" Nullable="false" />
+          <Property Type="Boolean" Name="IsProcessed" Nullable="false" />
+          <Property Type="Boolean" Name="IsSuccess" Nullable="true" />
+          <Property Type="Boolean" Name="IsRunning" Nullable="false" />
+          <Property Type="Boolean" Name="IsToRetry" Nullable="true" />
+          <Property Type="Int32" Name="NextAttempDelaySec" Nullable="true" />
+          <Property Type="Int32" Name="CurrentStep" Nullable="true" />
+          <Property Type="Int32" Name="TotalSteps" Nullable="true" />
+          <Property Type="Int32" Name="CurrentAttemp" Nullable="true" />
+          <Property Type="Int32" Name="MaxAttemps" Nullable="true" />
+          <Property Type="Boolean" Name="IsReversing" Nullable="false" />
+          <Property Type="Boolean" Name="HasError" Nullable="true" />
+          <Property Type="Boolean" Name="HasReverseError" Nullable="true" />
+          <Property Type="Boolean" Name="IsReversed" Nullable="true" />
+          <Property Type="DateTime" Name="InsertDate" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="UpdateDate" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="StartDate" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="EndDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="AppName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="RequestID" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetSlowMessageQueues_Result">
+          <Property Type="Int32" Name="MessageID" Nullable="false" />
+          <Property Type="String" Name="WorkflowClassAssembly" Nullable="false" MaxLength="250" />
+          <Property Type="String" Name="WorkflowClassName" Nullable="false" MaxLength="250" />
+          <Property Type="Boolean" Name="IsAsync" Nullable="false" />
+          <Property Type="Boolean" Name="IsProcessed" Nullable="false" />
+          <Property Type="Boolean" Name="IsSuccess" Nullable="true" />
+          <Property Type="Boolean" Name="IsRunning" Nullable="false" />
+          <Property Type="Boolean" Name="IsToRetry" Nullable="true" />
+          <Property Type="Int32" Name="NextAttempDelaySec" Nullable="true" />
+          <Property Type="Int32" Name="CurrentStep" Nullable="true" />
+          <Property Type="Int32" Name="TotalSteps" Nullable="true" />
+          <Property Type="Int32" Name="CurrentAttemp" Nullable="true" />
+          <Property Type="Int32" Name="MaxAttemps" Nullable="true" />
+          <Property Type="Boolean" Name="IsReversing" Nullable="false" />
+          <Property Type="Boolean" Name="HasError" Nullable="true" />
+          <Property Type="Boolean" Name="HasReverseError" Nullable="true" />
+          <Property Type="Boolean" Name="IsReversed" Nullable="true" />
+          <Property Type="DateTime" Name="InsertDate" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="UpdateDate" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="StartDate" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="EndDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="AppName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="RequestID" Nullable="true" MaxLength="50" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaMessageBrokerModelStoreContainer" CdmEntityContainer="ArubaInfrastructureMessageBrokerEntities" >
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetConfigQueues" FunctionName="ArubaMessageBrokerModel.Store.USP_Infrastructure_GetConfigQueues">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaMessageBrokerModel.USP_Infrastructure_GetConfigQueues_Result">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="IsEnabled" ColumnName="IsEnabled" />
+                <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+                <ScalarProperty Name="ConsumerInstances" ColumnName="ConsumerInstances" />
+                <ScalarProperty Name="ExchangeName" ColumnName="ExchangeName" />
+                <ScalarProperty Name="QueueName" ColumnName="QueueName" />
+                <ScalarProperty Name="ExchangeNameDL" ColumnName="ExchangeNameDL" />
+                <ScalarProperty Name="QueueNameDL" ColumnName="QueueNameDL" />
+                <ScalarProperty Name="DeadLetterQueueTTLSec" ColumnName="DeadLetterQueueTTLSec" />
+                <ScalarProperty Name="RowNum" ColumnName="RowNum" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetSchedulers" FunctionName="ArubaMessageBrokerModel.Store.USP_Infrastructure_GetSchedulers">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaMessageBrokerModel.USP_Infrastructure_GetSchedulers_Result">
+                <ScalarProperty Name="SchedulerID" ColumnName="SchedulerID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ConsoleID" ColumnName="ConsoleID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="BrandID" ColumnName="BrandID" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="WorkflowClassAssembly" ColumnName="WorkflowClassAssembly" />
+                <ScalarProperty Name="WorkflowClassName" ColumnName="WorkflowClassName" />
+                <ScalarProperty Name="MessageBrokerRequest" ColumnName="MessageBrokerRequest" />
+                <ScalarProperty Name="Enabled" ColumnName="Enabled" />
+                <ScalarProperty Name="InitialDate" ColumnName="InitialDate" />
+                <ScalarProperty Name="NextDate" ColumnName="NextDate" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="LastExecutionDate" ColumnName="LastExecutionDate" />
+                <ScalarProperty Name="UM" ColumnName="UM" />
+                <ScalarProperty Name="NextQuantity" ColumnName="NextQuantity" />
+                <ScalarProperty Name="IsRunning" ColumnName="IsRunning" />
+                <ScalarProperty Name="CurrentSchedulerExecutionsID" ColumnName="CurrentSchedulerExecutionsID" />
+                <ScalarProperty Name="DeltaTryExecutionQuantity" ColumnName="DeltaTryExecutionQuantity" />
+                <ScalarProperty Name="DeltaTryExecutionUM" ColumnName="DeltaTryExecutionUM" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+                <ScalarProperty Name="RowNum" ColumnName="RowNum" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_PutConfigQueue" FunctionName="ArubaMessageBrokerModel.Store.USP_Infrastructure_PutConfigQueue" />
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_PutScheduler" FunctionName="ArubaMessageBrokerModel.Store.USP_Infrastructure_PutScheduler" />
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetReloadConfigCache" FunctionName="ArubaMessageBrokerModel.Store.USP_Infrastructure_GetReloadConfigCache">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaMessageBrokerModel.USP_Infrastructure_GetReloadConfigCache_Result">
+                <ScalarProperty Name="ReloadConfigCacheID" ColumnName="ReloadConfigCacheID" />
+                <ScalarProperty Name="ReloadCacheKey" ColumnName="ReloadCacheKey" />
+                <ScalarProperty Name="LastReloadDate" ColumnName="LastReloadDate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_PutReloadConfigCacheUpdate" FunctionName="ArubaMessageBrokerModel.Store.USP_Infrastructure_PutReloadConfigCacheUpdate" />
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetMessageQueueExecStats" FunctionName="ArubaMessageBrokerModel.Store.USP_Infrastructure_GetMessageQueueExecStats">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaMessageBrokerModel.USP_Infrastructure_GetMessageQueueExecStats_Result">
+                <ScalarProperty Name="WorkflowClassName" ColumnName="WorkflowClassName" />
+                <ScalarProperty Name="CountRows" ColumnName="CountRows" />
+                <ScalarProperty Name="AvgQueueTime" ColumnName="AvgQueueTime" />
+                <ScalarProperty Name="MaxQueueTime" ColumnName="MaxQueueTime" />
+                <ScalarProperty Name="MinQueueTime" ColumnName="MinQueueTime" />
+                <ScalarProperty Name="AvgExecutionTime" ColumnName="AvgExecutionTime" />
+                <ScalarProperty Name="MaxExecutionTime" ColumnName="MaxExecutionTime" />
+                <ScalarProperty Name="MinExecutionTime" ColumnName="MinExecutionTime" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetFailedMessageQueues" FunctionName="ArubaMessageBrokerModel.Store.USP_Infrastructure_GetFailedMessageQueues">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaMessageBrokerModel.USP_Infrastructure_GetFailedMessageQueues_Result">
+                <ScalarProperty Name="MessageID" ColumnName="MessageID" />
+                <ScalarProperty Name="WorkflowClassAssembly" ColumnName="WorkflowClassAssembly" />
+                <ScalarProperty Name="WorkflowClassName" ColumnName="WorkflowClassName" />
+                <ScalarProperty Name="IsAsync" ColumnName="IsAsync" />
+                <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+                <ScalarProperty Name="IsRunning" ColumnName="IsRunning" />
+                <ScalarProperty Name="IsToRetry" ColumnName="IsToRetry" />
+                <ScalarProperty Name="NextAttempDelaySec" ColumnName="NextAttempDelaySec" />
+                <ScalarProperty Name="CurrentStep" ColumnName="CurrentStep" />
+                <ScalarProperty Name="TotalSteps" ColumnName="TotalSteps" />
+                <ScalarProperty Name="CurrentAttemp" ColumnName="CurrentAttemp" />
+                <ScalarProperty Name="MaxAttemps" ColumnName="MaxAttemps" />
+                <ScalarProperty Name="IsReversing" ColumnName="IsReversing" />
+                <ScalarProperty Name="HasError" ColumnName="HasError" />
+                <ScalarProperty Name="HasReverseError" ColumnName="HasReverseError" />
+                <ScalarProperty Name="IsReversed" ColumnName="IsReversed" />
+                <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="AppName" ColumnName="AppName" />
+                <ScalarProperty Name="RequestID" ColumnName="RequestID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetSlowMessageQueues" FunctionName="ArubaMessageBrokerModel.Store.USP_Infrastructure_GetSlowMessageQueues">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaMessageBrokerModel.USP_Infrastructure_GetSlowMessageQueues_Result">
+                <ScalarProperty Name="MessageID" ColumnName="MessageID" />
+                <ScalarProperty Name="WorkflowClassAssembly" ColumnName="WorkflowClassAssembly" />
+                <ScalarProperty Name="WorkflowClassName" ColumnName="WorkflowClassName" />
+                <ScalarProperty Name="IsAsync" ColumnName="IsAsync" />
+                <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+                <ScalarProperty Name="IsRunning" ColumnName="IsRunning" />
+                <ScalarProperty Name="IsToRetry" ColumnName="IsToRetry" />
+                <ScalarProperty Name="NextAttempDelaySec" ColumnName="NextAttempDelaySec" />
+                <ScalarProperty Name="CurrentStep" ColumnName="CurrentStep" />
+                <ScalarProperty Name="TotalSteps" ColumnName="TotalSteps" />
+                <ScalarProperty Name="CurrentAttemp" ColumnName="CurrentAttemp" />
+                <ScalarProperty Name="MaxAttemps" ColumnName="MaxAttemps" />
+                <ScalarProperty Name="IsReversing" ColumnName="IsReversing" />
+                <ScalarProperty Name="HasError" ColumnName="HasError" />
+                <ScalarProperty Name="HasReverseError" ColumnName="HasReverseError" />
+                <ScalarProperty Name="IsReversed" ColumnName="IsReversed" />
+                <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="AppName" ColumnName="AppName" />
+                <ScalarProperty Name="RequestID" ColumnName="RequestID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

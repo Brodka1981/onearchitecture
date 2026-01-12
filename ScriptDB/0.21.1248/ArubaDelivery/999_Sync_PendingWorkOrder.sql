@@ -1,0 +1,20 @@
+-- select fs.ServiceId, fsas.FiberServiceAdditionalServiceId, fsas.ServiceStatusId, fsas.PendingWorkOrderId, fswo1.FiberServiceWorkOrderId
+-- 	from FiberServices fs
+-- 	join FiberServiceAdditionalServices fsas on fsas.FiberServiceAdditionalServiceId=fs.VoiceAdditionalServiceId
+-- 	left join FiberServiceWorkOrders fswo1 ON fswo1.FiberServiceId=fs.ServiceId AND fswo1.OrderCodeOLO='Voice_'+CAST(fsas.FiberServiceAdditionalServiceId AS VARCHAR)+'A' and fswo1.IsFinalized=0
+-- 	--left join FiberServiceWorkOrders fswo2 ON fswo2.FiberServiceId=fs.ServiceId AND fswo2.OrderCodeOLO='Voice_'+CAST(fsas.FiberServiceAdditionalServiceId AS VARCHAR)+'D' and fswo2.IsFinalized=0
+-- 	where fsas.AdditionalServiceTypeId=3
+-- 		and fsas.PendingWorkOrderId is null
+-- 		and fsas.ServiceStatusId not in (6, 22)
+-- 		and fswo1.FiberServiceWorkOrderId is not null
+		
+-- --update fsas
+-- --	set PendingWorkOrderId=fswo1.FiberServiceWorkOrderId
+-- --	from FiberServices fs
+-- --	join FiberServiceAdditionalServices fsas on fsas.FiberServiceAdditionalServiceId=fs.VoiceAdditionalServiceId
+-- --	left join FiberServiceWorkOrders fswo1 ON fswo1.FiberServiceId=fs.ServiceId AND fswo1.OrderCodeOLO='Voice_'+CAST(fsas.FiberServiceAdditionalServiceId AS VARCHAR)+'A' and fswo1.IsFinalized=0
+-- --	--left join FiberServiceWorkOrders fswo2 ON fswo2.FiberServiceId=fs.ServiceId AND fswo2.OrderCodeOLO='Voice_'+CAST(fsas.FiberServiceAdditionalServiceId AS VARCHAR)+'D' and fswo2.IsFinalized=0
+-- --	where fsas.AdditionalServiceTypeId=3
+-- --		and fsas.PendingWorkOrderId is null
+-- --		and fsas.ServiceStatusId not in (6, 22)
+-- --		and fswo1.FiberServiceWorkOrderId is not null

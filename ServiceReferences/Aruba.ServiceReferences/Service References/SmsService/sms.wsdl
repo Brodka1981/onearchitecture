@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://public.ws.aruba.it/aruba/services/sms/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://public.ws.aruba.it/aruba/services/sms/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://public.ws.aruba.it/aruba/services/sms/">
+      <s:element name="SendSms">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="smsText" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sender" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendSmsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendSmsResult" type="tns:WebServiceResultOfSmsSendResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfSmsSendResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:SmsSendResult" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FullString" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SmsSendResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AuthenticationHeader" type="tns:AuthenticationHeader" />
+      <s:complexType name="AuthenticationHeader">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LogonUser" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="CreateSendSms">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:CreateSendSmsRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CreateSendSmsRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Number" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sender" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SmsTypeCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LanguageId" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Parameters" type="tns:ArrayOfSmsParameter" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSmsParameter">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SmsParameter" nillable="true" type="tns:SmsParameter" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SmsParameter">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsSecure" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreateSendSmsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateSendSmsResult" type="tns:WebServiceResultOfSmsSendResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendSmsNotify">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="number" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="smsText" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sender" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendSmsNotifyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendSmsNotifyResult" type="tns:WebServiceResultOfSmsSendResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSmsData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="smsId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSmsDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSmsDataResult" type="tns:WebServiceResultOfSTD_SmsTesti" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfSTD_SmsTesti">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:STD_SmsTesti" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="STD_SmsTesti">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDTesto" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="TestoSms" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="WebServiceResultOfSmsSendResult" nillable="true" type="tns:WebServiceResultOfSmsSendResult" />
+      <s:element name="WebServiceResultOfSTD_SmsTesti" nillable="true" type="tns:WebServiceResultOfSTD_SmsTesti" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SendSmsSoapIn">
+    <wsdl:part name="parameters" element="tns:SendSms" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsSoapOut">
+    <wsdl:part name="parameters" element="tns:SendSmsResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="CreateSendSmsSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateSendSms" />
+  </wsdl:message>
+  <wsdl:message name="CreateSendSmsSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateSendSmsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateSendSmsAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsNotifySoapIn">
+    <wsdl:part name="parameters" element="tns:SendSmsNotify" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsNotifySoapOut">
+    <wsdl:part name="parameters" element="tns:SendSmsNotifyResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsNotifyAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetSmsDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSmsData" />
+  </wsdl:message>
+  <wsdl:message name="GetSmsDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSmsDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSmsDataAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsHttpGetIn">
+    <wsdl:part name="number" type="s:string" />
+    <wsdl:part name="smsText" type="s:string" />
+    <wsdl:part name="sender" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfSmsSendResult" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsNotifyHttpGetIn">
+    <wsdl:part name="number" type="s:string" />
+    <wsdl:part name="smsText" type="s:string" />
+    <wsdl:part name="sender" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsNotifyHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfSmsSendResult" />
+  </wsdl:message>
+  <wsdl:message name="GetSmsDataHttpGetIn">
+    <wsdl:part name="smsId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetSmsDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfSTD_SmsTesti" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsHttpPostIn">
+    <wsdl:part name="number" type="s:string" />
+    <wsdl:part name="smsText" type="s:string" />
+    <wsdl:part name="sender" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfSmsSendResult" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsNotifyHttpPostIn">
+    <wsdl:part name="number" type="s:string" />
+    <wsdl:part name="smsText" type="s:string" />
+    <wsdl:part name="sender" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendSmsNotifyHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfSmsSendResult" />
+  </wsdl:message>
+  <wsdl:message name="GetSmsDataHttpPostIn">
+    <wsdl:part name="smsId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetSmsDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfSTD_SmsTesti" />
+  </wsdl:message>
+  <wsdl:portType name="SmsSoap">
+    <wsdl:operation name="SendSms">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for sending sms</wsdl:documentation>
+      <wsdl:input message="tns:SendSmsSoapIn" />
+      <wsdl:output message="tns:SendSmsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateSendSms">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for sending sms</wsdl:documentation>
+      <wsdl:input message="tns:CreateSendSmsSoapIn" />
+      <wsdl:output message="tns:CreateSendSmsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendSmsNotify">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for sending sms with notifications</wsdl:documentation>
+      <wsdl:input message="tns:SendSmsNotifySoapIn" />
+      <wsdl:output message="tns:SendSmsNotifySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSmsData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for getting sms data</wsdl:documentation>
+      <wsdl:input message="tns:GetSmsDataSoapIn" />
+      <wsdl:output message="tns:GetSmsDataSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="SmsHttpGet">
+    <wsdl:operation name="SendSms">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for sending sms</wsdl:documentation>
+      <wsdl:input message="tns:SendSmsHttpGetIn" />
+      <wsdl:output message="tns:SendSmsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendSmsNotify">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for sending sms with notifications</wsdl:documentation>
+      <wsdl:input message="tns:SendSmsNotifyHttpGetIn" />
+      <wsdl:output message="tns:SendSmsNotifyHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSmsData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for getting sms data</wsdl:documentation>
+      <wsdl:input message="tns:GetSmsDataHttpGetIn" />
+      <wsdl:output message="tns:GetSmsDataHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="SmsHttpPost">
+    <wsdl:operation name="SendSms">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for sending sms</wsdl:documentation>
+      <wsdl:input message="tns:SendSmsHttpPostIn" />
+      <wsdl:output message="tns:SendSmsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendSmsNotify">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for sending sms with notifications</wsdl:documentation>
+      <wsdl:input message="tns:SendSmsNotifyHttpPostIn" />
+      <wsdl:output message="tns:SendSmsNotifyHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSmsData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Method for getting sms data</wsdl:documentation>
+      <wsdl:input message="tns:GetSmsDataHttpPostIn" />
+      <wsdl:output message="tns:GetSmsDataHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SmsSoap" type="tns:SmsSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SendSms">
+      <soap:operation soapAction="http://public.ws.aruba.it/aruba/services/sms/SendSms" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SendSmsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSendSms">
+      <soap:operation soapAction="http://public.ws.aruba.it/aruba/services/sms/CreateSendSms" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:CreateSendSmsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendSmsNotify">
+      <soap:operation soapAction="http://public.ws.aruba.it/aruba/services/sms/SendSmsNotify" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SendSmsNotifyAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSmsData">
+      <soap:operation soapAction="http://public.ws.aruba.it/aruba/services/sms/GetSmsData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetSmsDataAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SmsSoap12" type="tns:SmsSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SendSms">
+      <soap12:operation soapAction="http://public.ws.aruba.it/aruba/services/sms/SendSms" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SendSmsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSendSms">
+      <soap12:operation soapAction="http://public.ws.aruba.it/aruba/services/sms/CreateSendSms" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:CreateSendSmsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendSmsNotify">
+      <soap12:operation soapAction="http://public.ws.aruba.it/aruba/services/sms/SendSmsNotify" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SendSmsNotifyAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSmsData">
+      <soap12:operation soapAction="http://public.ws.aruba.it/aruba/services/sms/GetSmsData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetSmsDataAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SmsHttpGet" type="tns:SmsHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="SendSms">
+      <http:operation location="/SendSms" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendSmsNotify">
+      <http:operation location="/SendSmsNotify" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSmsData">
+      <http:operation location="/GetSmsData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SmsHttpPost" type="tns:SmsHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="SendSms">
+      <http:operation location="/SendSms" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendSmsNotify">
+      <http:operation location="/SendSmsNotify" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSmsData">
+      <http:operation location="/GetSmsData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Sms">
+    <wsdl:port name="SmsSoap" binding="tns:SmsSoap">
+      <soap:address location="https://public.ws.aruba.it/aruba/services/sms/sms.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SmsSoap12" binding="tns:SmsSoap12">
+      <soap12:address location="https://public.ws.aruba.it/aruba/services/sms/sms.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SmsHttpGet" binding="tns:SmsHttpGet">
+      <http:address location="https://public.ws.aruba.it/aruba/services/sms/sms.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SmsHttpPost" binding="tns:SmsHttpPost">
+      <http:address location="https://public.ws.aruba.it/aruba/services/sms/sms.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

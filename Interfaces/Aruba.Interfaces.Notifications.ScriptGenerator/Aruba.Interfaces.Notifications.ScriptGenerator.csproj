@@ -1,0 +1,333 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7BC85F68-B568-4F3B-ADD2-5BDC7DFA9FE0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Interfaces.Notifications.ScriptGenerator</RootNamespace>
+    <AssemblyName>Aruba.Interfaces.Notifications.ScriptGenerator</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Entities\AttachmentViewModel.cs" />
+    <Compile Include="Entities\CreateScriptsResult.cs" />
+    <Compile Include="Entities\Enums.cs" />
+    <Compile Include="Builders\ScriptBuilder.cs" />
+    <Compile Include="Entities\Mappings.cs" />
+    <Compile Include="Entities\MasterTemplateViewModel.cs" />
+    <Compile Include="Entities\NotificationSenderViewModel.cs" />
+    <Compile Include="Entities\NotificationTemplateViewModel.cs" />
+    <Compile Include="Entities\NotificationTypeViewModel.cs" />
+    <Compile Include="Entities\NotificationViewModel.cs" />
+    <Compile Include="Entities\ParameterViewModel.cs" />
+    <Compile Include="Entities\ReleaseViewModel.cs" />
+    <Compile Include="Entities\ServiceTypeViewModel.cs" />
+    <Compile Include="Entities\SnippetViewModel.cs" />
+    <Compile Include="Entities\ResourceViewModel.cs" />
+    <Compile Include="Entities\ViewModelCreationException.cs" />
+    <Compile Include="Helpers\ILogger.cs" />
+    <Compile Include="Helpers\Logger.cs" />
+    <Compile Include="ScriptGenerator.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Templates\Base_Code.cs" />
+    <Compile Include="Templates\Finalize.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Finalize.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\Initialize1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Initialize.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T01_Globals_DeclareVariables.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T01_Globals_DeclareVariables.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T02_ServiceTypes.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T02_ServiceTypes.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\Base.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Base.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T03_NotificationTypes.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T03_NotificationTypes.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T04_Notification.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T04_Notification.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T05_NotificationSender.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T05_NotificationSender.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T06b_DeleteUnusedParameters.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T06b_DeleteUnusedParameters.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T06_Parameters.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T06_Parameters.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T07b_DeleteAttachmentsVariable.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T07b_DeleteAttachmentsVariable.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T07c_AddAttachmentsToVariable.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T07c_AddAttachmentsToVariable.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T07d_ApplyAttachments.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T07d_ApplyAttachments.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T07e_DeleteUsedParameters.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T07e_DeleteUsedParameters.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T07f_InsertUsedParameters.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T07f_InsertUsedParameters.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T07g_DeleteUsedResources.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T07g_DeleteUsedResources.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T07h_InsertUsedResources.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T07h_InsertUsedResources.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T07i_HistoryInsert.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T07i_HistoryInsert.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T07_NotificationTemplate.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T07_NotificationTemplate.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T08_Resources.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T08_Resources.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T09b_AddReleaseNotificationToVar.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T09b_AddReleaseNotificationToVar.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T09c_ApplyReleaseNotifications.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T09c_ApplyReleaseNotifications.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T09_Release.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T09_Release.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T10_MasterTemplates.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T10_MasterTemplates.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T11b_InsertUsedSnippets.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T11b_InsertUsedSnippets.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T11_DeleteUsedSnippets.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T11_DeleteUsedSnippets.sql</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\T12_Snippets.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>T12_Snippets.sql</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Templates\T01_Globals_DeclareVariables.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T01_Globals_DeclareVariables.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T02_ServiceTypes.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T02_ServiceTypes.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T03_NotificationTypes.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T03_NotificationTypes.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T04_Notification.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T04_Notification.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T05_NotificationSender.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T05_NotificationSender.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T06b_DeleteUnusedParameters.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T06b_DeleteUnusedParameters.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T06_Parameters.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T06_Parameters.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T07b_DeleteAttachmentsVariable.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T07b_DeleteAttachmentsVariable.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T07c_AddAttachmentsToVariable.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T07c_AddAttachmentsToVariable.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T07d_ApplyAttachments.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T07d_ApplyAttachments.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T07e_DeleteUsedParameters.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T07e_DeleteUsedParameters.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T07f_InsertUsedParameters.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T07f_InsertUsedParameters.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T07g_DeleteUsedResources.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T07g_DeleteUsedResources.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T07h_InsertUsedResources.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T07h_InsertUsedResources.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T07i_HistoryInsert.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T07i_HistoryInsert.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T07_NotificationTemplate.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T07_NotificationTemplate.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T08_Resources.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T08_Resources.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T09b_AddReleaseNotificationToVar.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T09b_AddReleaseNotificationToVar.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T09c_ApplyReleaseNotifications.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T09c_ApplyReleaseNotifications.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T09_Release.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T09_Release.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T10_MasterTemplates.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T10_MasterTemplates.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T11b_InsertUsedSnippets.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T11b_InsertUsedSnippets.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T11_DeleteUsedSnippets.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T11_DeleteUsedSnippets.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\T12_Snippets.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>T12_Snippets.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\Base.tt">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>Base.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\Finalize.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>Finalize.cs</LastGenOutput>
+    </Content>
+    <Content Include="Templates\Initialize.sql">
+      <Generator>TextTemplatingFilePreprocessor</Generator>
+      <LastGenOutput>Initialize1.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\DAL\Aruba.Notifications.DAL\Aruba.Notifications.DAL.csproj">
+      <Project>{84a3d0e1-51ec-494c-9967-c9e8d1e9014f}</Project>
+      <Name>Aruba.Notifications.DAL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

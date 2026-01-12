@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="GetAdditionalServicesRequest">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CloudReferenceType" type="q1:CloudReferenceType" />
+      <xs:element minOccurs="0" name="LanguageID" type="xs:int" />
+      <xs:element minOccurs="0" name="PricingTypeID" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ProductId" nillable="true" type="q2:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetAdditionalServicesRequest" nillable="true" type="tns:GetAdditionalServicesRequest" />
+  <xs:complexType name="ArrayOfAdditionalServiceDescriptor">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdditionalServiceDescriptor" nillable="true" type="tns:AdditionalServiceDescriptor" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdditionalServiceDescriptor" nillable="true" type="tns:ArrayOfAdditionalServiceDescriptor" />
+  <xs:complexType name="AdditionalServiceDescriptor">
+    <xs:sequence>
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="BillingType" nillable="true" type="q3:EnumValue" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CloudReferenceType" type="q4:CloudReferenceType" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductFeatures" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ProductResourceType" type="q5:ResourceTypes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdditionalServiceDescriptor" nillable="true" type="tns:AdditionalServiceDescriptor" />
+  <xs:complexType name="GetPurchasedAdditionalServicesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudReferenceId" nillable="true" type="xs:int" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CloudReferenceType" type="q6:CloudReferenceType" />
+      <xs:element minOccurs="0" name="LanguageID" type="xs:int" />
+      <xs:element xmlns:q7="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ProductId" nillable="true" type="q7:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetPurchasedAdditionalServicesRequest" nillable="true" type="tns:GetPurchasedAdditionalServicesRequest" />
+  <xs:complexType name="ArrayOfPurchasedAdditionalService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PurchasedAdditionalService" nillable="true" type="tns:PurchasedAdditionalService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPurchasedAdditionalService" nillable="true" type="tns:ArrayOfPurchasedAdditionalService" />
+  <xs:complexType name="PurchasedAdditionalService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActivationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Category" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CloudReferenceId" type="xs:int" />
+      <xs:element minOccurs="0" name="CloudReferenceName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CloudReferenceType" type="q8:CloudReferenceType" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductFeatures" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ProductResourceType" type="q9:ResourceTypes" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="QuantityVariationToApply" type="xs:int" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Status" type="q10:CustomPriceListElementStatus" />
+      <xs:element minOccurs="0" name="UnitPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="WorkingStatus" type="tns:PurchasedAdditionalServiceWorkingStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PurchasedAdditionalService" nillable="true" type="tns:PurchasedAdditionalService" />
+  <xs:simpleType name="PurchasedAdditionalServiceWorkingStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Install">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Modify">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Uninstall">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PurchasedAdditionalServiceWorkingStatus" nillable="true" type="tns:PurchasedAdditionalServiceWorkingStatus" />
+  <xs:complexType name="SetPurchasedAdditionalServicesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdditionalServices" nillable="true" type="tns:ArrayOfAdditionalService" />
+      <xs:element minOccurs="0" name="CloudReferenceId" type="xs:int" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CloudReferenceType" type="q11:CloudReferenceType" />
+      <xs:element minOccurs="0" name="EmailAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelephoneNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SetPurchasedAdditionalServicesRequest" nillable="true" type="tns:SetPurchasedAdditionalServicesRequest" />
+  <xs:complexType name="ArrayOfAdditionalService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdditionalService" nillable="true" type="tns:AdditionalService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdditionalService" nillable="true" type="tns:ArrayOfAdditionalService" />
+  <xs:complexType name="AdditionalService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdditionalService" nillable="true" type="tns:AdditionalService" />
+</xs:schema>

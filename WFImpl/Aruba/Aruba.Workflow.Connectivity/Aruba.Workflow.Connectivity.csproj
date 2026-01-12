@@ -1,0 +1,774 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3BAF77B7-A59C-45F6-9680-35B207F1C1DE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Workflow.Connectivity</RootNamespace>
+    <AssemblyName>Aruba.Workflow.Connectivity</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CsvHelper, Version=27.0.0.0, Culture=neutral, PublicKeyToken=8c4959082be5c823, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\CsvHelper.27.2.1\lib\net45\CsvHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=4.5.3.3, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EPPlus.4.5.3.3\lib\net40\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="Nager.Date, Version=1.25.10.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Nager.Date.1.25.10\lib\net45\Nager.Date.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="Renci.SshNet, Version=2016.0.0.0, Culture=neutral, PublicKeyToken=1cee9f8bde3db106, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\Renci.SshNet.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Buffers.4.4.0\lib\netstandard1.1\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Memory.4.5.0\lib\netstandard1.1\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Runtime.CompilerServices.Unsafe.4.5.0\lib\netstandard1.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks.Dataflow, Version=4.6.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.Threading.Tasks.Dataflow.4.9.0\lib\portable-net45+win8+wpa81\System.Threading.Tasks.Dataflow.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\System.ValueTuple.4.4.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Acs\Operations\OPAcsSetArubaCpe.cs" />
+    <Compile Include="Acs\Operations\OPAcsPushVoipSettings.cs" />
+    <Compile Include="Acs\Operations\OPAcsRouterRunTask.cs" />
+    <Compile Include="Acs\WFAcsSetArubaCpe.cs" />
+    <Compile Include="Acs\WFAcsPushVoipSettings.cs" />
+    <Compile Include="Acs\WFAcsRouterRunTask.cs" />
+    <Compile Include="AddressSearch\OPUpdateFiberServiceAddressSearch.cs" />
+    <Compile Include="AddressSearch\OPAddFiberServiceAddressSearch.cs" />
+    <Compile Include="AddressSearch\WFUpdateFiberServiceAddressSearch.cs" />
+    <Compile Include="AddressSearch\WFAddFiberServiceAddressSearch.cs" />
+    <Compile Include="AGCOM\CsvUtilities\FiberServiceComplianceCommunicationCsvRowMap.cs" />
+    <Compile Include="AGCOM\CsvUtilities\Shared.cs" />
+    <Compile Include="AGCOM\Operations\OPExportComplianceCommunications.cs" />
+    <Compile Include="AGCOM\Operations\OPProcessNotifications.cs" />
+    <Compile Include="AGCOM\Operations\OPCreateSendNotifications.cs" />
+    <Compile Include="AGCOM\Operations\OPSendNotificationsProcessingError.cs" />
+    <Compile Include="AGCOM\Operations\OPSendNotificationsSendingError.cs" />
+    <Compile Include="AGCOM\WFExportComplianceCommunications.cs" />
+    <Compile Include="AGCOM\WFProcessAndSendNotifications.cs" />
+    <Compile Include="AGCOM\WFSendNotifications.cs" />
+    <Compile Include="AGCOM\WFSendNotificationsProcessingError.cs" />
+    <Compile Include="AGCOM\WFSendNotificationsSendingError.cs" />
+    <Compile Include="AutoRenew\DisableAutoPay\Components\OPDisableFiberAutoPay.cs" />
+    <Compile Include="AutoRenew\DisableAutoPay\Components\WFDisableFiberAutoPayValidator.cs" />
+    <Compile Include="AutoRenew\DisableAutoPay\Components\OPNotifyFiberAutoPayDisableToCustomer.cs" />
+    <Compile Include="AutoRenew\DisableAutoPay\WFDisableFiberAutoPay.cs" />
+    <Compile Include="AutoRenew\DisableAutoPay\WFNotifyFiberAutoPayDisableToCustomer.cs" />
+    <Compile Include="AutoRenew\MakeAutoRenew\OPPayConnectivityAutoRenew.cs" />
+    <Compile Include="AutoRenew\MakeAutoRenew\OPPrepareConnectivityAutoRenew.cs" />
+    <Compile Include="AutoRenew\MakeAutoRenew\OPProcessFiberRenewEInvoicing.cs" />
+    <Compile Include="AutoRenew\MakeAutoRenew\WFMakeConnectivityAutoRenew.cs" />
+    <Compile Include="AutoRenew\SchedulerConnectivityAutoRenewAlertsAndActions\OPSchedulerConnectivityAutoRenewAlertsAndActions.cs" />
+    <Compile Include="AutoRenew\SchedulerConnectivityAutoRenewAlertsAndActions\WFSchedulerConnectivityAutoRenewAlertsAndActions.cs" />
+    <Compile Include="AutoRenew\SchedulerConnectivityAutoRenew\OPSearchAndQueueConnectivityAutoRenew.cs" />
+    <Compile Include="AutoRenew\SchedulerConnectivityAutoRenew\WFSchedulerDcServiceAutoRenew.cs" />
+    <Compile Include="CartSavedOffer\Components\OPCleanFiberCartSavedOfferConfigurations.cs" />
+    <Compile Include="CartSavedOffer\Components\OPSaveFiberCartOfferConfiguration.cs" />
+    <Compile Include="CartSavedOffer\Components\WFSaveFiberCartOfferConfigurationValidator.cs" />
+    <Compile Include="CartSavedOffer\WFCleanFiberCartSavedOfferConfigurations.cs" />
+    <Compile Include="CartSavedOffer\WFSaveFiberCartOfferConfiguration.cs" />
+    <Compile Include="Common\CatalogResolver.cs" />
+    <Compile Include="Common\ConnectivityTimeSlotAppointmentUtility.cs" />
+    <Compile Include="Common\DateTimeWorkDaysUtility.cs" />
+    <Compile Include="Common\FiberOrderUnpaidExpirationUtility.cs" />
+    <Compile Include="Common\FiberServiceActivationTypeUtility.cs" />
+    <Compile Include="Common\DateTimeTimeOfDayUtility.cs" />
+    <Compile Include="Common\FiberServiceBillingCycleUtility.cs" />
+    <Compile Include="Common\ServiceOrder\ServiceOrderContentsValidator.cs" />
+    <Compile Include="Common\ServiceOrder\ServiceOrderReferralDiscount.cs" />
+    <Compile Include="Common\ServiceOrder\ServiceOrderContents.cs" />
+    <Compile Include="Common\ServiceOrder\ServiceOrderDiscountMatcher.cs" />
+    <Compile Include="Common\ServiceOrder\ServiceOrderVoucher.cs" />
+    <Compile Include="EmptyIntervention\CsvUtilities\FiberServiceEmptyInterventionPinCsvRowMap.cs" />
+    <Compile Include="EmptyIntervention\CsvUtilities\Shared.cs" />
+    <Compile Include="EmptyIntervention\Operations\IavHelper.cs" />
+    <Compile Include="EmptyIntervention\Operations\OPExportPins.cs" />
+    <Compile Include="EmptyIntervention\Operations\OPCreateOrders.cs" />
+    <Compile Include="EmptyIntervention\Operations\OPUpdatePin.cs" />
+    <Compile Include="EmptyIntervention\Operations\OPCreatePin.cs" />
+    <Compile Include="EmptyIntervention\WFCreateOrders.cs" />
+    <Compile Include="EmptyIntervention\WFExportPins.cs" />
+    <Compile Include="EmptyIntervention\WFUpdatePin.cs" />
+    <Compile Include="EmptyIntervention\WFCreatePin.cs" />
+    <Compile Include="EndContractCommunication\Operations\OPUpdateContractEndDate.cs" />
+    <Compile Include="EndContractCommunication\Operations\OPSendNotificationsToCustomer.cs" />
+    <Compile Include="EndContractCommunication\WFUpdateContractEndDate.cs" />
+    <Compile Include="EndContractCommunication\WFSendNotificationsToCustomer.cs" />
+    <Compile Include="IdentityDocument\Components\OPCleanFiberIdentityDocumentSelfVerifications.cs" />
+    <Compile Include="IdentityDocument\Components\OPCompleteFiberIdentityDocumentSelfVerification.cs" />
+    <Compile Include="IdentityDocument\Components\OPRequestFiberIdentityDocumentSelfVerification.cs" />
+    <Compile Include="IdentityDocument\WFCleanFiberIdentityDocumentSelfVerifications.cs" />
+    <Compile Include="IdentityDocument\WFCompleteFiberIdentityDocumentSelfVerification.cs" />
+    <Compile Include="IdentityDocument\WFRequestFiberIdentityDocumentSelfVerification.cs" />
+    <Compile Include="Maintenance\Components\OPForceFiberMessageQueueRetry.cs" />
+    <Compile Include="Maintenance\Components\OPProcessFiberMessageQueueRetries.cs" />
+    <Compile Include="Maintenance\WFForceFiberMessageQueueRetry.cs" />
+    <Compile Include="Maintenance\WFProcessFiberMessageQueueRetries.cs" />
+    <Compile Include="Metrics\CsvUtilities\FiberServiceMetricCsvRowMap.cs" />
+    <Compile Include="Metrics\CsvUtilities\Shared.cs" />
+    <Compile Include="Metrics\Operations\ProviderPerformanceMetricsCalculator.cs" />
+    <Compile Include="Metrics\Operations\DelayResult.cs" />
+    <Compile Include="Metrics\Operations\MetricOperation.cs" />
+    <Compile Include="Metrics\Operations\MetricsCalculator.cs" />
+    <Compile Include="Metrics\Operations\OPFiberServiceExportMetrics.cs" />
+    <Compile Include="Metrics\Operations\OPFiberServiceProcessMetrics.cs" />
+    <Compile Include="Metrics\WFFiberServiceExportMetrics.cs" />
+    <Compile Include="Metrics\WFFiberServiceProcessMetrics.cs" />
+    <Compile Include="Modify\ModifyAutoDisablingState\Components\OPSetFiberServiceAutoDisabling.cs" />
+    <Compile Include="Modify\ModifyAutoDisablingState\Components\WFSetFiberServiceAutoDisablingValidator.cs" />
+    <Compile Include="Modify\ModifyAutoDisablingState\WFSetFiberServiceAutoDisabling.cs" />
+    <Compile Include="Modify\ModifyDeactivationReason\Components\OPSetFiberServiceDeactivationReason.cs" />
+    <Compile Include="Modify\ModifyDeactivationReason\Components\WFSetFiberServiceDeactivationReasonValidator.cs" />
+    <Compile Include="Modify\ModifyDeactivationReason\WFSetFiberServiceDeactivationReason.cs" />
+    <Compile Include="Notifications\Components\OPProcessFiberAppointmentSurvey.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberGenericEventToBilling.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberReferralEvent.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberUnpaidOrderThreshold.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberYoloEventToCustomer.cs" />
+    <Compile Include="Notifications\Components\OPNotifyNewOfferAvailabilityToCustomer.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberBulkProvisioningEventToOperator.cs" />
+    <Compile Include="Notifications\Components\OPProcessFiberMiseRequestExpirationReminders.cs" />
+    <Compile Include="Notifications\Components\OPProcessVoucherNotifications.cs" />
+    <Compile Include="Notifications\Components\WFNotifyNewOfferAvailabilityToCustomerValidator.cs" />
+    <Compile Include="Notifications\WFProcessFiberAppointmentSurvey.cs" />
+    <Compile Include="Notifications\WFNotifyFiberGenericEventToBilling.cs" />
+    <Compile Include="Notifications\WFNotifyFiberReferralEvent.cs" />
+    <Compile Include="Notifications\WFNotifyFiberUnpaidOrderThreshold.cs" />
+    <Compile Include="Notifications\WFNotifyFiberYoloEventToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyNewOfferAvailabilityToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyFiberBulkProvisioningEventToOperator.cs" />
+    <Compile Include="Notifications\WFProcessVoucherNotifications.cs" />
+    <Compile Include="Notifications\WFProcessFiberMiseRequestExpirationReminders.cs" />
+    <Compile Include="Modify\ModifyMiseVoucherInfo\OPModifyFiberServiceMiseVoucherInfo.cs" />
+    <Compile Include="Modify\ModifyMiseVoucherInfo\WFUpdateFiberServiceMiseVoucherInfo.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberVoiceServiceEventToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyFiberVoiceServiceEventToCustomer.cs" />
+    <Compile Include="EInvoicing\OPProcessFiberEInvoicingOrderQueue.cs" />
+    <Compile Include="EInvoicing\WFProcessFiberEInvoicingOrderQueue.cs" />
+    <Compile Include="PacPal\Components\OPCreateFiberPacPalService.cs" />
+    <Compile Include="PacPal\Components\WFCreateFiberPacPalServiceValidator.cs" />
+    <Compile Include="PacPal\PacPalOrderFactory.cs" />
+    <Compile Include="PacPal\WFCreateFiberPacPalService.cs" />
+    <Compile Include="ParentalControl\Components\OPProcessFiberParentalControlSettings.cs" />
+    <Compile Include="ParentalControl\Components\OPUpdateFiberParentalControlSetting.cs" />
+    <Compile Include="ParentalControl\WFProcessFiberParentalControlSettings.cs" />
+    <Compile Include="ParentalControl\WFUpdateFiberParentalControlSetting.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\CheckCriteriaCheckerFactory.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\Checkers\ActivationTypeChecker.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\Checkers\AdditionalServiceChecker.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\Checkers\CheckerHelpers.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\Checkers\WorkOrderChecker.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\ICheckCriteriaChecker.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\Models\InvoiceItemContext.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\Models\ParameterInfo.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\Models\WorkContext.cs" />
+    <Compile Include="PassiveInvoice\CheckCriterias\PassiveInvoiceCheckCriteriaCheckerException.cs" />
+    <Compile Include="PassiveInvoice\Components\OPCancelInvoiceReconciliationSchedule.cs" />
+    <Compile Include="PassiveInvoice\Components\OPConfirmCostSummaryReport.cs" />
+    <Compile Include="PassiveInvoice\Components\OPProcessCostSummaryReport.cs" />
+    <Compile Include="PassiveInvoice\Components\OPUploadCostSummaryReportInvoiceFile.cs" />
+    <Compile Include="PassiveInvoice\Components\OPDeleteCostSummaryReport.cs" />
+    <Compile Include="PassiveInvoice\Components\OPCreateCostSummaryReport.cs" />
+    <Compile Include="PassiveInvoice\Components\OPExportInvoiceDisputeReport.cs" />
+    <Compile Include="PassiveInvoice\Components\OPCreateEntry.cs" />
+    <Compile Include="PassiveInvoice\Components\OPCreateInvoice.cs" />
+    <Compile Include="PassiveInvoice\Components\OPCreateMatchCriteria.cs" />
+    <Compile Include="PassiveInvoice\Components\OPDeleteInvoice.cs" />
+    <Compile Include="PassiveInvoice\Components\OPEnqueueInvoiceReconciliationSchedule.cs" />
+    <Compile Include="PassiveInvoice\Components\OPExportInvoiceItems.cs" />
+    <Compile Include="PassiveInvoice\Components\OPUpdateInvoice.cs" />
+    <Compile Include="PassiveInvoice\Components\OPUpdateTemplate.cs" />
+    <Compile Include="PassiveInvoice\Components\OPDeleteTemplate.cs" />
+    <Compile Include="PassiveInvoice\Components\OPCreateTemplate.cs" />
+    <Compile Include="PassiveInvoice\Components\OPCreateTemplateEntry.cs" />
+    <Compile Include="PassiveInvoice\Components\OPDeleteEntry.cs" />
+    <Compile Include="PassiveInvoice\Components\OPDeleteMatchCriteria.cs" />
+    <Compile Include="PassiveInvoice\Components\OPDeleteTemplateEntry.cs" />
+    <Compile Include="PassiveInvoice\Components\OPUpdateEntry.cs" />
+    <Compile Include="PassiveInvoice\Components\OPUpdateMatchCriteria.cs" />
+    <Compile Include="PassiveInvoice\Components\OPUpdateTemplateEntry.cs" />
+    <Compile Include="PassiveInvoice\Components\OPReconciliate.cs" />
+    <Compile Include="PassiveInvoice\Components\OPValidateInvoiceFile.cs" />
+    <Compile Include="PassiveInvoice\CsvUtilities\PassiveInvoiceInvoiceItemMap.cs" />
+    <Compile Include="PassiveInvoice\CsvUtilities\Shared.cs" />
+    <Compile Include="PassiveInvoice\Etl\DateHelper.cs" />
+    <Compile Include="PassiveInvoice\Etl\EtlFactory.cs" />
+    <Compile Include="PassiveInvoice\Etl\ReconciliationItemHelper.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ExclusionIds.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\MNFatturaUnica.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\OFOpenStreamCDServiziAggiuntivi.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\OFOpenStreamCDFTTH.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\OFOpenStreamCDCPE.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\OFOpenStreamCDAssurance.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\FWFatturaUnica.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\OFOpenStreamABCPE.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\OFOpenStreamABFTTH.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\OFOpenStreamABServiziAggiuntivi.cs" />
+    <Compile Include="PassiveInvoice\Etl\Implementations\OFOpenStreamABVendita.cs" />
+    <Compile Include="PassiveInvoice\Etl\IPassiveInvoiceEtl.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ErrorCode.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ErrorCodes.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\NormalizedData.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ParseModel.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ParseResult.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ParseRow.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ReconciliateResult.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ReconciliateRowModel.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ValidateErrorDetail.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ValidateModel.cs" />
+    <Compile Include="PassiveInvoice\Etl\Models\ValidateResult.cs" />
+    <Compile Include="PassiveInvoice\Etl\ReconciliationManager.cs" />
+    <Compile Include="PassiveInvoice\Etl\Shared\Constants.cs" />
+    <Compile Include="PassiveInvoice\Etl\Shared\CsvReader.cs" />
+    <Compile Include="PassiveInvoice\Etl\Shared\ExcelReader.cs" />
+    <Compile Include="PassiveInvoice\Etl\Shared\ExtensionMethods.cs" />
+    <Compile Include="PassiveInvoice\Etl\Shared\InvalidFileException.cs" />
+    <Compile Include="PassiveInvoice\Etl\Shared\ITableReader.cs" />
+    <Compile Include="PassiveInvoice\Etl\Shared\DateTimeParseHelper.cs" />
+    <Compile Include="PassiveInvoice\InvoiceHelpers.cs" />
+    <Compile Include="PassiveInvoice\WFCancelInvoiceReconciliationSchedule.cs" />
+    <Compile Include="PassiveInvoice\WFProcessCostSummaryReport.cs" />
+    <Compile Include="PassiveInvoice\WFUploadCostSummaryReportInvoiceFile.cs" />
+    <Compile Include="PassiveInvoice\WFConfirmCostSummaryReport.cs" />
+    <Compile Include="PassiveInvoice\WFDeleteCostSummaryReport.cs" />
+    <Compile Include="PassiveInvoice\WFCreateCostSummaryReport.cs" />
+    <Compile Include="PassiveInvoice\WFExportInvoiceDisputeReport.cs" />
+    <Compile Include="PassiveInvoice\WFCreateInvoice.cs" />
+    <Compile Include="PassiveInvoice\WFDeleteInvoice.cs" />
+    <Compile Include="PassiveInvoice\WFDeleteTemplate.cs" />
+    <Compile Include="PassiveInvoice\WFEnqueueInvoiceReconciliationSchedule.cs" />
+    <Compile Include="PassiveInvoice\WFReconciliate.cs" />
+    <Compile Include="PassiveInvoice\WFExportInvoiceItems.cs" />
+    <Compile Include="PassiveInvoice\WFUpdateInvoice.cs" />
+    <Compile Include="PassiveInvoice\WFUpdateTemplate.cs" />
+    <Compile Include="PassiveInvoice\WFUpdateTemplateEntry.cs" />
+    <Compile Include="PassiveInvoice\WFDeleteTemplateEntry.cs" />
+    <Compile Include="PassiveInvoice\WFDeleteMatchCriteria.cs" />
+    <Compile Include="PassiveInvoice\WFCreateTemplate.cs" />
+    <Compile Include="PassiveInvoice\WFCreateTemplateEntry.cs" />
+    <Compile Include="PassiveInvoice\WFUpdateMatchCriteria.cs" />
+    <Compile Include="PassiveInvoice\WFDeleteEntry.cs" />
+    <Compile Include="PassiveInvoice\WFCreateMatchCriteria.cs" />
+    <Compile Include="PassiveInvoice\WFUpdateEntry.cs" />
+    <Compile Include="PassiveInvoice\WFCreateEntry.cs" />
+    <Compile Include="MigrationCode\OPSendMailForConnectivityProvideMigrationCode.cs" />
+    <Compile Include="MigrationCode\WFSendMailForConnectivityProvideMigrationCode.cs" />
+    <Compile Include="MigrationKit\CsvUtilities\MigrationKitEligibleFiberServiceMap.cs" />
+    <Compile Include="MigrationKit\CsvUtilities\MigrationKitImportLineMap.cs" />
+    <Compile Include="MigrationKit\CsvUtilities\MigrationKitMigrationStatusMap.cs" />
+    <Compile Include="MigrationKit\CsvUtilities\Shared.cs" />
+    <Compile Include="MigrationKit\Operations\MigrationKitUtilities.cs" />
+    <Compile Include="MigrationKit\Operations\OPCreateMigrationList.cs" />
+    <Compile Include="MigrationKit\Operations\OPDeleteMigrationList.cs" />
+    <Compile Include="MigrationKit\Operations\OpenFiberProvisioningOperation.cs" />
+    <Compile Include="MigrationKit\Operations\OpenFiberUtilities.cs" />
+    <Compile Include="MigrationKit\Operations\OPExportEligibleFiberServices.cs" />
+    <Compile Include="MigrationKit\Operations\OPExportMigrationListStatus.cs" />
+    <Compile Include="MigrationKit\Operations\OPFinalization.cs" />
+    <Compile Include="MigrationKit\Operations\OPProvisionAcs.cs" />
+    <Compile Include="MigrationKit\Operations\OPProvisionOpenFiber.cs" />
+    <Compile Include="MigrationKit\Operations\OPReserveVlan.cs" />
+    <Compile Include="MigrationKit\Operations\OPStartMigration.cs" />
+    <Compile Include="MigrationKit\Operations\OPValidateImportCsv.cs" />
+    <Compile Include="MigrationKit\Validators\WFCreateMigrationListValidator.cs" />
+    <Compile Include="MigrationKit\Validators\WFDeleteMigrationListValidator.cs" />
+    <Compile Include="MigrationKit\Validators\WFExportEligibleFiberServicesValidator.cs" />
+    <Compile Include="MigrationKit\Validators\WFExportMigrationListStatusValidator.cs" />
+    <Compile Include="MigrationKit\Validators\WFStartMigrationValidator.cs" />
+    <Compile Include="MigrationKit\Validators\WFValidateImportCsvValidator.cs" />
+    <Compile Include="MigrationKit\WFCreateMigrationList.cs" />
+    <Compile Include="MigrationKit\WFDeleteMigrationList.cs" />
+    <Compile Include="MigrationKit\WFExportEligibleFiberServices.cs" />
+    <Compile Include="MigrationKit\WFExportMigrationListStatus.cs" />
+    <Compile Include="MigrationKit\WFFinalization.cs" />
+    <Compile Include="MigrationKit\WFProvisionAcs.cs" />
+    <Compile Include="MigrationKit\WFProvisionOpenFiber.cs" />
+    <Compile Include="MigrationKit\WFReserveVlan.cs" />
+    <Compile Include="MigrationKit\WFStartMigration.cs" />
+    <Compile Include="MigrationKit\WFValidateImportCsv.cs" />
+    <Compile Include="Modify\ModifySourceOrder\OPModifyFiberServiceSourceOrder.cs" />
+    <Compile Include="Modify\ModifySourceOrder\WFUpdateFiberServiceSourceOrder.cs" />
+    <Compile Include="Modify\ModifyActivationProblem\OPModifyFiberServiceActivationProblem.cs" />
+    <Compile Include="Modify\ModifyActivationProblem\WFUpdateFiberServiceActivationProblem.cs" />
+    <Compile Include="Modify\ModifyContactData\OPModifyContactData.cs" />
+    <Compile Include="Modify\ModifyContactData\WFUpdateFiberServiceContactData.cs" />
+    <Compile Include="Notifications\Components\OPNotifyConnectivityOrderAutoPay.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberAutoPayFailureToOperator.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberContactDataChangeToCustomer.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberDeletePaymentDeviceToCustomer.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberDocumentExpiredToOperator.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberDocumentStatusChangeToCustomer.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberGenericEventToOperator.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberMigrationEventToOperator.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberOrderProcessingEventToCustomer.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberGenericEventToCustomer.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberSddPaymentFailToOperator.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberStaticIpEventToCustomer.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberUnpaidRenewToOperator.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberVoiceServiceEventToOperator.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFWManualActivationRequestToOperator.cs" />
+    <Compile Include="Notifications\Components\OPProcessFiberActivationInProgressReminders.cs" />
+    <Compile Include="Notifications\Components\OPNotifyBuildingCoverageToCustomer.cs" />
+    <Compile Include="Notifications\Components\OPProcessFiberDocumentUploadReminders.cs" />
+    <Compile Include="Notifications\Components\OPProcessFiberFirstOrderPaymentReminders.cs" />
+    <Compile Include="Notifications\Components\OPProcessFiberSddPaymentFailNotification.cs" />
+    <Compile Include="Notifications\WFNotifyFiberVoiceServiceEventToOperator.cs" />
+    <Compile Include="Notifications\WFNotifyFWManualActivationRequestToOperator.cs" />
+    <Compile Include="Order\OPCreateCustomOrder.cs" />
+    <Compile Include="Order\WFCreateCustomOrder.cs" />
+    <Compile Include="Order\WFCreateCustomOrderValidator.cs" />
+    <Compile Include="PassiveInvoice\WFValidateInvoiceFile.cs" />
+    <Compile Include="PiracyShieldAgent\Helpers\BlackHoleHelper.cs" />
+    <Compile Include="PiracyShieldAgent\Helpers\PowerDnsHelper.cs" />
+    <Compile Include="PiracyShieldAgent\OPPiracyShieldAgentProcessItems.cs" />
+    <Compile Include="PiracyShieldAgent\Schedulers\OPPiracyShieldAgentAlerts.cs" />
+    <Compile Include="PiracyShieldAgent\Helpers\PiracyShieldAgentHelper.cs" />
+    <Compile Include="PiracyShieldAgent\Helpers\WebexHelper.cs" />
+    <Compile Include="PiracyShieldAgent\Schedulers\OPPiracyShieldAgentAutoProcess.cs" />
+    <Compile Include="PiracyShieldAgent\Schedulers\OPPiracyShieldAgentAutoRevokeBlock.cs" />
+    <Compile Include="PiracyShieldAgent\Schedulers\WFPiracyShieldAgentAutoProcess.cs" />
+    <Compile Include="PiracyShieldAgent\Schedulers\WFPiracyShieldAgentAutoRevokeBlock.cs" />
+    <Compile Include="PiracyShieldAgent\WFPiracyShieldAgentProcessItems.cs" />
+    <Compile Include="PiracyShieldAgent\Schedulers\WFPiracyShieldAgentAlerts.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Components\OPBulkProvisioningSyncSftp.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Components\OPBulkProvisioningImportOrders.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Components\OPBulkProvisioningArchiveOrders.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Components\OPBulkProvisioningExportOrders.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\CsvUtilities\OrderErrorMap.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\CsvUtilities\OrderSendErrorMap.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\CsvUtilities\OrderSendSuccessMap.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Helpers\Shared.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Helpers\FastwebSftpHelper.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Helpers\FastwebExcelHelper.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Models\ActivationOrder.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Models\OrderCsvRowBase.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Models\OrderErrorCsvRow.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Models\OrderSendSuccessCsvRow.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\Models\OrderSendErrorCsvRow.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\WFBulkProvisioningSyncSftp.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\WFBulkProvisioningArchiveOrders.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\WFBulkProvisioningImportOrders.cs" />
+    <Compile Include="Provisioning\Fastweb\BulkProvisioning\WFBulkProvisioningExportOrders.cs" />
+    <Compile Include="Provisioning\Fastweb\ManualNoticeProcessing\Components\OPPrepareFWManualActivationStartNoticeProcessing.cs" />
+    <Compile Include="Provisioning\Fastweb\ManualNoticeProcessing\Components\OPPrepareFWManualActivationStatusUpdateNoticeProcessing.cs" />
+    <Compile Include="Provisioning\Fastweb\ManualNoticeProcessing\Components\OPPrepareFWManualActivationSuccessNoticeProcessing.cs" />
+    <Compile Include="Provisioning\Fastweb\ManualNoticeProcessing\WFProcessFWManualActivationStartNotice.cs" />
+    <Compile Include="Provisioning\Fastweb\ManualNoticeProcessing\WFProcessFWManualActivationStatusUpdateNotice.cs" />
+    <Compile Include="Provisioning\Fastweb\ManualNoticeProcessing\WFProcessFWManualActivationSuccessNotice.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\OPProcessFiberMigrationStatusExpired.cs" />
+    <Compile Include="Provisioning\Fiber\Common\FiberProvisioningProfileResolver.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\OPProcessFiberMiseFinalizations.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\OPProcessFiberAnonymizeContactData.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\WFProcessFiberMigrationStatusExpired.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\WFProcessFiberMiseFinalizations.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\WFProcessFiberAnonymizeContactData.cs" />
+    <Compile Include="Provisioning\Fiber\StopAndGo\OPDeleteStopGo.cs" />
+    <Compile Include="Order\OPPayVoiceRecharge.cs" />
+    <Compile Include="Order\OPSaveOrderVoiceRecharge.cs" />
+    <Compile Include="Order\WFMakeVoiceRecharge.cs" />
+    <Compile Include="Provisioning\Fiber\StopAndGo\WFDeleteStopGo.cs" />
+    <Compile Include="Order\OPFiberServiceVoiceInvoiceCallHistory.cs" />
+    <Compile Include="Order\WFFiberServiceVoiceInvoiceCallHistory.cs" />
+    <Compile Include="Provisioning\Fiber\Suspension\WFProcessRadiusProvisioningForStopGo.cs" />
+    <Compile Include="Notifications\Helpers\JiraNotificationHelper.cs" />
+    <Compile Include="Notifications\Helpers\NotificationHelper.cs" />
+    <Compile Include="Notifications\Helpers\NotificationOperationHelper.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberStopGoEventToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyConnectivityOrderAutoPay.cs" />
+    <Compile Include="Notifications\WFNotifyFiberAutoPayFailureToOperator.cs" />
+    <Compile Include="Notifications\WFNotifyFiberDeletePaymentDeviceToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyFiberDocumentExpiredToOperator.cs" />
+    <Compile Include="Notifications\WFNotifyFiberDocumentStatusChangeToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyFiberContactDataChangeToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyFiberGenericEventToOperator.cs" />
+    <Compile Include="Notifications\WFNotifyFiberMigrationEventToOperator.cs" />
+    <Compile Include="Notifications\WFNotifyFiberOrderProcessingEventToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyFiberGenericEventToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyFiberSddPaymentFailToOperator.cs" />
+    <Compile Include="Notifications\WFNotifyFiberStaticIpEventToCustomer.cs" />
+    <Compile Include="Notifications\WFNotifyFiberUnpaidRenewToOperator.cs" />
+    <Compile Include="Notifications\WFNotifyStopGoToCustomer.cs" />
+    <Compile Include="Notifications\WFProcessFiberActivationInProgressReminders.cs" />
+    <Compile Include="Notifications\WFNotifyBuildingCoverageReminder.cs" />
+    <Compile Include="Notifications\WFProcessFiberDocumentUploadReminders.cs" />
+    <Compile Include="Notifications\WFProcessFiberFirstOrderPaymentReminders.cs" />
+    <Compile Include="Common\FiberOrderFactory.cs" />
+    <Compile Include="Notifications\WFProcessFiberSddPaymentFailNotification.cs" />
+    <Compile Include="Order\OPPrepareLoginConnectivity.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Common\CatalogOrderHelper.cs" />
+    <Compile Include="Order\OPFinalizeOrder.cs" />
+    <Compile Include="Order\OPSaveOrderConnectivityFiber.cs" />
+    <Compile Include="Order\OPSaveOrderConnectivityADSL.cs" />
+    <Compile Include="Order\OPSendMailForOrderConnectivity.cs" />
+    <Compile Include="AutoRenew\SetAutoRenew\OPSetConnectivityAutoRenew.cs" />
+    <Compile Include="Order\WFSaveOrderConnectivity.cs" />
+    <Compile Include="Order\WFSendMailForOrderConnectivity.cs" />
+    <Compile Include="AutoRenew\SetAutoRenew\WFSetConnectivityAutoRenew.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Components\OPCancelFiberActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Components\OPChangeFiberActivationAppointmentDate.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Components\OPResumeFiberActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Components\OPStartFiberActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Components\WFCancelFiberActivationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Components\WFChangeFiberActivationAppointmentDateValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Components\WFResumeFiberActivationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Components\WFSendFiberActivationEmailValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Components\WFStartFiberActivationValidator.cs" />
+    <Compile Include="Common\ActivationAppointmentDateUtility.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\WFCancelFiberActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\WFChangeFiberActivationAppointmentDate.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\WFResumeFiberActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\WFSendFiberActivationEmail.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\WFStartFiberActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Common\FiberAcsProvisioningHelper.cs" />
+    <Compile Include="Provisioning\Fiber\Common\FiberRadiusLogProvisioningHelper.cs" />
+    <Compile Include="Provisioning\Fiber\Common\FiberRadiusProvisioningHelper.cs" />
+    <Compile Include="Provisioning\Fiber\Common\OpenFiberRequestHelper.cs" />
+    <Compile Include="Provisioning\Fiber\Common\ProvisioningLock.cs" />
+    <Compile Include="Provisioning\Fiber\Activation\Helpers\ActivationOperationHelper.cs" />
+    <Compile Include="Provisioning\Fiber\Common\OpenFiberProvisioningConstants.cs" />
+    <Compile Include="Provisioning\Fiber\Common\ServiceOperationHelper.cs" />
+    <Compile Include="Provisioning\Fiber\Common\SoapPayloadSerializer.cs" />
+    <Compile Include="Provisioning\Fiber\Common\WorkOrderUtility.cs" />
+    <Compile Include="Provisioning\Fiber\Deactivation\Components\OPStartFiberDeactivation.cs" />
+    <Compile Include="Provisioning\Fiber\Deactivation\Components\WFStartFiberDeactivationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Deactivation\WFStartFiberDeactivation.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\Components\OPCancelIncomingFiberMigration.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\Components\OPResolveOutgoingFiberMigrationManagementCheck.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\Components\OPResolveOutgoingFiberMigrationSessionCodeCheck.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\Components\OPStartIncomingFiberMigration.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\Components\WFCancelIncomingFiberMigrationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\Components\WFResolveOutgoingFiberMigrationManagementCheckValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\Components\WFResolveOutgoingFiberMigrationSessionCodeCheckValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\Components\WFStartIncomingFiberMigrationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\WFCancelIncomingFiberMigration.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\WFResolveOutgoingFiberMigrationManagementCheck.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\WFResolveOutgoingFiberMigrationSessionCodeCheck.cs" />
+    <Compile Include="Provisioning\Fiber\Migration\WFStartIncomingFiberMigration.cs" />
+    <Compile Include="Provisioning\Fiber\Modification\Components\OPStartFiberModification.cs" />
+    <Compile Include="Provisioning\Fiber\Modification\Components\WFStartFiberModificationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Modification\WFStartFiberModification.cs" />
+    <Compile Include="Provisioning\Fiber\Monitoring\OPPerformFiberPostDeliveryCheck.cs" />
+    <Compile Include="Provisioning\Fiber\Monitoring\WFPerformFiberPostDeliveryCheck.cs" />
+    <Compile Include="Notifications\Components\OPNotifyOFDeliveryProblemToOperator.cs" />
+    <Compile Include="Provisioning\Fiber\Monitoring\WFPerformFiberPostDeliveryCheckValidator.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Components\OPProcessOFIncomingMigrationOlo2oloEventNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Components\OPProcessOFIncomingMigrationWhsEventNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Components\OPProcessOFOutgoingMigrationWhsGenericNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Components\OPProcessOFOutgoingMigrationOlo2oloEventNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Helpers\NoticeDateUtility.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Helpers\NoticeProcessingHelper.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Components\OPProcessOFDeliveryCompletionOrderNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Components\OPProcessOFDeliveryRescheduleNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Components\OPProcessOFDeliveryStatusUpdateNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Helpers\NoticeProcessingLock.cs" />
+    <Compile Include="Notifications\WFNotifyOFDeliveryProblemToOperator.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Helpers\Olo2oloNoticeProcessingHelper.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\Helpers\OpenFiberNoticeProcessingHelper.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFDeliveryCompletionOrderNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFDeliveryRescheduleNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFDeliveryStatusUpdateNotice.cs" />
+    <Compile Include="Provisioning\Fiber\Common\Olo2oloProvisioningOperationHelper.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFIncomingMigrationCompletionOrderNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFIncomingMigrationOlo2oloEventNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFIncomingMigrationRescheduleNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFIncomingMigrationStatusUpdateNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFIncomingMigrationWhsEventNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFOutgoingMigrationCheckSessionNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFOutgoingMigrationOlo2oloEventNotice.cs" />
+    <Compile Include="Provisioning\Fiber\NoticeProcessing\WFProcessOFOutgoingMigrationWhsEventNotice.cs" />
+    <Compile Include="Provisioning\Fiber\Common\ProcessingErrorUtility.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\OPProcessFiberAcsProvisioning.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\OPProcessFiberPostDeliveryChecks.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\OPProcessFiberProvisioningFinalizations.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\OPProcessFiberCustomInstallationOrder.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\OPProcessFiberRadiusProvisioning.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\WFProcessFiberCustomInstallationOrder.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\OPProcessFiberServiceDismissions.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\WFProcessFiberAcsProvisioning.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\WFProcessFiberPostDeliveryChecks.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\WFProcessFiberProvisioningFinalizations.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\WFProcessFiberRadiusProvisioning.cs" />
+    <Compile Include="Provisioning\Fiber\Schedulers\WFProcessFiberServiceDismissions.cs" />
+    <Compile Include="Provisioning\Fiber\StopAndGo\OPProgramStopAndGo.cs" />
+    <Compile Include="Provisioning\Fiber\StopAndGo\WFProgramStopAndGo.cs" />
+    <Compile Include="Provisioning\Fiber\Suspension\Components\OPProcessRadiusProvisioningForStopGo.cs" />
+    <Compile Include="Provisioning\Fiber\Suspension\Components\OPResumeFiberService.cs" />
+    <Compile Include="Provisioning\Fiber\Suspension\Components\OPSuspendFiberService.cs" />
+    <Compile Include="Provisioning\Fiber\Suspension\Components\WFResumeFiberServiceValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Suspension\Components\WFSuspendFiberServiceValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Suspension\WFResumeFiberService.cs" />
+    <Compile Include="Provisioning\Fiber\Suspension\WFSuspendFiberService.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Common\FiberVoiceProfileResolver.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Common\FiberVoiceOrderHelper.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Common\IntegrationHelper.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Common\OrderParams.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Common\OrderResult.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Common\Results.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Common\VoiceProvisioningContext.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Common\VoiceProvisioningContextFactory.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceForceActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceCancelActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceCreateMNUser.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceAddModules.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceForceManualActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceForceNewLineActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceRequestActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPProcessVoiceRechargeOrders.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Common\FiberVoiceProvisioningHelper.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceProvisioning.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceStartDeactivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPRequestFiberVoiceMultiChannelActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPRequestFiberVoiceMultiChannelDeactivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Validators\WFFiberServiceVoiceRequestActivationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceConfigureRouter.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPFiberServiceVoiceStartActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Components\OPUpdateFiberServiceVoiceProvisioning.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Validators\WFRequestFiberVoiceMultiChannelActivationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Validators\WFRequestFiberVoiceMultiChannelDeactivationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceCancelActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceCreateMNUser.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceForceActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceAddModules.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceForceManualActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceForceNewLineActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceRequestActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceConfigureRouter.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFProcessVoiceRechargeOrders.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceProvisioning.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceStartActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Validators\WFFiberServiceVoiceStartActivationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFFiberServiceVoiceStartDeactivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\Validators\WFFiberServiceVoiceStartDeactivationValidator.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFRequestFiberVoiceMultiChannelActivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFRequestFiberVoiceMultiChannelDeactivation.cs" />
+    <Compile Include="Provisioning\Fiber\Voice\WFUpdateFiberServiceVoiceProvisioning.cs" />
+    <Compile Include="Provisioning\OPProcessOrdersProvisioning.cs" />
+    <Compile Include="Provisioning\WFProcessOrdersProvisioning.cs" />
+    <Compile Include="RevertedSdd\Components\OPFetchFiberServiceRevertedSddOrders.cs" />
+    <Compile Include="RevertedSdd\Components\OPUpdateFiberRevertedSddStatus.cs" />
+    <Compile Include="RevertedSdd\Components\WFUpdateFiberRevertedSddStatusValidator.cs" />
+    <Compile Include="RevertedSdd\WFFetchFiberServiceRevertedSddOrders.cs" />
+    <Compile Include="RevertedSdd\WFUpdateFiberRevertedSddStatus.cs" />
+    <Compile Include="RouterDelivery\Components\OPProcessFiberRouterReturns.cs" />
+    <Compile Include="RouterDelivery\Components\OPUpdateFiberRouterDeliveryStatus.cs" />
+    <Compile Include="RouterDelivery\Components\OPProcessFiberRouterDeliveries.cs" />
+    <Compile Include="RouterDelivery\Components\OPUpdateFiberRouterReturn.cs" />
+    <Compile Include="RouterDelivery\Components\WFUpdateFiberRouterReturnValidator.cs" />
+    <Compile Include="RouterDelivery\WFProcessFiberRouterReturns.cs" />
+    <Compile Include="RouterDelivery\WFUpdateFiberRouterReturn.cs" />
+    <Compile Include="RouterDelivery\WFProcessFiberRouterDeliveries.cs" />
+    <Compile Include="RouterDelivery\WFUpdateFiberRouterDeliveryStatus.cs" />
+    <Compile Include="Sales\Components\OPChangeFiberBillingRate.cs" />
+    <Compile Include="Sales\Components\OPChangeFiberOffer.cs" />
+    <Compile Include="Sales\Components\OPChangeFiberType.cs" />
+    <Compile Include="Sales\Components\WFChangeFiberBillingRateValidator.cs" />
+    <Compile Include="Sales\Components\WFChangeFiberOfferValidator.cs" />
+    <Compile Include="Sales\Components\WFChangeFiberTypeValidator.cs" />
+    <Compile Include="Sales\WFChangeFiberBillingRate.cs" />
+    <Compile Include="Sales\WFChangeFiberOffer.cs" />
+    <Compile Include="Sales\WFChangeFiberType.cs" />
+    <Compile Include="StaticIp\Components\OPFinalizeFiberCgnatModeTransition.cs" />
+    <Compile Include="StaticIp\Components\OPRequestFiberStaticIpv4Activation.cs" />
+    <Compile Include="StaticIp\Components\OPRequestFiberStaticIpv4Deactivation.cs" />
+    <Compile Include="StaticIp\Components\OPRequestFiberStaticIpv6Activation.cs" />
+    <Compile Include="StaticIp\Components\OPRequestFiberStaticIpv6Deactivation.cs" />
+    <Compile Include="StaticIp\Components\OPStartFiberCgnatModeTransition.cs" />
+    <Compile Include="StaticIp\Components\WFChangeFiberCgnatModeValidator.cs" />
+    <Compile Include="StaticIp\Components\WFRequestFiberStaticIpv4ActivationValidator.cs" />
+    <Compile Include="StaticIp\Components\WFRequestFiberStaticIpv4DeactivationValidator.cs" />
+    <Compile Include="StaticIp\Components\WFRequestFiberStaticIpv6ActivationValidator.cs" />
+    <Compile Include="StaticIp\Components\WFRequestFiberStaticIpv6DeactivationValidator.cs" />
+    <Compile Include="StaticIp\WFChangeFiberCgnatMode.cs" />
+    <Compile Include="StaticIp\WFRequestFiberStaticIpv4Activation.cs" />
+    <Compile Include="StaticIp\WFRequestFiberStaticIpv4Deactivation.cs" />
+    <Compile Include="StaticIp\WFRequestFiberStaticIpv6Activation.cs" />
+    <Compile Include="StaticIp\WFRequestFiberStaticIpv6Deactivation.cs" />
+    <Compile Include="XboxGamePass\Components\OPFinalizeFiberXboxGamePassVoucherRevocation.cs" />
+    <Compile Include="XboxGamePass\Components\OPProvisionFiberXboxGamePassVoucher.cs" />
+    <Compile Include="Notifications\Components\OPNotifyFiberXboxGamePassVoucherEventToCustomer.cs" />
+    <Compile Include="XboxGamePass\Components\OPOrderFiberXboxGamePassVoucher.cs" />
+    <Compile Include="XboxGamePass\Components\OPProcessFiberXboxGamePassVouchers.cs" />
+    <Compile Include="XboxGamePass\Components\OPPrepareFiberXboxGamePassVoucherRevocation.cs" />
+    <Compile Include="XboxGamePass\Components\WFOrderFiberXboxGamePassVoucherValidator.cs" />
+    <Compile Include="XboxGamePass\WFProvisionFiberXboxGamePassVoucher.cs" />
+    <Compile Include="Notifications\WFNotifyFiberXboxGamePassVoucherEventToCustomer.cs" />
+    <Compile Include="XboxGamePass\WFOrderFiberXboxGamePassVoucher.cs" />
+    <Compile Include="XboxGamePass\WFProcessFiberXboxGamePassVouchers.cs" />
+    <Compile Include="XboxGamePass\WFRevokeFiberXboxGamePassVoucher.cs" />
+    <Compile Include="Yolo\Components\OPProcessFiberYoloProvisionings.cs" />
+    <Compile Include="Yolo\Components\OPRequestFiberYoloCyberSecurityActivation.cs" />
+    <Compile Include="Yolo\Components\OPRequestFiberYoloCyberSecurityDeactivation.cs" />
+    <Compile Include="Yolo\Components\OPRequestFiberYoloHomeAssistanceActivation.cs" />
+    <Compile Include="Yolo\Components\OPRequestFiberYoloHomeAssistanceDeactivation.cs" />
+    <Compile Include="Yolo\Components\WFRequestFiberYoloCyberSecurityActivationValidator.cs" />
+    <Compile Include="Yolo\Components\WFRequestFiberYoloCyberSecurityDeactivationValidator.cs" />
+    <Compile Include="Yolo\Components\WFRequestFiberYoloHomeAssistanceActivationValidator.cs" />
+    <Compile Include="Yolo\Components\WFRequestFiberYoloHomeAssistanceDeactivationValidator.cs" />
+    <Compile Include="Yolo\Provisioning\YoloProvisioningAgent.cs" />
+    <Compile Include="Yolo\Provisioning\YoloRequestFile.cs" />
+    <Compile Include="Yolo\Provisioning\YoloResultFile.cs" />
+    <Compile Include="Yolo\Provisioning\YoloFileStorage.cs" />
+    <Compile Include="Yolo\WFProcessFiberYoloProvisionings.cs" />
+    <Compile Include="Yolo\WFRequestFiberYoloCyberSecurityActivation.cs" />
+    <Compile Include="Yolo\WFRequestFiberYoloCyberSecurityDeactivation.cs" />
+    <Compile Include="Yolo\WFRequestFiberYoloHomeAssistanceActivation.cs" />
+    <Compile Include="Yolo\WFRequestFiberYoloHomeAssistanceDeactivation.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Aruba.Technorail.DAL\Aruba.Technorail.DAL.csproj">
+      <Project>{87ac1031-f870-4a64-9692-2ef99fed27ec}</Project>
+      <Name>Aruba.Technorail.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Common.Extensions\Aruba.Common.Extensions.csproj">
+      <Project>{f754f9a8-8264-4480-b7a9-8c5d1ff275ff}</Project>
+      <Name>Aruba.Common.Extensions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.DAL.Common\Aruba.DAL.Common.csproj">
+      <Project>{b6e39e06-9f6b-4b5a-bed0-c1165b5b98ae}</Project>
+      <Name>Aruba.DAL.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35d52aef-8844-42f3-9403-b4009c5d31e8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2c4c261c-98e3-4e8c-86c0-cb66d6b65c57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.ReadModel\Aruba.Business.ReadModel.csproj">
+      <Project>{67aae350-0f6b-4731-b91d-177c9a3c523e}</Project>
+      <Name>Aruba.Business.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{aa608eec-3e50-4120-a995-92a67d3bd31f}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Common\Aruba.Interfaces.Common.csproj">
+      <Project>{5330d4da-3ef0-4811-a15b-1d38b88e2c30}</Project>
+      <Name>Aruba.Interfaces.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Connectivity\Aruba.Interfaces.Connectivity.csproj">
+      <Project>{51bb1c72-dc05-45de-86c3-da4c9937888d}</Project>
+      <Name>Aruba.Interfaces.Connectivity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Helpers\Aruba.Interfaces.Helpers.csproj">
+      <Project>{F9AD483F-5B46-4707-B9A5-3DC935DBF429}</Project>
+      <Name>Aruba.Interfaces.Helpers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Model\Aruba.Interfaces.Model.csproj">
+      <Project>{d2b5669d-a496-4656-8877-2efcf66f0ed0}</Project>
+      <Name>Aruba.Interfaces.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.ReadModel\Aruba.Interfaces.ReadModel.csproj">
+      <Project>{11863d4b-7476-4c60-8bb1-70c86953a3a3}</Project>
+      <Name>Aruba.Interfaces.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Managment\Aruba.Managment.DAL\Aruba.Managment.DAL.csproj">
+      <Project>{2dffb2de-6cea-4f11-bb35-073d4b53ef82}</Project>
+      <Name>Aruba.Managment.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.DAL\Aruba.MessageBrokerSystem.DAL.csproj">
+      <Project>{2f105a81-79f4-4883-a9e9-56506942608a}</Project>
+      <Name>Aruba.MessageBrokerSystem.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{A857DC0D-8D0F-434A-856D-C7AEE2ECBE39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\ServiceReferences\Aruba.ServiceReferences\Aruba.ServiceReferences.csproj">
+      <Project>{C308AB2B-2453-43DF-BC6F-E1F3A17CD6D2}</Project>
+      <Name>Aruba.ServiceReferences</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.WebApi.Client\Aruba.WebApi.Client.csproj">
+      <Project>{49e4b7b8-66fe-4689-aa49-90d1eb22892f}</Project>
+      <Name>Aruba.WebApi.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Workflow\Aruba.Workflow\Aruba.Workflow.csproj">
+      <Project>{d99e3488-925a-4c98-b5b1-4a27b24efae2}</Project>
+      <Name>Aruba.Workflow</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Aruba.Workflow.ArubaWF\Aruba.Workflow.ArubaWF.csproj">
+      <Project>{4ee29c02-9ac7-4f32-92e1-a24bf795b36a}</Project>
+      <Name>Aruba.Workflow.ArubaWF</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="Aruba.Workflow.Connectivity.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+    <EmbeddedResource Include="Provisioning\Fastweb\BulkProvisioning\Resources\FastwebTemplateOperationBulkFile.xlsx" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Provisioning\Fastweb\BulkProvisioning\Resources\Readme.txt" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,1240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="https://api.computing.cloud.it/WsEndUser/jsonp" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="https://api.computing.cloud.it/WsEndUser/jsonp" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://api.computing.cloud.it/WsEndUser/jsonp/Imports">
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd19" namespace="https://api.computing.cloud.it/WsEndUser/jsonp" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd0" namespace="https://api.computing.cloud.it/WsEndUser" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities.PrivateCloud" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.CustomProduct" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsCommon.Business.Entities" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/WcfPerformance.Entities" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd18" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Operations" />
+      <xsd:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd20" namespace="http://schemas.microsoft.com/Message" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IJsonpWsEndUser_GetUserAuthenticationToken_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAuthenticationToken" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetUserAuthenticationToken_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAuthenticationTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAllServers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllServers" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAllServers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetServers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServers" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetServers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetServerDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServerDetails" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetServerDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServerDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetVirtualDatacenter_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualDatacenter" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetVirtualDatacenter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualDatacenterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetCredit_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCredit" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetCredit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreditResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPriceList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPriceList" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPriceList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPriceListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerCreation_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerCreation" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerCreation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerCreationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerUpdate_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerUpdate" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerUpdate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueReinitializeServer_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueReinitializeServer" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueReinitializeServer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueReinitializeServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerStart_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerStart" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerStart_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerStartResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerSnapshot_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerSnapshot" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerSnapshot_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerSnapshotResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueVirtualDiskExport_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueVirtualDiskExport" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueVirtualDiskExport_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueVirtualDiskExportResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerPowerOff_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerPowerOff" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerPowerOff_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerPowerOffResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerReset_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerReset" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerReset_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerResetResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerStop_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerStop" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerStop_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerStopResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetVirtualDatacenterCost_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualDatacenterCost" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetVirtualDatacenterCost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualDatacenterCostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetDatacenterConfigurations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDatacenterConfigurations" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetDatacenterConfigurations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDatacenterConfigurationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetCompanyByUrl_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyByUrl" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetCompanyByUrl_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanyByUrlResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetHypervisors_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetHypervisors" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetHypervisors_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetHypervisorsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetHypervisorTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetHypervisorTypes" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetHypervisorTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetHypervisorTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetHypervisorDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetHypervisorDetails" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetHypervisorDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetHypervisorDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPurchasedVLans_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedVLans" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPurchasedVLans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedVLansResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPurchasedIpAddresses_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedIpAddresses" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPurchasedIpAddresses_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedIpAddressesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetJobs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobs" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetJobs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAllLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllLogs" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAllLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogs" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetCustomVirtualDisks_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomVirtualDisks" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetCustomVirtualDisks_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomVirtualDisksResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetIsos_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIsos" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetIsos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIsosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetUserInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserInfo" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetUserInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPurchasedFTP_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedFTP" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPurchasedFTP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedFTPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetNews_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNews" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetNews_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNewsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerDeletion_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerDeletion" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerDeletion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerDeletionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerRestart_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerRestart" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerRestart_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerRestartResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerArchiviation_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerArchiviation" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerArchiviation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerArchiviationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerRestore_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerRestore" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueServerRestore_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueServerRestoreResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRenameServer_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetRenameServer" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRenameServer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetRenameServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueMountDvdIso_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueMountDvdIso" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueMountDvdIso_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueMountDvdIsoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueUnmountDvdIso_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueUnmountDvdIso" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueUnmountDvdIso_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueUnmountDvdIsoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueVirtualDiskManage_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueVirtualDiskManage" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueVirtualDiskManage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueVirtualDiskManageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueHardwareUpdate_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueHardwareUpdate" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueHardwareUpdate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueHardwareUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetChangeNoteServer_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeNoteServer" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetChangeNoteServer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeNoteServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetPurchaseIpAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetPurchaseIpAddress" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetPurchaseIpAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetPurchaseIpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveIpAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveIpAddress" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveIpAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveIpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueAssociateIpAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueAssociateIpAddress" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueAssociateIpAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueAssociateIpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueAssociateIpAddressSmart_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueAssociateIpAddressSmart" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueAssociateIpAddressSmart_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueAssociateIpAddressSmartResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueDeassociateIpAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueDeassociateIpAddress" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueDeassociateIpAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueDeassociateIpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetPurchaseVLan_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetPurchaseVLan" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetPurchaseVLan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetPurchaseVLanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveVLan_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveVLan" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveVLan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveVLanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRenameVLan_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetRenameVLan" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRenameVLan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetRenameVLanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueAssociateVLan_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueAssociateVLan" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueAssociateVLan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueAssociateVLanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueDeassociateVLan_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueDeassociateVLan" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueDeassociateVLan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueDeassociateVLanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueCreateFTPAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueCreateFTPAccount" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueCreateFTPAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueCreateFTPAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueResizeFTPAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueResizeFTPAccount" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueResizeFTPAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueResizeFTPAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetReadNews_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetReadNews" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetReadNews_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetReadNewsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetVDCGraph_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVDCGraph" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetVDCGraph_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVDCGraphResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAddVDCGraph_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetAddVDCGraph" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAddVDCGraph_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetAddVDCGraphResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetUpdateVDCGraph_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpdateVDCGraph" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetUpdateVDCGraph_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpdateVDCGraphResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetScheduledOperations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledOperations" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetScheduledOperations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledOperationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetServerSchedulesLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServerSchedulesLogs" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetServerSchedulesLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServerSchedulesLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetSchedulerDataTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSchedulerDataTypes" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetSchedulerDataTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSchedulerDataTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAddServerScheduledOperation_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetAddServerScheduledOperation" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAddServerScheduledOperation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetAddServerScheduledOperationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetUpdateServerScheduledOperation_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpdateServerScheduledOperation" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetUpdateServerScheduledOperation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpdateServerScheduledOperationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveServerScheduledOperation_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveServerScheduledOperation" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveServerScheduledOperation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveServerScheduledOperationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetScheduleOccurrences_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduleOccurrences" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetScheduleOccurrences_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduleOccurrencesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetTemplateDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateDetails" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetTemplateDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetTemplateCategories_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateCategories" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetTemplateCategories_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateCategoriesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAvailablePersonalTemplates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAvailablePersonalTemplates" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAvailablePersonalTemplates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAvailablePersonalTemplatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetSystemStatusHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSystemStatusHistory" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetSystemStatusHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSystemStatusHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetSharedStorages_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSharedStorages" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetSharedStorages_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSharedStoragesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAdditionalServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAdditionalServices" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAdditionalServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAdditionalServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPurchasedAdditionalServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedAdditionalServices" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPurchasedAdditionalServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPurchasedAdditionalServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetPurchasedAdditionalServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetPurchasedAdditionalServices" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetPurchasedAdditionalServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetPurchasedAdditionalServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetRemoteAccessUrl_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRemoteAccessUrl" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetRemoteAccessUrl_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRemoteAccessUrlResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_CheckEnqueueServerCreation_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckEnqueueServerCreation" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_CheckEnqueueServerCreation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckEnqueueServerCreationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRenameSharedStorage_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetRenameSharedStorage" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRenameSharedStorage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetRenameSharedStorageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueModifySharedStorage_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueModifySharedStorage" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueModifySharedStorage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueModifySharedStorageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueRemoveSharedStorage_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueRemoveSharedStorage" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueRemoveSharedStorage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueRemoveSharedStorageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueuePurchaseSharedStorage_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueuePurchaseSharedStorage" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueuePurchaseSharedStorage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueuePurchaseSharedStorageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueAddIQNSharedStorage_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueAddIQNSharedStorage" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueAddIQNSharedStorage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueAddIQNSharedStorageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueRemoveIQNSharedStorage_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueRemoveIQNSharedStorage" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueRemoveIQNSharedStorage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueRemoveIQNSharedStorageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetControlToolActive_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetControlToolActive" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetControlToolActive_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetControlToolActiveResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetControlToolDisable_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetControlToolDisable" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetControlToolDisable_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetControlToolDisableResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetControlToolCheck_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetControlToolCheck" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetControlToolCheck_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetControlToolCheckResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetControlToolActivationRequests_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetControlToolActivationRequests" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetControlToolActivationRequests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetControlToolActivationRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetControlToolActivationRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetControlToolActivationRequest" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetControlToolActivationRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetControlToolActivationRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetNetworkAdapterConfiguration_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNetworkAdapterConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetNetworkAdapterConfiguration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNetworkAdapterConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetSerialCommandResult_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSerialCommandResult" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetSerialCommandResult_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSerialCommandResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueUpdateControlTool_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueUpdateControlTool" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueUpdateControlTool_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueUpdateControlToolResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemovePersonalTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemovePersonalTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemovePersonalTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemovePersonalTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueuePersonalTemplateCreation_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueuePersonalTemplateCreation" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueuePersonalTemplateCreation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueuePersonalTemplateCreationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetUpdatePersonalTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpdatePersonalTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetUpdatePersonalTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpdatePersonalTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetControlToolCommandResult_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetControlToolCommandResult" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetControlToolCommandResult_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetControlToolCommandResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAssistanceLanguagesList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceLanguagesList" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAssistanceLanguagesList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceLanguagesListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAssistanceLanguages_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceLanguages" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAssistanceLanguages_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceLanguagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetInsertAssistanceRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetInsertAssistanceRequest" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetInsertAssistanceRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetInsertAssistanceRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetUpdateAssistanceRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpdateAssistanceRequest" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetUpdateAssistanceRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUpdateAssistanceRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAssistanceRequestDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceRequestDetails" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAssistanceRequestDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceRequestDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAssistanceQuotationAcceptance_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetAssistanceQuotationAcceptance" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAssistanceQuotationAcceptance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetAssistanceQuotationAcceptanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetSendAssistanceRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetSendAssistanceRequest" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetSendAssistanceRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetSendAssistanceRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetUserAssistanceRequests_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAssistanceRequests" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetUserAssistanceRequests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAssistanceRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerDeletion_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerDeletion" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerDeletion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerDeletionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerPowerOff_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerPowerOff" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerPowerOff_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerPowerOffResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerStart_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerStart" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerStart_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerStartResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLoadBalancerNotifications_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancerNotifications" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLoadBalancerNotifications_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancerNotificationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLoadBalancers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancers" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLoadBalancers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLoadBalancerLoads_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancerLoads" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLoadBalancerLoads_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancerLoadsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLoadBalancerRuleStatistics_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancerRuleStatistics" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetLoadBalancerRuleStatistics_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancerRuleStatisticsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAddLoadBalancerContacts_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetAddLoadBalancerContacts" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAddLoadBalancerContacts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetAddLoadBalancerContactsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAddLoadBalancerRule_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetAddLoadBalancerRule" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetAddLoadBalancerRule_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetAddLoadBalancerRuleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveLoadBalancerRule_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveLoadBalancerRule" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveLoadBalancerRule_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveLoadBalancerRuleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetModifyLoadBalancer_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetModifyLoadBalancer" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetModifyLoadBalancer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetModifyLoadBalancerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveLoadBalancerContacts_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveLoadBalancerContacts" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetRemoveLoadBalancerContacts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetRemoveLoadBalancerContactsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerAddInstances_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerAddInstances" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerAddInstances_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerAddInstancesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerRemoveInstances_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerRemoveInstances" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerRemoveInstances_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerRemoveInstancesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerCreation_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerCreation" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueLoadBalancerCreation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLoadBalancerCreationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPreConfiguredPackages_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPreConfiguredPackages" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetPreConfiguredPackages_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPreConfiguredPackagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAllCloudIpAddresses_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllCloudIpAddresses" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetAllCloudIpAddresses_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllCloudIpAddressesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueSetReverseDns_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueSetReverseDns" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueSetReverseDns_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueSetReverseDnsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueResetReverseDns_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueResetReverseDns" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_SetEnqueueResetReverseDns_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueResetReverseDnsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetReverseDns_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetReverseDns" />
+  </wsdl:message>
+  <wsdl:message name="IJsonpWsEndUser_GetReverseDns_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetReverseDnsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IJsonpWsEndUser">
+    <wsdl:operation name="GetUserAuthenticationToken">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetUserAuthenticationToken" message="tns:IJsonpWsEndUser_GetUserAuthenticationToken_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetUserAuthenticationTokenResponse" message="tns:IJsonpWsEndUser_GetUserAuthenticationToken_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllServers">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAllServers" message="tns:IJsonpWsEndUser_GetAllServers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAllServersResponse" message="tns:IJsonpWsEndUser_GetAllServers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServers">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetServers" message="tns:IJsonpWsEndUser_GetServers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetServersResponse" message="tns:IJsonpWsEndUser_GetServers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDetails">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetServerDetails" message="tns:IJsonpWsEndUser_GetServerDetails_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetServerDetailsResponse" message="tns:IJsonpWsEndUser_GetServerDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVirtualDatacenter">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetVirtualDatacenter" message="tns:IJsonpWsEndUser_GetVirtualDatacenter_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetVirtualDatacenterResponse" message="tns:IJsonpWsEndUser_GetVirtualDatacenter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCredit">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetCredit" message="tns:IJsonpWsEndUser_GetCredit_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetCreditResponse" message="tns:IJsonpWsEndUser_GetCredit_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPriceList">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPriceList" message="tns:IJsonpWsEndUser_GetPriceList_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPriceListResponse" message="tns:IJsonpWsEndUser_GetPriceList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerCreation">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerCreation" message="tns:IJsonpWsEndUser_SetEnqueueServerCreation_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerCreationResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerCreation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerUpdate">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerUpdate" message="tns:IJsonpWsEndUser_SetEnqueueServerUpdate_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerUpdateResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerUpdate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueReinitializeServer">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueReinitializeServer" message="tns:IJsonpWsEndUser_SetEnqueueReinitializeServer_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueReinitializeServerResponse" message="tns:IJsonpWsEndUser_SetEnqueueReinitializeServer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerStart">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerStart" message="tns:IJsonpWsEndUser_SetEnqueueServerStart_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerStartResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerStart_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerSnapshot">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerSnapshot" message="tns:IJsonpWsEndUser_SetEnqueueServerSnapshot_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerSnapshotResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerSnapshot_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueVirtualDiskExport">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueVirtualDiskExport" message="tns:IJsonpWsEndUser_SetEnqueueVirtualDiskExport_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueVirtualDiskExportResponse" message="tns:IJsonpWsEndUser_SetEnqueueVirtualDiskExport_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerPowerOff">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerPowerOff" message="tns:IJsonpWsEndUser_SetEnqueueServerPowerOff_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerPowerOffResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerPowerOff_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerReset">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerReset" message="tns:IJsonpWsEndUser_SetEnqueueServerReset_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerResetResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerReset_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerStop">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerStop" message="tns:IJsonpWsEndUser_SetEnqueueServerStop_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerStopResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerStop_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVirtualDatacenterCost">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetVirtualDatacenterCost" message="tns:IJsonpWsEndUser_GetVirtualDatacenterCost_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetVirtualDatacenterCostResponse" message="tns:IJsonpWsEndUser_GetVirtualDatacenterCost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDatacenterConfigurations">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetDatacenterConfigurations" message="tns:IJsonpWsEndUser_GetDatacenterConfigurations_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetDatacenterConfigurationsResponse" message="tns:IJsonpWsEndUser_GetDatacenterConfigurations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanyByUrl">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetCompanyByUrl" message="tns:IJsonpWsEndUser_GetCompanyByUrl_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetCompanyByUrlResponse" message="tns:IJsonpWsEndUser_GetCompanyByUrl_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHypervisors">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetHypervisors" message="tns:IJsonpWsEndUser_GetHypervisors_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetHypervisorsResponse" message="tns:IJsonpWsEndUser_GetHypervisors_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHypervisorTypes">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetHypervisorTypes" message="tns:IJsonpWsEndUser_GetHypervisorTypes_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetHypervisorTypesResponse" message="tns:IJsonpWsEndUser_GetHypervisorTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHypervisorDetails">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetHypervisorDetails" message="tns:IJsonpWsEndUser_GetHypervisorDetails_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetHypervisorDetailsResponse" message="tns:IJsonpWsEndUser_GetHypervisorDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPurchasedVLans">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPurchasedVLans" message="tns:IJsonpWsEndUser_GetPurchasedVLans_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPurchasedVLansResponse" message="tns:IJsonpWsEndUser_GetPurchasedVLans_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPurchasedIpAddresses">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPurchasedIpAddresses" message="tns:IJsonpWsEndUser_GetPurchasedIpAddresses_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPurchasedIpAddressesResponse" message="tns:IJsonpWsEndUser_GetPurchasedIpAddresses_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJobs">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetJobs" message="tns:IJsonpWsEndUser_GetJobs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetJobsResponse" message="tns:IJsonpWsEndUser_GetJobs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllLogs">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAllLogs" message="tns:IJsonpWsEndUser_GetAllLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAllLogsResponse" message="tns:IJsonpWsEndUser_GetAllLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLogs" message="tns:IJsonpWsEndUser_GetLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLogsResponse" message="tns:IJsonpWsEndUser_GetLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomVirtualDisks">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetCustomVirtualDisks" message="tns:IJsonpWsEndUser_GetCustomVirtualDisks_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetCustomVirtualDisksResponse" message="tns:IJsonpWsEndUser_GetCustomVirtualDisks_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIsos">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetIsos" message="tns:IJsonpWsEndUser_GetIsos_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetIsosResponse" message="tns:IJsonpWsEndUser_GetIsos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfo">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetUserInfo" message="tns:IJsonpWsEndUser_GetUserInfo_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetUserInfoResponse" message="tns:IJsonpWsEndUser_GetUserInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPurchasedFTP">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPurchasedFTP" message="tns:IJsonpWsEndUser_GetPurchasedFTP_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPurchasedFTPResponse" message="tns:IJsonpWsEndUser_GetPurchasedFTP_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNews">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetNews" message="tns:IJsonpWsEndUser_GetNews_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetNewsResponse" message="tns:IJsonpWsEndUser_GetNews_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerDeletion">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerDeletion" message="tns:IJsonpWsEndUser_SetEnqueueServerDeletion_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerDeletionResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerDeletion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerRestart">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerRestart" message="tns:IJsonpWsEndUser_SetEnqueueServerRestart_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerRestartResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerRestart_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerArchiviation">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerArchiviation" message="tns:IJsonpWsEndUser_SetEnqueueServerArchiviation_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerArchiviationResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerArchiviation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueServerRestore">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerRestore" message="tns:IJsonpWsEndUser_SetEnqueueServerRestore_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueServerRestoreResponse" message="tns:IJsonpWsEndUser_SetEnqueueServerRestore_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetRenameServer">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRenameServer" message="tns:IJsonpWsEndUser_SetRenameServer_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRenameServerResponse" message="tns:IJsonpWsEndUser_SetRenameServer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueMountDvdIso">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueMountDvdIso" message="tns:IJsonpWsEndUser_SetEnqueueMountDvdIso_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueMountDvdIsoResponse" message="tns:IJsonpWsEndUser_SetEnqueueMountDvdIso_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueUnmountDvdIso">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueUnmountDvdIso" message="tns:IJsonpWsEndUser_SetEnqueueUnmountDvdIso_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueUnmountDvdIsoResponse" message="tns:IJsonpWsEndUser_SetEnqueueUnmountDvdIso_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueVirtualDiskManage">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueVirtualDiskManage" message="tns:IJsonpWsEndUser_SetEnqueueVirtualDiskManage_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueVirtualDiskManageResponse" message="tns:IJsonpWsEndUser_SetEnqueueVirtualDiskManage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueHardwareUpdate">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueHardwareUpdate" message="tns:IJsonpWsEndUser_SetEnqueueHardwareUpdate_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueHardwareUpdateResponse" message="tns:IJsonpWsEndUser_SetEnqueueHardwareUpdate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeNoteServer">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetChangeNoteServer" message="tns:IJsonpWsEndUser_SetChangeNoteServer_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetChangeNoteServerResponse" message="tns:IJsonpWsEndUser_SetChangeNoteServer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetPurchaseIpAddress">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetPurchaseIpAddress" message="tns:IJsonpWsEndUser_SetPurchaseIpAddress_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetPurchaseIpAddressResponse" message="tns:IJsonpWsEndUser_SetPurchaseIpAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetRemoveIpAddress">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveIpAddress" message="tns:IJsonpWsEndUser_SetRemoveIpAddress_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveIpAddressResponse" message="tns:IJsonpWsEndUser_SetRemoveIpAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueAssociateIpAddress">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueAssociateIpAddress" message="tns:IJsonpWsEndUser_SetEnqueueAssociateIpAddress_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueAssociateIpAddressResponse" message="tns:IJsonpWsEndUser_SetEnqueueAssociateIpAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueAssociateIpAddressSmart">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueAssociateIpAddressSmart" message="tns:IJsonpWsEndUser_SetEnqueueAssociateIpAddressSmart_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueAssociateIpAddressSmartResponse" message="tns:IJsonpWsEndUser_SetEnqueueAssociateIpAddressSmart_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueDeassociateIpAddress">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueDeassociateIpAddress" message="tns:IJsonpWsEndUser_SetEnqueueDeassociateIpAddress_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueDeassociateIpAddressResponse" message="tns:IJsonpWsEndUser_SetEnqueueDeassociateIpAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetPurchaseVLan">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetPurchaseVLan" message="tns:IJsonpWsEndUser_SetPurchaseVLan_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetPurchaseVLanResponse" message="tns:IJsonpWsEndUser_SetPurchaseVLan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetRemoveVLan">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveVLan" message="tns:IJsonpWsEndUser_SetRemoveVLan_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveVLanResponse" message="tns:IJsonpWsEndUser_SetRemoveVLan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetRenameVLan">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRenameVLan" message="tns:IJsonpWsEndUser_SetRenameVLan_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRenameVLanResponse" message="tns:IJsonpWsEndUser_SetRenameVLan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueAssociateVLan">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueAssociateVLan" message="tns:IJsonpWsEndUser_SetEnqueueAssociateVLan_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueAssociateVLanResponse" message="tns:IJsonpWsEndUser_SetEnqueueAssociateVLan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueDeassociateVLan">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueDeassociateVLan" message="tns:IJsonpWsEndUser_SetEnqueueDeassociateVLan_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueDeassociateVLanResponse" message="tns:IJsonpWsEndUser_SetEnqueueDeassociateVLan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueCreateFTPAccount">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueCreateFTPAccount" message="tns:IJsonpWsEndUser_SetEnqueueCreateFTPAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueCreateFTPAccountResponse" message="tns:IJsonpWsEndUser_SetEnqueueCreateFTPAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueResizeFTPAccount">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueResizeFTPAccount" message="tns:IJsonpWsEndUser_SetEnqueueResizeFTPAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueResizeFTPAccountResponse" message="tns:IJsonpWsEndUser_SetEnqueueResizeFTPAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetReadNews">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetReadNews" message="tns:IJsonpWsEndUser_SetReadNews_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetReadNewsResponse" message="tns:IJsonpWsEndUser_SetReadNews_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVDCGraph">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetVDCGraph" message="tns:IJsonpWsEndUser_GetVDCGraph_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetVDCGraphResponse" message="tns:IJsonpWsEndUser_GetVDCGraph_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAddVDCGraph">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAddVDCGraph" message="tns:IJsonpWsEndUser_SetAddVDCGraph_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAddVDCGraphResponse" message="tns:IJsonpWsEndUser_SetAddVDCGraph_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUpdateVDCGraph">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetUpdateVDCGraph" message="tns:IJsonpWsEndUser_SetUpdateVDCGraph_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetUpdateVDCGraphResponse" message="tns:IJsonpWsEndUser_SetUpdateVDCGraph_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetScheduledOperations">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetScheduledOperations" message="tns:IJsonpWsEndUser_GetScheduledOperations_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetScheduledOperationsResponse" message="tns:IJsonpWsEndUser_GetScheduledOperations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerSchedulesLogs">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetServerSchedulesLogs" message="tns:IJsonpWsEndUser_GetServerSchedulesLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetServerSchedulesLogsResponse" message="tns:IJsonpWsEndUser_GetServerSchedulesLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSchedulerDataTypes">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetSchedulerDataTypes" message="tns:IJsonpWsEndUser_GetSchedulerDataTypes_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetSchedulerDataTypesResponse" message="tns:IJsonpWsEndUser_GetSchedulerDataTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAddServerScheduledOperation">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAddServerScheduledOperation" message="tns:IJsonpWsEndUser_SetAddServerScheduledOperation_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAddServerScheduledOperationResponse" message="tns:IJsonpWsEndUser_SetAddServerScheduledOperation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUpdateServerScheduledOperation">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetUpdateServerScheduledOperation" message="tns:IJsonpWsEndUser_SetUpdateServerScheduledOperation_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetUpdateServerScheduledOperationResponse" message="tns:IJsonpWsEndUser_SetUpdateServerScheduledOperation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetRemoveServerScheduledOperation">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveServerScheduledOperation" message="tns:IJsonpWsEndUser_SetRemoveServerScheduledOperation_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveServerScheduledOperationResponse" message="tns:IJsonpWsEndUser_SetRemoveServerScheduledOperation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetScheduleOccurrences">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetScheduleOccurrences" message="tns:IJsonpWsEndUser_GetScheduleOccurrences_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetScheduleOccurrencesResponse" message="tns:IJsonpWsEndUser_GetScheduleOccurrences_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplateDetails">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetTemplateDetails" message="tns:IJsonpWsEndUser_GetTemplateDetails_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetTemplateDetailsResponse" message="tns:IJsonpWsEndUser_GetTemplateDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplateCategories">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetTemplateCategories" message="tns:IJsonpWsEndUser_GetTemplateCategories_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetTemplateCategoriesResponse" message="tns:IJsonpWsEndUser_GetTemplateCategories_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailablePersonalTemplates">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAvailablePersonalTemplates" message="tns:IJsonpWsEndUser_GetAvailablePersonalTemplates_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAvailablePersonalTemplatesResponse" message="tns:IJsonpWsEndUser_GetAvailablePersonalTemplates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSystemStatusHistory">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetSystemStatusHistory" message="tns:IJsonpWsEndUser_GetSystemStatusHistory_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetSystemStatusHistoryResponse" message="tns:IJsonpWsEndUser_GetSystemStatusHistory_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSharedStorages">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetSharedStorages" message="tns:IJsonpWsEndUser_GetSharedStorages_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetSharedStoragesResponse" message="tns:IJsonpWsEndUser_GetSharedStorages_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAdditionalServices">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAdditionalServices" message="tns:IJsonpWsEndUser_GetAdditionalServices_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAdditionalServicesResponse" message="tns:IJsonpWsEndUser_GetAdditionalServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPurchasedAdditionalServices">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPurchasedAdditionalServices" message="tns:IJsonpWsEndUser_GetPurchasedAdditionalServices_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPurchasedAdditionalServicesResponse" message="tns:IJsonpWsEndUser_GetPurchasedAdditionalServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetPurchasedAdditionalServices">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetPurchasedAdditionalServices" message="tns:IJsonpWsEndUser_SetPurchasedAdditionalServices_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetPurchasedAdditionalServicesResponse" message="tns:IJsonpWsEndUser_SetPurchasedAdditionalServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRemoteAccessUrl">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetRemoteAccessUrl" message="tns:IJsonpWsEndUser_GetRemoteAccessUrl_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetRemoteAccessUrlResponse" message="tns:IJsonpWsEndUser_GetRemoteAccessUrl_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckEnqueueServerCreation">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/CheckEnqueueServerCreation" message="tns:IJsonpWsEndUser_CheckEnqueueServerCreation_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/CheckEnqueueServerCreationResponse" message="tns:IJsonpWsEndUser_CheckEnqueueServerCreation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetRenameSharedStorage">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRenameSharedStorage" message="tns:IJsonpWsEndUser_SetRenameSharedStorage_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRenameSharedStorageResponse" message="tns:IJsonpWsEndUser_SetRenameSharedStorage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueModifySharedStorage">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueModifySharedStorage" message="tns:IJsonpWsEndUser_SetEnqueueModifySharedStorage_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueModifySharedStorageResponse" message="tns:IJsonpWsEndUser_SetEnqueueModifySharedStorage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueRemoveSharedStorage">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueRemoveSharedStorage" message="tns:IJsonpWsEndUser_SetEnqueueRemoveSharedStorage_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueRemoveSharedStorageResponse" message="tns:IJsonpWsEndUser_SetEnqueueRemoveSharedStorage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueuePurchaseSharedStorage">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueuePurchaseSharedStorage" message="tns:IJsonpWsEndUser_SetEnqueuePurchaseSharedStorage_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueuePurchaseSharedStorageResponse" message="tns:IJsonpWsEndUser_SetEnqueuePurchaseSharedStorage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueAddIQNSharedStorage">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueAddIQNSharedStorage" message="tns:IJsonpWsEndUser_SetEnqueueAddIQNSharedStorage_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueAddIQNSharedStorageResponse" message="tns:IJsonpWsEndUser_SetEnqueueAddIQNSharedStorage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueRemoveIQNSharedStorage">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueRemoveIQNSharedStorage" message="tns:IJsonpWsEndUser_SetEnqueueRemoveIQNSharedStorage_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueRemoveIQNSharedStorageResponse" message="tns:IJsonpWsEndUser_SetEnqueueRemoveIQNSharedStorage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetControlToolActive">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetControlToolActive" message="tns:IJsonpWsEndUser_SetControlToolActive_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetControlToolActiveResponse" message="tns:IJsonpWsEndUser_SetControlToolActive_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetControlToolDisable">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetControlToolDisable" message="tns:IJsonpWsEndUser_SetControlToolDisable_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetControlToolDisableResponse" message="tns:IJsonpWsEndUser_SetControlToolDisable_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetControlToolCheck">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetControlToolCheck" message="tns:IJsonpWsEndUser_GetControlToolCheck_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetControlToolCheckResponse" message="tns:IJsonpWsEndUser_GetControlToolCheck_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetControlToolActivationRequests">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetControlToolActivationRequests" message="tns:IJsonpWsEndUser_GetControlToolActivationRequests_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetControlToolActivationRequestsResponse" message="tns:IJsonpWsEndUser_GetControlToolActivationRequests_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetControlToolActivationRequest">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetControlToolActivationRequest" message="tns:IJsonpWsEndUser_SetControlToolActivationRequest_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetControlToolActivationRequestResponse" message="tns:IJsonpWsEndUser_SetControlToolActivationRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNetworkAdapterConfiguration">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetNetworkAdapterConfiguration" message="tns:IJsonpWsEndUser_GetNetworkAdapterConfiguration_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetNetworkAdapterConfigurationResponse" message="tns:IJsonpWsEndUser_GetNetworkAdapterConfiguration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSerialCommandResult">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetSerialCommandResult" message="tns:IJsonpWsEndUser_GetSerialCommandResult_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetSerialCommandResultResponse" message="tns:IJsonpWsEndUser_GetSerialCommandResult_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueUpdateControlTool">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueUpdateControlTool" message="tns:IJsonpWsEndUser_SetEnqueueUpdateControlTool_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueUpdateControlToolResponse" message="tns:IJsonpWsEndUser_SetEnqueueUpdateControlTool_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetRemovePersonalTemplate">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemovePersonalTemplate" message="tns:IJsonpWsEndUser_SetRemovePersonalTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemovePersonalTemplateResponse" message="tns:IJsonpWsEndUser_SetRemovePersonalTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueuePersonalTemplateCreation">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueuePersonalTemplateCreation" message="tns:IJsonpWsEndUser_SetEnqueuePersonalTemplateCreation_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueuePersonalTemplateCreationResponse" message="tns:IJsonpWsEndUser_SetEnqueuePersonalTemplateCreation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUpdatePersonalTemplate">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetUpdatePersonalTemplate" message="tns:IJsonpWsEndUser_SetUpdatePersonalTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetUpdatePersonalTemplateResponse" message="tns:IJsonpWsEndUser_SetUpdatePersonalTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetControlToolCommandResult">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetControlToolCommandResult" message="tns:IJsonpWsEndUser_GetControlToolCommandResult_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetControlToolCommandResultResponse" message="tns:IJsonpWsEndUser_GetControlToolCommandResult_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAssistanceLanguagesList">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAssistanceLanguagesList" message="tns:IJsonpWsEndUser_GetAssistanceLanguagesList_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAssistanceLanguagesListResponse" message="tns:IJsonpWsEndUser_GetAssistanceLanguagesList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAssistanceLanguages">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAssistanceLanguages" message="tns:IJsonpWsEndUser_GetAssistanceLanguages_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAssistanceLanguagesResponse" message="tns:IJsonpWsEndUser_GetAssistanceLanguages_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetInsertAssistanceRequest">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetInsertAssistanceRequest" message="tns:IJsonpWsEndUser_SetInsertAssistanceRequest_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetInsertAssistanceRequestResponse" message="tns:IJsonpWsEndUser_SetInsertAssistanceRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUpdateAssistanceRequest">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetUpdateAssistanceRequest" message="tns:IJsonpWsEndUser_SetUpdateAssistanceRequest_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetUpdateAssistanceRequestResponse" message="tns:IJsonpWsEndUser_SetUpdateAssistanceRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAssistanceRequestDetails">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAssistanceRequestDetails" message="tns:IJsonpWsEndUser_GetAssistanceRequestDetails_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAssistanceRequestDetailsResponse" message="tns:IJsonpWsEndUser_GetAssistanceRequestDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAssistanceQuotationAcceptance">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAssistanceQuotationAcceptance" message="tns:IJsonpWsEndUser_SetAssistanceQuotationAcceptance_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAssistanceQuotationAcceptanceResponse" message="tns:IJsonpWsEndUser_SetAssistanceQuotationAcceptance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetSendAssistanceRequest">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetSendAssistanceRequest" message="tns:IJsonpWsEndUser_SetSendAssistanceRequest_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetSendAssistanceRequestResponse" message="tns:IJsonpWsEndUser_SetSendAssistanceRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAssistanceRequests">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetUserAssistanceRequests" message="tns:IJsonpWsEndUser_GetUserAssistanceRequests_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetUserAssistanceRequestsResponse" message="tns:IJsonpWsEndUser_GetUserAssistanceRequests_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueLoadBalancerDeletion">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerDeletion" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerDeletion_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerDeletionResponse" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerDeletion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueLoadBalancerPowerOff">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerPowerOff" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerPowerOff_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerPowerOffResponse" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerPowerOff_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueLoadBalancerStart">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerStart" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerStart_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerStartResponse" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerStart_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoadBalancerNotifications">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLoadBalancerNotifications" message="tns:IJsonpWsEndUser_GetLoadBalancerNotifications_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLoadBalancerNotificationsResponse" message="tns:IJsonpWsEndUser_GetLoadBalancerNotifications_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoadBalancers">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLoadBalancers" message="tns:IJsonpWsEndUser_GetLoadBalancers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLoadBalancersResponse" message="tns:IJsonpWsEndUser_GetLoadBalancers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoadBalancerLoads">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLoadBalancerLoads" message="tns:IJsonpWsEndUser_GetLoadBalancerLoads_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLoadBalancerLoadsResponse" message="tns:IJsonpWsEndUser_GetLoadBalancerLoads_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoadBalancerRuleStatistics">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLoadBalancerRuleStatistics" message="tns:IJsonpWsEndUser_GetLoadBalancerRuleStatistics_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetLoadBalancerRuleStatisticsResponse" message="tns:IJsonpWsEndUser_GetLoadBalancerRuleStatistics_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAddLoadBalancerContacts">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAddLoadBalancerContacts" message="tns:IJsonpWsEndUser_SetAddLoadBalancerContacts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAddLoadBalancerContactsResponse" message="tns:IJsonpWsEndUser_SetAddLoadBalancerContacts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetAddLoadBalancerRule">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAddLoadBalancerRule" message="tns:IJsonpWsEndUser_SetAddLoadBalancerRule_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetAddLoadBalancerRuleResponse" message="tns:IJsonpWsEndUser_SetAddLoadBalancerRule_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetRemoveLoadBalancerRule">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveLoadBalancerRule" message="tns:IJsonpWsEndUser_SetRemoveLoadBalancerRule_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveLoadBalancerRuleResponse" message="tns:IJsonpWsEndUser_SetRemoveLoadBalancerRule_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetModifyLoadBalancer">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetModifyLoadBalancer" message="tns:IJsonpWsEndUser_SetModifyLoadBalancer_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetModifyLoadBalancerResponse" message="tns:IJsonpWsEndUser_SetModifyLoadBalancer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetRemoveLoadBalancerContacts">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveLoadBalancerContacts" message="tns:IJsonpWsEndUser_SetRemoveLoadBalancerContacts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetRemoveLoadBalancerContactsResponse" message="tns:IJsonpWsEndUser_SetRemoveLoadBalancerContacts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueLoadBalancerAddInstances">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerAddInstances" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerAddInstances_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerAddInstancesResponse" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerAddInstances_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueLoadBalancerRemoveInstances">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerRemoveInstances" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerRemoveInstances_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerRemoveInstancesResponse" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerRemoveInstances_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueLoadBalancerCreation">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerCreation" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerCreation_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueLoadBalancerCreationResponse" message="tns:IJsonpWsEndUser_SetEnqueueLoadBalancerCreation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPreConfiguredPackages">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPreConfiguredPackages" message="tns:IJsonpWsEndUser_GetPreConfiguredPackages_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetPreConfiguredPackagesResponse" message="tns:IJsonpWsEndUser_GetPreConfiguredPackages_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllCloudIpAddresses">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAllCloudIpAddresses" message="tns:IJsonpWsEndUser_GetAllCloudIpAddresses_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetAllCloudIpAddressesResponse" message="tns:IJsonpWsEndUser_GetAllCloudIpAddresses_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueSetReverseDns">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueSetReverseDns" message="tns:IJsonpWsEndUser_SetEnqueueSetReverseDns_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueSetReverseDnsResponse" message="tns:IJsonpWsEndUser_SetEnqueueSetReverseDns_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueResetReverseDns">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueResetReverseDns" message="tns:IJsonpWsEndUser_SetEnqueueResetReverseDns_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/SetEnqueueResetReverseDnsResponse" message="tns:IJsonpWsEndUser_SetEnqueueResetReverseDns_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReverseDns">
+      <wsdl:input wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetReverseDns" message="tns:IJsonpWsEndUser_GetReverseDns_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.computing.cloud.it/WsEndUser/jsonp/IJsonpWsEndUser/GetReverseDnsResponse" message="tns:IJsonpWsEndUser_GetReverseDns_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

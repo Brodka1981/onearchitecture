@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns1="http://voiceip.pl/nbi/basic" name="ACSWebInterfacePropertyService" targetNamespace="http://voiceip.pl/nbi/basic" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema xmlns:tns="http://ws.mod.smg.ump.avsystem.com" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://ws.mod.smg.ump.avsystem.com">
+      <xsd:simpleType name="Status">
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="APPLIED" />
+          <xsd:enumeration value="WAITING" />
+          <xsd:enumeration value="EMPTY" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="PropertiesStatus">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="matchedDeviceId" nillable="true" type="xsd:string" />
+          <xsd:element minOccurs="0" name="multiShot" type="xsd:boolean" />
+          <xsd:element minOccurs="0" name="status" nillable="true" type="tns:Status" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema xmlns:tns="http://voiceip.pl/nbi/basic" xmlns:ns0="http://ws.mod.smg.ump.avsystem.com" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://voiceip.pl/nbi/basic">
+      <xsd:import namespace="http://ws.mod.smg.ump.avsystem.com" />
+      <xsd:complexType name="ArrayOfString">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="string2stringMap">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="entry">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="key" type="xsd:string" />
+                <xsd:element minOccurs="0" name="value" type="xsd:string" />
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ServiceNotFound">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="getPropertiesById" type="tns:getPropertiesById" />
+      <xsd:complexType name="getPropertiesById">
+        <xsd:sequence>
+          <xsd:element name="identity" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getPropertiesByIdResponse" type="tns:getPropertiesByIdResponse" />
+      <xsd:complexType name="getPropertiesByIdResponse">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="return" nillable="true" type="tns:string2stringMap" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setPropertiesById" type="tns:setPropertiesById" />
+      <xsd:complexType name="setPropertiesById">
+        <xsd:sequence>
+          <xsd:element name="identity" type="xsd:string" />
+          <xsd:element name="multiShot" type="xsd:boolean" />
+          <xsd:element name="properties" type="tns:string2stringMap" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setPropertiesByIdResponse" type="tns:setPropertiesByIdResponse" />
+      <xsd:complexType name="setPropertiesByIdResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="getStatusById" type="tns:getStatusById" />
+      <xsd:complexType name="getStatusById">
+        <xsd:sequence>
+          <xsd:element name="identity" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getStatusByIdResponse" type="tns:getStatusByIdResponse" />
+      <xsd:complexType name="getStatusByIdResponse">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="return" type="ns0:PropertiesStatus" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="removePropertiesById" type="tns:removePropertiesById" />
+      <xsd:complexType name="removePropertiesById">
+        <xsd:sequence>
+          <xsd:element name="identity" type="xsd:string" />
+          <xsd:element name="properties" type="tns:ArrayOfString" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="removePropertiesByIdResponse" type="tns:removePropertiesByIdResponse" />
+      <xsd:complexType name="removePropertiesByIdResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="removeProperties" type="tns:removeProperties" />
+      <xsd:complexType name="removeProperties">
+        <xsd:sequence>
+          <xsd:element name="key" type="xsd:string" />
+          <xsd:element name="value" type="xsd:string" />
+          <xsd:element name="properties" type="tns:ArrayOfString" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="removePropertiesResponse" type="tns:removePropertiesResponse" />
+      <xsd:complexType name="removePropertiesResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="removeServiceById" type="tns:removeServiceById" />
+      <xsd:complexType name="removeServiceById">
+        <xsd:sequence>
+          <xsd:element name="identity" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="removeServiceByIdResponse" type="tns:removeServiceByIdResponse" />
+      <xsd:complexType name="removeServiceByIdResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="removeService" type="tns:removeService" />
+      <xsd:complexType name="removeService">
+        <xsd:sequence>
+          <xsd:element name="key" type="xsd:string" />
+          <xsd:element name="value" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="removeServiceResponse" type="tns:removeServiceResponse" />
+      <xsd:complexType name="removeServiceResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="getAllowedTargetKeys" type="tns:getAllowedTargetKeys" />
+      <xsd:complexType name="getAllowedTargetKeys">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="getAllowedTargetKeysResponse" type="tns:getAllowedTargetKeysResponse" />
+      <xsd:complexType name="getAllowedTargetKeysResponse">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="return" type="tns:ArrayOfString" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="removeAllPropertiesById" type="tns:removeAllPropertiesById" />
+      <xsd:complexType name="removeAllPropertiesById">
+        <xsd:sequence>
+          <xsd:element name="identity" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="removeAllPropertiesByIdResponse" type="tns:removeAllPropertiesByIdResponse" />
+      <xsd:complexType name="removeAllPropertiesByIdResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="getStatus" type="tns:getStatus" />
+      <xsd:complexType name="getStatus">
+        <xsd:sequence>
+          <xsd:element name="key" type="xsd:string" />
+          <xsd:element name="value" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getStatusResponse" type="tns:getStatusResponse" />
+      <xsd:complexType name="getStatusResponse">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="return" type="ns0:PropertiesStatus" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="addProperties" type="tns:addProperties" />
+      <xsd:complexType name="addProperties">
+        <xsd:sequence>
+          <xsd:element name="key" type="xsd:string" />
+          <xsd:element name="value" type="xsd:string" />
+          <xsd:element name="multiShot" type="xsd:boolean" />
+          <xsd:element name="properties" type="tns:string2stringMap" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="addPropertiesResponse" type="tns:addPropertiesResponse" />
+      <xsd:complexType name="addPropertiesResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="getProperties" type="tns:getProperties" />
+      <xsd:complexType name="getProperties">
+        <xsd:sequence>
+          <xsd:element name="key" type="xsd:string" />
+          <xsd:element name="value" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getPropertiesResponse" type="tns:getPropertiesResponse" />
+      <xsd:complexType name="getPropertiesResponse">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="return" nillable="true" type="tns:string2stringMap" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="addPropertiesById" type="tns:addPropertiesById" />
+      <xsd:complexType name="addPropertiesById">
+        <xsd:sequence>
+          <xsd:element name="identity" type="xsd:string" />
+          <xsd:element name="multiShot" type="xsd:boolean" />
+          <xsd:element name="properties" type="tns:string2stringMap" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="addPropertiesByIdResponse" type="tns:addPropertiesByIdResponse" />
+      <xsd:complexType name="addPropertiesByIdResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="setProperties" type="tns:setProperties" />
+      <xsd:complexType name="setProperties">
+        <xsd:sequence>
+          <xsd:element name="key" type="xsd:string" />
+          <xsd:element name="value" type="xsd:string" />
+          <xsd:element name="multiShot" type="xsd:boolean" />
+          <xsd:element name="properties" type="tns:string2stringMap" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setPropertiesResponse" type="tns:setPropertiesResponse" />
+      <xsd:complexType name="setPropertiesResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="removeAllProperties" type="tns:removeAllProperties" />
+      <xsd:complexType name="removeAllProperties">
+        <xsd:sequence>
+          <xsd:element name="key" type="xsd:string" />
+          <xsd:element name="value" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="removeAllPropertiesResponse" type="tns:removeAllPropertiesResponse" />
+      <xsd:complexType name="removeAllPropertiesResponse">
+        <xsd:sequence />
+      </xsd:complexType>
+      <xsd:element name="ServiceNotFound" nillable="true" type="tns:ServiceNotFound" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="removeServiceByIdResponse">
+    <wsdl:part name="parameters" element="ns1:removeServiceByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="setPropertiesResponse">
+    <wsdl:part name="parameters" element="ns1:setPropertiesResponse" />
+  </wsdl:message>
+  <wsdl:message name="setPropertiesByIdResponse">
+    <wsdl:part name="parameters" element="ns1:setPropertiesByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ServiceNotFoundException">
+    <wsdl:part name="ServiceNotFoundException" element="ns1:ServiceNotFound" />
+  </wsdl:message>
+  <wsdl:message name="addPropertiesByIdResponse">
+    <wsdl:part name="parameters" element="ns1:addPropertiesByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="removeServiceById">
+    <wsdl:part name="parameters" element="ns1:removeServiceById" />
+  </wsdl:message>
+  <wsdl:message name="addPropertiesResponse">
+    <wsdl:part name="parameters" element="ns1:addPropertiesResponse" />
+  </wsdl:message>
+  <wsdl:message name="removeServiceResponse">
+    <wsdl:part name="parameters" element="ns1:removeServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="removeAllPropertiesById">
+    <wsdl:part name="parameters" element="ns1:removeAllPropertiesById" />
+  </wsdl:message>
+  <wsdl:message name="removeAllPropertiesResponse">
+    <wsdl:part name="parameters" element="ns1:removeAllPropertiesResponse" />
+  </wsdl:message>
+  <wsdl:message name="removeAllPropertiesByIdResponse">
+    <wsdl:part name="parameters" element="ns1:removeAllPropertiesByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="getProperties">
+    <wsdl:part name="parameters" element="ns1:getProperties" />
+  </wsdl:message>
+  <wsdl:message name="addPropertiesById">
+    <wsdl:part name="parameters" element="ns1:addPropertiesById" />
+  </wsdl:message>
+  <wsdl:message name="removeAllProperties">
+    <wsdl:part name="parameters" element="ns1:removeAllProperties" />
+  </wsdl:message>
+  <wsdl:message name="getStatusResponse">
+    <wsdl:part name="parameters" element="ns1:getStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="getPropertiesById">
+    <wsdl:part name="parameters" element="ns1:getPropertiesById" />
+  </wsdl:message>
+  <wsdl:message name="setPropertiesById">
+    <wsdl:part name="parameters" element="ns1:setPropertiesById" />
+  </wsdl:message>
+  <wsdl:message name="getStatusById">
+    <wsdl:part name="parameters" element="ns1:getStatusById" />
+  </wsdl:message>
+  <wsdl:message name="removePropertiesById">
+    <wsdl:part name="parameters" element="ns1:removePropertiesById" />
+  </wsdl:message>
+  <wsdl:message name="removePropertiesByIdResponse">
+    <wsdl:part name="parameters" element="ns1:removePropertiesByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="removeProperties">
+    <wsdl:part name="parameters" element="ns1:removeProperties" />
+  </wsdl:message>
+  <wsdl:message name="removeService">
+    <wsdl:part name="parameters" element="ns1:removeService" />
+  </wsdl:message>
+  <wsdl:message name="getPropertiesByIdResponse">
+    <wsdl:part name="parameters" element="ns1:getPropertiesByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="getStatusByIdResponse">
+    <wsdl:part name="parameters" element="ns1:getStatusByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="getAllowedTargetKeysResponse">
+    <wsdl:part name="parameters" element="ns1:getAllowedTargetKeysResponse" />
+  </wsdl:message>
+  <wsdl:message name="getAllowedTargetKeys">
+    <wsdl:part name="parameters" element="ns1:getAllowedTargetKeys" />
+  </wsdl:message>
+  <wsdl:message name="getStatus">
+    <wsdl:part name="parameters" element="ns1:getStatus" />
+  </wsdl:message>
+  <wsdl:message name="getPropertiesResponse">
+    <wsdl:part name="parameters" element="ns1:getPropertiesResponse" />
+  </wsdl:message>
+  <wsdl:message name="addProperties">
+    <wsdl:part name="parameters" element="ns1:addProperties" />
+  </wsdl:message>
+  <wsdl:message name="removePropertiesResponse">
+    <wsdl:part name="parameters" element="ns1:removePropertiesResponse" />
+  </wsdl:message>
+  <wsdl:message name="setProperties">
+    <wsdl:part name="parameters" element="ns1:setProperties" />
+  </wsdl:message>
+  <wsdl:portType name="ACSWebInterfacePropertyService">
+    <wsdl:operation name="getPropertiesById">
+      <wsdl:input name="getPropertiesById" message="ns1:getPropertiesById" />
+      <wsdl:output name="getPropertiesByIdResponse" message="ns1:getPropertiesByIdResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="setPropertiesById">
+      <wsdl:input name="setPropertiesById" message="ns1:setPropertiesById" />
+      <wsdl:output name="setPropertiesByIdResponse" message="ns1:setPropertiesByIdResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getStatusById">
+      <wsdl:input name="getStatusById" message="ns1:getStatusById" />
+      <wsdl:output name="getStatusByIdResponse" message="ns1:getStatusByIdResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="removePropertiesById">
+      <wsdl:input name="removePropertiesById" message="ns1:removePropertiesById" />
+      <wsdl:output name="removePropertiesByIdResponse" message="ns1:removePropertiesByIdResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="removeProperties">
+      <wsdl:input name="removeProperties" message="ns1:removeProperties" />
+      <wsdl:output name="removePropertiesResponse" message="ns1:removePropertiesResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="removeServiceById">
+      <wsdl:input name="removeServiceById" message="ns1:removeServiceById" />
+      <wsdl:output name="removeServiceByIdResponse" message="ns1:removeServiceByIdResponse" />
+      <wsdl:fault name="ServiceNotFoundException" message="ns1:ServiceNotFoundException" />
+    </wsdl:operation>
+    <wsdl:operation name="removeService">
+      <wsdl:input name="removeService" message="ns1:removeService" />
+      <wsdl:output name="removeServiceResponse" message="ns1:removeServiceResponse" />
+      <wsdl:fault name="ServiceNotFoundException" message="ns1:ServiceNotFoundException" />
+    </wsdl:operation>
+    <wsdl:operation name="getAllowedTargetKeys">
+      <wsdl:input name="getAllowedTargetKeys" message="ns1:getAllowedTargetKeys" />
+      <wsdl:output name="getAllowedTargetKeysResponse" message="ns1:getAllowedTargetKeysResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="removeAllPropertiesById">
+      <wsdl:input name="removeAllPropertiesById" message="ns1:removeAllPropertiesById" />
+      <wsdl:output name="removeAllPropertiesByIdResponse" message="ns1:removeAllPropertiesByIdResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getStatus">
+      <wsdl:input name="getStatus" message="ns1:getStatus" />
+      <wsdl:output name="getStatusResponse" message="ns1:getStatusResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="addProperties">
+      <wsdl:input name="addProperties" message="ns1:addProperties" />
+      <wsdl:output name="addPropertiesResponse" message="ns1:addPropertiesResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getProperties">
+      <wsdl:input name="getProperties" message="ns1:getProperties" />
+      <wsdl:output name="getPropertiesResponse" message="ns1:getPropertiesResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="addPropertiesById">
+      <wsdl:input name="addPropertiesById" message="ns1:addPropertiesById" />
+      <wsdl:output name="addPropertiesByIdResponse" message="ns1:addPropertiesByIdResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="setProperties">
+      <wsdl:input name="setProperties" message="ns1:setProperties" />
+      <wsdl:output name="setPropertiesResponse" message="ns1:setPropertiesResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="removeAllProperties">
+      <wsdl:input name="removeAllProperties" message="ns1:removeAllProperties" />
+      <wsdl:output name="removeAllPropertiesResponse" message="ns1:removeAllPropertiesResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

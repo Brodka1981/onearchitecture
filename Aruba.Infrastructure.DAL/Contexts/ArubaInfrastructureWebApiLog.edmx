@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaInfrastructureWebApiLog.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="USP_Infrastructure_GetFailedWebAPIs" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Hours" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Infrastructure_GetSlowWebAPIs" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Hours" Type="int" Mode="In" />
+          <Parameter Name="MaxSec" Type="int" Mode="In" />
+          <Parameter Name="MaxAsyncSec" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Infrastructure_GetWebApiExecStats" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MinuteDeltaTime" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <EntityContainer Name="ArubaInfrastructureWebApiLogStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaInfrastructureWebApiLog" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaInfrastructureWebApiLogEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="USP_Infrastructure_GetWebApiExecStats" ReturnType="Collection(ArubaInfrastructureWebApiLog.USP_Infrastructure_GetWebApiExecStats_Result)">
+            <Parameter Name="MinuteDeltaTime" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_GetFailedWebAPIs" ReturnType="Collection(ArubaInfrastructureWebApiLog.USP_Infrastructure_GetFailedWebAPIs_Result)">
+            <Parameter Name="Hours" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_GetSlowWebAPIs" ReturnType="Collection(ArubaInfrastructureWebApiLog.USP_Infrastructure_GetSlowWebAPIs_Result)">
+            <Parameter Name="Hours" Mode="In" Type="Int32" />
+            <Parameter Name="MaxSec" Mode="In" Type="Int32" />
+            <Parameter Name="MaxAsyncSec" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="USP_Infrastructure_GetWebApiExecStats_Result">
+          <Property Type="String" Name="Request_Controller" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Request_Action" Nullable="true" MaxLength="255" />
+          <Property Type="Int32" Name="CountRows" Nullable="true" />
+          <Property Type="Double" Name="AvgExecutionTime" Nullable="true" />
+          <Property Type="Double" Name="MaxExecutionTime" Nullable="true" />
+          <Property Type="Double" Name="MinExecutionTime" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetFailedWebAPIs_Result">
+          <Property Type="Int32" Name="LogId" Nullable="false" />
+          <Property Type="DateTime" Name="LogDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="LogLevel" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="Request_Date" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Request_Controller" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Request_Action" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Request_Method" Nullable="true" MaxLength="255" />
+          <Property Type="DateTime" Name="Response_Date" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="Response_Success" Nullable="true" />
+          <Property Type="String" Name="Response_ResultCode" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Response_ResultMessage" Nullable="true" />
+          <Property Type="String" Name="Request_RequestID" Nullable="true" MaxLength="255" />
+          <Property Type="Boolean" Name="Request_IsAsync" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetSlowWebAPIs_Result">
+          <Property Type="Int32" Name="LogId" Nullable="false" />
+          <Property Type="DateTime" Name="LogDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="LogLevel" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="Request_Date" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Request_Controller" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Request_Action" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Request_Method" Nullable="true" MaxLength="255" />
+          <Property Type="DateTime" Name="Response_Date" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="Response_Success" Nullable="true" />
+          <Property Type="String" Name="Response_ResultCode" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Response_ResultMessage" Nullable="true" />
+          <Property Type="String" Name="Request_RequestID" Nullable="true" MaxLength="255" />
+          <Property Type="Boolean" Name="Request_IsAsync" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaInfrastructureWebApiLogStoreContainer" CdmEntityContainer="ArubaInfrastructureWebApiLogEntities" >
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetWebApiExecStats" FunctionName="ArubaInfrastructureWebApiLog.Store.USP_Infrastructure_GetWebApiExecStats">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureWebApiLog.USP_Infrastructure_GetWebApiExecStats_Result">
+                <ScalarProperty Name="Request_Controller" ColumnName="Request_Controller" />
+                <ScalarProperty Name="Request_Action" ColumnName="Request_Action" />
+                <ScalarProperty Name="CountRows" ColumnName="CountRows" />
+                <ScalarProperty Name="AvgExecutionTime" ColumnName="AvgExecutionTime" />
+                <ScalarProperty Name="MaxExecutionTime" ColumnName="MaxExecutionTime" />
+                <ScalarProperty Name="MinExecutionTime" ColumnName="MinExecutionTime" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetFailedWebAPIs" FunctionName="ArubaInfrastructureWebApiLog.Store.USP_Infrastructure_GetFailedWebAPIs">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureWebApiLog.USP_Infrastructure_GetFailedWebAPIs_Result">
+                <ScalarProperty Name="LogId" ColumnName="LogId" />
+                <ScalarProperty Name="LogDate" ColumnName="LogDate" />
+                <ScalarProperty Name="LogLevel" ColumnName="LogLevel" />
+                <ScalarProperty Name="Request_Date" ColumnName="Request_Date" />
+                <ScalarProperty Name="Request_Controller" ColumnName="Request_Controller" />
+                <ScalarProperty Name="Request_Action" ColumnName="Request_Action" />
+                <ScalarProperty Name="Request_Method" ColumnName="Request_Method" />
+                <ScalarProperty Name="Response_Date" ColumnName="Response_Date" />
+                <ScalarProperty Name="Response_Success" ColumnName="Response_Success" />
+                <ScalarProperty Name="Response_ResultCode" ColumnName="Response_ResultCode" />
+                <ScalarProperty Name="Response_ResultMessage" ColumnName="Response_ResultMessage" />
+                <ScalarProperty Name="Request_RequestID" ColumnName="Request_RequestID" />
+                <ScalarProperty Name="Request_IsAsync" ColumnName="Request_IsAsync" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetSlowWebAPIs" FunctionName="ArubaInfrastructureWebApiLog.Store.USP_Infrastructure_GetSlowWebAPIs">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaInfrastructureWebApiLog.USP_Infrastructure_GetSlowWebAPIs_Result">
+                <ScalarProperty Name="LogId" ColumnName="LogId" />
+                <ScalarProperty Name="LogDate" ColumnName="LogDate" />
+                <ScalarProperty Name="LogLevel" ColumnName="LogLevel" />
+                <ScalarProperty Name="Request_Date" ColumnName="Request_Date" />
+                <ScalarProperty Name="Request_Controller" ColumnName="Request_Controller" />
+                <ScalarProperty Name="Request_Action" ColumnName="Request_Action" />
+                <ScalarProperty Name="Request_Method" ColumnName="Request_Method" />
+                <ScalarProperty Name="Response_Date" ColumnName="Response_Date" />
+                <ScalarProperty Name="Response_Success" ColumnName="Response_Success" />
+                <ScalarProperty Name="Response_ResultCode" ColumnName="Response_ResultCode" />
+                <ScalarProperty Name="Response_ResultMessage" ColumnName="Response_ResultMessage" />
+                <ScalarProperty Name="Request_RequestID" ColumnName="Request_RequestID" />
+                <ScalarProperty Name="Request_IsAsync" ColumnName="Request_IsAsync" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:complexType name="GetJobsOperationStatusRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Jobs" nillable="true" type="q1:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetJobsOperationStatusRequest" nillable="true" type="tns:GetJobsOperationStatusRequest" />
+  <xs:complexType name="GetJobsOperationStatusResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Jobs" nillable="true" type="tns:ArrayOfGetJobsOperationStatusResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetJobsOperationStatusResponse" nillable="true" type="tns:GetJobsOperationStatusResponse" />
+  <xs:complexType name="ArrayOfGetJobsOperationStatusResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetJobsOperationStatusResult" nillable="true" type="tns:GetJobsOperationStatusResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetJobsOperationStatusResult" nillable="true" type="tns:ArrayOfGetJobsOperationStatusResult" />
+  <xs:complexType name="GetJobsOperationStatusResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="JobID" type="xs:int" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Status" type="q2:JobStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetJobsOperationStatusResult" nillable="true" type="tns:GetJobsOperationStatusResult" />
+  <xs:complexType name="CheckCloudBilledResourcesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Resources" nillable="true" type="tns:ArrayOfCheckCloudBilledResourcesItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CheckCloudBilledResourcesRequest" nillable="true" type="tns:CheckCloudBilledResourcesRequest" />
+  <xs:complexType name="ArrayOfCheckCloudBilledResourcesItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CheckCloudBilledResourcesItem" nillable="true" type="tns:CheckCloudBilledResourcesItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCheckCloudBilledResourcesItem" nillable="true" type="tns:ArrayOfCheckCloudBilledResourcesItem" />
+  <xs:complexType name="CheckCloudBilledResourcesItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CheckCloudBilledResourcesItem" nillable="true" type="tns:CheckCloudBilledResourcesItem" />
+  <xs:complexType name="CheckCloudBilledResourcesResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Items" nillable="true" type="tns:ArrayOfCheckCloudBilledResourcesResultItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CheckCloudBilledResourcesResponse" nillable="true" type="tns:CheckCloudBilledResourcesResponse" />
+  <xs:complexType name="ArrayOfCheckCloudBilledResourcesResultItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CheckCloudBilledResourcesResultItem" nillable="true" type="tns:CheckCloudBilledResourcesResultItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCheckCloudBilledResourcesResultItem" nillable="true" type="tns:ArrayOfCheckCloudBilledResourcesResultItem" />
+  <xs:complexType name="CheckCloudBilledResourcesResultItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Billed" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DatacenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CheckCloudBilledResourcesResultItem" nillable="true" type="tns:CheckCloudBilledResourcesResultItem" />
+</xs:schema>

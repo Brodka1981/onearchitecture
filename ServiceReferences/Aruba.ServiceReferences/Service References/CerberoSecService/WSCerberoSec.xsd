@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/CerberoEntity.EntitiesRequest" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/CerberoEntity.EntitiesRequest" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" />
+  <xs:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" />
+  <xs:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd8" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="GetUserPasswordRequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUserPasswordRequestData" nillable="true" type="tns:GetUserPasswordRequestData" />
+  <xs:complexType name="GetUserPasswordChangedRequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUserPasswordChangedRequestData" nillable="true" type="tns:GetUserPasswordChangedRequestData" />
+  <xs:complexType name="GetServicePasswordRequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="externalServiceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetServicePasswordRequestData" nillable="true" type="tns:GetServicePasswordRequestData" />
+  <xs:complexType name="GetServicePartialPasswordRequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="externalServiceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetServicePartialPasswordRequestData" nillable="true" type="tns:GetServicePartialPasswordRequestData" />
+  <xs:complexType name="GetServiceHashedPasswordRequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ConvertType" type="tns:GetServiceHashedPasswordRequestData.eConvertType" />
+      <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="externalServiceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetServiceHashedPasswordRequestData" nillable="true" type="tns:GetServiceHashedPasswordRequestData" />
+  <xs:simpleType name="GetServiceHashedPasswordRequestData.eConvertType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="standard" />
+      <xs:enumeration value="unix" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GetServiceHashedPasswordRequestData.eConvertType" nillable="true" type="tns:GetServiceHashedPasswordRequestData.eConvertType" />
+  <xs:complexType name="ModifyServicePasswordRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q1:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Data" nillable="true" type="tns:ModifyServicePasswordRequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ModifyServicePasswordRequest" nillable="true" type="tns:ModifyServicePasswordRequest" />
+  <xs:complexType name="ModifyServicePasswordRequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ExternalServiceID" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" minOccurs="0" name="Password" nillable="true" type="q2:ServicePassword" />
+      <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ModifyServicePasswordRequestData" nillable="true" type="tns:ModifyServicePasswordRequestData" />
+  <xs:complexType name="GetUserHashedPasswordRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q3:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Data" nillable="true" type="tns:GetUserHashedPasswordRequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetUserHashedPasswordRequest" nillable="true" type="tns:GetUserHashedPasswordRequest" />
+  <xs:complexType name="GetUserHashedPasswordRequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HashType" type="tns:GetUserHashedPasswordRequestData.eHashType" />
+      <xs:element minOccurs="0" name="userName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUserHashedPasswordRequestData" nillable="true" type="tns:GetUserHashedPasswordRequestData" />
+  <xs:simpleType name="GetUserHashedPasswordRequestData.eHashType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="standard" />
+      <xs:enumeration value="unix" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GetUserHashedPasswordRequestData.eHashType" nillable="true" type="tns:GetUserHashedPasswordRequestData.eHashType" />
+  <xs:complexType name="CreateChildUserRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q4:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Child" nillable="true" type="tns:CreateChildUserRequest.ChildUser" />
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CreateChildUserRequest" nillable="true" type="tns:CreateChildUserRequest" />
+  <xs:complexType name="CreateChildUserRequest.ChildUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Roles" nillable="true" type="q5:ArrayOfstring" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreateChildUserRequest.ChildUser" nillable="true" type="tns:CreateChildUserRequest.ChildUser" />
+  <xs:complexType name="DeleteUserRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q6:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeleteUserRequest" nillable="true" type="tns:DeleteUserRequest" />
+  <xs:complexType name="GetUserInfoRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q7:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetUserInfoRequest" nillable="true" type="tns:GetUserInfoRequest" />
+  <xs:complexType name="GetLogRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q8:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="DateFine" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="DateIns" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetLogRequest" nillable="true" type="tns:GetLogRequest" />
+  <xs:complexType name="AddServiceSHAPasswordRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q9:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="ExternalServiceID" type="xs:int" />
+          <xs:element minOccurs="0" name="PasswordTypeID" type="xs:int" />
+          <xs:element minOccurs="0" name="PwdInChiaro" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AddServiceSHAPasswordRequest" nillable="true" type="tns:AddServiceSHAPasswordRequest" />
+  <xs:complexType name="CheckServiceLoginSHARequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q10:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ExternalServiceID" nillable="true" type="q11:ArrayOfint" />
+          <xs:element minOccurs="0" name="PasswordTypeID" type="xs:int" />
+          <xs:element minOccurs="0" name="PwdInChiaro" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckServiceLoginSHARequest" nillable="true" type="tns:CheckServiceLoginSHARequest" />
+  <xs:complexType name="DeleteServiceRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q12:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="ExternalServiceID" type="xs:int" />
+          <xs:element minOccurs="0" name="PasswordTypeID" type="xs:int" />
+          <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+          <xs:element minOccurs="0" name="deletionType" type="tns:DeletionType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DeleteServiceRequest" nillable="true" type="tns:DeleteServiceRequest" />
+  <xs:simpleType name="DeletionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Physical" />
+      <xs:enumeration value="Logical" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DeletionType" nillable="true" type="tns:DeletionType" />
+  <xs:complexType name="GetServiceSHAPasswordRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q13:CerberoSecRequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="ConvertType" type="xs:int" />
+          <xs:element minOccurs="0" name="ExternalServiceID" type="xs:int" />
+          <xs:element minOccurs="0" name="PasswordTypeID" type="xs:int" />
+          <xs:element minOccurs="0" name="ServiceTypeID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetServiceSHAPasswordRequest" nillable="true" type="tns:GetServiceSHAPasswordRequest" />
+</xs:schema>

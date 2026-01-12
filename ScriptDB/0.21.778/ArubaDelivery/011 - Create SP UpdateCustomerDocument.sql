@@ -1,0 +1,34 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF EXISTS (SELECT 1 FROM sys.objects WHERE [type] = 'P' AND [name] = 'UpdateCustomerDocument')
+    DROP PROCEDURE [dbo].[UpdateCustomerDocument]
+GO
+
+CREATE PROCEDURE [dbo].[UpdateCustomerDocument]
+(
+    @ServiceCustomerDocumentId INT,    
+    @IdentityDocumentNumber NVARCHAR(150),
+	@IssuingBody NVARCHAR(255),
+	@IssueDate NVARCHAR(150),
+	@ExpirationDateOnUtc DATETIME,
+	@UploadIPAddress NVARCHAR(150)		
+)
+AS
+BEGIN
+
+    UPDATE ServiceCustomerDocuments
+	SET
+         IdentityDocumentNumber = @IdentityDocumentNumber,
+		 IssuingBody = @IssuingBody,
+		 IssueDate = @IssueDate,
+		 ExpirationDateOnUtc = @ExpirationDateOnUtc,
+		 UploadIPAddress = @UploadIPAddress		
+	WHERE ServiceCustomerDocumentId = @ServiceCustomerDocumentId
+
+END

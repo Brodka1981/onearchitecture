@@ -1,0 +1,20 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+
+USE [ArubaNotificationV2]
+GO
+
+IF NOT EXISTS(SELECT TOP 1 1 FROM INFORMATION_SCHEMA.COLUMNS 
+	WHERE TABLE_NAME = 'NotificationEvents'
+	AND COLUMN_NAME = 'LanguageIsoCode')
+BEGIN
+	
+	ALTER TABLE [dbo].[NotificationEvents] ADD 
+		[LanguageIsoCode] [VARCHAR](8) NULL
+
+END
+GO
+
+
+COMMIT
+GO

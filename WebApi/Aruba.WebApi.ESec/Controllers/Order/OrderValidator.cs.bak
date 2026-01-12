@@ -1,0 +1,415 @@
+﻿using System;
+using System.Linq;
+using System.Configuration;
+using System.Collections.Generic;
+using Aruba.Business.DTO;
+using Aruba.Business.DTO.ESecurity;
+using Aruba.Business.DTO.TECHNORAIL.ESecurity.Conventions;
+using Aruba.Business.ReadModel.Enums;
+using Aruba.Interfaces.ReadModel;
+using Aruba.Interfaces.Esecurity.Interfaces;
+using Aruba.MessageBrokerSystem.Entities;
+using Aruba.Workflow.ESecurity.Conventions;
+using Aruba.Workflow.ESecurity.Conventions.Config;
+using Aruba.Workflow.WebApi.Common.Controllers.Base;
+
+
+namespace Aruba.WebApi.ESecurity.Controllers.Order
+{
+    public class OrderValidator : ApiControllerValidatorBase<ESecurityOrder>
+    {
+        private readonly ISpidBusinessLayer _spidBl;
+        private readonly ISpidProvisioningProvider _spidProvider;
+
+        public OrderValidator(ISpidBusinessLayer spidBl, ISpidProvisioningProvider provider, ApiControllerBase controller) : base(controller)
+        {
+            _spidBl = spidBl;
+            _spidProvider = provider;
+        }
+
+        public override void Validate(ESecurityOrder body)
+        {
+            if (body == null)
+            {
+                throw new WorkflowOperationException(MessageCodesESecurity.ERR_ORDER_BODY_NULL);
+            }
+
+            if (body.SpidOrder != null && body.SubConservationOrder != null)
+            {
+                throw new WorkflowOperationException(MessageCodesESecurity.ERR_ORDER_MULTIPLE_NOT_ALLOWED);
+            }
+
+            SubjectLegalType subjectLegalType = SubjectLegalType.Unknown;
+
+            if (body.AnagraphicData.Anagrafica.IDTipoUtenteAnagrafica.HasValue)
+                subjectLegalType = _spidBl.ConvertToSubjectLegalType(body.AnagraphicData.Anagrafica.IDTipoUtenteAnagrafica.Value);
+            else
+            {
+                subjectLegalType = _spidBl.GetSubjectLegalTypeID(new SubjectLegalTypeRequest(
+                    body.AnagraphicData.Anagrafica.Stato,
+                    body.AnagraphicData.Anagrafica.Nome,
+                    body.AnagraphicData.DatiAggiuntivi != null ? body.AnagraphicData.DatiAggiuntivi.Cognome : string.Empty,
+                    body.AnagraphicData.Anagrafica.CognomeRs,
+                    body.AnagraphicData.Anagrafica.CodiceFiscale,
+                    body.AnagraphicData.Anagrafica.PartitaIva
+                    ));
+            }
+
+            if (subjectLegalType.Equals(SubjectLegalType.Unknown) || subjectLegalType.Equals(SubjectLegalType.Other))
+                throw new WorkflowOperationException(MessageCodesESecurity.ERR_ORDER_INVALID_ANAGRAPHIC.AddPar(new string[] { subjectLegalType.ToString() }));
+
+            if (body.SubConservationOrder != null)
+            {
+                if (subjectLegalType == SubjectLegalType.Individual)
+                {
+                    throw new WorkflowOperationException(MessageCodesESecurity.ERR_SUBCONS_INDIVIDUAL_CANT_BUY_SUBCONS);
+                }
+
+                var deliveryReadModelInterface = new DELIVERY_ReadModelInterface(null);
+                var subConservationService = deliveryReadModelInterface.GetSubConservationServicesForCustomer(body.AnagraphicData.Anagrafica.IDAnagrafica).OrderByDescending(s => s.ServiceID).FirstOrDefault();
+
+                if (body.SubConservationOrder.ServiceId.HasValue)
+                {
+                    if (subConservationService == null)
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SUBCONS_SERVICE_NOT_PRESENT);
+
+                    if (!subConservationService.ServiceID.Equals(body.SubConservationOrder.ServiceId.Value))
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SUBCONS_SERVICE_NOT_VALID);
+
+                    TECHNO_PEC_ReadModelInterface technoPecRead = new TECHNO_PEC_ReadModelInterface(null);
+                    var subConservationServiceOrders = technoPecRead.GetSubConservationOrders(subConservationService.ServiceID);
+
+                    if (subConservationServiceOrders.Any(o => !o.FlagEvaso && (o.Annullato == null || !o.Annullato.Value)))
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SUBCONSERVATION_RENEW_ALREADY_PRESENT);
+
+                    var storageGbProductCode = ConfigurationManager.AppSettings["SubConservation.StorageGbProductCode"];
+
+                    if (body.SubConservationOrder.RootProductCode != null)
+                    {
+                        //Renew or renew + upgrade check.
+                        if (body.SubConservationOrder.Duration < 1)
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SUBCONSERVATION_INCONSISTENT_DATA);
+
+                        var itemChildRenew = body.SubConservationOrder.OrderItems.SingleOrDefault(i => i.ProductCode.Equals(storageGbProductCode) && i.PricingType.Equals(PricingType.Renew));
+                        if (itemChildRenew != null && itemChildRenew.Quantity < 1)
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SUBCONSERVATION_INCONSISTENT_DATA);
+
+                        var itemChildUpgrade = body.SubConservationOrder.OrderItems.SingleOrDefault(i => i.ProductCode.Equals(storageGbProductCode) && i.PricingType.Equals(PricingType.Upgrade));
+                        if (itemChildUpgrade != null && itemChildUpgrade.Quantity != 1)
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SUBCONSERVATION_INCONSISTENT_DATA);
+                    }
+                    else
+                    {
+                        //Upgrade check.
+                        var itemChild = body.SubConservationOrder.OrderItems.SingleOrDefault(i => i.ProductCode.Equals(storageGbProductCode) && i.PricingType.Equals(PricingType.Upgrade));
+                        if (itemChild == null || itemChild.Quantity != 1)
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SUBCONSERVATION_INCONSISTENT_DATA);
+                    }
+                }
+                else
+                {
+                    if (subConservationService != null)
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SUBCONS_SERVICE_ALREADY_PRESENT.AddPar(subConservationService.ServiceID));
+                }
+            }
+
+            if (body.SpidOrder != null)
+            {
+
+                var RootIndividualProductCode = ConfigurationManager.AppSettings["Spid.RootIndividualProductCode"];
+                var RootLegalProductCode = ConfigurationManager.AppSettings["Spid.RootLegalProductCode"];
+                var RootProfessionalProductCode = ConfigurationManager.AppSettings["Spid.RootProfessionalProductCode"];
+                var RootUnderageProductCode = ConfigurationManager.AppSettings["Spid.RootUnderageProductCode"];
+                
+                var RootUpsellingProductCode = ConfigurationManager.AppSettings["Spid.RootUpsellingProductCode"];
+                var spidOtpCategoryCode = ConfigurationManager.AppSettings["Spid.OtpProductCategoryCode"];
+                var spidMaxOtpFeatureCode = ConfigurationManager.AppSettings["Spid.MaxOtpFeatureName"];
+
+<<<<<<< .working
+                var deliveryReadModelInterface = new DELIVERY_ReadModelInterface(null); 
+                var spidServiceListAll= deliveryReadModelInterface.GetSpidIdentityServicesForCustomer(body.AnagraphicData.Anagrafica.IDAnagrafica,true).ToList();
+                var spidServiceList = spidServiceListAll?.Where(x=>x.ServiceStatusID!=10).ToList(); // Non include i cancellati
+||||||| .merge-left.r712674
+                var deliveryReadModelInterface = new DELIVERY_ReadModelInterface(null);
+                var spidServiceList = deliveryReadModelInterface.GetSpidIdentityServicesForCustomer(body.AnagraphicData.Anagrafica.IDAnagrafica).ToList();
+=======
+                // CHECK FISCALCODE
+                if( ( body.SpidOrder.RootProductCode.Equals(RootIndividualProductCode)
+                    || body.SpidOrder.RootProductCode.Equals(RootProfessionalProductCode) )
+                   && !string.IsNullOrWhiteSpace(body.AnagraphicData.Anagrafica.CodiceFiscale)
+                   && !Utils.FiscalValidator.IsFormalFiscalCodeValid(
+                        body.AnagraphicData.Anagrafica.CodiceFiscale,
+                        body.AnagraphicData.Anagrafica.Stato, true)
+                    )                
+                    throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_INVALID_FISCALCODE);                
+
+                var deliveryReadModelInterface = new DELIVERY_ReadModelInterface(null);
+                var spidServiceList = deliveryReadModelInterface.GetSpidIdentityServicesForCustomer(body.AnagraphicData.Anagrafica.IDAnagrafica).ToList();
+>>>>>>> .merge-right.r712675
+                var spidServiceIndividual = spidServiceList?.Where(x => x.SpidIdentityTypeCode == RootIndividualProductCode).FirstOrDefault();
+                var spidServiceLegal = spidServiceList?.Where(x => x.SpidIdentityTypeCode == RootLegalProductCode).FirstOrDefault();
+                var spidServiceProfessional = spidServiceList?.Where(x => x.SpidIdentityTypeCode == RootProfessionalProductCode).FirstOrDefault();
+                var spidServiceUnderage = spidServiceList?.Where(x => x.SpidIdentityTypeCode == RootUnderageProductCode).FirstOrDefault();
+                var spidServiceUnderageDeleted = spidServiceListAll?.Where(x => x.SpidIdentityTypeCode == RootUnderageProductCode && x.ServiceStatusID==10).FirstOrDefault();
+
+
+
+                string SpidPriceListCode = OrderHelper.SpidDefaultPriceListCode;
+                //Check convention
+                var conventionCode = body.SpidOrder.ConventionCode;
+                if (!string.IsNullOrEmpty(conventionCode))
+                {
+                    var Comm_ReadModelInterface = new COMM_ReadModelInterface(null);
+                    var conventionData = Comm_ReadModelInterface.GetConventionData(conventionCode, DateTime.Now.Date);
+                    if ((conventionData != null) && (conventionData.Any()))
+                    {
+                        SpidPriceListCode = conventionData.FirstOrDefault().PriceListCode;
+
+                        var serviceTypeId = (int)Business.DTO.Enums.ServiceType.SPID;
+                        var customerEmail = body.AnagraphicData.Anagrafica.Email;
+
+                        #region SOLUZIONE INTERNA A ONE ARCH
+                        var ownerData = new OwnerData() { Email = customerEmail };
+
+                        // istanziamo la factory che raccoglie le logiche di validazione delle convenzioni
+                        var conventionCheckerFactory = new ConventionCheckerFactory();
+
+                        // recuperiamo la configurazione per la calidazione della convenzione Prysmian
+                        var sectionName = PrysmianConventionConfigurationSection.Name;
+                        var configSection = ConfigurationManager.GetSection(sectionName);
+                        var checkerConfig = (PrysmianConventionConfigurationSection)configSection;
+
+                        // Aggiungiamo il validatore Prysmian alla factory
+                        conventionCheckerFactory.AddConventionChecker(
+                            new ConventionCheckerPrysmian(checkerConfig));
+
+                        // verifichiamo la validità della convenzione per la richiesta
+                        var res = new ConventionManager(conventionCheckerFactory, new COMM_ReadModelInterface(null))
+                            .CheckUserEnabledToConvention(serviceTypeId, conventionCode, ownerData);
+
+                        if (!res.Success)
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_CONVENTION_CUSTOMER_EMAIL_NOT_VALID.AddPar(new[] { customerEmail, conventionCode }));
+                        #endregion SOLUZIONE INTERNA A ONE ARCH
+
+                        #region SOLUZIONE FRAMEWORK COMMON.ASMX
+                        //var userData = new ConventionUserData() { Email = customerEmail };
+
+                        //var commonService = new ServiceManager().GetCommonService();
+                        //var frameworkRequest = new ConventionCheckUserRequest()
+                        //{
+                        //    ConventionCode = conventionCode,
+                        //    ServiceTypeId = serviceTypeId,
+                        //    UserData = userData
+                        //};
+                        //var frameworkResponse = commonService.CheckUserEnabledToConvention(frameworkRequest);
+
+                        //if (!frameworkResponse.Success || !frameworkResponse.Value.Success)
+                        //    throw new WorkflowOperationException(MessageCodesESecurity.ERR_CONVENTION_CUSTOMER_EMAIL_NOT_VALID.AddPar(new[] { customerEmail, conventionCode }));
+                        #endregion SOLUZIONE FRAMEWORK COMMON.ASMX
+                    }
+                    else
+                    {
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_CONVENTION_NOT_FOUND);
+                    }
+                }
+
+                //Loading catalog
+                var commReadModel = new COMM_ReadModelInterface(null);
+                var catalog = commReadModel.GetCatalog(null, "Aruba", "SPID", false, null, SpidPriceListCode);
+
+                //Checking collision spidSelectedType<->SubjectType
+                if ((body.SpidOrder.RootProductCode == RootIndividualProductCode || body.SpidOrder.RootProductCode == RootProfessionalProductCode) && subjectLegalType == SubjectLegalType.Company_Business)
+                {
+                    //Check if user can select LegalProductRoot
+                    bool canPurchaseLegal = catalog.Products.Any(x => x.ProductCode == RootLegalProductCode);
+                    //Controllo del messaggio: è diverso in base al fatto che il catalog contenga spid business
+                    //il messaggio viene mostrato sul frontend è può essere fuorviante
+                    if (canPurchaseLegal)
+                    {
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_INDIVIDUAL_CANT_BUY_LEGAL_BUNDLE);
+                    }
+                    else
+                    {
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_INDIVIDUAL_LEGAL_NOT_ENABLED);
+                    }
+                }
+                else if (body.SpidOrder.RootProductCode == RootLegalProductCode && (subjectLegalType == SubjectLegalType.Individual || subjectLegalType == SubjectLegalType.IndividualBusiness || subjectLegalType == SubjectLegalType.Freelance))
+                {
+                    throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_LEGAL_CANT_BUY_LEGAL_BUNDLE);
+                }
+
+
+                var identityProduct = catalog.Products.FirstOrDefault(p => p.ProductCode == body.SpidOrder.RootProductCode);
+                var maxOtpQuantityFeature = identityProduct.ProductFeatures.FirstOrDefault(f => f.ProductFeatureCode == spidMaxOtpFeatureCode);
+
+                if (body.SpidOrder.SpidIdentityId.HasValue)
+                {
+                    //Upselling
+                    spidServiceList.ForEach(spidService =>
+                    {
+                        if (spidService == null || body.SpidOrder.SpidIdentityId.Value != spidService.ServiceID)
+                        {
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_TO_UPSELLING_NOT_VALID.AddPar(spidService.ServiceID));
+                        }
+                        if (spidService.SpidIdentificationTypeCode == body.SpidOrder.IdentityRecognitionSelectedCode && body.SpidOrder.OrderItems.Any(oi => oi.ProductCode == spidService.SpidIdentificationTypeCode))
+                        {
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_IDENTIFICATIONTYPE_ALREADY_PRESENT.AddPar(spidService.ServiceID, body.SpidOrder.IdentityRecognitionSelectedCode));
+                        }
+
+
+
+                        // get data from spidbe provider
+                        Business.DTO.ExternalServices.Exentrica.Spid spidUpdated = null;
+                        try
+                        {
+                            var identificationType = _spidBl.GetSpidIdentificationTypeFromParentServiceID(
+                                  spidService.ParentServiceID.HasValue
+                                ? spidService.ParentServiceID.Value
+                                : spidService.ServiceID
+                                );
+                            spidUpdated = _spidProvider.GetEntireSpidService(spidService.SpidIdentityId, identificationType);
+                        }
+                        catch (Exception ex)
+                        {
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_GET_FROM_EXT_PROVIDER.AddPar(ex.Message, ex.StackTrace));
+                        }
+
+                        if (maxOtpQuantityFeature != null)
+                        {
+                            var maxOtpQuantity = Convert.ToInt32(maxOtpQuantityFeature.Value);
+                            var spidOtps = _spidBl.GetSpidOtpServiceDetails(body.AnagraphicData.Anagrafica.IDAnagrafica);
+
+                            foreach (var item in body.SpidOrder.OrderItems)
+                            {
+                                if ((item.Renew_ServiceID.HasValue) && (item.Renew_ServiceID > 0))
+                                {   //Renew item
+
+                                    int checkServiceID = item.Renew_ServiceID.Value;
+                                    int? checkArticleID = commReadModel.GetTechnorailArticleIdByCommSysProductCode(item.ProductCode);
+
+                                    //check if there are locking codition
+                                    Business.ReadModel.RenewLockingCondition checkResult = _spidBl.GetSpidRenewLockingConditions(checkServiceID, checkArticleID, spidUpdated);
+
+                                    if (checkResult.IdentityOrderToProcessExist)
+                                    { throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_RENEW_LOCKING_CONDITION.AddPar(checkResult.IdentityLockingOrder)); }
+
+                                    if (checkResult.ArticleOrderToProcessExist)
+                                    { throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_RENEW_LOCKING_CONDITION.AddPar(checkResult.ArticleLockingOrder)); }
+                                }
+                                else
+                                {   //Upselling
+                                    var catalogProd = catalog.Products.FirstOrDefault(p => p.ProductCode == item.ProductCode);
+                                    var otpService = spidOtps.FirstOrDefault(o => o.SpidOtpCode == item.ProductCode);
+
+                                    if (catalogProd != null && catalogProd.CategoryCode == spidOtpCategoryCode)
+                                    {
+                                        if (item.Quantity + (otpService == null ? 0 : otpService.SpidOtpQuantity) > maxOtpQuantity)
+                                        {
+                                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_OTP_QUANTITY_NOT_VALID);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+
+                    
+
+                   
+                }
+                else
+                {
+
+                    //First purchase individual e professional, added underage
+                    // se ho spid personal posso acquistare spid_professional
+                    // se ho spid_professional posso acquistare spid_personal
+                    // se ho spid_professional e spid_personal posso acquistare soltanto spid minori
+                    
+                    // ACQUISTO SPID INDIVIDUAL MA SPID INDIVIDUAL PRESENTE
+                    if (body.SpidOrder.RootProductCode == RootIndividualProductCode && spidServiceIndividual != null)
+                    {
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_ALREADY_PRESENT.AddPar(spidServiceList.Select(x => x.ServiceID.ToString()).Aggregate((p, s) => p + "," + s)));
+                    }
+                    // ACQUISTO SPID PROFESSIONAL MA SPID PROFESSIONAL PRESENTE
+                    if (body.SpidOrder.RootProductCode == RootProfessionalProductCode && spidServiceProfessional != null)
+                    {
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_PROFESSIONAL_ALREADY_PRESENT.AddPar(spidServiceList.Select(x => x.ServiceID.ToString()).Aggregate((p, s) => p + "," + s)));
+                    }
+                    // SPID MINORI DEVE AVERE UNO SPID PERSONALE O PREOFESSIONALE ATTIVO
+                    if (body.SpidOrder.RootProductCode == RootUnderageProductCode && spidServiceIndividual == null && spidServiceProfessional == null)
+                    {
+                        if(spidServiceUnderageDeleted!=null) // Spid revocato
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_UNDERAGE_NOPREREQUISITES_DELETED.AddPar(spidServiceList.Select(x => x.ServiceID.ToString()).Aggregate((p, s) => p + "," + s)));
+                        else
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_UNDERAGE_NOPREREQUISITES.AddPar(spidServiceList.Select(x => x.ServiceID.ToString()).Aggregate((p, s) => p + "," + s)));
+                    
+                    }
+                    else if(body.SpidOrder.RootProductCode == RootUnderageProductCode)
+                    {
+                        if (body.SubAccount == null || string.IsNullOrEmpty(body.SubAccount.CodiceFiscale) || string.IsNullOrEmpty(body.SubAccount.Nome) || string.IsNullOrEmpty(body.SubAccount.CognomeRs))
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_UNDERAGE_MISSING_SUBACCOUNT.AddPar(spidServiceList.Select(x => x.ServiceID.ToString()).Aggregate((p, s) => p + "," + s)));
+
+                        // Codice fiscale subaccount non minorenne
+                        if (!Aruba.Utils.FiscalValidator.IsFiscaleCodeUderage(body.SubAccount.CodiceFiscale))
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_UNDERAGE_NOT_UNDERAGE.AddPar(spidServiceList.Select(x => x.ServiceID.ToString()).Aggregate((p, s) => p + "," + s)));
+                        
+                        // Codice fiscale subaccount non valido
+                        if (!Aruba.Utils.FiscalValidator.IsFiscalCodeValidUnderage(body.SubAccount.CodiceFiscale, body.SubAccount.Nome, body.SubAccount.CognomeRs,"IT"))
+                            throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_UNDERAGE_FISCALCODE_ERROR.AddPar(spidServiceList.Select(x => x.ServiceID.ToString()).Aggregate((p, s) => p + "," + s)));
+
+
+                        //controlli sul codice fiscale minore (subAccount), nota: spidServiceList non contiene i cancellati
+                        var subAccountToCheck = _spidBl.GetSpidSubAccountByFiscalCode(body.SubAccount.CodiceFiscale)?.Select(x=>x.ServiceId).ToArray();
+                        if(subAccountToCheck!=null && subAccountToCheck.Length>0 && spidServiceList.Where(x=> subAccountToCheck.Contains(x.ServiceID)).Any())
+                        {
+                            
+                            // Controllo per utente corrente
+                            if(spidServiceList.Where(x => subAccountToCheck.Contains(x.ServiceID)).Any())
+                                throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_UNDERAGE_ALREADY_PRESENT.AddPar(spidServiceList.Select(x => x.ServiceID.ToString()).Aggregate((p, s) => p + "," + s)));
+                            
+                            // Controllo servizi spid di tutti gli utenti
+                            subAccountToCheck.ToList().ForEach(serviceId => {
+                                if (deliveryReadModelInterface.GetSpidIdentityService(serviceId) !=null)
+                                    throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_UNDERAGE_ALREADY_PRESENT.AddPar(spidServiceList.Select(x => x.ServiceID.ToString()).Aggregate((p, s) => p + "," + s)));
+
+                            });
+
+                        }
+
+                    }
+
+
+                    //First purchase legal
+                    if (spidServiceLegal!=null && body.SpidOrder.RootProductCode == RootLegalProductCode)
+                    {
+                        // sto acquistando un secondo spid dello spesso tipo
+                        throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_SERVICE_LEGAL_ALREADY_PRESENT.AddPar(spidServiceLegal.ServiceID));
+                    }
+
+
+                    if (maxOtpQuantityFeature != null)
+                    {
+                        var maxOtpQuantity = Convert.ToInt32(maxOtpQuantityFeature.Value);
+
+                        foreach (var item in body.SpidOrder.OrderItems)
+                        {
+                            var catalogProd = catalog.Products.FirstOrDefault(p => p.ProductCode == item.ProductCode);
+
+                            if (catalogProd != null && catalogProd.CategoryCode == spidOtpCategoryCode)
+                            {
+                                if (item.Quantity > maxOtpQuantity)
+                                {
+                                    throw new WorkflowOperationException(MessageCodesESecurity.ERR_SPID_OTP_QUANTITY_NOT_VALID);
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+
+        }
+
+
+    }
+}

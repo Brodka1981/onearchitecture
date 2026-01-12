@@ -1,0 +1,17 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+SET QUOTED_IDENTIFIER ON
+SET ANSI_PADDING ON
+GO
+
+INSERT INTO PassiveInvoiceTemplateEntryCheckCriteriaParameters
+SELECT te.PassiveInvoiceTemplateEntryId, ccp.PassiveInvoiceCheckCriteriaParameterId
+	FROM PassiveInvoiceTemplates t
+	JOIN PassiveInvoiceTypes tt ON tt.PassiveInvoiceTypeId=t.PassiveInvoiceTypeId
+	JOIN PassiveInvoiceCheckCriteriaParameters ccp ON ccp.PassiveInvoiceCheckCriteriaId=1 AND ccp.PassiveInvoiceProviderId=tt.PassiveInvoiceProviderId
+	JOIN PassiveInvoiceTemplateEntries te ON te.PassiveInvoiceTemplateId=t.PassiveInvoiceTemplateId
+	LEFT JOIN PassiveInvoiceTemplateEntryCheckCriteriaParameters teccp ON teccp.PassiveInvoiceTemplateEntryId=te.PassiveInvoiceTemplateEntryId AND teccp.PassiveInvoiceCheckCriteriaParameterId=ccp.PassiveInvoiceCheckCriteriaParameterId
+	WHERE teccp.PassiveInvoiceTemplateEntryId IS NULL
+GO

@@ -1,0 +1,1286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/utility/mail/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/utility/mail/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/utility/mail/">
+      <s:element name="EmailPreview">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:SendMailRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SendMailRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="From" type="tns:From" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsBodyHtml" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReplyTo" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="To" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cc" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Bcc" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Attachments" type="tns:ArrayOfAttachment" />
+          <s:element minOccurs="0" maxOccurs="1" name="Parameters" type="tns:SendMailParameters" />
+          <s:element minOccurs="0" maxOccurs="1" name="MailType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Language" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Notes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerId" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="OrderId" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemsId" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SkipLog" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="MetaData" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="From">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Address" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DisplayName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfAttachment">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Attachment" nillable="true" type="tns:Attachment" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Attachment">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Data" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SendMailParameters">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Values" type="tns:ArrayOfValueParameter" />
+          <s:element minOccurs="0" maxOccurs="1" name="Rows" type="tns:ArrayOfRepeatedRows" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sections" type="tns:ArrayOfSection" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfValueParameter">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ValueParameter" nillable="true" type="tns:ValueParameter" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ValueParameter">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Type" type="tns:ParameterType" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsSecure" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ParameterType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Value" />
+          <s:enumeration value="Date" />
+          <s:enumeration value="Section" />
+          <s:enumeration value="Rows" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfRepeatedRows">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RepeatedRows" nillable="true" type="tns:RepeatedRows" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RepeatedRows">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BeginTag" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EndTag" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RowParameters" type="tns:ArrayOfSendMailParameters" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSendMailParameters">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SendMailParameters" nillable="true" type="tns:SendMailParameters" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSection">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Section" nillable="true" type="tns:Section" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Section">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BeginTag" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EndTag" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeleteSection" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="SecParameters" type="tns:SendMailParameters" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="EmailPreviewResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmailPreviewResult" type="tns:WebServiceResultEmailData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultEmailData">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="EmailData" type="tns:EmailData" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FullString" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EmailData">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdEmail" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Text" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Date" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Notes" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreateSendMail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:SendMailRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateSendMailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateSendMailResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetEmailData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idMail" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmailDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEmailDataResult" type="tns:WebServiceResultEmailData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MailMessageData">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDEmail" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="To" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cc" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Bcc" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Body" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsBodyHtml" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Attachments" type="tns:ArrayOfAttachment" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReplyTo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StringsToReplace" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="MetaData" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SendMailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailAndDBLogResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailHtmlAndTextAndDBLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageHtmlTextData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MailMessageHtmlTextData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="To" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cc" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="Bcc" type="tns:ArrayOfString" />
+          <s:element minOccurs="0" maxOccurs="1" name="HtmlBody" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TextBody" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Attachments" type="tns:ArrayOfAttachment" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReplyTo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StringsToReplace" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SendMailHtmlAndTextAndDBLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailHtmlAndTextAndDBLogResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogFullPec">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogFullPecResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailAndDBLogFullPecResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogFull">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogFullResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailAndDBLogFullResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogFullPecServiziPEC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogFullPecServiziPECResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailAndDBLogFullPecServiziPECResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogFullSeviziPEC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogFullSeviziPECResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailAndDBLogFullSeviziPECResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailHtmlAndTextAndDBLogFull">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageHtmlTextData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailHtmlAndTextAndDBLogFullResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailHtmlAndTextAndDBLogFullResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogService">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idService" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idTabellaServizio" nillable="true" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogServiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailAndDBLogServiceResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailHtmlAndTxtAndDBLogService">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageHtmlTextData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idService" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idTabellaServizio" nillable="true" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailHtmlAndTxtAndDBLogServiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailHtmlAndTxtAndDBLogServiceResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogWithResult">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailAndDBLogWithResultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailAndDBLogWithResultResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailHtmlAndTxtAndDBLogWithResult">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mailMessageData" type="tns:MailMessageHtmlTextData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendMailHtmlAndTxtAndDBLogWithResultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendMailHtmlAndTxtAndDBLogWithResultResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObfuscateEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObfuscateEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObfuscateEmailResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertComunicazioniInviate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mm" type="tns:MailMessageData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idEmail" nillable="true" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertComunicazioniInviateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertComunicazioniInviateResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertComunicazioniInviateWithResult">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mm" type="tns:MailMessageData" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idItems" nillable="true" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idEmail" nillable="true" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertComunicazioniInviateWithResultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertComunicazioniInviateWithResultResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteComunicazioniInviate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idComunicazioniInviate" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteComunicazioniInviateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteComunicazioniInviateResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFailedCommunications">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:GetFailedCommunicationsRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetFailedCommunicationsRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="SentDateFrom" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="SentDateTo" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDEmail" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Destination" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Metadata" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Error" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Pagination" type="tns:Pagination" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sorting" type="tns:Sorting" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Pagination">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Count" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Index" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Sorting">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Field" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Type" type="tns:SortingType" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="SortingType">
+        <s:restriction base="s:string">
+          <s:enumeration value="asc" />
+          <s:enumeration value="desc" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetFailedCommunicationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFailedCommunicationsResult" type="tns:WebServiceResultOfListOfComunicazioniFallite" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfComunicazioniFallite">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfComunicazioniFallite" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfComunicazioniFallite">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ComunicazioniFallite" nillable="true" type="tns:ComunicazioniFallite" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ComunicazioniFallite">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDComunicazioneFallita" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataInvio" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Destinazione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Oggetto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Descrizione" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDEmail" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Errore" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Metadata" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="WebServiceResultEmailData" nillable="true" type="tns:WebServiceResultEmailData" />
+      <s:element name="WebServiceResult" nillable="true" type="tns:WebServiceResult" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="EmailPreviewSoapIn">
+    <wsdl:part name="parameters" element="tns:EmailPreview" />
+  </wsdl:message>
+  <wsdl:message name="EmailPreviewSoapOut">
+    <wsdl:part name="parameters" element="tns:EmailPreviewResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateSendMailSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateSendMail" />
+  </wsdl:message>
+  <wsdl:message name="CreateSendMailSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateSendMailResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEmailDataSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEmailData" />
+  </wsdl:message>
+  <wsdl:message name="GetEmailDataSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEmailDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMail" />
+  </wsdl:message>
+  <wsdl:message name="SendMailSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLog" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailHtmlAndTextAndDBLogSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailHtmlAndTextAndDBLog" />
+  </wsdl:message>
+  <wsdl:message name="SendMailHtmlAndTextAndDBLogSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailHtmlAndTextAndDBLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogFullPecSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogFullPec" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogFullPecSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogFullPecResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogFullSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogFull" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogFullSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogFullResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogFullPecServiziPECSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogFullPecServiziPEC" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogFullPecServiziPECSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogFullPecServiziPECResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogFullSeviziPECSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogFullSeviziPEC" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogFullSeviziPECSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogFullSeviziPECResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailHtmlAndTextAndDBLogFullSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailHtmlAndTextAndDBLogFull" />
+  </wsdl:message>
+  <wsdl:message name="SendMailHtmlAndTextAndDBLogFullSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailHtmlAndTextAndDBLogFullResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogServiceSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogService" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogServiceSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailHtmlAndTxtAndDBLogServiceSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailHtmlAndTxtAndDBLogService" />
+  </wsdl:message>
+  <wsdl:message name="SendMailHtmlAndTxtAndDBLogServiceSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailHtmlAndTxtAndDBLogServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogWithResultSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogWithResult" />
+  </wsdl:message>
+  <wsdl:message name="SendMailAndDBLogWithResultSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailAndDBLogWithResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendMailHtmlAndTxtAndDBLogWithResultSoapIn">
+    <wsdl:part name="parameters" element="tns:SendMailHtmlAndTxtAndDBLogWithResult" />
+  </wsdl:message>
+  <wsdl:message name="SendMailHtmlAndTxtAndDBLogWithResultSoapOut">
+    <wsdl:part name="parameters" element="tns:SendMailHtmlAndTxtAndDBLogWithResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObfuscateEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:ObfuscateEmail" />
+  </wsdl:message>
+  <wsdl:message name="ObfuscateEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:ObfuscateEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertComunicazioniInviateSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertComunicazioniInviate" />
+  </wsdl:message>
+  <wsdl:message name="InsertComunicazioniInviateSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertComunicazioniInviateResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertComunicazioniInviateWithResultSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertComunicazioniInviateWithResult" />
+  </wsdl:message>
+  <wsdl:message name="InsertComunicazioniInviateWithResultSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertComunicazioniInviateWithResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteComunicazioniInviateSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteComunicazioniInviate" />
+  </wsdl:message>
+  <wsdl:message name="DeleteComunicazioniInviateSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteComunicazioniInviateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFailedCommunicationsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFailedCommunications" />
+  </wsdl:message>
+  <wsdl:message name="GetFailedCommunicationsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFailedCommunicationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEmailDataHttpGetIn">
+    <wsdl:part name="idMail" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetEmailDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultEmailData" />
+  </wsdl:message>
+  <wsdl:message name="ObfuscateEmailHttpGetIn">
+    <wsdl:part name="Email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObfuscateEmailHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="DeleteComunicazioniInviateHttpGetIn">
+    <wsdl:part name="idComunicazioniInviate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteComunicazioniInviateHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetEmailDataHttpPostIn">
+    <wsdl:part name="idMail" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetEmailDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultEmailData" />
+  </wsdl:message>
+  <wsdl:message name="ObfuscateEmailHttpPostIn">
+    <wsdl:part name="Email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ObfuscateEmailHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="DeleteComunicazioniInviateHttpPostIn">
+    <wsdl:part name="idComunicazioniInviate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteComunicazioniInviateHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:portType name="MailSoap">
+    <wsdl:operation name="EmailPreview">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the preview of the email based on the request. The email will not be sent. Returns body, subject, email id</wsdl:documentation>
+      <wsdl:input message="tns:EmailPreviewSoapIn" />
+      <wsdl:output message="tns:EmailPreviewSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateSendMail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send mail starting from an Email Type. Returns insterted ID</wsdl:documentation>
+      <wsdl:input message="tns:CreateSendMailSoapIn" />
+      <wsdl:output message="tns:CreateSendMailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmailData">
+      <wsdl:input message="tns:GetEmailDataSoapIn" />
+      <wsdl:output message="tns:GetEmailDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send mail without saving it on ComunicazioniInviate</wsdl:documentation>
+      <wsdl:input message="tns:SendMailSoapIn" />
+      <wsdl:output message="tns:SendMailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLog">
+      <wsdl:input message="tns:SendMailAndDBLogSoapIn" />
+      <wsdl:output message="tns:SendMailAndDBLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTextAndDBLog">
+      <wsdl:input message="tns:SendMailHtmlAndTextAndDBLogSoapIn" />
+      <wsdl:output message="tns:SendMailHtmlAndTextAndDBLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFullPec">
+      <wsdl:input message="tns:SendMailAndDBLogFullPecSoapIn" />
+      <wsdl:output message="tns:SendMailAndDBLogFullPecSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFull">
+      <wsdl:input message="tns:SendMailAndDBLogFullSoapIn" />
+      <wsdl:output message="tns:SendMailAndDBLogFullSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFullPecServiziPEC">
+      <wsdl:input message="tns:SendMailAndDBLogFullPecServiziPECSoapIn" />
+      <wsdl:output message="tns:SendMailAndDBLogFullPecServiziPECSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFullSeviziPEC">
+      <wsdl:input message="tns:SendMailAndDBLogFullSeviziPECSoapIn" />
+      <wsdl:output message="tns:SendMailAndDBLogFullSeviziPECSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTextAndDBLogFull">
+      <wsdl:input message="tns:SendMailHtmlAndTextAndDBLogFullSoapIn" />
+      <wsdl:output message="tns:SendMailHtmlAndTextAndDBLogFullSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogService">
+      <wsdl:input message="tns:SendMailAndDBLogServiceSoapIn" />
+      <wsdl:output message="tns:SendMailAndDBLogServiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTxtAndDBLogService">
+      <wsdl:input message="tns:SendMailHtmlAndTxtAndDBLogServiceSoapIn" />
+      <wsdl:output message="tns:SendMailHtmlAndTxtAndDBLogServiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogWithResult">
+      <wsdl:input message="tns:SendMailAndDBLogWithResultSoapIn" />
+      <wsdl:output message="tns:SendMailAndDBLogWithResultSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTxtAndDBLogWithResult">
+      <wsdl:input message="tns:SendMailHtmlAndTxtAndDBLogWithResultSoapIn" />
+      <wsdl:output message="tns:SendMailHtmlAndTxtAndDBLogWithResultSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObfuscateEmail">
+      <wsdl:input message="tns:ObfuscateEmailSoapIn" />
+      <wsdl:output message="tns:ObfuscateEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertComunicazioniInviate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserimento record di log sulla tabella ComunicazioniInviate</wsdl:documentation>
+      <wsdl:input message="tns:InsertComunicazioniInviateSoapIn" />
+      <wsdl:output message="tns:InsertComunicazioniInviateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertComunicazioniInviateWithResult">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserimento record di log sulla tabella ComunicazioniInviate con ritorno ID inserito</wsdl:documentation>
+      <wsdl:input message="tns:InsertComunicazioniInviateWithResultSoapIn" />
+      <wsdl:output message="tns:InsertComunicazioniInviateWithResultSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComunicazioniInviate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancellazione record di log sulla tabella ComunicazioniInviate tramite ID</wsdl:documentation>
+      <wsdl:input message="tns:DeleteComunicazioniInviateSoapIn" />
+      <wsdl:output message="tns:DeleteComunicazioniInviateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFailedCommunications">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera record da ComunicazioniFallite, con filtri/paginazione/ordinamento</wsdl:documentation>
+      <wsdl:input message="tns:GetFailedCommunicationsSoapIn" />
+      <wsdl:output message="tns:GetFailedCommunicationsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="MailHttpGet">
+    <wsdl:operation name="GetEmailData">
+      <wsdl:input message="tns:GetEmailDataHttpGetIn" />
+      <wsdl:output message="tns:GetEmailDataHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObfuscateEmail">
+      <wsdl:input message="tns:ObfuscateEmailHttpGetIn" />
+      <wsdl:output message="tns:ObfuscateEmailHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComunicazioniInviate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancellazione record di log sulla tabella ComunicazioniInviate tramite ID</wsdl:documentation>
+      <wsdl:input message="tns:DeleteComunicazioniInviateHttpGetIn" />
+      <wsdl:output message="tns:DeleteComunicazioniInviateHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="MailHttpPost">
+    <wsdl:operation name="GetEmailData">
+      <wsdl:input message="tns:GetEmailDataHttpPostIn" />
+      <wsdl:output message="tns:GetEmailDataHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObfuscateEmail">
+      <wsdl:input message="tns:ObfuscateEmailHttpPostIn" />
+      <wsdl:output message="tns:ObfuscateEmailHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComunicazioniInviate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Cancellazione record di log sulla tabella ComunicazioniInviate tramite ID</wsdl:documentation>
+      <wsdl:input message="tns:DeleteComunicazioniInviateHttpPostIn" />
+      <wsdl:output message="tns:DeleteComunicazioniInviateHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="MailSoap" type="tns:MailSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="EmailPreview">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/EmailPreview" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSendMail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/CreateSendMail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmailData">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/GetEmailData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLog">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTextAndDBLog">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailHtmlAndTextAndDBLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFullPec">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogFullPec" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFull">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogFull" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFullPecServiziPEC">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogFullPecServiziPEC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFullSeviziPEC">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogFullSeviziPEC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTextAndDBLogFull">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailHtmlAndTextAndDBLogFull" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogService">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTxtAndDBLogService">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailHtmlAndTxtAndDBLogService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogWithResult">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogWithResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTxtAndDBLogWithResult">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailHtmlAndTxtAndDBLogWithResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObfuscateEmail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/ObfuscateEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertComunicazioniInviate">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/InsertComunicazioniInviate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertComunicazioniInviateWithResult">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/InsertComunicazioniInviateWithResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComunicazioniInviate">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/DeleteComunicazioniInviate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFailedCommunications">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/GetFailedCommunications" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MailSoap12" type="tns:MailSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="EmailPreview">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/EmailPreview" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSendMail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/CreateSendMail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmailData">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/GetEmailData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLog">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTextAndDBLog">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailHtmlAndTextAndDBLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFullPec">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogFullPec" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFull">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogFull" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFullPecServiziPEC">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogFullPecServiziPEC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogFullSeviziPEC">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogFullSeviziPEC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTextAndDBLogFull">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailHtmlAndTextAndDBLogFull" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogService">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTxtAndDBLogService">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailHtmlAndTxtAndDBLogService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailAndDBLogWithResult">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailAndDBLogWithResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendMailHtmlAndTxtAndDBLogWithResult">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/SendMailHtmlAndTxtAndDBLogWithResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObfuscateEmail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/ObfuscateEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertComunicazioniInviate">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/InsertComunicazioniInviate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertComunicazioniInviateWithResult">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/InsertComunicazioniInviateWithResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComunicazioniInviate">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/DeleteComunicazioniInviate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFailedCommunications">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/utility/mail/GetFailedCommunications" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MailHttpGet" type="tns:MailHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetEmailData">
+      <http:operation location="/GetEmailData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObfuscateEmail">
+      <http:operation location="/ObfuscateEmail" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComunicazioniInviate">
+      <http:operation location="/DeleteComunicazioniInviate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MailHttpPost" type="tns:MailHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetEmailData">
+      <http:operation location="/GetEmailData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObfuscateEmail">
+      <http:operation location="/ObfuscateEmail" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComunicazioniInviate">
+      <http:operation location="/DeleteComunicazioniInviate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Mail">
+    <wsdl:port name="MailSoap" binding="tns:MailSoap">
+      <soap:address location="https://private.ws.aruba.it/aruba/Utility/Mail/Mail.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MailSoap12" binding="tns:MailSoap12">
+      <soap12:address location="https://private.ws.aruba.it/aruba/Utility/Mail/Mail.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MailHttpGet" binding="tns:MailHttpGet">
+      <http:address location="https://private.ws.aruba.it/aruba/Utility/Mail/Mail.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MailHttpPost" binding="tns:MailHttpPost">
+      <http:address location="https://private.ws.aruba.it/aruba/Utility/Mail/Mail.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

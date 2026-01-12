@@ -1,0 +1,41 @@
+BEGIN TRANSACTION
+
+BEGIN TRY
+
+	DECLARE @HistoryID INT, @ItemID INT, @StatusID INT, @OldItemID INT = 0, @OldStatusID INT = 0;
+
+	DECLARE HISTORY_CUR CURSOR FOR 
+		SELECT h.HistoryID, h.ItemID, h.StatusID FROM CUST_BlackListItemsHistory h
+		JOIN (SELECT ItemID FROM CUST_BlackListItemsHistory
+			WHERE EntryTypeID = 2
+			GROUP By ItemID) tmp ON tmp.ItemID = h.ItemID
+		ORDER BY h.ItemID, h.HistoryID;
+
+	OPEN HISTORY_CUR;
+
+
+	FETCH NEXT FROM HISTORY_CUR INTO @HistoryID, @ItemID, @StatusID;
+
+	WHILE @@FETCH_STATUS = 0
+	BEGIN
+		IF(@OldItemID = @ItemID AND @OldStatusID = @StatusID)
+		BEGIN
+			DELETE FROM CUST_BlackListItemsHistory WHERE HistoryID = @HistoryID
+		END
+
+		SET @OldItemID = @ItemID;
+		SET @OldStatusID = @StatusID;
+    
+		FETCH NEXT FROM HISTORY_CUR INTO @HistoryID, @ItemID, @StatusID;
+	END 
+	CLOSE HISTORY_CUR;
+	DEALLOCATE HISTORY_CUR;
+
+END TRY
+BEGIN CATCH
+	ROLLBACK TRANSACTION
+	CLOSE HISTORY_CUR;
+	DEALLOCATE HISTORY_CUR;
+END CATCH
+
+COMMIT TRANSACTION

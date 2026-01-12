@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" />
+  <xs:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+  <xs:complexType name="ArrayOfBackupAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupAccount" nillable="true" type="tns:BackupAccount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupAccount" nillable="true" type="tns:ArrayOfBackupAccount" />
+  <xs:complexType name="BackupAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AbsoluteUsage" type="xs:long" />
+      <xs:element minOccurs="0" name="AutoRenewal" type="xs:boolean" />
+      <xs:element minOccurs="0" name="BackupAccountID" type="xs:int" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="BackupAccountStatus" type="q1:BackupAccountStatus" />
+      <xs:element minOccurs="0" name="BackupPricingType" nillable="true" type="tns:BackupPricingType" />
+      <xs:element minOccurs="0" name="BackupPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="BackupResources" nillable="true" type="tns:ArrayOfBackupResource" />
+      <xs:element minOccurs="0" name="BareMetal" nillable="true" type="tns:BareMetalConfiguration" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreatingDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IsOverLimit" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OverLimitBehavior" type="tns:Enums.OverLimitBehavior" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RedirectorAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="RenewalDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ServerAgentsNumber" type="xs:int" />
+      <xs:element minOccurs="0" name="Subscribers" nillable="true" type="tns:ArrayOfSubscribers" />
+      <xs:element minOccurs="0" name="TotalStorage" type="xs:int" />
+      <xs:element minOccurs="0" name="UpdatedAt" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UsagePercentage" type="xs:double" />
+      <xs:element minOccurs="0" name="UsedStorage" type="xs:int" />
+      <xs:element minOccurs="0" name="UserCanEdit" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WebCCUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WebCCUserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupAccount" nillable="true" type="tns:BackupAccount" />
+  <xs:complexType name="BackupPricingType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Available" type="xs:boolean" />
+      <xs:element minOccurs="0" name="BackupPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="BackupType" type="tns:Enums.BackupType" />
+      <xs:element minOccurs="0" name="CloudBackupResources" nillable="true" type="tns:ArrayOfBackupResource" />
+      <xs:element minOccurs="0" name="CreationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PricingTypeDescriptions" nillable="true" type="tns:ArrayOfBackupPricingTypeDescription" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="RenewPriority" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TypeCode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" minOccurs="0" name="UserOffer" nillable="true" type="q2:UserOffer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupPricingType" nillable="true" type="tns:BackupPricingType" />
+  <xs:simpleType name="Enums.BackupType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="EVault">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="COMMVault">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Enums.BackupType" nillable="true" type="tns:Enums.BackupType" />
+  <xs:complexType name="ArrayOfBackupResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupResource" nillable="true" type="tns:BackupResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupResource" nillable="true" type="tns:ArrayOfBackupResource" />
+  <xs:complexType name="BackupResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Limit" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="LimitPeriod" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RateQuantity" type="xs:long" />
+      <xs:element minOccurs="0" name="ResourceType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceTypeId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Unit" type="xs:int" />
+      <xs:element minOccurs="0" name="UsedLimitQuantity" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupResource" nillable="true" type="tns:BackupResource" />
+  <xs:complexType name="ArrayOfBackupPricingTypeDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupPricingTypeDescription" nillable="true" type="tns:BackupPricingTypeDescription" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupPricingTypeDescription" nillable="true" type="tns:ArrayOfBackupPricingTypeDescription" />
+  <xs:complexType name="BackupPricingTypeDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupPricingTypeDescriptionID" type="xs:int" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LanguageCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupPricingTypeDescription" nillable="true" type="tns:BackupPricingTypeDescription" />
+  <xs:complexType name="BareMetalConfiguration">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CommServeClientName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CommServeHostname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CommServeIpAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FirewallProxyClientName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProxyHostnameOrIpAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProxyPortNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BareMetalConfiguration" nillable="true" type="tns:BareMetalConfiguration" />
+  <xs:simpleType name="Enums.OverLimitBehavior">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Rate">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="AutoUpgrade">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Disable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Restrict">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="PayPerUse">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Enums.OverLimitBehavior" nillable="true" type="tns:Enums.OverLimitBehavior" />
+  <xs:complexType name="ArrayOfSubscribers">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Subscribers" nillable="true" type="tns:Subscribers" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSubscribers" nillable="true" type="tns:ArrayOfSubscribers" />
+  <xs:complexType name="Subscribers">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AddressValue" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Type" type="q3:NotificationTypes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Subscribers" nillable="true" type="tns:Subscribers" />
+  <xs:complexType name="ArrayOfRegion">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Region" nillable="true" type="tns:Region" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRegion" nillable="true" type="tns:ArrayOfRegion" />
+  <xs:complexType name="Region">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupType" type="tns:Enums.BackupType" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Region" nillable="true" type="tns:Region" />
+  <xs:complexType name="BackupAccountToCreate">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AutoRenewal" type="xs:boolean" />
+      <xs:element minOccurs="0" name="BackupPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="OverLimitBehavior" type="tns:Enums.OverLimitBehavior" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrimaryContactEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="Subscribers" nillable="true" type="tns:ArrayOfSubscribers" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupAccountToCreate" nillable="true" type="tns:BackupAccountToCreate" />
+  <xs:complexType name="SetCreateBackupAccountExtResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="JobId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SetCreateBackupAccountExtResult" nillable="true" type="tns:SetCreateBackupAccountExtResult" />
+  <xs:complexType name="ArrayOfBackupPricingType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupPricingType" nillable="true" type="tns:BackupPricingType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupPricingType" nillable="true" type="tns:ArrayOfBackupPricingType" />
+  <xs:complexType name="BackupUserSummary">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UpdatedAt" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UsedSpace" type="xs:int" />
+      <xs:element minOccurs="0" name="UserAccountsNumber" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupUserSummary" nillable="true" type="tns:BackupUserSummary" />
+  <xs:complexType name="ArrayOfBackupServer">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupServer" nillable="true" type="tns:BackupServer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupServer" nillable="true" type="tns:ArrayOfBackupServer" />
+  <xs:complexType name="BackupServer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="IPAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastBackupDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LastBackupStatus" type="tns:Enums.BackupStatus" />
+      <xs:element minOccurs="0" name="LastBackupStatusMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineDataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupServer" nillable="true" type="tns:BackupServer" />
+  <xs:simpleType name="Enums.BackupStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Undefined" />
+      <xs:enumeration value="Running" />
+      <xs:enumeration value="Completed" />
+      <xs:enumeration value="Failed" />
+      <xs:enumeration value="Canceled" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Enums.BackupStatus" nillable="true" type="tns:Enums.BackupStatus" />
+  <xs:complexType name="ArrayOfBackupLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupLog" nillable="true" type="tns:BackupLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupLog" nillable="true" type="tns:ArrayOfBackupLog" />
+  <xs:complexType name="BackupLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccountId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="BackupPacketName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BackupUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="JobId" type="xs:int" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="JobStatus" type="q4:JobStatus" />
+      <xs:element minOccurs="0" name="LogDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LogLastUpdateDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupLog" nillable="true" type="tns:BackupLog" />
+  <xs:complexType name="ArrayOfBackupJob">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupJob" nillable="true" type="tns:BackupJob" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupJob" nillable="true" type="tns:ArrayOfBackupJob" />
+  <xs:complexType name="BackupJob">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccountId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="BackupUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="JobId" type="xs:int" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="JobStatus" type="q5:JobStatus" />
+      <xs:element minOccurs="0" name="LastUpdateDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OperationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Progress" type="xs:int" />
+      <xs:element minOccurs="0" name="RegionId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupJob" nillable="true" type="tns:BackupJob" />
+  <xs:complexType name="BackupAccountSubscribers">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="Subscribers" nillable="true" type="tns:ArrayOfSubscribers" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupAccountSubscribers" nillable="true" type="tns:BackupAccountSubscribers" />
+  <xs:complexType name="GetBackupAccountStatisticsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="BeginDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ResourceType" type="tns:Enums.BackupResourceType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetBackupAccountStatisticsRequest" nillable="true" type="tns:GetBackupAccountStatisticsRequest" />
+  <xs:simpleType name="Enums.BackupResourceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="BackupSize">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">43</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="BackupClient">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">42</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Enums.BackupResourceType" nillable="true" type="tns:Enums.BackupResourceType" />
+  <xs:complexType name="ArrayOfBackupStatistics">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupStatistics" nillable="true" type="tns:BackupStatistics" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupStatistics" nillable="true" type="tns:ArrayOfBackupStatistics" />
+  <xs:complexType name="BackupStatistics">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DateHistory" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Limit" type="xs:long" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:long" />
+      <xs:element minOccurs="0" name="QuantityLimit" type="xs:long" />
+      <xs:element minOccurs="0" name="TotalQuantity" type="xs:long" />
+      <xs:element minOccurs="0" name="UsagePercentage" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupStatistics" nillable="true" type="tns:BackupStatistics" />
+  <xs:complexType name="BackupAccountCOMMVault">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="LastStatusDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Server" nillable="true" type="tns:ArrayOfBackupServerInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupAccountCOMMVault" nillable="true" type="tns:BackupAccountCOMMVault" />
+  <xs:complexType name="ArrayOfBackupServerInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupServerInfo" nillable="true" type="tns:BackupServerInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupServerInfo" nillable="true" type="tns:ArrayOfBackupServerInfo" />
+  <xs:complexType name="BackupServerInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ServerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UsedSpace" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupServerInfo" nillable="true" type="tns:BackupServerInfo" />
+  <xs:complexType name="SearchBackupAccountsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AbsoluteUsageGt" nillable="true" type="xs:int" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q6:Pagination" />
+      <xs:element minOccurs="0" name="PercentageUsageGt" nillable="true" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SearchBackupAccountsRequest" nillable="true" type="tns:SearchBackupAccountsRequest" />
+</xs:schema>

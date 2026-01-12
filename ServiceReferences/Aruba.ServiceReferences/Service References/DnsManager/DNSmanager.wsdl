@@ -1,0 +1,3695 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/dns/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/dns/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/dns/">
+      <s:element name="GetDomainID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainIDResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAllRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfRecord">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfRecord" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfRecord">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Record" nillable="true" type="tns:Record" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Record">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DomainID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RecordID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Host" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Val" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Type" type="tns:RecordType" />
+          <s:element minOccurs="0" maxOccurs="1" name="Priority" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="InsertDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EditDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Hidden" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="RecordType">
+        <s:restriction base="s:string">
+          <s:enumeration value="NOTVALID" />
+          <s:enumeration value="C" />
+          <s:enumeration value="A" />
+          <s:enumeration value="M" />
+          <s:enumeration value="N" />
+          <s:enumeration value="T" />
+          <s:enumeration value="H" />
+          <s:enumeration value="X" />
+          <s:enumeration value="D" />
+          <s:enumeration value="I" />
+          <s:enumeration value="S" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetDomainStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainStatusResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainResult" type="tns:WebServiceResultOfdomains" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfdomains">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:domains" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="domains">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Last_modify" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Domain_id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Owner_id" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Type_zone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Path_zone" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Serial" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Dns1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Dns2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Dns3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Dns4" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Last_pid" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Last_filezone_ok" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Mod_from" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Ts" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Terzoliv_id" nillable="true" type="s:long" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateDomainStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="domainStatus" type="tns:DomainStatus" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DomainStatus">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Status" type="tns:StatusD" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModFrom" type="tns:ModFrom" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="StatusD">
+        <s:restriction base="s:string">
+          <s:enumeration value="NOTVALID" />
+          <s:enumeration value="U" />
+          <s:enumeration value="M" />
+          <s:enumeration value="E" />
+          <s:enumeration value="D" />
+          <s:enumeration value="X" />
+          <s:enumeration value="R" />
+          <s:enumeration value="S" />
+          <s:enumeration value="A" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="ModFrom">
+        <s:restriction base="s:string">
+          <s:enumeration value="NOTVALID" />
+          <s:enumeration value="N" />
+          <s:enumeration value="I" />
+          <s:enumeration value="V" />
+          <s:enumeration value="D" />
+          <s:enumeration value="Y" />
+          <s:enumeration value="B" />
+          <s:enumeration value="O" />
+          <s:enumeration value="R" />
+          <s:enumeration value="X" />
+          <s:enumeration value="S" />
+          <s:enumeration value="L" />
+          <s:enumeration value="P" />
+          <s:enumeration value="C" />
+          <s:enumeration value="M" />
+          <s:enumeration value="T" />
+          <s:enumeration value="Z" />
+          <s:enumeration value="Q" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="UpdateDomainStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateDomainStatusResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPOP3Records">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPOP3RecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPOP3RecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSMTPRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSMTPRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSMTPRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMailRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMailRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMailRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMXRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMXRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMXRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFTPRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFTPRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFTPRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWWWRecordsSecondLevel">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWWWRecordsSecondLevelResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetWWWRecordsSecondLevelResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWWWRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="livelloDominio" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWWWRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetWWWRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHostsRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHostsRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHostsRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMailServerAruba">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMailServerArubaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMailServerArubaResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetMailServerAruba">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetMailServerArubaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetMailServerArubaResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateRecord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="record" type="tns:Record" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateRecordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateRecordResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IncreaseTTL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="modFrom" type="tns:ModFrom" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IncreaseTTLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IncreaseTTLResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfBoolean">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="DecreaseTTL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="modFrom" type="tns:ModFrom" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DecreaseTTLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DecreaseTTLResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MoveDNS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="hostName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipSource" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipDestination" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="modFrom" type="tns:ModFrom" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MoveDNSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MoveDNSResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertHost">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="record" type="tns:Record" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertHostResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertHostResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ip" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertDomainResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertDomainWithoutValidation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="tns:domains" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertDomainWithoutValidationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertDomainWithoutValidationResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertHostList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="recordList" type="tns:ArrayOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertHostListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertHostListResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertHostListWithoutValidation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="recordList" type="tns:ArrayOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertHostListWithoutValidationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertHostListWithoutValidationResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteRecord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="rec" type="tns:Record" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteRecordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteRecordResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteBackup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="domainId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteBackupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteBackupResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="HasDnsEnabled">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="HasDnsEnabledResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HasDnsEnabledResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ClearHosts">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ClearHostsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ClearHostsResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteHost">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="host" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteHostResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteHostResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteMX">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteMXResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteMXResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="HasMailService">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="HasMailServiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HasMailServiceResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteNote" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteDomainResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNameServer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNameServerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetNameServerResult" type="tns:WebServiceResultOfListOfNameServer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfNameServer">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfNameServer" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfNameServer">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="NameServer" nillable="true" type="tns:NameServer" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="NameServer">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="HostName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPv4" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPv6" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SetDnsArubaNameServer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetDnsArubaNameServerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetDnsArubaNameServerResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetNameServerAruba">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="sendMailToUser" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetNameServerArubaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetNameServerArubaResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetNameServer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nameServerList" type="tns:ArrayOfNameServer" />
+            <s:element minOccurs="1" maxOccurs="1" name="sendMailToUser" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetNameServerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetNameServerResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetArubaDomainLevel">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetArubaDomainLevelResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetArubaDomainLevelResult" type="tns:WebServiceResultOfDomainLevel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfDomainLevel">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="tns:DomainLevel" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:simpleType name="DomainLevel">
+        <s:restriction base="s:string">
+          <s:enumeration value="SecondLevel" />
+          <s:enumeration value="ThirdLevel" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ResetRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ResetRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ResetRecordsResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetZoneFileRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetZoneFileRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetZoneFileRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetBackupZoneFileRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetBackupZoneFileRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetBackupZoneFileRecordsResult" type="tns:WebServiceResultOfListOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ExistsZoneFileBackup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ExistsZoneFileBackupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ExistsZoneFileBackupResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveRecordsBackup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveRecordsBackupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveRecordsBackupResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CanEnableDnsManagement">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CanEnableDnsManagementResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CanEnableDnsManagementResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateRecordsBackup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="currentValue" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="newValue" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateRecordsBackupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateRecordsBackupResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WebServiceResultOfInt32" nillable="true" type="tns:WebServiceResultOfInt32" />
+      <s:element name="WebServiceResultOfListOfRecord" nillable="true" type="tns:WebServiceResultOfListOfRecord" />
+      <s:element name="WebServiceResultOfString" nillable="true" type="tns:WebServiceResultOfString" />
+      <s:element name="WebServiceResultOfdomains" nillable="true" type="tns:WebServiceResultOfdomains" />
+      <s:element name="WebServiceResult" nillable="true" type="tns:WebServiceResult" />
+      <s:element name="WebServiceResultOfBoolean" nillable="true" type="tns:WebServiceResultOfBoolean" />
+      <s:element name="WebServiceResultOfListOfNameServer" nillable="true" type="tns:WebServiceResultOfListOfNameServer" />
+      <s:element name="WebServiceResultOfDomainLevel" nillable="true" type="tns:WebServiceResultOfDomainLevel" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetDomainIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainID" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateDomainStatus" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateDomainStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPOP3RecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPOP3Records" />
+  </wsdl:message>
+  <wsdl:message name="GetPOP3RecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPOP3RecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSMTPRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSMTPRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetSMTPRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSMTPRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMailRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMailRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetMailRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMailRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMXRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMXRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetMXRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMXRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFTPRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFTPRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetFTPRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFTPRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsSecondLevelSoapIn">
+    <wsdl:part name="parameters" element="tns:GetWWWRecordsSecondLevel" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsSecondLevelSoapOut">
+    <wsdl:part name="parameters" element="tns:GetWWWRecordsSecondLevelResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetWWWRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetWWWRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHostsRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHostsRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetHostsRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHostsRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMailServerArubaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMailServerAruba" />
+  </wsdl:message>
+  <wsdl:message name="GetMailServerArubaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMailServerArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetMailServerArubaSoapIn">
+    <wsdl:part name="parameters" element="tns:SetMailServerAruba" />
+  </wsdl:message>
+  <wsdl:message name="SetMailServerArubaSoapOut">
+    <wsdl:part name="parameters" element="tns:SetMailServerArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRecordSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateRecord" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRecordSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateRecordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IncreaseTTLSoapIn">
+    <wsdl:part name="parameters" element="tns:IncreaseTTL" />
+  </wsdl:message>
+  <wsdl:message name="IncreaseTTLSoapOut">
+    <wsdl:part name="parameters" element="tns:IncreaseTTLResponse" />
+  </wsdl:message>
+  <wsdl:message name="DecreaseTTLSoapIn">
+    <wsdl:part name="parameters" element="tns:DecreaseTTL" />
+  </wsdl:message>
+  <wsdl:message name="DecreaseTTLSoapOut">
+    <wsdl:part name="parameters" element="tns:DecreaseTTLResponse" />
+  </wsdl:message>
+  <wsdl:message name="MoveDNSSoapIn">
+    <wsdl:part name="parameters" element="tns:MoveDNS" />
+  </wsdl:message>
+  <wsdl:message name="MoveDNSSoapOut">
+    <wsdl:part name="parameters" element="tns:MoveDNSResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertHostSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertHost" />
+  </wsdl:message>
+  <wsdl:message name="InsertHostSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertHostResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertDomain" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainWithoutValidationSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertDomainWithoutValidation" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainWithoutValidationSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertDomainWithoutValidationResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertHostListSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertHostList" />
+  </wsdl:message>
+  <wsdl:message name="InsertHostListSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertHostListResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertHostListWithoutValidationSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertHostListWithoutValidation" />
+  </wsdl:message>
+  <wsdl:message name="InsertHostListWithoutValidationSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertHostListWithoutValidationResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteRecordSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteRecord" />
+  </wsdl:message>
+  <wsdl:message name="DeleteRecordSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteRecordResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteBackupSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteBackup" />
+  </wsdl:message>
+  <wsdl:message name="DeleteBackupSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteBackupResponse" />
+  </wsdl:message>
+  <wsdl:message name="HasDnsEnabledSoapIn">
+    <wsdl:part name="parameters" element="tns:HasDnsEnabled" />
+  </wsdl:message>
+  <wsdl:message name="HasDnsEnabledSoapOut">
+    <wsdl:part name="parameters" element="tns:HasDnsEnabledResponse" />
+  </wsdl:message>
+  <wsdl:message name="ClearHostsSoapIn">
+    <wsdl:part name="parameters" element="tns:ClearHosts" />
+  </wsdl:message>
+  <wsdl:message name="ClearHostsSoapOut">
+    <wsdl:part name="parameters" element="tns:ClearHostsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteHostSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteHost" />
+  </wsdl:message>
+  <wsdl:message name="DeleteHostSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteHostResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMXSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteMX" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMXSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteMXResponse" />
+  </wsdl:message>
+  <wsdl:message name="HasMailServiceSoapIn">
+    <wsdl:part name="parameters" element="tns:HasMailService" />
+  </wsdl:message>
+  <wsdl:message name="HasMailServiceSoapOut">
+    <wsdl:part name="parameters" element="tns:HasMailServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteDomain" />
+  </wsdl:message>
+  <wsdl:message name="DeleteDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNameServerSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNameServer" />
+  </wsdl:message>
+  <wsdl:message name="GetNameServerSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNameServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetDnsArubaNameServerSoapIn">
+    <wsdl:part name="parameters" element="tns:SetDnsArubaNameServer" />
+  </wsdl:message>
+  <wsdl:message name="SetDnsArubaNameServerSoapOut">
+    <wsdl:part name="parameters" element="tns:SetDnsArubaNameServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetNameServerArubaSoapIn">
+    <wsdl:part name="parameters" element="tns:SetNameServerAruba" />
+  </wsdl:message>
+  <wsdl:message name="SetNameServerArubaSoapOut">
+    <wsdl:part name="parameters" element="tns:SetNameServerArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetNameServerSoapIn">
+    <wsdl:part name="parameters" element="tns:SetNameServer" />
+  </wsdl:message>
+  <wsdl:message name="SetNameServerSoapOut">
+    <wsdl:part name="parameters" element="tns:SetNameServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetArubaDomainLevelSoapIn">
+    <wsdl:part name="parameters" element="tns:GetArubaDomainLevel" />
+  </wsdl:message>
+  <wsdl:message name="GetArubaDomainLevelSoapOut">
+    <wsdl:part name="parameters" element="tns:GetArubaDomainLevelResponse" />
+  </wsdl:message>
+  <wsdl:message name="ResetRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:ResetRecords" />
+  </wsdl:message>
+  <wsdl:message name="ResetRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:ResetRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetZoneFileRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetZoneFileRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetZoneFileRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetZoneFileRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetBackupZoneFileRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetBackupZoneFileRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetBackupZoneFileRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetBackupZoneFileRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ExistsZoneFileBackupSoapIn">
+    <wsdl:part name="parameters" element="tns:ExistsZoneFileBackup" />
+  </wsdl:message>
+  <wsdl:message name="ExistsZoneFileBackupSoapOut">
+    <wsdl:part name="parameters" element="tns:ExistsZoneFileBackupResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveRecordsBackupSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveRecordsBackup" />
+  </wsdl:message>
+  <wsdl:message name="SaveRecordsBackupSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveRecordsBackupResponse" />
+  </wsdl:message>
+  <wsdl:message name="CanEnableDnsManagementSoapIn">
+    <wsdl:part name="parameters" element="tns:CanEnableDnsManagement" />
+  </wsdl:message>
+  <wsdl:message name="CanEnableDnsManagementSoapOut">
+    <wsdl:part name="parameters" element="tns:CanEnableDnsManagementResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRecordsBackupSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateRecordsBackup" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRecordsBackupSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateRecordsBackupResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainIDHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainIDHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainStatusHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainStatusHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfdomains" />
+  </wsdl:message>
+  <wsdl:message name="GetPOP3RecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPOP3RecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetSMTPRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetSMTPRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetMailRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMailRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetMXRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMXRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetFTPRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetFTPRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsSecondLevelHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsSecondLevelHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="livelloDominio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetHostsRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHostsRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetMailServerArubaHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMailServerArubaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="SetMailServerArubaHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetMailServerArubaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="IncreaseTTLHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="modFrom" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IncreaseTTLHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DecreaseTTLHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="modFrom" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DecreaseTTLHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="MoveDNSHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="hostName" type="s:string" />
+    <wsdl:part name="ipSource" type="s:string" />
+    <wsdl:part name="ipDestination" type="s:string" />
+    <wsdl:part name="modFrom" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="MoveDNSHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="ip" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="DeleteBackupHttpGetIn">
+    <wsdl:part name="domainId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteBackupHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="HasDnsEnabledHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="HasDnsEnabledHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="ClearHostsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ClearHostsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="DeleteHostHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="host" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteHostHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMXHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMXHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="HasMailServiceHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="HasMailServiceHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DeleteDomainHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="DeleteNote" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteDomainHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetNameServerHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetNameServerHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfNameServer" />
+  </wsdl:message>
+  <wsdl:message name="SetDnsArubaNameServerHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetDnsArubaNameServerHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="SetNameServerArubaHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="sendMailToUser" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetNameServerArubaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetArubaDomainLevelHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetArubaDomainLevelHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDomainLevel" />
+  </wsdl:message>
+  <wsdl:message name="ResetRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ResetRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetZoneFileRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetZoneFileRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetBackupZoneFileRecordsHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetBackupZoneFileRecordsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="ExistsZoneFileBackupHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ExistsZoneFileBackupHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="SaveRecordsBackupHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SaveRecordsBackupHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="CanEnableDnsManagementHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CanEnableDnsManagementHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRecordsBackupHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="currentValue" type="s:string" />
+    <wsdl:part name="newValue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRecordsBackupHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainIDHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainIDHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainStatusHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainStatusHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfdomains" />
+  </wsdl:message>
+  <wsdl:message name="GetPOP3RecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPOP3RecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetSMTPRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetSMTPRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetMailRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMailRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetMXRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMXRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetFTPRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetFTPRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsSecondLevelHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsSecondLevelHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="livelloDominio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetWWWRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetHostsRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHostsRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetMailServerArubaHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMailServerArubaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="SetMailServerArubaHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetMailServerArubaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="IncreaseTTLHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="modFrom" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IncreaseTTLHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DecreaseTTLHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="modFrom" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DecreaseTTLHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="MoveDNSHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="hostName" type="s:string" />
+    <wsdl:part name="ipSource" type="s:string" />
+    <wsdl:part name="ipDestination" type="s:string" />
+    <wsdl:part name="modFrom" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="MoveDNSHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="ip" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="DeleteBackupHttpPostIn">
+    <wsdl:part name="domainId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteBackupHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="HasDnsEnabledHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="HasDnsEnabledHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="ClearHostsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ClearHostsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="DeleteHostHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="host" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteHostHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMXHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteMXHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="HasMailServiceHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="HasMailServiceHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="DeleteDomainHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="DeleteNote" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DeleteDomainHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetNameServerHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetNameServerHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfNameServer" />
+  </wsdl:message>
+  <wsdl:message name="SetDnsArubaNameServerHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetDnsArubaNameServerHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="SetNameServerArubaHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="sendMailToUser" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SetNameServerArubaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetArubaDomainLevelHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetArubaDomainLevelHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDomainLevel" />
+  </wsdl:message>
+  <wsdl:message name="ResetRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ResetRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetZoneFileRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetZoneFileRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="GetBackupZoneFileRecordsHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetBackupZoneFileRecordsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfRecord" />
+  </wsdl:message>
+  <wsdl:message name="ExistsZoneFileBackupHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ExistsZoneFileBackupHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="SaveRecordsBackupHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SaveRecordsBackupHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="CanEnableDnsManagementHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CanEnableDnsManagementHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRecordsBackupHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="currentValue" type="s:string" />
+    <wsdl:part name="newValue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRecordsBackupHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:portType name="DNSManagerSoap">
+    <wsdl:operation name="GetDomainID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Domain_id for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainIDSoapIn" />
+      <wsdl:output message="tns:GetDomainIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all the elements for the specified domain_id sorted by host</wsdl:documentation>
+      <wsdl:input message="tns:GetAllRecordsSoapIn" />
+      <wsdl:output message="tns:GetAllRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the state of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainStatusSoapIn" />
+      <wsdl:output message="tns:GetDomainStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainSoapIn" />
+      <wsdl:output message="tns:GetDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update the status of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDomainStatusSoapIn" />
+      <wsdl:output message="tns:UpdateDomainStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPOP3Records">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type pop3.domainName for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetPOP3RecordsSoapIn" />
+      <wsdl:output message="tns:GetPOP3RecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSMTPRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type smtp.domainName for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetSMTPRecordsSoapIn" />
+      <wsdl:output message="tns:GetSMTPRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMailRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type mail.domainName for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetMailRecordsSoapIn" />
+      <wsdl:output message="tns:GetMailRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMXRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type mx.domainName for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetMXRecordsSoapIn" />
+      <wsdl:output message="tns:GetMXRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the records for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainRecordsSoapIn" />
+      <wsdl:output message="tns:GetDomainRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFTPRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type ftp.domainName for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetFTPRecordsSoapIn" />
+      <wsdl:output message="tns:GetFTPRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecordsSecondLevel">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Calls GetWWWRecords with domain level = 2</wsdl:documentation>
+      <wsdl:input message="tns:GetWWWRecordsSecondLevelSoapIn" />
+      <wsdl:output message="tns:GetWWWRecordsSecondLevelSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type www.domainName for the specified id domain. If level domain == 2 is added to the domain name 'www.'</wsdl:documentation>
+      <wsdl:input message="tns:GetWWWRecordsSoapIn" />
+      <wsdl:output message="tns:GetWWWRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHostsRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type host for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetHostsRecordsSoapIn" />
+      <wsdl:output message="tns:GetHostsRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMailServerAruba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get a list of default Aruba mail server by domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetMailServerArubaSoapIn" />
+      <wsdl:output message="tns:GetMailServerArubaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetMailServerAruba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set a list of default Aruba mail server by domain name</wsdl:documentation>
+      <wsdl:input message="tns:SetMailServerArubaSoapIn" />
+      <wsdl:output message="tns:SetMailServerArubaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecord">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update the record specified</wsdl:documentation>
+      <wsdl:input message="tns:UpdateRecordSoapIn" />
+      <wsdl:output message="tns:UpdateRecordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseTTL">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">It removes from the path_zone DNS of a domain _ttl in case of hosting and sets val from 30m a 1D for nothosting and status to M</wsdl:documentation>
+      <wsdl:input message="tns:IncreaseTTLSoapIn" />
+      <wsdl:output message="tns:IncreaseTTLSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecreaseTTL">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">It adds to the path_zone DNS of a domain _ttl in case of hosting and sets val from to 5m for nothosting and status to M</wsdl:documentation>
+      <wsdl:input message="tns:DecreaseTTLSoapIn" />
+      <wsdl:output message="tns:DecreaseTTLSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MoveDNS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Moves the IP of an host to another IP Address and sets status to M</wsdl:documentation>
+      <wsdl:input message="tns:MoveDNSSoapIn" />
+      <wsdl:output message="tns:MoveDNSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertHost">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts a new Host with the data set</wsdl:documentation>
+      <wsdl:input message="tns:InsertHostSoapIn" />
+      <wsdl:output message="tns:InsertHostSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts a new Domain and host for provisioning</wsdl:documentation>
+      <wsdl:input message="tns:InsertDomainSoapIn" />
+      <wsdl:output message="tns:InsertDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainWithoutValidation">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts a new Domain (only)</wsdl:documentation>
+      <wsdl:input message="tns:InsertDomainWithoutValidationSoapIn" />
+      <wsdl:output message="tns:InsertDomainWithoutValidationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertHostList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts a new Host List with the data set</wsdl:documentation>
+      <wsdl:input message="tns:InsertHostListSoapIn" />
+      <wsdl:output message="tns:InsertHostListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertHostListWithoutValidation">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts a new Host List with the data set without validation</wsdl:documentation>
+      <wsdl:input message="tns:InsertHostListWithoutValidationSoapIn" />
+      <wsdl:output message="tns:InsertHostListWithoutValidationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteRecord">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the record specified</wsdl:documentation>
+      <wsdl:input message="tns:DeleteRecordSoapIn" />
+      <wsdl:output message="tns:DeleteRecordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the backup of specified domain</wsdl:documentation>
+      <wsdl:input message="tns:DeleteBackupSoapIn" />
+      <wsdl:output message="tns:DeleteBackupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HasDnsEnabled">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if domain has DNS enabled (by check DNS records count)</wsdl:documentation>
+      <wsdl:input message="tns:HasDnsEnabledSoapIn" />
+      <wsdl:output message="tns:HasDnsEnabledSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ClearHosts">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Deletes all host for the domain specified</wsdl:documentation>
+      <wsdl:input message="tns:ClearHostsSoapIn" />
+      <wsdl:output message="tns:ClearHostsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHost">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Deletes the host for the domain specified id</wsdl:documentation>
+      <wsdl:input message="tns:DeleteHostSoapIn" />
+      <wsdl:output message="tns:DeleteHostSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMX">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the mx id for the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:DeleteMXSoapIn" />
+      <wsdl:output message="tns:DeleteMXSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HasMailService">
+      <wsdl:input message="tns:HasMailServiceSoapIn" />
+      <wsdl:output message="tns:HasMailServiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the domain specified</wsdl:documentation>
+      <wsdl:input message="tns:DeleteDomainSoapIn" />
+      <wsdl:output message="tns:DeleteDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNameServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets the nameserver of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:GetNameServerSoapIn" />
+      <wsdl:output message="tns:GetNameServerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDnsArubaNameServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set Aruba NameServers directly to Dns. Performs no Aruba business login. Method added for CommEu Project.</wsdl:documentation>
+      <wsdl:input message="tns:SetDnsArubaNameServerSoapIn" />
+      <wsdl:output message="tns:SetDnsArubaNameServerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServerAruba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the Aruba nameserver of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:SetNameServerArubaSoapIn" />
+      <wsdl:output message="tns:SetNameServerArubaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the nameserver of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:SetNameServerSoapIn" />
+      <wsdl:output message="tns:SetNameServerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetArubaDomainLevel">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get domain level from aruba database</wsdl:documentation>
+      <wsdl:input message="tns:GetArubaDomainLevelSoapIn" />
+      <wsdl:output message="tns:GetArubaDomainLevelSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Reset domain Records to initial ones</wsdl:documentation>
+      <wsdl:input message="tns:ResetRecordsSoapIn" />
+      <wsdl:output message="tns:ResetRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetZoneFileRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get records from domain zone file</wsdl:documentation>
+      <wsdl:input message="tns:GetZoneFileRecordsSoapIn" />
+      <wsdl:output message="tns:GetZoneFileRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupZoneFileRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get records from ArubaDNS database</wsdl:documentation>
+      <wsdl:input message="tns:GetBackupZoneFileRecordsSoapIn" />
+      <wsdl:output message="tns:GetBackupZoneFileRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ExistsZoneFileBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if domain has backup ArubaDNS database</wsdl:documentation>
+      <wsdl:input message="tns:ExistsZoneFileBackupSoapIn" />
+      <wsdl:output message="tns:ExistsZoneFileBackupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveRecordsBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Save Records backup on ArubaDns database</wsdl:documentation>
+      <wsdl:input message="tns:SaveRecordsBackupSoapIn" />
+      <wsdl:output message="tns:SaveRecordsBackupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CanEnableDnsManagement">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check that specified domain has zone file or zone file backup</wsdl:documentation>
+      <wsdl:input message="tns:CanEnableDnsManagementSoapIn" />
+      <wsdl:output message="tns:CanEnableDnsManagementSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecordsBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update records of dns backup on ArubaDns database</wsdl:documentation>
+      <wsdl:input message="tns:UpdateRecordsBackupSoapIn" />
+      <wsdl:output message="tns:UpdateRecordsBackupSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="DNSManagerHttpGet">
+    <wsdl:operation name="GetDomainID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Domain_id for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainIDHttpGetIn" />
+      <wsdl:output message="tns:GetDomainIDHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all the elements for the specified domain_id sorted by host</wsdl:documentation>
+      <wsdl:input message="tns:GetAllRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetAllRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the state of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainStatusHttpGetIn" />
+      <wsdl:output message="tns:GetDomainStatusHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainHttpGetIn" />
+      <wsdl:output message="tns:GetDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPOP3Records">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type pop3.domainName for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetPOP3RecordsHttpGetIn" />
+      <wsdl:output message="tns:GetPOP3RecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSMTPRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type smtp.domainName for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetSMTPRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetSMTPRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMailRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type mail.domainName for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetMailRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetMailRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMXRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type mx.domainName for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetMXRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetMXRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the records for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetDomainRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFTPRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type ftp.domainName for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetFTPRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetFTPRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecordsSecondLevel">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Calls GetWWWRecords with domain level = 2</wsdl:documentation>
+      <wsdl:input message="tns:GetWWWRecordsSecondLevelHttpGetIn" />
+      <wsdl:output message="tns:GetWWWRecordsSecondLevelHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type www.domainName for the specified id domain. If level domain == 2 is added to the domain name 'www.'</wsdl:documentation>
+      <wsdl:input message="tns:GetWWWRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetWWWRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHostsRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type host for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetHostsRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetHostsRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMailServerAruba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get a list of default Aruba mail server by domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetMailServerArubaHttpGetIn" />
+      <wsdl:output message="tns:GetMailServerArubaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetMailServerAruba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set a list of default Aruba mail server by domain name</wsdl:documentation>
+      <wsdl:input message="tns:SetMailServerArubaHttpGetIn" />
+      <wsdl:output message="tns:SetMailServerArubaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseTTL">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">It removes from the path_zone DNS of a domain _ttl in case of hosting and sets val from 30m a 1D for nothosting and status to M</wsdl:documentation>
+      <wsdl:input message="tns:IncreaseTTLHttpGetIn" />
+      <wsdl:output message="tns:IncreaseTTLHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecreaseTTL">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">It adds to the path_zone DNS of a domain _ttl in case of hosting and sets val from to 5m for nothosting and status to M</wsdl:documentation>
+      <wsdl:input message="tns:DecreaseTTLHttpGetIn" />
+      <wsdl:output message="tns:DecreaseTTLHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MoveDNS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Moves the IP of an host to another IP Address and sets status to M</wsdl:documentation>
+      <wsdl:input message="tns:MoveDNSHttpGetIn" />
+      <wsdl:output message="tns:MoveDNSHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts a new Domain and host for provisioning</wsdl:documentation>
+      <wsdl:input message="tns:InsertDomainHttpGetIn" />
+      <wsdl:output message="tns:InsertDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the backup of specified domain</wsdl:documentation>
+      <wsdl:input message="tns:DeleteBackupHttpGetIn" />
+      <wsdl:output message="tns:DeleteBackupHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HasDnsEnabled">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if domain has DNS enabled (by check DNS records count)</wsdl:documentation>
+      <wsdl:input message="tns:HasDnsEnabledHttpGetIn" />
+      <wsdl:output message="tns:HasDnsEnabledHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ClearHosts">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Deletes all host for the domain specified</wsdl:documentation>
+      <wsdl:input message="tns:ClearHostsHttpGetIn" />
+      <wsdl:output message="tns:ClearHostsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHost">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Deletes the host for the domain specified id</wsdl:documentation>
+      <wsdl:input message="tns:DeleteHostHttpGetIn" />
+      <wsdl:output message="tns:DeleteHostHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMX">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the mx id for the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:DeleteMXHttpGetIn" />
+      <wsdl:output message="tns:DeleteMXHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HasMailService">
+      <wsdl:input message="tns:HasMailServiceHttpGetIn" />
+      <wsdl:output message="tns:HasMailServiceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the domain specified</wsdl:documentation>
+      <wsdl:input message="tns:DeleteDomainHttpGetIn" />
+      <wsdl:output message="tns:DeleteDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNameServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets the nameserver of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:GetNameServerHttpGetIn" />
+      <wsdl:output message="tns:GetNameServerHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDnsArubaNameServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set Aruba NameServers directly to Dns. Performs no Aruba business login. Method added for CommEu Project.</wsdl:documentation>
+      <wsdl:input message="tns:SetDnsArubaNameServerHttpGetIn" />
+      <wsdl:output message="tns:SetDnsArubaNameServerHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServerAruba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the Aruba nameserver of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:SetNameServerArubaHttpGetIn" />
+      <wsdl:output message="tns:SetNameServerArubaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetArubaDomainLevel">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get domain level from aruba database</wsdl:documentation>
+      <wsdl:input message="tns:GetArubaDomainLevelHttpGetIn" />
+      <wsdl:output message="tns:GetArubaDomainLevelHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Reset domain Records to initial ones</wsdl:documentation>
+      <wsdl:input message="tns:ResetRecordsHttpGetIn" />
+      <wsdl:output message="tns:ResetRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetZoneFileRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get records from domain zone file</wsdl:documentation>
+      <wsdl:input message="tns:GetZoneFileRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetZoneFileRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupZoneFileRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get records from ArubaDNS database</wsdl:documentation>
+      <wsdl:input message="tns:GetBackupZoneFileRecordsHttpGetIn" />
+      <wsdl:output message="tns:GetBackupZoneFileRecordsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ExistsZoneFileBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if domain has backup ArubaDNS database</wsdl:documentation>
+      <wsdl:input message="tns:ExistsZoneFileBackupHttpGetIn" />
+      <wsdl:output message="tns:ExistsZoneFileBackupHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveRecordsBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Save Records backup on ArubaDns database</wsdl:documentation>
+      <wsdl:input message="tns:SaveRecordsBackupHttpGetIn" />
+      <wsdl:output message="tns:SaveRecordsBackupHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CanEnableDnsManagement">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check that specified domain has zone file or zone file backup</wsdl:documentation>
+      <wsdl:input message="tns:CanEnableDnsManagementHttpGetIn" />
+      <wsdl:output message="tns:CanEnableDnsManagementHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecordsBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update records of dns backup on ArubaDns database</wsdl:documentation>
+      <wsdl:input message="tns:UpdateRecordsBackupHttpGetIn" />
+      <wsdl:output message="tns:UpdateRecordsBackupHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="DNSManagerHttpPost">
+    <wsdl:operation name="GetDomainID">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Domain_id for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainIDHttpPostIn" />
+      <wsdl:output message="tns:GetDomainIDHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns all the elements for the specified domain_id sorted by host</wsdl:documentation>
+      <wsdl:input message="tns:GetAllRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetAllRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the state of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainStatusHttpPostIn" />
+      <wsdl:output message="tns:GetDomainStatusHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainHttpPostIn" />
+      <wsdl:output message="tns:GetDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPOP3Records">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type pop3.domainName for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetPOP3RecordsHttpPostIn" />
+      <wsdl:output message="tns:GetPOP3RecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSMTPRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type smtp.domainName for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetSMTPRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetSMTPRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMailRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type mail.domainName for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetMailRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetMailRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMXRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type mx.domainName for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetMXRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetMXRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the records for the specified domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetDomainRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFTPRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type ftp.domainName for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetFTPRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetFTPRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecordsSecondLevel">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Calls GetWWWRecords with domain level = 2</wsdl:documentation>
+      <wsdl:input message="tns:GetWWWRecordsSecondLevelHttpPostIn" />
+      <wsdl:output message="tns:GetWWWRecordsSecondLevelHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type www.domainName for the specified id domain. If level domain == 2 is added to the domain name 'www.'</wsdl:documentation>
+      <wsdl:input message="tns:GetWWWRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetWWWRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHostsRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the record type host for the specified id domain</wsdl:documentation>
+      <wsdl:input message="tns:GetHostsRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetHostsRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMailServerAruba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get a list of default Aruba mail server by domain name</wsdl:documentation>
+      <wsdl:input message="tns:GetMailServerArubaHttpPostIn" />
+      <wsdl:output message="tns:GetMailServerArubaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetMailServerAruba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set a list of default Aruba mail server by domain name</wsdl:documentation>
+      <wsdl:input message="tns:SetMailServerArubaHttpPostIn" />
+      <wsdl:output message="tns:SetMailServerArubaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseTTL">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">It removes from the path_zone DNS of a domain _ttl in case of hosting and sets val from 30m a 1D for nothosting and status to M</wsdl:documentation>
+      <wsdl:input message="tns:IncreaseTTLHttpPostIn" />
+      <wsdl:output message="tns:IncreaseTTLHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecreaseTTL">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">It adds to the path_zone DNS of a domain _ttl in case of hosting and sets val from to 5m for nothosting and status to M</wsdl:documentation>
+      <wsdl:input message="tns:DecreaseTTLHttpPostIn" />
+      <wsdl:output message="tns:DecreaseTTLHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MoveDNS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Moves the IP of an host to another IP Address and sets status to M</wsdl:documentation>
+      <wsdl:input message="tns:MoveDNSHttpPostIn" />
+      <wsdl:output message="tns:MoveDNSHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts a new Domain and host for provisioning</wsdl:documentation>
+      <wsdl:input message="tns:InsertDomainHttpPostIn" />
+      <wsdl:output message="tns:InsertDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the backup of specified domain</wsdl:documentation>
+      <wsdl:input message="tns:DeleteBackupHttpPostIn" />
+      <wsdl:output message="tns:DeleteBackupHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HasDnsEnabled">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if domain has DNS enabled (by check DNS records count)</wsdl:documentation>
+      <wsdl:input message="tns:HasDnsEnabledHttpPostIn" />
+      <wsdl:output message="tns:HasDnsEnabledHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ClearHosts">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Deletes all host for the domain specified</wsdl:documentation>
+      <wsdl:input message="tns:ClearHostsHttpPostIn" />
+      <wsdl:output message="tns:ClearHostsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHost">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Deletes the host for the domain specified id</wsdl:documentation>
+      <wsdl:input message="tns:DeleteHostHttpPostIn" />
+      <wsdl:output message="tns:DeleteHostHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMX">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the mx id for the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:DeleteMXHttpPostIn" />
+      <wsdl:output message="tns:DeleteMXHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HasMailService">
+      <wsdl:input message="tns:HasMailServiceHttpPostIn" />
+      <wsdl:output message="tns:HasMailServiceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Delete the domain specified</wsdl:documentation>
+      <wsdl:input message="tns:DeleteDomainHttpPostIn" />
+      <wsdl:output message="tns:DeleteDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNameServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets the nameserver of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:GetNameServerHttpPostIn" />
+      <wsdl:output message="tns:GetNameServerHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDnsArubaNameServer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set Aruba NameServers directly to Dns. Performs no Aruba business login. Method added for CommEu Project.</wsdl:documentation>
+      <wsdl:input message="tns:SetDnsArubaNameServerHttpPostIn" />
+      <wsdl:output message="tns:SetDnsArubaNameServerHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServerAruba">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Sets the Aruba nameserver of the specified domain</wsdl:documentation>
+      <wsdl:input message="tns:SetNameServerArubaHttpPostIn" />
+      <wsdl:output message="tns:SetNameServerArubaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetArubaDomainLevel">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get domain level from aruba database</wsdl:documentation>
+      <wsdl:input message="tns:GetArubaDomainLevelHttpPostIn" />
+      <wsdl:output message="tns:GetArubaDomainLevelHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Reset domain Records to initial ones</wsdl:documentation>
+      <wsdl:input message="tns:ResetRecordsHttpPostIn" />
+      <wsdl:output message="tns:ResetRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetZoneFileRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get records from domain zone file</wsdl:documentation>
+      <wsdl:input message="tns:GetZoneFileRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetZoneFileRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupZoneFileRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get records from ArubaDNS database</wsdl:documentation>
+      <wsdl:input message="tns:GetBackupZoneFileRecordsHttpPostIn" />
+      <wsdl:output message="tns:GetBackupZoneFileRecordsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ExistsZoneFileBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if domain has backup ArubaDNS database</wsdl:documentation>
+      <wsdl:input message="tns:ExistsZoneFileBackupHttpPostIn" />
+      <wsdl:output message="tns:ExistsZoneFileBackupHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveRecordsBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Save Records backup on ArubaDns database</wsdl:documentation>
+      <wsdl:input message="tns:SaveRecordsBackupHttpPostIn" />
+      <wsdl:output message="tns:SaveRecordsBackupHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CanEnableDnsManagement">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check that specified domain has zone file or zone file backup</wsdl:documentation>
+      <wsdl:input message="tns:CanEnableDnsManagementHttpPostIn" />
+      <wsdl:output message="tns:CanEnableDnsManagementHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecordsBackup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update records of dns backup on ArubaDns database</wsdl:documentation>
+      <wsdl:input message="tns:UpdateRecordsBackupHttpPostIn" />
+      <wsdl:output message="tns:UpdateRecordsBackupHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DNSManagerSoap" type="tns:DNSManagerSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainID">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetDomainID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetAllRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetDomainStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomain">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/UpdateDomainStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPOP3Records">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetPOP3Records" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSMTPRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetSMTPRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMailRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetMailRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMXRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetMXRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetDomainRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFTPRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetFTPRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecordsSecondLevel">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetWWWRecordsSecondLevel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetWWWRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHostsRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetHostsRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMailServerAruba">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetMailServerAruba" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetMailServerAruba">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/SetMailServerAruba" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecord">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/UpdateRecord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseTTL">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/IncreaseTTL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecreaseTTL">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/DecreaseTTL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MoveDNS">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/MoveDNS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertHost">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertHost" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomain">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainWithoutValidation">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertDomainWithoutValidation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertHostList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertHostList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertHostListWithoutValidation">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertHostListWithoutValidation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteRecord">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteRecord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBackup">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteBackup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasDnsEnabled">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/HasDnsEnabled" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClearHosts">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/ClearHosts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHost">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteHost" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMX">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteMX" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasMailService">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/HasMailService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDomain">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNameServer">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetNameServer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDnsArubaNameServer">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/SetDnsArubaNameServer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServerAruba">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/SetNameServerAruba" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServer">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/SetNameServer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetArubaDomainLevel">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetArubaDomainLevel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/ResetRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetZoneFileRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetZoneFileRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupZoneFileRecords">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetBackupZoneFileRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExistsZoneFileBackup">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/ExistsZoneFileBackup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRecordsBackup">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/SaveRecordsBackup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CanEnableDnsManagement">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/CanEnableDnsManagement" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecordsBackup">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/dns/UpdateRecordsBackup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DNSManagerSoap12" type="tns:DNSManagerSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainID">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetDomainID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetAllRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetDomainStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomain">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/UpdateDomainStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPOP3Records">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetPOP3Records" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSMTPRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetSMTPRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMailRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetMailRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMXRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetMXRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetDomainRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFTPRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetFTPRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecordsSecondLevel">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetWWWRecordsSecondLevel" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetWWWRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHostsRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetHostsRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMailServerAruba">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetMailServerAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetMailServerAruba">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/SetMailServerAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecord">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/UpdateRecord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseTTL">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/IncreaseTTL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecreaseTTL">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/DecreaseTTL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MoveDNS">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/MoveDNS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertHost">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertHost" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomain">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainWithoutValidation">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertDomainWithoutValidation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertHostList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertHostList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertHostListWithoutValidation">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/InsertHostListWithoutValidation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteRecord">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteRecord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBackup">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteBackup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasDnsEnabled">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/HasDnsEnabled" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClearHosts">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/ClearHosts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHost">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteHost" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMX">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteMX" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasMailService">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/HasMailService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDomain">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/DeleteDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNameServer">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetNameServer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDnsArubaNameServer">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/SetDnsArubaNameServer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServerAruba">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/SetNameServerAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServer">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/SetNameServer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetArubaDomainLevel">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetArubaDomainLevel" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/ResetRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetZoneFileRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetZoneFileRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupZoneFileRecords">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/GetBackupZoneFileRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExistsZoneFileBackup">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/ExistsZoneFileBackup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRecordsBackup">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/SaveRecordsBackup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CanEnableDnsManagement">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/CanEnableDnsManagement" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecordsBackup">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/dns/UpdateRecordsBackup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DNSManagerHttpGet" type="tns:DNSManagerHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetDomainID">
+      <http:operation location="/GetDomainID" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRecords">
+      <http:operation location="/GetAllRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <http:operation location="/GetDomainStatus" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomain">
+      <http:operation location="/GetDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPOP3Records">
+      <http:operation location="/GetPOP3Records" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSMTPRecords">
+      <http:operation location="/GetSMTPRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMailRecords">
+      <http:operation location="/GetMailRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMXRecords">
+      <http:operation location="/GetMXRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainRecords">
+      <http:operation location="/GetDomainRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFTPRecords">
+      <http:operation location="/GetFTPRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecordsSecondLevel">
+      <http:operation location="/GetWWWRecordsSecondLevel" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecords">
+      <http:operation location="/GetWWWRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHostsRecords">
+      <http:operation location="/GetHostsRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMailServerAruba">
+      <http:operation location="/GetMailServerAruba" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetMailServerAruba">
+      <http:operation location="/SetMailServerAruba" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseTTL">
+      <http:operation location="/IncreaseTTL" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecreaseTTL">
+      <http:operation location="/DecreaseTTL" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MoveDNS">
+      <http:operation location="/MoveDNS" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomain">
+      <http:operation location="/InsertDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBackup">
+      <http:operation location="/DeleteBackup" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasDnsEnabled">
+      <http:operation location="/HasDnsEnabled" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClearHosts">
+      <http:operation location="/ClearHosts" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHost">
+      <http:operation location="/DeleteHost" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMX">
+      <http:operation location="/DeleteMX" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasMailService">
+      <http:operation location="/HasMailService" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDomain">
+      <http:operation location="/DeleteDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNameServer">
+      <http:operation location="/GetNameServer" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDnsArubaNameServer">
+      <http:operation location="/SetDnsArubaNameServer" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServerAruba">
+      <http:operation location="/SetNameServerAruba" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetArubaDomainLevel">
+      <http:operation location="/GetArubaDomainLevel" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetRecords">
+      <http:operation location="/ResetRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetZoneFileRecords">
+      <http:operation location="/GetZoneFileRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupZoneFileRecords">
+      <http:operation location="/GetBackupZoneFileRecords" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExistsZoneFileBackup">
+      <http:operation location="/ExistsZoneFileBackup" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRecordsBackup">
+      <http:operation location="/SaveRecordsBackup" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CanEnableDnsManagement">
+      <http:operation location="/CanEnableDnsManagement" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecordsBackup">
+      <http:operation location="/UpdateRecordsBackup" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DNSManagerHttpPost" type="tns:DNSManagerHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetDomainID">
+      <http:operation location="/GetDomainID" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRecords">
+      <http:operation location="/GetAllRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <http:operation location="/GetDomainStatus" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomain">
+      <http:operation location="/GetDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPOP3Records">
+      <http:operation location="/GetPOP3Records" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSMTPRecords">
+      <http:operation location="/GetSMTPRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMailRecords">
+      <http:operation location="/GetMailRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMXRecords">
+      <http:operation location="/GetMXRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainRecords">
+      <http:operation location="/GetDomainRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFTPRecords">
+      <http:operation location="/GetFTPRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecordsSecondLevel">
+      <http:operation location="/GetWWWRecordsSecondLevel" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWWWRecords">
+      <http:operation location="/GetWWWRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHostsRecords">
+      <http:operation location="/GetHostsRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMailServerAruba">
+      <http:operation location="/GetMailServerAruba" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetMailServerAruba">
+      <http:operation location="/SetMailServerAruba" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseTTL">
+      <http:operation location="/IncreaseTTL" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecreaseTTL">
+      <http:operation location="/DecreaseTTL" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MoveDNS">
+      <http:operation location="/MoveDNS" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomain">
+      <http:operation location="/InsertDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBackup">
+      <http:operation location="/DeleteBackup" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasDnsEnabled">
+      <http:operation location="/HasDnsEnabled" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ClearHosts">
+      <http:operation location="/ClearHosts" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHost">
+      <http:operation location="/DeleteHost" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMX">
+      <http:operation location="/DeleteMX" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HasMailService">
+      <http:operation location="/HasMailService" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDomain">
+      <http:operation location="/DeleteDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNameServer">
+      <http:operation location="/GetNameServer" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDnsArubaNameServer">
+      <http:operation location="/SetDnsArubaNameServer" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetNameServerAruba">
+      <http:operation location="/SetNameServerAruba" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetArubaDomainLevel">
+      <http:operation location="/GetArubaDomainLevel" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetRecords">
+      <http:operation location="/ResetRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetZoneFileRecords">
+      <http:operation location="/GetZoneFileRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupZoneFileRecords">
+      <http:operation location="/GetBackupZoneFileRecords" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExistsZoneFileBackup">
+      <http:operation location="/ExistsZoneFileBackup" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRecordsBackup">
+      <http:operation location="/SaveRecordsBackup" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CanEnableDnsManagement">
+      <http:operation location="/CanEnableDnsManagement" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRecordsBackup">
+      <http:operation location="/UpdateRecordsBackup" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DNSManager">
+    <wsdl:port name="DNSManagerSoap" binding="tns:DNSManagerSoap">
+      <soap:address location="http://private.ws.aruba.it/aruba/DNS/DNSmanager.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DNSManagerSoap12" binding="tns:DNSManagerSoap12">
+      <soap12:address location="http://private.ws.aruba.it/aruba/DNS/DNSmanager.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DNSManagerHttpGet" binding="tns:DNSManagerHttpGet">
+      <http:address location="http://private.ws.aruba.it/aruba/DNS/DNSmanager.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DNSManagerHttpPost" binding="tns:DNSManagerHttpPost">
+      <http:address location="http://private.ws.aruba.it/aruba/DNS/DNSmanager.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

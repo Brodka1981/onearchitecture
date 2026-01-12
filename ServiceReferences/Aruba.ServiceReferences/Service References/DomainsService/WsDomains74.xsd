@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Domains.Common.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Domains.Common.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Orchestrator.Core.Entities" />
+  <xs:import schemaLocation="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="ArrayOfExtendedDomainTldInfoEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ExtendedDomainTldInfoEntity" nillable="true" type="tns:ExtendedDomainTldInfoEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfExtendedDomainTldInfoEntity" nillable="true" type="tns:ArrayOfExtendedDomainTldInfoEntity" />
+  <xs:complexType name="ExtendedDomainTldInfoEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DomainTldInfoEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PricingData" nillable="true" type="tns:ArrayOfResourcePricingEntity" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ExtendedDomainTldInfoEntity" nillable="true" type="tns:ExtendedDomainTldInfoEntity" />
+  <xs:complexType name="DomainTldInfoEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Available" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DnsMaxQuantity" type="xs:int" />
+      <xs:element minOccurs="0" name="DnsMaxRegistrationQuantity" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DnsMinQuantity" type="xs:int" />
+      <xs:element minOccurs="0" name="DomainLockStatusAvailable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DomainPrivacyAvailable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="GracePeriod" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RedemptionPeriod" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RegistrationMinimumPeriod" type="xs:int" />
+      <xs:element minOccurs="0" name="TldCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TldID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainTldInfoEntity" nillable="true" type="tns:DomainTldInfoEntity" />
+  <xs:complexType name="ArrayOfResourcePricingEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ResourcePricingEntity" nillable="true" type="tns:ResourcePricingEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfResourcePricingEntity" nillable="true" type="tns:ArrayOfResourcePricingEntity" />
+  <xs:complexType name="ResourcePricingEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DomainPricingEntity">
+        <xs:sequence>
+          <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Orchestrator.Core.Entities" minOccurs="0" name="ResourceType" type="q1:ResourceTypes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ResourcePricingEntity" nillable="true" type="tns:ResourcePricingEntity" />
+  <xs:complexType name="DomainPricingEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PricyingTypes" type="tns:PricingTypes" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductStatus" type="tns:ProductStatuses" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainPricingEntity" nillable="true" type="tns:DomainPricingEntity" />
+  <xs:simpleType name="PricingTypes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FirstPurchase">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Renew">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Redeem">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ChangeOwnerShip">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PricingTypes" nillable="true" type="tns:PricingTypes" />
+  <xs:simpleType name="ProductStatuses">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Available">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="NotAvailable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ProductStatuses" nillable="true" type="tns:ProductStatuses" />
+  <xs:complexType name="InputDomainNameEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainFullName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PreferredLanguage" nillable="true" type="tns:PreferredLanguages" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="InputDomainNameEntity" nillable="true" type="tns:InputDomainNameEntity" />
+  <xs:simpleType name="PreferredLanguages">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="it">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="en">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="es">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="de">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PreferredLanguages" nillable="true" type="tns:PreferredLanguages" />
+  <xs:complexType name="ArrayOfDomainAvailabilityEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DomainAvailabilityEntity" nillable="true" type="tns:DomainAvailabilityEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDomainAvailabilityEntity" nillable="true" type="tns:ArrayOfDomainAvailabilityEntity" />
+  <xs:complexType name="DomainAvailabilityEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:DomainNameEntity" />
+      <xs:element minOccurs="0" name="IsAvailable" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainAvailabilityEntity" nillable="true" type="tns:DomainAvailabilityEntity" />
+  <xs:complexType name="DomainNameEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:InputDomainNameEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SecondLevelDomain" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TldDescription" nillable="true" type="tns:DomainTldInfoEntity" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DomainNameEntity" nillable="true" type="tns:DomainNameEntity" />
+  <xs:complexType name="FullDomainDataEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainData" nillable="true" type="tns:DomainDataEntity" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:InputDomainNameEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FullDomainDataEntity" nillable="true" type="tns:FullDomainDataEntity" />
+  <xs:complexType name="DomainDataEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AuthoritativeDns" nillable="true" type="tns:ArrayOfDnsHostEntity" />
+      <xs:element minOccurs="0" name="AutoRenew" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DomainPrivacy" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Registrant" nillable="true" type="tns:DomainRegistrantEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainDataEntity" nillable="true" type="tns:DomainDataEntity" />
+  <xs:complexType name="ArrayOfDnsHostEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DnsHostEntity" nillable="true" type="tns:DnsHostEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDnsHostEntity" nillable="true" type="tns:ArrayOfDnsHostEntity" />
+  <xs:complexType name="DnsHostEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HostName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IPAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IPAddressType" nillable="true" type="tns:IPAddressTypes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DnsHostEntity" nillable="true" type="tns:DnsHostEntity" />
+  <xs:simpleType name="IPAddressTypes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="IPv4">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="IPv6">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="IPAddressTypes" nillable="true" type="tns:IPAddressTypes" />
+  <xs:complexType name="DomainRegistrantEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AddressField1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AddressField2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AddressField3" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Fax" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrganizationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Phone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostalCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TldData" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainRegistrantEntity" nillable="true" type="tns:DomainRegistrantEntity" />
+  <xs:complexType name="DomainApplicationDataEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Countries" nillable="true" type="tns:ArrayOfCountryEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainApplicationDataEntity" nillable="true" type="tns:DomainApplicationDataEntity" />
+  <xs:complexType name="ArrayOfCountryEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CountryEntity" nillable="true" type="tns:CountryEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCountryEntity" nillable="true" type="tns:ArrayOfCountryEntity" />
+  <xs:complexType name="CountryEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CountryDescriptionList" nillable="true" type="tns:ArrayOfCountryDescriptionEntity" />
+      <xs:element minOccurs="0" name="InternationalPhonePrefix" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CountryEntity" nillable="true" type="tns:CountryEntity" />
+  <xs:complexType name="ArrayOfCountryDescriptionEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CountryDescriptionEntity" nillable="true" type="tns:CountryDescriptionEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCountryDescriptionEntity" nillable="true" type="tns:ArrayOfCountryDescriptionEntity" />
+  <xs:complexType name="CountryDescriptionEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CountryDescription" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Orchestrator.Core.Entities" minOccurs="0" name="Language" type="q2:Languages" />
+      <xs:element minOccurs="0" name="NationalityDescription" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CountryDescriptionEntity" nillable="true" type="tns:CountryDescriptionEntity" />
+  <xs:complexType name="ArrayOfRegisteredDomainDataEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RegisteredDomainDataEntity" nillable="true" type="tns:RegisteredDomainDataEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRegisteredDomainDataEntity" nillable="true" type="tns:ArrayOfRegisteredDomainDataEntity" />
+  <xs:complexType name="RegisteredDomainDataEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AutoRenew" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CloudExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:DomainNameEntity" />
+      <xs:element minOccurs="0" name="DomainServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LastRenewDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PrivacyStatus" type="tns:DomainPrivacyStatuses" />
+      <xs:element minOccurs="0" name="Status" type="tns:DomainStatuses" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RegisteredDomainDataEntity" nillable="true" type="tns:RegisteredDomainDataEntity" />
+  <xs:simpleType name="DomainPrivacyStatuses">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NotAvailable" />
+      <xs:enumeration value="Creating" />
+      <xs:enumeration value="Enabled" />
+      <xs:enumeration value="Disabled" />
+      <xs:enumeration value="Deleted" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DomainPrivacyStatuses" nillable="true" type="tns:DomainPrivacyStatuses" />
+  <xs:simpleType name="DomainStatuses">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Creating">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Renewing">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="TransferAway">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Expired">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleted">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DomainStatuses" nillable="true" type="tns:DomainStatuses" />
+  <xs:complexType name="DomainsCostEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DomainsCost" nillable="true" type="tns:ArrayOfDomainCostEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainsCostEntity" nillable="true" type="tns:DomainsCostEntity" />
+  <xs:complexType name="ArrayOfDomainCostEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DomainCostEntity" nillable="true" type="tns:DomainCostEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDomainCostEntity" nillable="true" type="tns:ArrayOfDomainCostEntity" />
+  <xs:complexType name="DomainCostEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainID" type="xs:int" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:DomainNameEntity" />
+      <xs:element minOccurs="0" name="DomainNameCostList" nillable="true" type="tns:ArrayOfDomainNameCostEntity" />
+      <xs:element minOccurs="0" name="DomainPrivacyCost" nillable="true" type="tns:DomainPrivacyCostEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainCostEntity" nillable="true" type="tns:DomainCostEntity" />
+  <xs:complexType name="ArrayOfDomainNameCostEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DomainNameCostEntity" nillable="true" type="tns:DomainNameCostEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDomainNameCostEntity" nillable="true" type="tns:ArrayOfDomainNameCostEntity" />
+  <xs:complexType name="DomainNameCostEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PricyingType" type="tns:PricingTypes" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainNameCostEntity" nillable="true" type="tns:DomainNameCostEntity" />
+  <xs:complexType name="DomainPrivacyCostEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainPrivacyCostEntity" nillable="true" type="tns:DomainPrivacyCostEntity" />
+  <xs:complexType name="DomainLockEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainID" type="xs:int" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:DomainNameEntity" />
+      <xs:element minOccurs="0" name="Status" type="tns:DomainLockStatuses" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainLockEntity" nillable="true" type="tns:DomainLockEntity" />
+  <xs:simpleType name="DomainLockStatuses">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Disabled" />
+      <xs:enumeration value="Enabled" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DomainLockStatuses" nillable="true" type="tns:DomainLockStatuses" />
+  <xs:complexType name="DomainAuthCodeEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainAuthCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DomainID" type="xs:int" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:DomainNameEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainAuthCodeEntity" nillable="true" type="tns:DomainAuthCodeEntity" />
+  <xs:complexType name="DomainDnsHostsEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DnsHosts" nillable="true" type="tns:ArrayOfDnsHostEntity" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:InputDomainNameEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainDnsHostsEntity" nillable="true" type="tns:DomainDnsHostsEntity" />
+  <xs:complexType name="NewDomainRegistrantEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:InputDomainNameEntity" />
+      <xs:element minOccurs="0" name="Registrant" nillable="true" type="tns:DomainRegistrantEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NewDomainRegistrantEntity" nillable="true" type="tns:NewDomainRegistrantEntity" />
+  <xs:complexType name="DomainWhoisEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:DomainNameEntity" />
+      <xs:element minOccurs="0" name="WhoisResponse" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainWhoisEntity" nillable="true" type="tns:DomainWhoisEntity" />
+  <xs:complexType name="ArrayOfOperationEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="OperationEntity" nillable="true" type="tns:OperationEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfOperationEntity" nillable="true" type="tns:ArrayOfOperationEntity" />
+  <xs:complexType name="OperationEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="Context" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OperationID" type="xs:int" />
+      <xs:element minOccurs="0" name="OperationLastUpdate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ProcessType" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Orchestrator.Core.Entities" minOccurs="0" name="Status" type="q3:OrchestratorStatuses" />
+      <xs:element minOccurs="0" name="Step" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalStep" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationEntity" nillable="true" type="tns:OperationEntity" />
+  <xs:complexType name="FullRegisteredDomainDataEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AuthInfo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ContactAdmin" nillable="true" type="tns:DomainRegistrantEntity" />
+      <xs:element minOccurs="0" name="ContactBilling" nillable="true" type="tns:DomainRegistrantEntity" />
+      <xs:element minOccurs="0" name="ContactOwner" nillable="true" type="tns:DomainRegistrantEntity" />
+      <xs:element minOccurs="0" name="ContactTech" nillable="true" type="tns:DomainRegistrantEntity" />
+      <xs:element minOccurs="0" name="DnsHosts" nillable="true" type="tns:ArrayOfDnsHostEntity" />
+      <xs:element minOccurs="0" name="DomainData" nillable="true" type="tns:RegisteredDomainDataEntity" />
+      <xs:element minOccurs="0" name="LockStatus" type="tns:DomainLockStatuses" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FullRegisteredDomainDataEntity" nillable="true" type="tns:FullRegisteredDomainDataEntity" />
+  <xs:complexType name="DomainAutorenew">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AutoRenew" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:InputDomainNameEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainAutorenew" nillable="true" type="tns:DomainAutorenew" />
+  <xs:complexType name="DomainTransferableEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:InputDomainNameEntity" />
+      <xs:element minOccurs="0" name="IsTransferable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TransferabilityResults" nillable="true" type="tns:TransferabilityResults" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainTransferableEntity" nillable="true" type="tns:DomainTransferableEntity" />
+  <xs:simpleType name="TransferabilityResults">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AlreadyOwnedByTheUser">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ManagedByTheRegistrar">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TransferabilityResults" nillable="true" type="tns:TransferabilityResults" />
+  <xs:complexType name="TransferringDomainDataEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AuthInfo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DomainData" nillable="true" type="tns:DomainDataEntity" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="tns:InputDomainNameEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TransferringDomainDataEntity" nillable="true" type="tns:TransferringDomainDataEntity" />
+  <xs:complexType name="ModifyDomainEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeAuthCode" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ChangeAutorenew" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ChangeWhoisPrivacy" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DomainDnsHosts" nillable="true" type="tns:DomainDnsHostsEntity" />
+      <xs:element minOccurs="0" name="InputDomainName" nillable="true" type="tns:InputDomainNameEntity" />
+      <xs:element minOccurs="0" name="NewDomainRegistrantEntity" nillable="true" type="tns:NewDomainRegistrantEntity" />
+      <xs:element minOccurs="0" name="RestoreLockStatus" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ModifyDomainEntity" nillable="true" type="tns:ModifyDomainEntity" />
+</xs:schema>

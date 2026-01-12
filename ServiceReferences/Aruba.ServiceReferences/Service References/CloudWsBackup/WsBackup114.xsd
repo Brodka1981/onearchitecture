@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="https://api.services.cloud.it/wsbackup" elementFormDefault="qualified" targetNamespace="https://api.services.cloud.it/wsbackup" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+  <xs:import schemaLocation="https://api.services.cloud.it/wsBackup/v2.9/WsBackup.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" />
+  <xs:element name="GetUserAuthenticationToken">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="request" nillable="true" type="q1:GetUserAuthenticationTokenRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserAuthenticationTokenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetUserAuthenticationTokenResult" nillable="true" type="q2:WsResultOfUserToken" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccounts">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccountsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetBackupAccountsResult" nillable="true" type="q3:WsResultOfArrayOfBackupAccount" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRegions">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRegionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetRegionsResult" nillable="true" type="q4:WsResultOfArrayOfRegion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetCreateBackupAccount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" minOccurs="0" name="account" nillable="true" type="q5:BackupAccountToCreate" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetCreateBackupAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetCreateBackupAccountResult" nillable="true" type="q6:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetCreateBackupAccountExt">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" minOccurs="0" name="account" nillable="true" type="q7:BackupAccountToCreate" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetCreateBackupAccountExtResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetCreateBackupAccountExtResult" nillable="true" type="q8:WsResultOfSetCreateBackupAccountExtResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupPricingTypes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="regionId" type="xs:int" />
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" minOccurs="0" name="backupTypeId" type="q9:Enums.BackupType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupPricingTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetBackupPricingTypesResult" nillable="true" type="q10:WsResultOfArrayOfBackupPricingType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBackupAccountStatusAsDeleted">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBackupAccountStatusAsDeletedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetBackupAccountStatusAsDeletedResult" nillable="true" type="q11:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetChangeBackupAccountPassword">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+        <xs:element minOccurs="0" name="oldPpassword" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="newPassword" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetChangeBackupAccountPasswordResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetChangeBackupAccountPasswordResult" nillable="true" type="q12:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetResetBackupAccountPassword">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetResetBackupAccountPasswordResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetResetBackupAccountPasswordResult" nillable="true" type="q13:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpgradeBackupAccountPlan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+        <xs:element minOccurs="0" name="backupPricingTypeId" type="xs:int" />
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" minOccurs="0" name="overLimitBehavior" type="q14:Enums.OverLimitBehavior" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpgradeBackupAccountPlanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetUpgradeBackupAccountPlanResult" nillable="true" type="q15:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetChangeBackupAccountOverLimitBehavior">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" minOccurs="0" name="overLimitBehavior" type="q16:Enums.OverLimitBehavior" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetChangeBackupAccountOverLimitBehaviorResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetChangeBackupAccountOverLimitBehaviorResult" nillable="true" type="q17:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupUserSummary">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupUserSummaryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetBackupUserSummaryResult" nillable="true" type="q18:WsResultOfBackupUserSummary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccountServers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccountServersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetBackupAccountServersResult" nillable="true" type="q19:WsResultOfArrayOfBackupServer" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetBackupAccountResult" nillable="true" type="q20:WsResultOfBackupAccount" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBackupAccountStatusAsActive">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBackupAccountStatusAsActiveResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetBackupAccountStatusAsActiveResult" nillable="true" type="q21:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBackupAccountStatusAsSuspended">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBackupAccountStatusAsSuspendedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetBackupAccountStatusAsSuspendedResult" nillable="true" type="q22:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBackupAccountAutoRenewal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+        <xs:element minOccurs="0" name="autoRenewal" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetBackupAccountAutoRenewalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetBackupAccountAutoRenewalResult" nillable="true" type="q23:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLogs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="from" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="to" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLogsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetLogsResult" nillable="true" type="q24:WsResultOfArrayOfBackupLog" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetJobs">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetJobsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetJobsResult" nillable="true" type="q25:WsResultOfArrayOfBackupJob" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAccountsCost">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAccountsCostResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetAccountsCostResult" nillable="true" type="q26:WsResultOfArrayOfServiceAccountCost" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetSubscribers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" minOccurs="0" name="backupAccountSubscribers" nillable="true" type="q27:BackupAccountSubscribers" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetSubscribersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetSubscribersResult" nillable="true" type="q28:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSubscribers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSubscribersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetSubscribersResult" nillable="true" type="q29:WsResultOfArrayOfSubscribers" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccountStatistics">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" minOccurs="0" name="getBackupAccountStatisticsRequest" nillable="true" type="q30:GetBackupAccountStatisticsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccountStatisticsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetBackupAccountStatisticsResult" nillable="true" type="q31:WsResultOfArrayOfBackupStatistics" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccountCOMMVault">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="backupAccountID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBackupAccountCOMMVaultResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetBackupAccountCOMMVaultResult" nillable="true" type="q32:WsResultOfBackupAccountCOMMVault" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchBackupAccounts">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsBackup.Entities" minOccurs="0" name="searchBackupAccountsRequest" nillable="true" type="q33:SearchBackupAccountsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchBackupAccountsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SearchBackupAccountsResult" nillable="true" type="q34:WsResultOfPagedListOfBackupAccount" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

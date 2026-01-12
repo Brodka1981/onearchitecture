@@ -1,0 +1,2773 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s1="http://private.ws.aruba.it/aruba/services/qrcode" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:s2="http://microsoft.com/wsdl/types/" xmlns:s3="http://tempuri.org/AbstractTypes" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:import namespace="http://private.ws.aruba.it/aruba/services/qrcode" />
+      <s:import namespace="http://microsoft.com/wsdl/types/" />
+      <s:element name="getIpAddress">
+        <s:complexType />
+      </s:element>
+      <s:element name="getIpAddressResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getIpAddressResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="xmlFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFileDaCreare" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocumentoPdfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoRft">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="xmlFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFileDaCreare" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoRftResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocumentoRftResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoRtf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="xmlFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFileDaCreare" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoRtfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocumentoRtfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatePDFFromXmlFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="XMLSourceFileName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="matrixKeys" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="matrixValues" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreatePDFFromXmlFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreatePDFFromXmlFileResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatePDFDocumentASP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PdfTemplateName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TemplateIsImage" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="matrixPdfElements" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="PdfDestinationFileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatePDFDocumentASPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreatePDFDocumentASPResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatePDFDocument">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PdfTemplateName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TemplateIsImage" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="pdfElements" type="tns:ArrayOfPdfElement" />
+            <s:element minOccurs="0" maxOccurs="1" name="PdfDestinationFileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfPdfElement">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PdfElement" nillable="true" type="tns:PdfElement" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PdfElement">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="FontStyle" type="tns:FontStyles" />
+          <s:element minOccurs="1" maxOccurs="1" name="FontSize" type="s:float" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PosX" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="PosY" type="s:float" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="FontStyles">
+        <s:restriction base="s:string">
+          <s:enumeration value="Normal" />
+          <s:enumeration value="Italic" />
+          <s:enumeration value="Bold" />
+          <s:enumeration value="BoldItalic" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CreatePDFDocumentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreatePDFDocumentResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoXml">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idTemplate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PathNomeFileDaCreare" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="matriceKey" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="matriceValue" type="tns:ArrayOfString" />
+            <s:element minOccurs="1" maxOccurs="1" name="matriceNumElementi" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoXmlResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocumentoXmlResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoXml_Post">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idTemplate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PathNomeFileDaCreare" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="matriceKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="matriceValue" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="matriceNumElementi" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoXml_PostResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocumentoXml_PostResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoXml_Post_Config">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PathNomeFileDaCreare" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="idTabella" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeTabella" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeCampoTemplate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeCampoId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dbServer" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocumentoXml_Post_ConfigResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocumentoXml_Post_ConfigResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaLar">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idLar" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeDominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PathNomeFileDaCreare" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="server" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaLarResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaLarResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaLarTrasferimento">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idLar" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeDominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PathNomeFileDaCreare" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="server" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaLarTrasferimentoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaLarTrasferimentoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaBollettinoPremarcatoPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeCognomeCliente" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="indirizzo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="localita" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="importoBollettino" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceOrdine" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="NomeFile" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaBollettinoPremarcatoPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaBollettinoPremarcatoPdfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaCertificatoPECPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="input" type="tns:CertifiedPecUserData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CertifiedPecUserData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="MailBoxName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ActivationDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CfoPi" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SurnameBn" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="creaCertificatoPECPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaCertificatoPECPdfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloRichiestaPECPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="cognome" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rappr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="codFisc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeCasella" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="qrCodeImagebyte" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="NomeFile" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloRichiestaPECPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloRichiestaPECPdfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaModuliEtichettePosteInteractivePdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListaInfoModuliEtichette" type="tns:ArrayOfInfoModuloEtichettePostaInteractive" />
+            <s:element minOccurs="0" maxOccurs="1" name="SharePath" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CreateMergedPDF" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfInfoModuloEtichettePostaInteractive">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="InfoModuloEtichettePostaInteractive" nillable="true" type="tns:InfoModuloEtichettePostaInteractive" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InfoModuloEtichettePostaInteractive">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDQRCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NominativoCliente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndirizzoCliente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDLetteraBarCodeInvio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDLetteraBarCodeRitorno" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDBarCodeInvio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDBarCodeRitorno" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="QRCodeInvio" type="s1:QRCodeEtichettaInvioPostaInteractive" />
+          <s:element minOccurs="0" maxOccurs="1" name="QRCodeRitorno" type="s1:QRCodeEtichettaInvioPostaInteractive" />
+          <s:element minOccurs="0" maxOccurs="1" name="QRCodeCI_P1" type="s1:QRCodeContrattoEtichettaSpellicolabilePostaInteractive" />
+          <s:element minOccurs="0" maxOccurs="1" name="QRCodeCI_P2" type="s1:QRCodeContrattoEtichettaSpellicolabilePostaInteractive" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreaModuliEtichettePosteInteractivePdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreaModuliEtichettePosteInteractivePdfResult" type="tns:ArrayOfFileInfoPostaInteractive" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfFileInfoPostaInteractive">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="FileInfoPostaInteractive" nillable="true" type="tns:FileInfoPostaInteractive" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="FileInfoPostaInteractive">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Path" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FullFileName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreaModuliContrattoPosteInteractivePdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListaInfoContratto" type="tns:ArrayOfInfoContrattoPostaInteractive" />
+            <s:element minOccurs="0" maxOccurs="1" name="SharePath" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CreateMergedPDF" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfInfoContrattoPostaInteractive">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="InfoContrattoPostaInteractive" nillable="true" type="tns:InfoContrattoPostaInteractive" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InfoContrattoPostaInteractive">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDQRCode" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CodiceRichiesta" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DatiRichiedente" type="tns:DatiRichiedente" />
+          <s:element minOccurs="0" maxOccurs="1" name="DatiDocumentoIdentita" type="tns:DatiDocIdentita" />
+          <s:element minOccurs="0" maxOccurs="1" name="QRCodeContratto" type="s1:QRCodeContrattoEtichettaSpellicolabilePostaInteractive" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DatiRichiedente">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Cognome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ComuneNascita" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cittadinanza" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SessoMaschile" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndirizzoResidenza" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cap" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ComuneResidenza" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProvinciaResidenza" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProvinciaNascita" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Stato" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StatoNascita" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataNascita" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceFiscale_PIVA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono_Fisso" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Shipping_presso" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Shipping_indirizzo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Shipping_comune" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DevisuOnlineConsumer" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagRE" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DatiDocIdentita">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="TipoDocumento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EnteRilascio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataRilascio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataScadenza" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroDocumento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OU1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OU2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OU3" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreaModuliContrattoPosteInteractivePdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreaModuliContrattoPosteInteractivePdfResult" type="tns:ArrayOfFileInfoPostaInteractive" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EliminaFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EliminaFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EliminaFileResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfBoolean">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="creaModuloRegistrazioneConvenzioniPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceRichiesta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceConvenzione" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TipoCertificato">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Titolo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TerzoInteressato" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SedeIndirizzo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceFiscale_PIVA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Richiedente" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="creaModuloRegistrazioneConvenzioniPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloRegistrazioneConvenzioniPdfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaModuloRegistrazioneConvenzioniPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiConvenzione" type="tns:DatiConvenzione" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DatiConvenzione">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceConvenzione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceRichiesta" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumIscrizione_Collegio_Ordine" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailCertificata" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroSigillo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sezione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProvinciaCollegio" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreaModuloRegistrazioneConvenzioniPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreaModuloRegistrazioneConvenzioniPdfResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="creaModuloRegistrazioneUtenteFinale">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceRichiesta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato_D2" type="tns:TipoCertificato_D2" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TipoCertificato_D2">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="SedeIndirizzo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceFiscale_PIVA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CaricaRivestita" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Organizzazione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DocumentoAllegato" type="tns:ArrayOfDocumento_TipoCertificato" />
+          <s:element minOccurs="0" maxOccurs="1" name="Richiedente" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDocumento_TipoCertificato">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Documento_TipoCertificato" type="tns:Documento_TipoCertificato" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="Documento_TipoCertificato">
+        <s:restriction base="s:string">
+          <s:enumeration value="Null" />
+          <s:enumeration value="Statuto" />
+          <s:enumeration value="Atto_Costitutivo" />
+          <s:enumeration value="Procura_Notarile" />
+          <s:enumeration value="Estratto_Notarile" />
+          <s:enumeration value="Certificato_Camera_di_Commercio" />
+          <s:enumeration value="Legge_O_Atto_Istitutivo" />
+          <s:enumeration value="Altro" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="creaModuloRegistrazioneUtenteFinaleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloRegistrazioneUtenteFinaleResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloRegistrazioneUtenteFinaleConsumer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceRichiesta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato_D2" type="tns:TipoCertificato_D2" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloRegistrazioneUtenteFinaleConsumerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloRegistrazioneUtenteFinaleConsumerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloRegistrazioneConRiconoscimentoElettronico">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceRichiesta" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloRegistrazioneConRiconoscimentoElettronicoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloRegistrazioneConRiconoscimentoElettronicoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloArchitettiGeometri">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiConvenzione" type="tns:DatiConvenzione" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+            <s:element minOccurs="1" maxOccurs="1" name="isArchitetto" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloArchitettiGeometriResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloArchitettiGeometriResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloArchitettiFISI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiConvenzione" type="tns:DatiConvenzione" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloArchitettiFISIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloArchitettiFISIResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloChimici">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiConvenzione" type="tns:DatiConvenzione" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloChimiciResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloChimiciResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaModuloIngegneri">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiConvenzione" type="tns:DatiConvenzione" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiIngegnere" type="tns:DatiIngegnere" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DatiIngegnere">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Sezione" type="s2:char" />
+          <s:element minOccurs="0" maxOccurs="1" name="Settore" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroIscrizione" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataIscrizione" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataAbilitazione" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreaModuloIngegneriResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreaModuloIngegneriResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaModuloArchitetti">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiConvenzione" type="tns:DatiConvenzione" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiArchitetto" type="tns:DatiArchitetto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DatiArchitetto">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDDettaglioArchitetto" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDKFDDettagliIntestatario" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sezione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Settore" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Titolo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroIscrizione" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataIscrizione" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreaModuloArchitettiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreaModuloArchitettiResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloArchitettiCNS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiConvenzione" type="tns:DatiConvenzione" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiArchitetto" type="tns:DatiArchitetto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloArchitettiCNSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloArchitettiCNSResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaModuloIngegneriCns">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiConvenzione" type="tns:DatiConvenzione" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiIngegnere" type="tns:DatiIngegnere" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaModuloIngegneriCnsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreaModuloIngegneriCnsResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloGeometriCNS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiConvenzione" type="tns:DatiConvenzione" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiRichiedente" type="tns:DatiRichiedente" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiDocIdentita" type="tns:DatiDocIdentita" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoCertificato" type="tns:TipoCertificato" />
+            <s:element minOccurs="0" maxOccurs="1" name="datiGeometra" type="tns:DatiGeometra" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DatiGeometra">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDDettaglioGeometra" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDKFDDettagliIntestatario" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroIscrizione" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataIscrizione" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Titolo" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="creaModuloGeometriCNSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloGeometriCNSResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloPEC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeCasella" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="intestatario" type="tns:DatiRichiedente" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaModuloPECResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaModuloPECResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocTrasportoPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IDOrdine" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="KitFirma" type="tns:ArrayOfKitFirmaDigitale" />
+            <s:element minOccurs="0" maxOccurs="1" name="DatiFatturazione" type="tns:DatiFatturazioneFirmaDigitale" />
+            <s:element minOccurs="0" maxOccurs="1" name="DatiSpedizione" type="tns:DatiSpedizioneFirmaDigitale" />
+            <s:element minOccurs="1" maxOccurs="1" name="DataSpedizione" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfKitFirmaDigitale">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="KitFirmaDigitale" nillable="true" type="tns:KitFirmaDigitale" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="KitFirmaDigitale">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Descrizione" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Qta" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Importo" type="s:double" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DatiFatturazioneFirmaDigitale">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NomeCognomeRs" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Indirizzo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Comune" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cap" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Pr" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DatiSpedizioneFirmaDigitale">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="DenominazioneSpedizione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Indirizzo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Comune" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cap" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Pr" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Vettore" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDTipoPuntoConsegna" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataSpedizione" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="creaDocTrasportoPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocTrasportoPdfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocTrasportoPdfForFirmaRemota">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IDOrdine" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="KitFirma" type="tns:ArrayOfKitFirmaDigitale" />
+            <s:element minOccurs="0" maxOccurs="1" name="DatiFatturazione" type="tns:DatiFatturazioneFirmaDigitale" />
+            <s:element minOccurs="0" maxOccurs="1" name="DatiSpedizione" type="tns:DatiSpedizioneFirmaDigitale" />
+            <s:element minOccurs="1" maxOccurs="1" name="DataSpedizione" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="DataOrdine" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocTrasportoPdfForFirmaRemotaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocTrasportoPdfForFirmaRemotaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocTrasportoMultiPloPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListaKit" type="tns:ArrayOfDatiFullKitFirmaDigitale" />
+            <s:element minOccurs="1" maxOccurs="1" name="DataSpedizione" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfDatiFullKitFirmaDigitale">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DatiFullKitFirmaDigitale" nillable="true" type="tns:DatiFullKitFirmaDigitale" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DatiFullKitFirmaDigitale">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IDOrdine" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DettagliKit" type="tns:ArrayOfKitFirmaDigitale" />
+          <s:element minOccurs="0" maxOccurs="1" name="DatiFatturazione" type="tns:DatiFatturazioneFirmaDigitale" />
+          <s:element minOccurs="0" maxOccurs="1" name="DatiSpedizione" type="tns:DatiSpedizioneFirmaDigitale" />
+          <s:element minOccurs="0" maxOccurs="1" name="Progressivo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArticoloServizio" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataOrdine" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="creaDocTrasportoMultiPloPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocTrasportoMultiPloPdfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaDocAccettazioneContrattoServerDedicati">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="completeFileName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="contractData" type="tns:DatiContrattoSD" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DatiContrattoSD">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cognome" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataNascita" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="ComuneNascita" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProvinciaNascita" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NazioneNascita" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceFiscale" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ComuneResidenza" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CapResidenza" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProvinciaResidenza" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NazioneResidenza" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndirizzoResidenza" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroCivicoResidenza" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroTelefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Fax" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoDocumento" type="tns:DocTypes" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroDocumento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EnteRilascioDocumento" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataRilascioDocumento" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoUtente" type="tns:UserType" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeAzienda" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PartitaIVA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RiepilogoServer" type="tns:ArrayOfRiepilogoServer" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsInternalOrder" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="DocTypes">
+        <s:restriction base="s:string">
+          <s:enumeration value="CARTA_IDENTITA" />
+          <s:enumeration value="PASSAPORTO" />
+          <s:enumeration value="PATENTE" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="UserType">
+        <s:restriction base="s:string">
+          <s:enumeration value="PRIVATO" />
+          <s:enumeration value="LIBERO_PROFESSIONISTA" />
+          <s:enumeration value="AZIENDA" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfRiepilogoServer">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RiepilogoServer" nillable="true" type="tns:RiepilogoServer" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RiepilogoServer">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="TipoServer" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdOrdine" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="creaDocAccettazioneContrattoServerDedicatiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaDocAccettazioneContrattoServerDedicatiResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaBonificoPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeCognomeFatturazione" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="indirizzoFatturazione" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="capFatturazione" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="localitaFatturazione" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="provinciaFatturazione" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="importoBonifico" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceOrdine" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="NomeFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lang" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="creaBonificoPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="creaBonificoPdfResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="WebServiceResultOfBoolean" nillable="true" type="tns:WebServiceResultOfBoolean" />
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/services/qrcode">
+      <s:complexType name="QRCodeEtichettaInvioPostaInteractive">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IDQRCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDTracciatura" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeCliente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeProdotto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeServizio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDOrdineCliente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDPratica" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="InfoClienteMittente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NominativoIndirizzoDestinatario" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Tutorial" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SistemaDocumentale" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceOmologazione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceReverse" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoDocumento1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValoreDocumento1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoDocumento2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValoreDocumento2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoDocumento3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValoreDocumento3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Oggetto1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValoreOggetto1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Oggetto2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValoreOggetto2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Oggetto3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ValoreOggetto3" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="QRCodeContrattoEtichettaSpellicolabilePostaInteractive">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IDQRCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IDTracciatura" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeCliente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeServizio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipologiaDocumentale" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroPagina" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LinkServizi" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceOmologazione" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="char">
+        <s:restriction base="s:unsignedShort" />
+      </s:simpleType>
+    </s:schema>
+    <s:schema targetNamespace="http://tempuri.org/AbstractTypes">
+      <s:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <s:complexType name="StringArray">
+        <s:complexContent mixed="false">
+          <s:restriction base="soapenc:Array">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="unbounded" name="String" type="s:string" />
+            </s:sequence>
+          </s:restriction>
+        </s:complexContent>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="getIpAddressSoapIn">
+    <wsdl:part name="parameters" element="tns:getIpAddress" />
+  </wsdl:message>
+  <wsdl:message name="getIpAddressSoapOut">
+    <wsdl:part name="parameters" element="tns:getIpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocumentoPdf" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocumentoPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRftSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocumentoRft" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRftSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocumentoRftResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRtfSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocumentoRtf" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRtfSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocumentoRtfResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFFromXmlFileSoapIn">
+    <wsdl:part name="parameters" element="tns:CreatePDFFromXmlFile" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFFromXmlFileSoapOut">
+    <wsdl:part name="parameters" element="tns:CreatePDFFromXmlFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFDocumentASPSoapIn">
+    <wsdl:part name="parameters" element="tns:CreatePDFDocumentASP" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFDocumentASPSoapOut">
+    <wsdl:part name="parameters" element="tns:CreatePDFDocumentASPResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFDocumentSoapIn">
+    <wsdl:part name="parameters" element="tns:CreatePDFDocument" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFDocumentSoapOut">
+    <wsdl:part name="parameters" element="tns:CreatePDFDocumentResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXmlSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocumentoXml" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXmlSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocumentoXmlResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_PostSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocumentoXml_Post" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_PostSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocumentoXml_PostResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_Post_ConfigSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocumentoXml_Post_Config" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_Post_ConfigSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocumentoXml_Post_ConfigResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaLarSoapIn">
+    <wsdl:part name="parameters" element="tns:creaLar" />
+  </wsdl:message>
+  <wsdl:message name="creaLarSoapOut">
+    <wsdl:part name="parameters" element="tns:creaLarResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaLarTrasferimentoSoapIn">
+    <wsdl:part name="parameters" element="tns:creaLarTrasferimento" />
+  </wsdl:message>
+  <wsdl:message name="creaLarTrasferimentoSoapOut">
+    <wsdl:part name="parameters" element="tns:creaLarTrasferimentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaBollettinoPremarcatoPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:creaBollettinoPremarcatoPdf" />
+  </wsdl:message>
+  <wsdl:message name="creaBollettinoPremarcatoPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:creaBollettinoPremarcatoPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaCertificatoPECPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:creaCertificatoPECPdf" />
+  </wsdl:message>
+  <wsdl:message name="creaCertificatoPECPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:creaCertificatoPECPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRichiestaPECPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloRichiestaPECPdf" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRichiestaPECPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloRichiestaPECPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuliEtichettePosteInteractivePdfSoapIn">
+    <wsdl:part name="parameters" element="tns:CreaModuliEtichettePosteInteractivePdf" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuliEtichettePosteInteractivePdfSoapOut">
+    <wsdl:part name="parameters" element="tns:CreaModuliEtichettePosteInteractivePdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuliContrattoPosteInteractivePdfSoapIn">
+    <wsdl:part name="parameters" element="tns:CreaModuliContrattoPosteInteractivePdf" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuliContrattoPosteInteractivePdfSoapOut">
+    <wsdl:part name="parameters" element="tns:CreaModuliContrattoPosteInteractivePdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="EliminaFileSoapIn">
+    <wsdl:part name="parameters" element="tns:EliminaFile" />
+  </wsdl:message>
+  <wsdl:message name="EliminaFileSoapOut">
+    <wsdl:part name="parameters" element="tns:EliminaFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRegistrazioneConvenzioniPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloRegistrazioneConvenzioniPdf" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRegistrazioneConvenzioniPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloRegistrazioneConvenzioniPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuloRegistrazioneConvenzioniPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:CreaModuloRegistrazioneConvenzioniPdf" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuloRegistrazioneConvenzioniPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:CreaModuloRegistrazioneConvenzioniPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRegistrazioneUtenteFinaleSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloRegistrazioneUtenteFinale" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRegistrazioneUtenteFinaleSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloRegistrazioneUtenteFinaleResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRegistrazioneUtenteFinaleConsumerSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloRegistrazioneUtenteFinaleConsumer" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRegistrazioneUtenteFinaleConsumerSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloRegistrazioneUtenteFinaleConsumerResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRegistrazioneConRiconoscimentoElettronicoSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloRegistrazioneConRiconoscimentoElettronico" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRegistrazioneConRiconoscimentoElettronicoSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloRegistrazioneConRiconoscimentoElettronicoResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloArchitettiGeometriSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloArchitettiGeometri" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloArchitettiGeometriSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloArchitettiGeometriResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloArchitettiFISISoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloArchitettiFISI" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloArchitettiFISISoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloArchitettiFISIResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloChimiciSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloChimici" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloChimiciSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloChimiciResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuloIngegneriSoapIn">
+    <wsdl:part name="parameters" element="tns:CreaModuloIngegneri" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuloIngegneriSoapOut">
+    <wsdl:part name="parameters" element="tns:CreaModuloIngegneriResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuloArchitettiSoapIn">
+    <wsdl:part name="parameters" element="tns:CreaModuloArchitetti" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuloArchitettiSoapOut">
+    <wsdl:part name="parameters" element="tns:CreaModuloArchitettiResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloArchitettiCNSSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloArchitettiCNS" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloArchitettiCNSSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloArchitettiCNSResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuloIngegneriCnsSoapIn">
+    <wsdl:part name="parameters" element="tns:CreaModuloIngegneriCns" />
+  </wsdl:message>
+  <wsdl:message name="CreaModuloIngegneriCnsSoapOut">
+    <wsdl:part name="parameters" element="tns:CreaModuloIngegneriCnsResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloGeometriCNSSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloGeometriCNS" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloGeometriCNSSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloGeometriCNSResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloPECSoapIn">
+    <wsdl:part name="parameters" element="tns:creaModuloPEC" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloPECSoapOut">
+    <wsdl:part name="parameters" element="tns:creaModuloPECResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocTrasportoPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocTrasportoPdf" />
+  </wsdl:message>
+  <wsdl:message name="creaDocTrasportoPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocTrasportoPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocTrasportoPdfForFirmaRemotaSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocTrasportoPdfForFirmaRemota" />
+  </wsdl:message>
+  <wsdl:message name="creaDocTrasportoPdfForFirmaRemotaSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocTrasportoPdfForFirmaRemotaResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocTrasportoMultiPloPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocTrasportoMultiPloPdf" />
+  </wsdl:message>
+  <wsdl:message name="creaDocTrasportoMultiPloPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocTrasportoMultiPloPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaDocAccettazioneContrattoServerDedicatiSoapIn">
+    <wsdl:part name="parameters" element="tns:creaDocAccettazioneContrattoServerDedicati" />
+  </wsdl:message>
+  <wsdl:message name="creaDocAccettazioneContrattoServerDedicatiSoapOut">
+    <wsdl:part name="parameters" element="tns:creaDocAccettazioneContrattoServerDedicatiResponse" />
+  </wsdl:message>
+  <wsdl:message name="creaBonificoPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:creaBonificoPdf" />
+  </wsdl:message>
+  <wsdl:message name="creaBonificoPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:creaBonificoPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="getIpAddressHttpGetIn" />
+  <wsdl:message name="getIpAddressHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoPdfHttpGetIn">
+    <wsdl:part name="xmlFile" type="s:string" />
+    <wsdl:part name="nomeFileDaCreare" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoPdfHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRftHttpGetIn">
+    <wsdl:part name="xmlFile" type="s:string" />
+    <wsdl:part name="nomeFileDaCreare" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRftHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRtfHttpGetIn">
+    <wsdl:part name="xmlFile" type="s:string" />
+    <wsdl:part name="nomeFileDaCreare" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRtfHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFFromXmlFileHttpGetIn">
+    <wsdl:part name="XMLSourceFileName" type="s:string" />
+    <wsdl:part name="matrixKeys" type="s3:StringArray" />
+    <wsdl:part name="matrixValues" type="s3:StringArray" />
+    <wsdl:part name="fileName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFFromXmlFileHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFDocumentASPHttpGetIn">
+    <wsdl:part name="PdfTemplateName" type="s:string" />
+    <wsdl:part name="TemplateIsImage" type="s:string" />
+    <wsdl:part name="matrixPdfElements" type="s3:StringArray" />
+    <wsdl:part name="PdfDestinationFileName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFDocumentASPHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXmlHttpGetIn">
+    <wsdl:part name="idTemplate" type="s:string" />
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="matriceKey" type="s3:StringArray" />
+    <wsdl:part name="matriceValue" type="s3:StringArray" />
+    <wsdl:part name="matriceNumElementi" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXmlHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_PostHttpGetIn">
+    <wsdl:part name="idTemplate" type="s:string" />
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="matriceKey" type="s:string" />
+    <wsdl:part name="matriceValue" type="s:string" />
+    <wsdl:part name="matriceNumElementi" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_PostHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_Post_ConfigHttpGetIn">
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="idTabella" type="s:string" />
+    <wsdl:part name="nomeTabella" type="s:string" />
+    <wsdl:part name="nomeCampoTemplate" type="s:string" />
+    <wsdl:part name="nomeCampoId" type="s:string" />
+    <wsdl:part name="dbServer" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_Post_ConfigHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaLarHttpGetIn">
+    <wsdl:part name="idLar" type="s:string" />
+    <wsdl:part name="nomeDominio" type="s:string" />
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="server" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaLarHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaLarTrasferimentoHttpGetIn">
+    <wsdl:part name="idLar" type="s:string" />
+    <wsdl:part name="nomeDominio" type="s:string" />
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="server" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaLarTrasferimentoHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaBollettinoPremarcatoPdfHttpGetIn">
+    <wsdl:part name="nomeCognomeCliente" type="s:string" />
+    <wsdl:part name="indirizzo" type="s:string" />
+    <wsdl:part name="localita" type="s:string" />
+    <wsdl:part name="importoBollettino" type="s:string" />
+    <wsdl:part name="codiceOrdine" type="s:string" />
+    <wsdl:part name="NomeFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaBollettinoPremarcatoPdfHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRichiestaPECPdfHttpGetIn">
+    <wsdl:part name="cognome" type="s:string" />
+    <wsdl:part name="rappr" type="s:string" />
+    <wsdl:part name="codFisc" type="s:string" />
+    <wsdl:part name="nomeCasella" type="s:string" />
+    <wsdl:part name="qrCodeImagebyte" type="s3:StringArray" />
+    <wsdl:part name="NomeFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRichiestaPECPdfHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="EliminaFileHttpGetIn">
+    <wsdl:part name="nomeFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EliminaFileHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="creaBonificoPdfHttpGetIn">
+    <wsdl:part name="nomeCognomeFatturazione" type="s:string" />
+    <wsdl:part name="indirizzoFatturazione" type="s:string" />
+    <wsdl:part name="capFatturazione" type="s:string" />
+    <wsdl:part name="localitaFatturazione" type="s:string" />
+    <wsdl:part name="provinciaFatturazione" type="s:string" />
+    <wsdl:part name="importoBonifico" type="s:string" />
+    <wsdl:part name="codiceOrdine" type="s:string" />
+    <wsdl:part name="NomeFile" type="s:string" />
+    <wsdl:part name="lang" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaBonificoPdfHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="getIpAddressHttpPostIn" />
+  <wsdl:message name="getIpAddressHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoPdfHttpPostIn">
+    <wsdl:part name="xmlFile" type="s:string" />
+    <wsdl:part name="nomeFileDaCreare" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoPdfHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRftHttpPostIn">
+    <wsdl:part name="xmlFile" type="s:string" />
+    <wsdl:part name="nomeFileDaCreare" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRftHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRtfHttpPostIn">
+    <wsdl:part name="xmlFile" type="s:string" />
+    <wsdl:part name="nomeFileDaCreare" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoRtfHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFFromXmlFileHttpPostIn">
+    <wsdl:part name="XMLSourceFileName" type="s:string" />
+    <wsdl:part name="matrixKeys" type="s3:StringArray" />
+    <wsdl:part name="matrixValues" type="s3:StringArray" />
+    <wsdl:part name="fileName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFFromXmlFileHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFDocumentASPHttpPostIn">
+    <wsdl:part name="PdfTemplateName" type="s:string" />
+    <wsdl:part name="TemplateIsImage" type="s:string" />
+    <wsdl:part name="matrixPdfElements" type="s3:StringArray" />
+    <wsdl:part name="PdfDestinationFileName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CreatePDFDocumentASPHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXmlHttpPostIn">
+    <wsdl:part name="idTemplate" type="s:string" />
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="matriceKey" type="s3:StringArray" />
+    <wsdl:part name="matriceValue" type="s3:StringArray" />
+    <wsdl:part name="matriceNumElementi" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXmlHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_PostHttpPostIn">
+    <wsdl:part name="idTemplate" type="s:string" />
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="matriceKey" type="s:string" />
+    <wsdl:part name="matriceValue" type="s:string" />
+    <wsdl:part name="matriceNumElementi" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_PostHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_Post_ConfigHttpPostIn">
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="idTabella" type="s:string" />
+    <wsdl:part name="nomeTabella" type="s:string" />
+    <wsdl:part name="nomeCampoTemplate" type="s:string" />
+    <wsdl:part name="nomeCampoId" type="s:string" />
+    <wsdl:part name="dbServer" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaDocumentoXml_Post_ConfigHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaLarHttpPostIn">
+    <wsdl:part name="idLar" type="s:string" />
+    <wsdl:part name="nomeDominio" type="s:string" />
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="server" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaLarHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaLarTrasferimentoHttpPostIn">
+    <wsdl:part name="idLar" type="s:string" />
+    <wsdl:part name="nomeDominio" type="s:string" />
+    <wsdl:part name="PathNomeFileDaCreare" type="s:string" />
+    <wsdl:part name="server" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaLarTrasferimentoHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaBollettinoPremarcatoPdfHttpPostIn">
+    <wsdl:part name="nomeCognomeCliente" type="s:string" />
+    <wsdl:part name="indirizzo" type="s:string" />
+    <wsdl:part name="localita" type="s:string" />
+    <wsdl:part name="importoBollettino" type="s:string" />
+    <wsdl:part name="codiceOrdine" type="s:string" />
+    <wsdl:part name="NomeFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaBollettinoPremarcatoPdfHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRichiestaPECPdfHttpPostIn">
+    <wsdl:part name="cognome" type="s:string" />
+    <wsdl:part name="rappr" type="s:string" />
+    <wsdl:part name="codFisc" type="s:string" />
+    <wsdl:part name="nomeCasella" type="s:string" />
+    <wsdl:part name="qrCodeImagebyte" type="s3:StringArray" />
+    <wsdl:part name="NomeFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaModuloRichiestaPECPdfHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="EliminaFileHttpPostIn">
+    <wsdl:part name="nomeFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EliminaFileHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="creaBonificoPdfHttpPostIn">
+    <wsdl:part name="nomeCognomeFatturazione" type="s:string" />
+    <wsdl:part name="indirizzoFatturazione" type="s:string" />
+    <wsdl:part name="capFatturazione" type="s:string" />
+    <wsdl:part name="localitaFatturazione" type="s:string" />
+    <wsdl:part name="provinciaFatturazione" type="s:string" />
+    <wsdl:part name="importoBonifico" type="s:string" />
+    <wsdl:part name="codiceOrdine" type="s:string" />
+    <wsdl:part name="NomeFile" type="s:string" />
+    <wsdl:part name="lang" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="creaBonificoPdfHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="GeneraDocumentoSoap">
+    <wsdl:operation name="getIpAddress">
+      <wsdl:input message="tns:getIpAddressSoapIn" />
+      <wsdl:output message="tns:getIpAddressSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoPdf">
+      <wsdl:input message="tns:creaDocumentoPdfSoapIn" />
+      <wsdl:output message="tns:creaDocumentoPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRft">
+      <wsdl:input message="tns:creaDocumentoRftSoapIn" />
+      <wsdl:output message="tns:creaDocumentoRftSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRtf">
+      <wsdl:input message="tns:creaDocumentoRtfSoapIn" />
+      <wsdl:output message="tns:creaDocumentoRtfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFFromXmlFile">
+      <wsdl:input message="tns:CreatePDFFromXmlFileSoapIn" />
+      <wsdl:output message="tns:CreatePDFFromXmlFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocumentASP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">matrixPdfElement=value;posX;posY;fontSize;fontStyle&lt;/br&gt;es:'nome;320;450;10;Normal'&lt;/br&gt;fontStyles are: Normal, Bold, Italic, BoldItalic</wsdl:documentation>
+      <wsdl:input message="tns:CreatePDFDocumentASPSoapIn" />
+      <wsdl:output message="tns:CreatePDFDocumentASPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocument">
+      <wsdl:input message="tns:CreatePDFDocumentSoapIn" />
+      <wsdl:output message="tns:CreatePDFDocumentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml">
+      <wsdl:input message="tns:creaDocumentoXmlSoapIn" />
+      <wsdl:output message="tns:creaDocumentoXmlSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <wsdl:input message="tns:creaDocumentoXml_PostSoapIn" />
+      <wsdl:output message="tns:creaDocumentoXml_PostSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <wsdl:input name="creaDocumentoXml_Post_Config" message="tns:creaDocumentoXml_Post_ConfigSoapIn" />
+      <wsdl:output name="creaDocumentoXml_Post_Config" message="tns:creaDocumentoXml_Post_ConfigSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaLar">
+      <wsdl:input message="tns:creaLarSoapIn" />
+      <wsdl:output message="tns:creaLarSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaLarTrasferimento">
+      <wsdl:input message="tns:creaLarTrasferimentoSoapIn" />
+      <wsdl:output message="tns:creaLarTrasferimentoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaBollettinoPremarcatoPdf">
+      <wsdl:input message="tns:creaBollettinoPremarcatoPdfSoapIn" />
+      <wsdl:output message="tns:creaBollettinoPremarcatoPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaCertificatoPECPdf">
+      <wsdl:input message="tns:creaCertificatoPECPdfSoapIn" />
+      <wsdl:output message="tns:creaCertificatoPECPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRichiestaPECPdf">
+      <wsdl:input message="tns:creaModuloRichiestaPECPdfSoapIn" />
+      <wsdl:output message="tns:creaModuloRichiestaPECPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuliEtichettePosteInteractivePdf">
+      <wsdl:input message="tns:CreaModuliEtichettePosteInteractivePdfSoapIn" />
+      <wsdl:output message="tns:CreaModuliEtichettePosteInteractivePdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuliContrattoPosteInteractivePdf">
+      <wsdl:input message="tns:CreaModuliContrattoPosteInteractivePdfSoapIn" />
+      <wsdl:output message="tns:CreaModuliContrattoPosteInteractivePdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EliminaFile">
+      <wsdl:input message="tns:EliminaFileSoapIn" />
+      <wsdl:output message="tns:EliminaFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneConvenzioniPdf">
+      <wsdl:input message="tns:creaModuloRegistrazioneConvenzioniPdfSoapIn" />
+      <wsdl:output message="tns:creaModuloRegistrazioneConvenzioniPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloRegistrazioneConvenzioniPdf">
+      <wsdl:input message="tns:CreaModuloRegistrazioneConvenzioniPdfSoapIn" />
+      <wsdl:output message="tns:CreaModuloRegistrazioneConvenzioniPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneUtenteFinale">
+      <wsdl:input message="tns:creaModuloRegistrazioneUtenteFinaleSoapIn" />
+      <wsdl:output message="tns:creaModuloRegistrazioneUtenteFinaleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneUtenteFinaleConsumer">
+      <wsdl:input message="tns:creaModuloRegistrazioneUtenteFinaleConsumerSoapIn" />
+      <wsdl:output message="tns:creaModuloRegistrazioneUtenteFinaleConsumerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneConRiconoscimentoElettronico">
+      <wsdl:input message="tns:creaModuloRegistrazioneConRiconoscimentoElettronicoSoapIn" />
+      <wsdl:output message="tns:creaModuloRegistrazioneConRiconoscimentoElettronicoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloArchitettiGeometri">
+      <wsdl:input message="tns:creaModuloArchitettiGeometriSoapIn" />
+      <wsdl:output message="tns:creaModuloArchitettiGeometriSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloArchitettiFISI">
+      <wsdl:input message="tns:creaModuloArchitettiFISISoapIn" />
+      <wsdl:output message="tns:creaModuloArchitettiFISISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloChimici">
+      <wsdl:input message="tns:creaModuloChimiciSoapIn" />
+      <wsdl:output message="tns:creaModuloChimiciSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloIngegneri">
+      <wsdl:input message="tns:CreaModuloIngegneriSoapIn" />
+      <wsdl:output message="tns:CreaModuloIngegneriSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloArchitetti">
+      <wsdl:input message="tns:CreaModuloArchitettiSoapIn" />
+      <wsdl:output message="tns:CreaModuloArchitettiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloArchitettiCNS">
+      <wsdl:input message="tns:creaModuloArchitettiCNSSoapIn" />
+      <wsdl:output message="tns:creaModuloArchitettiCNSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloIngegneriCns">
+      <wsdl:input message="tns:CreaModuloIngegneriCnsSoapIn" />
+      <wsdl:output message="tns:CreaModuloIngegneriCnsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloGeometriCNS">
+      <wsdl:input message="tns:creaModuloGeometriCNSSoapIn" />
+      <wsdl:output message="tns:creaModuloGeometriCNSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloPEC">
+      <wsdl:input message="tns:creaModuloPECSoapIn" />
+      <wsdl:output message="tns:creaModuloPECSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocTrasportoPdf">
+      <wsdl:input message="tns:creaDocTrasportoPdfSoapIn" />
+      <wsdl:output message="tns:creaDocTrasportoPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocTrasportoPdfForFirmaRemota">
+      <wsdl:input message="tns:creaDocTrasportoPdfForFirmaRemotaSoapIn" />
+      <wsdl:output message="tns:creaDocTrasportoPdfForFirmaRemotaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocTrasportoMultiPloPdf">
+      <wsdl:input message="tns:creaDocTrasportoMultiPloPdfSoapIn" />
+      <wsdl:output message="tns:creaDocTrasportoMultiPloPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocAccettazioneContrattoServerDedicati">
+      <wsdl:input message="tns:creaDocAccettazioneContrattoServerDedicatiSoapIn" />
+      <wsdl:output message="tns:creaDocAccettazioneContrattoServerDedicatiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaBonificoPdf">
+      <wsdl:input message="tns:creaBonificoPdfSoapIn" />
+      <wsdl:output message="tns:creaBonificoPdfSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="GeneraDocumentoHttpGet">
+    <wsdl:operation name="getIpAddress">
+      <wsdl:input message="tns:getIpAddressHttpGetIn" />
+      <wsdl:output message="tns:getIpAddressHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoPdf">
+      <wsdl:input message="tns:creaDocumentoPdfHttpGetIn" />
+      <wsdl:output message="tns:creaDocumentoPdfHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRft">
+      <wsdl:input message="tns:creaDocumentoRftHttpGetIn" />
+      <wsdl:output message="tns:creaDocumentoRftHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRtf">
+      <wsdl:input message="tns:creaDocumentoRtfHttpGetIn" />
+      <wsdl:output message="tns:creaDocumentoRtfHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFFromXmlFile">
+      <wsdl:input message="tns:CreatePDFFromXmlFileHttpGetIn" />
+      <wsdl:output message="tns:CreatePDFFromXmlFileHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocumentASP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">matrixPdfElement=value;posX;posY;fontSize;fontStyle&lt;/br&gt;es:'nome;320;450;10;Normal'&lt;/br&gt;fontStyles are: Normal, Bold, Italic, BoldItalic</wsdl:documentation>
+      <wsdl:input message="tns:CreatePDFDocumentASPHttpGetIn" />
+      <wsdl:output message="tns:CreatePDFDocumentASPHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml">
+      <wsdl:input message="tns:creaDocumentoXmlHttpGetIn" />
+      <wsdl:output message="tns:creaDocumentoXmlHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <wsdl:input message="tns:creaDocumentoXml_PostHttpGetIn" />
+      <wsdl:output message="tns:creaDocumentoXml_PostHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <wsdl:input name="creaDocumentoXml_Post_Config" message="tns:creaDocumentoXml_Post_ConfigHttpGetIn" />
+      <wsdl:output name="creaDocumentoXml_Post_Config" message="tns:creaDocumentoXml_Post_ConfigHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaLar">
+      <wsdl:input message="tns:creaLarHttpGetIn" />
+      <wsdl:output message="tns:creaLarHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaLarTrasferimento">
+      <wsdl:input message="tns:creaLarTrasferimentoHttpGetIn" />
+      <wsdl:output message="tns:creaLarTrasferimentoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaBollettinoPremarcatoPdf">
+      <wsdl:input message="tns:creaBollettinoPremarcatoPdfHttpGetIn" />
+      <wsdl:output message="tns:creaBollettinoPremarcatoPdfHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRichiestaPECPdf">
+      <wsdl:input message="tns:creaModuloRichiestaPECPdfHttpGetIn" />
+      <wsdl:output message="tns:creaModuloRichiestaPECPdfHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EliminaFile">
+      <wsdl:input message="tns:EliminaFileHttpGetIn" />
+      <wsdl:output message="tns:EliminaFileHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaBonificoPdf">
+      <wsdl:input message="tns:creaBonificoPdfHttpGetIn" />
+      <wsdl:output message="tns:creaBonificoPdfHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="GeneraDocumentoHttpPost">
+    <wsdl:operation name="getIpAddress">
+      <wsdl:input message="tns:getIpAddressHttpPostIn" />
+      <wsdl:output message="tns:getIpAddressHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoPdf">
+      <wsdl:input message="tns:creaDocumentoPdfHttpPostIn" />
+      <wsdl:output message="tns:creaDocumentoPdfHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRft">
+      <wsdl:input message="tns:creaDocumentoRftHttpPostIn" />
+      <wsdl:output message="tns:creaDocumentoRftHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRtf">
+      <wsdl:input message="tns:creaDocumentoRtfHttpPostIn" />
+      <wsdl:output message="tns:creaDocumentoRtfHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFFromXmlFile">
+      <wsdl:input message="tns:CreatePDFFromXmlFileHttpPostIn" />
+      <wsdl:output message="tns:CreatePDFFromXmlFileHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocumentASP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">matrixPdfElement=value;posX;posY;fontSize;fontStyle&lt;/br&gt;es:'nome;320;450;10;Normal'&lt;/br&gt;fontStyles are: Normal, Bold, Italic, BoldItalic</wsdl:documentation>
+      <wsdl:input message="tns:CreatePDFDocumentASPHttpPostIn" />
+      <wsdl:output message="tns:CreatePDFDocumentASPHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml">
+      <wsdl:input message="tns:creaDocumentoXmlHttpPostIn" />
+      <wsdl:output message="tns:creaDocumentoXmlHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <wsdl:input message="tns:creaDocumentoXml_PostHttpPostIn" />
+      <wsdl:output message="tns:creaDocumentoXml_PostHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <wsdl:input name="creaDocumentoXml_Post_Config" message="tns:creaDocumentoXml_Post_ConfigHttpPostIn" />
+      <wsdl:output name="creaDocumentoXml_Post_Config" message="tns:creaDocumentoXml_Post_ConfigHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaLar">
+      <wsdl:input message="tns:creaLarHttpPostIn" />
+      <wsdl:output message="tns:creaLarHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaLarTrasferimento">
+      <wsdl:input message="tns:creaLarTrasferimentoHttpPostIn" />
+      <wsdl:output message="tns:creaLarTrasferimentoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaBollettinoPremarcatoPdf">
+      <wsdl:input message="tns:creaBollettinoPremarcatoPdfHttpPostIn" />
+      <wsdl:output message="tns:creaBollettinoPremarcatoPdfHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRichiestaPECPdf">
+      <wsdl:input message="tns:creaModuloRichiestaPECPdfHttpPostIn" />
+      <wsdl:output message="tns:creaModuloRichiestaPECPdfHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EliminaFile">
+      <wsdl:input message="tns:EliminaFileHttpPostIn" />
+      <wsdl:output message="tns:EliminaFileHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="creaBonificoPdf">
+      <wsdl:input message="tns:creaBonificoPdfHttpPostIn" />
+      <wsdl:output message="tns:creaBonificoPdfHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GeneraDocumentoSoap" type="tns:GeneraDocumentoSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="getIpAddress">
+      <soap:operation soapAction="http://tempuri.org/getIpAddress" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoPdf">
+      <soap:operation soapAction="http://tempuri.org/creaDocumentoPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRft">
+      <soap:operation soapAction="http://tempuri.org/creaDocumentoRft" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRtf">
+      <soap:operation soapAction="http://tempuri.org/creaDocumentoRtf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFFromXmlFile">
+      <soap:operation soapAction="http://tempuri.org/CreatePDFFromXmlFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocumentASP">
+      <soap:operation soapAction="http://tempuri.org/CreatePDFDocumentASP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocument">
+      <soap:operation soapAction="http://tempuri.org/CreatePDFDocument" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml">
+      <soap:operation soapAction="http://tempuri.org/creaDocumentoXml" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <soap:operation soapAction="http://tempuri.org/creaDocumentoXml_Post" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <soap:operation soapAction="http://tempuri.org/creaDocumentoXml_Post_Config" style="document" />
+      <wsdl:input name="creaDocumentoXml_Post_Config">
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="creaDocumentoXml_Post_Config">
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaLar">
+      <soap:operation soapAction="http://tempuri.org/creaLar" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaLarTrasferimento">
+      <soap:operation soapAction="http://tempuri.org/creaLarTrasferimento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaBollettinoPremarcatoPdf">
+      <soap:operation soapAction="http://tempuri.org/creaBollettinoPremarcatoPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaCertificatoPECPdf">
+      <soap:operation soapAction="http://tempuri.org/creaCertificatoPECPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRichiestaPECPdf">
+      <soap:operation soapAction="http://tempuri.org/creaModuloRichiestaPECPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuliEtichettePosteInteractivePdf">
+      <soap:operation soapAction="http://tempuri.org/CreaModuliEtichettePosteInteractivePdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuliContrattoPosteInteractivePdf">
+      <soap:operation soapAction="http://tempuri.org/CreaModuliContrattoPosteInteractivePdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminaFile">
+      <soap:operation soapAction="http://tempuri.org/EliminaFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneConvenzioniPdf">
+      <soap:operation soapAction="http://tempuri.org/creaModuloRegistrazioneConvenzioniPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloRegistrazioneConvenzioniPdf">
+      <soap:operation soapAction="http://tempuri.org/CreaModuloRegistrazioneConvenzioniPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneUtenteFinale">
+      <soap:operation soapAction="http://tempuri.org/creaModuloRegistrazioneUtenteFinale" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneUtenteFinaleConsumer">
+      <soap:operation soapAction="http://tempuri.org/creaModuloRegistrazioneUtenteFinaleConsumer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneConRiconoscimentoElettronico">
+      <soap:operation soapAction="http://tempuri.org/creaModuloRegistrazioneConRiconoscimentoElettronico" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloArchitettiGeometri">
+      <soap:operation soapAction="http://tempuri.org/creaModuloArchitettiGeometri" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloArchitettiFISI">
+      <soap:operation soapAction="http://tempuri.org/creaModuloArchitettiFISI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloChimici">
+      <soap:operation soapAction="http://tempuri.org/creaModuloChimici" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloIngegneri">
+      <soap:operation soapAction="http://tempuri.org/CreaModuloIngegneri" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloArchitetti">
+      <soap:operation soapAction="http://tempuri.org/CreaModuloArchitetti" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloArchitettiCNS">
+      <soap:operation soapAction="http://tempuri.org/creaModuloArchitettiCNS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloIngegneriCns">
+      <soap:operation soapAction="http://tempuri.org/CreaModuloIngegneriCns" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloGeometriCNS">
+      <soap:operation soapAction="http://tempuri.org/creaModuloGeometriCNS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloPEC">
+      <soap:operation soapAction="http://tempuri.org/creaModuloPEC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocTrasportoPdf">
+      <soap:operation soapAction="http://tempuri.org/creaDocTrasportoPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocTrasportoPdfForFirmaRemota">
+      <soap:operation soapAction="http://tempuri.org/creaDocTrasportoPdfForFirmaRemota" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocTrasportoMultiPloPdf">
+      <soap:operation soapAction="http://tempuri.org/creaDocTrasportoMultiPloPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocAccettazioneContrattoServerDedicati">
+      <soap:operation soapAction="http://tempuri.org/creaDocAccettazioneContrattoServerDedicati" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaBonificoPdf">
+      <soap:operation soapAction="http://tempuri.org/creaBonificoPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="GeneraDocumentoSoap12" type="tns:GeneraDocumentoSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="getIpAddress">
+      <soap12:operation soapAction="http://tempuri.org/getIpAddress" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoPdf">
+      <soap12:operation soapAction="http://tempuri.org/creaDocumentoPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRft">
+      <soap12:operation soapAction="http://tempuri.org/creaDocumentoRft" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRtf">
+      <soap12:operation soapAction="http://tempuri.org/creaDocumentoRtf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFFromXmlFile">
+      <soap12:operation soapAction="http://tempuri.org/CreatePDFFromXmlFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocumentASP">
+      <soap12:operation soapAction="http://tempuri.org/CreatePDFDocumentASP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocument">
+      <soap12:operation soapAction="http://tempuri.org/CreatePDFDocument" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml">
+      <soap12:operation soapAction="http://tempuri.org/creaDocumentoXml" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <soap12:operation soapAction="http://tempuri.org/creaDocumentoXml_Post" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <soap12:operation soapAction="http://tempuri.org/creaDocumentoXml_Post_Config" style="document" />
+      <wsdl:input name="creaDocumentoXml_Post_Config">
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="creaDocumentoXml_Post_Config">
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaLar">
+      <soap12:operation soapAction="http://tempuri.org/creaLar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaLarTrasferimento">
+      <soap12:operation soapAction="http://tempuri.org/creaLarTrasferimento" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaBollettinoPremarcatoPdf">
+      <soap12:operation soapAction="http://tempuri.org/creaBollettinoPremarcatoPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaCertificatoPECPdf">
+      <soap12:operation soapAction="http://tempuri.org/creaCertificatoPECPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRichiestaPECPdf">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloRichiestaPECPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuliEtichettePosteInteractivePdf">
+      <soap12:operation soapAction="http://tempuri.org/CreaModuliEtichettePosteInteractivePdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuliContrattoPosteInteractivePdf">
+      <soap12:operation soapAction="http://tempuri.org/CreaModuliContrattoPosteInteractivePdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminaFile">
+      <soap12:operation soapAction="http://tempuri.org/EliminaFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneConvenzioniPdf">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloRegistrazioneConvenzioniPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloRegistrazioneConvenzioniPdf">
+      <soap12:operation soapAction="http://tempuri.org/CreaModuloRegistrazioneConvenzioniPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneUtenteFinale">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloRegistrazioneUtenteFinale" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneUtenteFinaleConsumer">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloRegistrazioneUtenteFinaleConsumer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRegistrazioneConRiconoscimentoElettronico">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloRegistrazioneConRiconoscimentoElettronico" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloArchitettiGeometri">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloArchitettiGeometri" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloArchitettiFISI">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloArchitettiFISI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloChimici">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloChimici" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloIngegneri">
+      <soap12:operation soapAction="http://tempuri.org/CreaModuloIngegneri" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloArchitetti">
+      <soap12:operation soapAction="http://tempuri.org/CreaModuloArchitetti" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloArchitettiCNS">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloArchitettiCNS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaModuloIngegneriCns">
+      <soap12:operation soapAction="http://tempuri.org/CreaModuloIngegneriCns" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloGeometriCNS">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloGeometriCNS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloPEC">
+      <soap12:operation soapAction="http://tempuri.org/creaModuloPEC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocTrasportoPdf">
+      <soap12:operation soapAction="http://tempuri.org/creaDocTrasportoPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocTrasportoPdfForFirmaRemota">
+      <soap12:operation soapAction="http://tempuri.org/creaDocTrasportoPdfForFirmaRemota" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocTrasportoMultiPloPdf">
+      <soap12:operation soapAction="http://tempuri.org/creaDocTrasportoMultiPloPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocAccettazioneContrattoServerDedicati">
+      <soap12:operation soapAction="http://tempuri.org/creaDocAccettazioneContrattoServerDedicati" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaBonificoPdf">
+      <soap12:operation soapAction="http://tempuri.org/creaBonificoPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="GeneraDocumentoHttpGet" type="tns:GeneraDocumentoHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="getIpAddress">
+      <http:operation location="/getIpAddress" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoPdf">
+      <http:operation location="/creaDocumentoPdf" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRft">
+      <http:operation location="/creaDocumentoRft" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRtf">
+      <http:operation location="/creaDocumentoRtf" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFFromXmlFile">
+      <http:operation location="/CreatePDFFromXmlFile" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocumentASP">
+      <http:operation location="/CreatePDFDocumentASP" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml">
+      <http:operation location="/creaDocumentoXml" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <http:operation location="/creaDocumentoXml_Post" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <http:operation location="/creaDocumentoXml_Post_Config" />
+      <wsdl:input name="creaDocumentoXml_Post_Config">
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output name="creaDocumentoXml_Post_Config">
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaLar">
+      <http:operation location="/creaLar" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaLarTrasferimento">
+      <http:operation location="/creaLarTrasferimento" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaBollettinoPremarcatoPdf">
+      <http:operation location="/creaBollettinoPremarcatoPdf" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRichiestaPECPdf">
+      <http:operation location="/creaModuloRichiestaPECPdf" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminaFile">
+      <http:operation location="/EliminaFile" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaBonificoPdf">
+      <http:operation location="/creaBonificoPdf" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="GeneraDocumentoHttpPost" type="tns:GeneraDocumentoHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="getIpAddress">
+      <http:operation location="/getIpAddress" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoPdf">
+      <http:operation location="/creaDocumentoPdf" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRft">
+      <http:operation location="/creaDocumentoRft" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoRtf">
+      <http:operation location="/creaDocumentoRtf" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFFromXmlFile">
+      <http:operation location="/CreatePDFFromXmlFile" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePDFDocumentASP">
+      <http:operation location="/CreatePDFDocumentASP" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml">
+      <http:operation location="/creaDocumentoXml" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <http:operation location="/creaDocumentoXml_Post" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaDocumentoXml_Post">
+      <http:operation location="/creaDocumentoXml_Post_Config" />
+      <wsdl:input name="creaDocumentoXml_Post_Config">
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output name="creaDocumentoXml_Post_Config">
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaLar">
+      <http:operation location="/creaLar" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaLarTrasferimento">
+      <http:operation location="/creaLarTrasferimento" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaBollettinoPremarcatoPdf">
+      <http:operation location="/creaBollettinoPremarcatoPdf" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaModuloRichiestaPECPdf">
+      <http:operation location="/creaModuloRichiestaPECPdf" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminaFile">
+      <http:operation location="/EliminaFile" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creaBonificoPdf">
+      <http:operation location="/creaBonificoPdf" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GeneraDocumento">
+    <wsdl:port name="GeneraDocumentoSoap" binding="tns:GeneraDocumentoSoap">
+      <soap:address location="http://webservice.aruba.it/aruba/services/docgenerator/docgenerator/GeneraDocumento.asmx" />
+    </wsdl:port>
+    <wsdl:port name="GeneraDocumentoSoap12" binding="tns:GeneraDocumentoSoap12">
+      <soap12:address location="http://webservice.aruba.it/aruba/services/docgenerator/docgenerator/GeneraDocumento.asmx" />
+    </wsdl:port>
+    <wsdl:port name="GeneraDocumentoHttpGet" binding="tns:GeneraDocumentoHttpGet">
+      <http:address location="http://webservice.aruba.it/aruba/services/docgenerator/docgenerator/GeneraDocumento.asmx" />
+    </wsdl:port>
+    <wsdl:port name="GeneraDocumentoHttpPost" binding="tns:GeneraDocumentoHttpPost">
+      <http:address location="http://webservice.aruba.it/aruba/services/docgenerator/docgenerator/GeneraDocumento.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

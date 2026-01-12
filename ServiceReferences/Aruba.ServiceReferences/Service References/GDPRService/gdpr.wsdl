@@ -1,0 +1,696 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://private.ws.aruba.it/aruba/services/gdpr/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://private.ws.aruba.it/aruba/services/gdpr/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/services/gdpr/">
+      <s:element name="GetContracts">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="languageIsoCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetContractsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetContractsResult" type="tns:WebServiceResultOfListOfContract" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfContract">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfContract" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FullString" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfContract">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Contract" nillable="true" type="tns:Contract" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Contract">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ContractTypeCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Version" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="FrontEndUri" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BackEndUri" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Text" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LanguageIsoCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsMandatory" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="OrderIndex" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ImplicitConsensus" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="TextDetail" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="HiddenText" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetContractConsensusForCustomerArea">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="referenceTypeId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="referenceId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="customerAreaServiceCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="languageIsoCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetContractConsensusForCustomerAreaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetContractConsensusForCustomerAreaResult" type="tns:WebServiceResultOfListOfCustomerAreaContractConsensus" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfCustomerAreaContractConsensus">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfCustomerAreaContractConsensus" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfCustomerAreaContractConsensus">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CustomerAreaContractConsensus" nillable="true" type="tns:CustomerAreaContractConsensus" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CustomerAreaContractConsensus">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ContractTypeCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Version" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="Consensus" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServiceCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ConsensusDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsExpired" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="FrontEndUri" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BackEndUri" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Text" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TextDetail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileDescription" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsMandatory" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="OrderIndex" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ContractTypeCategoryCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ChannelTypeId" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetContractInfoByIds">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="contractIds" type="tns:ArrayOfInt" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfInt">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="int" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetContractInfoByIdsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetContractInfoByIdsResult" type="tns:WebServiceResultOfListOfContractInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfContractInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfContractInfo" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfContractInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ContractInfo" nillable="true" type="tns:ContractInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ContractInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ContractTypeCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Version" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="FrontEndUri" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BackEndUri" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Text" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LanguageIsoCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ImplicitConsensus" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="TextDetail" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="HiddenText" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetContract">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="languageIsoCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="contractTypeCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetContractResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetContractResult" type="tns:WebServiceResultOfContract" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfContract">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:Contract" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SetContractsConsensus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="value" type="tns:ContractsConsensus" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ContractsConsensus">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ReferenceId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReferenceType" type="tns:ContractsConsensusReferenceType" />
+          <s:element minOccurs="0" maxOccurs="1" name="Operator" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServiceCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Details" type="tns:ArrayOfContractsConsensusDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ContractsConsensusReferenceType">
+        <s:restriction base="s:string">
+          <s:enumeration value="CustomerId" />
+          <s:enumeration value="Login" />
+          <s:enumeration value="SMSProfile" />
+          <s:enumeration value="CloudUser" />
+          <s:enumeration value="FormContacts" />
+          <s:enumeration value="HSSRequest" />
+          <s:enumeration value="CedPrestFattEle" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfContractsConsensusDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ContractsConsensusDetail" nillable="true" type="tns:ContractsConsensusDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ContractsConsensusDetail">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ChannelType" type="tns:ContractsConsensusChannelType" />
+          <s:element minOccurs="1" maxOccurs="1" name="Consensus" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProductReferenceTypeCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProductReferenceId" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ContractsConsensusChannelType">
+        <s:restriction base="s:string">
+          <s:enumeration value="All" />
+          <s:enumeration value="Email" />
+          <s:enumeration value="SMS" />
+          <s:enumeration value="PaperMail" />
+          <s:enumeration value="PhoneVoice" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SetContractsConsensusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetContractsConsensusResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetConsensiDati">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="value" type="tns:ConsensusGivenInput" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ConsensusGivenInput">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="referenceType" type="tns:ContractsConsensusReferenceType" />
+          <s:element minOccurs="1" maxOccurs="1" name="idRiferimento" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="codiceInformativa" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetConsensiDatiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetConsensiDatiResult" type="tns:WebServiceResultOfListOfContractConsensusGiven" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfContractConsensusGiven">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfContractConsensusGiven" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfContractConsensusGiven">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ContractConsensusGiven" nillable="true" type="tns:ContractConsensusGiven" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ContractConsensusGiven">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ContractTypeCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ChannelType" type="tns:ContractsConsensusChannelType" />
+          <s:element minOccurs="1" maxOccurs="1" name="Consensus" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProductReferenceTypeCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProductReferenceId" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RemoveMarketingConsensus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:RemoveMarketingConsensusRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RemoveMarketingConsensusRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IdRiferimenti" type="tns:ArrayOfInt" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReferenceType" type="tns:ContractsConsensusReferenceType" />
+          <s:element minOccurs="0" maxOccurs="1" name="Operator" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RemoveMagNewsConsensusParameters" type="tns:RemoveMagNewsConsensusParameters" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RemoveMagNewsConsensusParameters">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ContactId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailHash" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RemoveMarketingConsensusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RemoveMarketingConsensusResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WebServiceResultOfListOfContract" nillable="true" type="tns:WebServiceResultOfListOfContract" />
+      <s:element name="WebServiceResultOfListOfCustomerAreaContractConsensus" nillable="true" type="tns:WebServiceResultOfListOfCustomerAreaContractConsensus" />
+      <s:element name="WebServiceResultOfContract" nillable="true" type="tns:WebServiceResultOfContract" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetContractsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetContracts" />
+  </wsdl:message>
+  <wsdl:message name="GetContractsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetContractsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetContractConsensusForCustomerAreaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetContractConsensusForCustomerArea" />
+  </wsdl:message>
+  <wsdl:message name="GetContractConsensusForCustomerAreaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetContractConsensusForCustomerAreaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetContractInfoByIdsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetContractInfoByIds" />
+  </wsdl:message>
+  <wsdl:message name="GetContractInfoByIdsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetContractInfoByIdsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetContractSoapIn">
+    <wsdl:part name="parameters" element="tns:GetContract" />
+  </wsdl:message>
+  <wsdl:message name="GetContractSoapOut">
+    <wsdl:part name="parameters" element="tns:GetContractResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetContractsConsensusSoapIn">
+    <wsdl:part name="parameters" element="tns:SetContractsConsensus" />
+  </wsdl:message>
+  <wsdl:message name="SetContractsConsensusSoapOut">
+    <wsdl:part name="parameters" element="tns:SetContractsConsensusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetConsensiDatiSoapIn">
+    <wsdl:part name="parameters" element="tns:GetConsensiDati" />
+  </wsdl:message>
+  <wsdl:message name="GetConsensiDatiSoapOut">
+    <wsdl:part name="parameters" element="tns:GetConsensiDatiResponse" />
+  </wsdl:message>
+  <wsdl:message name="RemoveMarketingConsensusSoapIn">
+    <wsdl:part name="parameters" element="tns:RemoveMarketingConsensus" />
+  </wsdl:message>
+  <wsdl:message name="RemoveMarketingConsensusSoapOut">
+    <wsdl:part name="parameters" element="tns:RemoveMarketingConsensusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetContractsHttpGetIn">
+    <wsdl:part name="languageIsoCode" type="s:string" />
+    <wsdl:part name="serviceCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContractsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfContract" />
+  </wsdl:message>
+  <wsdl:message name="GetContractConsensusForCustomerAreaHttpGetIn">
+    <wsdl:part name="referenceTypeId" type="s:string" />
+    <wsdl:part name="referenceId" type="s:string" />
+    <wsdl:part name="customerAreaServiceCode" type="s:string" />
+    <wsdl:part name="languageIsoCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContractConsensusForCustomerAreaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfCustomerAreaContractConsensus" />
+  </wsdl:message>
+  <wsdl:message name="GetContractHttpGetIn">
+    <wsdl:part name="languageIsoCode" type="s:string" />
+    <wsdl:part name="contractTypeCode" type="s:string" />
+    <wsdl:part name="serviceCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContractHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfContract" />
+  </wsdl:message>
+  <wsdl:message name="GetContractsHttpPostIn">
+    <wsdl:part name="languageIsoCode" type="s:string" />
+    <wsdl:part name="serviceCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContractsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfContract" />
+  </wsdl:message>
+  <wsdl:message name="GetContractConsensusForCustomerAreaHttpPostIn">
+    <wsdl:part name="referenceTypeId" type="s:string" />
+    <wsdl:part name="referenceId" type="s:string" />
+    <wsdl:part name="customerAreaServiceCode" type="s:string" />
+    <wsdl:part name="languageIsoCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContractConsensusForCustomerAreaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfCustomerAreaContractConsensus" />
+  </wsdl:message>
+  <wsdl:message name="GetContractHttpPostIn">
+    <wsdl:part name="languageIsoCode" type="s:string" />
+    <wsdl:part name="contractTypeCode" type="s:string" />
+    <wsdl:part name="serviceCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetContractHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfContract" />
+  </wsdl:message>
+  <wsdl:portType name="GDPRSoap">
+    <wsdl:operation name="GetContracts">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contracts for GDPR</wsdl:documentation>
+      <wsdl:input message="tns:GetContractsSoapIn" />
+      <wsdl:output message="tns:GetContractsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContractConsensusForCustomerArea">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contracts Consensus GDPR for CustomerArea</wsdl:documentation>
+      <wsdl:input message="tns:GetContractConsensusForCustomerAreaSoapIn" />
+      <wsdl:output message="tns:GetContractConsensusForCustomerAreaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContractInfoByIds">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contracts info by contract Ids for GDPR</wsdl:documentation>
+      <wsdl:input message="tns:GetContractInfoByIdsSoapIn" />
+      <wsdl:output message="tns:GetContractInfoByIdsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContract">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contract for GDPR</wsdl:documentation>
+      <wsdl:input message="tns:GetContractSoapIn" />
+      <wsdl:output message="tns:GetContractSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetContractsConsensus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Set Contract consensus for GDPR</wsdl:documentation>
+      <wsdl:input message="tns:SetContractsConsensusSoapIn" />
+      <wsdl:output message="tns:SetContractsConsensusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConsensiDati">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get Contract consensus true for GDPR</wsdl:documentation>
+      <wsdl:input message="tns:GetConsensiDatiSoapIn" />
+      <wsdl:output message="tns:GetConsensiDatiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveMarketingConsensus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"> - Imposta a false tutti i consensi relativi all'informativa di tipo 'M' per tutti i customers specificati in 'RemoveMarketingConsensusRequest.IdRiferimenti'.
+                                - Recupera tutte le informative della versione maggiore per il tipo 'M', per ognuna di essere e per ogni customer inserisce un record negato in consensi.
+                                - Se la proprietà RemoveMarketingConsensusRequest.RemoveMagNewsConsensusParameters è valorizzata, disiscrive tutti i customer da magnews'</wsdl:documentation>
+      <wsdl:input message="tns:RemoveMarketingConsensusSoapIn" />
+      <wsdl:output message="tns:RemoveMarketingConsensusSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="GDPRHttpGet">
+    <wsdl:operation name="GetContracts">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contracts for GDPR</wsdl:documentation>
+      <wsdl:input message="tns:GetContractsHttpGetIn" />
+      <wsdl:output message="tns:GetContractsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContractConsensusForCustomerArea">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contracts Consensus GDPR for CustomerArea</wsdl:documentation>
+      <wsdl:input message="tns:GetContractConsensusForCustomerAreaHttpGetIn" />
+      <wsdl:output message="tns:GetContractConsensusForCustomerAreaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContract">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contract for GDPR</wsdl:documentation>
+      <wsdl:input message="tns:GetContractHttpGetIn" />
+      <wsdl:output message="tns:GetContractHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="GDPRHttpPost">
+    <wsdl:operation name="GetContracts">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contracts for GDPR</wsdl:documentation>
+      <wsdl:input message="tns:GetContractsHttpPostIn" />
+      <wsdl:output message="tns:GetContractsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContractConsensusForCustomerArea">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contracts Consensus GDPR for CustomerArea</wsdl:documentation>
+      <wsdl:input message="tns:GetContractConsensusForCustomerAreaHttpPostIn" />
+      <wsdl:output message="tns:GetContractConsensusForCustomerAreaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContract">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Return Contract for GDPR</wsdl:documentation>
+      <wsdl:input message="tns:GetContractHttpPostIn" />
+      <wsdl:output message="tns:GetContractHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GDPRSoap" type="tns:GDPRSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetContracts">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetContracts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContractConsensusForCustomerArea">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetContractConsensusForCustomerArea" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContractInfoByIds">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetContractInfoByIds" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContract">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetContract" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetContractsConsensus">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/SetContractsConsensus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsensiDati">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetConsensiDati" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveMarketingConsensus">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/RemoveMarketingConsensus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="GDPRSoap12" type="tns:GDPRSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetContracts">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetContracts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContractConsensusForCustomerArea">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetContractConsensusForCustomerArea" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContractInfoByIds">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetContractInfoByIds" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContract">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetContract" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetContractsConsensus">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/SetContractsConsensus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsensiDati">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/GetConsensiDati" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveMarketingConsensus">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/gdpr/RemoveMarketingConsensus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="GDPRHttpGet" type="tns:GDPRHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetContracts">
+      <http:operation location="/GetContracts" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContractConsensusForCustomerArea">
+      <http:operation location="/GetContractConsensusForCustomerArea" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContract">
+      <http:operation location="/GetContract" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="GDPRHttpPost" type="tns:GDPRHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetContracts">
+      <http:operation location="/GetContracts" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContractConsensusForCustomerArea">
+      <http:operation location="/GetContractConsensusForCustomerArea" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetContract">
+      <http:operation location="/GetContract" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GDPR">
+    <wsdl:port name="GDPRSoap" binding="tns:GDPRSoap">
+      <soap:address location="http://private.ws.aruba.it/aruba/services/gdpr/gdpr.asmx" />
+    </wsdl:port>
+    <wsdl:port name="GDPRSoap12" binding="tns:GDPRSoap12">
+      <soap12:address location="http://private.ws.aruba.it/aruba/services/gdpr/gdpr.asmx" />
+    </wsdl:port>
+    <wsdl:port name="GDPRHttpGet" binding="tns:GDPRHttpGet">
+      <http:address location="http://private.ws.aruba.it/aruba/services/gdpr/gdpr.asmx" />
+    </wsdl:port>
+    <wsdl:port name="GDPRHttpPost" binding="tns:GDPRHttpPost">
+      <http:address location="http://private.ws.aruba.it/aruba/services/gdpr/gdpr.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

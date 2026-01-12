@@ -1,0 +1,22 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+
+USE [ArubaNotificationV2]
+GO
+
+IF NOT EXISTS(SELECT TOP 1 1 FROM INFORMATION_SCHEMA.COLUMNS 
+	WHERE TABLE_NAME = 'Snippets'
+	AND COLUMN_NAME = 'Parameters')
+BEGIN
+	
+	ALTER TABLE [dbo].[Snippets] ADD 
+		[Parameters] [int] NOT NULL CONSTRAINT [DF_Snippets_Parameters] DEFAULT 0
+
+	ALTER TABLE [dbo].[Snippets] DROP CONSTRAINT [DF_Snippets_Parameters]
+
+END
+GO
+
+
+COMMIT
+GO

@@ -1,0 +1,23 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+IF EXISTS (SELECT * FROM sys.objects WHERE type = 'P' AND name = 'GetAuthUserRoleIds')
+    DROP PROCEDURE dbo.[GetAuthUserRoleIds]
+GO
+
+CREATE PROCEDURE [dbo].[GetAuthUserRoleIds]
+	@UserId INT
+AS
+BEGIN
+	SELECT RoleID FROM [dbo].[UserRoles]
+	WHERE UserId = @UserId
+END
+
+
+
+GO
+COMMIT
+GO

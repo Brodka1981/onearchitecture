@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/services/FormContatti/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/services/FormContatti/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/services/FormContatti/">
+      <s:element name="AddFormContatto">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="value" type="tns:FormContatto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="FormContatto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cognome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RagioneSociale" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceFiscale" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PartitaIVA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExtraData" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceTipoForm" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IndirizzoIP" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddFormContattoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddFormContattoResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FullString" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="AddFormContattoSoapIn">
+    <wsdl:part name="parameters" element="tns:AddFormContatto" />
+  </wsdl:message>
+  <wsdl:message name="AddFormContattoSoapOut">
+    <wsdl:part name="parameters" element="tns:AddFormContattoResponse" />
+  </wsdl:message>
+  <wsdl:portType name="FormContattiSoap">
+    <wsdl:operation name="AddFormContatto">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Aggiungi nuovo Contatto Form</wsdl:documentation>
+      <wsdl:input message="tns:AddFormContattoSoapIn" />
+      <wsdl:output message="tns:AddFormContattoSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="FormContattiHttpGet" />
+  <wsdl:portType name="FormContattiHttpPost" />
+  <wsdl:binding name="FormContattiSoap" type="tns:FormContattiSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AddFormContatto">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/FormContatti/AddFormContatto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="FormContattiSoap12" type="tns:FormContattiSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AddFormContatto">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/FormContatti/AddFormContatto" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="FormContattiHttpGet" type="tns:FormContattiHttpGet">
+    <http:binding verb="GET" />
+  </wsdl:binding>
+  <wsdl:binding name="FormContattiHttpPost" type="tns:FormContattiHttpPost">
+    <http:binding verb="POST" />
+  </wsdl:binding>
+  <wsdl:service name="FormContatti">
+    <wsdl:port name="FormContattiSoap" binding="tns:FormContattiSoap">
+      <soap:address location="http://private.ws.aruba.it/Aruba/Services/FormContatti/FormContatti.asmx" />
+    </wsdl:port>
+    <wsdl:port name="FormContattiSoap12" binding="tns:FormContattiSoap12">
+      <soap12:address location="http://private.ws.aruba.it/Aruba/Services/FormContatti/FormContatti.asmx" />
+    </wsdl:port>
+    <wsdl:port name="FormContattiHttpGet" binding="tns:FormContattiHttpGet">
+      <http:address location="http://private.ws.aruba.it/Aruba/Services/FormContatti/FormContatti.asmx" />
+    </wsdl:port>
+    <wsdl:port name="FormContattiHttpPost" binding="tns:FormContattiHttpPost">
+      <http:address location="http://private.ws.aruba.it/Aruba/Services/FormContatti/FormContatti.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

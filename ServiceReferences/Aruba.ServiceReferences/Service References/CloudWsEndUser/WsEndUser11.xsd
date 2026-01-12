@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WcfPerformance.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WcfPerformance.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="VMPInformationType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BANDWIDTH" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CPU" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IO" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NET" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VMPInformationType" nillable="true" type="tns:VMPInformationType" />
+  <xs:complexType name="ArrayOfVMMetricsResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="VMMetricsResult" nillable="true" type="tns:VMMetricsResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfVMMetricsResult" nillable="true" type="tns:ArrayOfVMMetricsResult" />
+  <xs:complexType name="VMMetricsResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CpuMetrics" nillable="true" type="tns:ArrayOfCpuMetric" />
+      <xs:element minOccurs="0" name="DisksMetrics" nillable="true" type="tns:ArrayOfDisksMetric" />
+      <xs:element minOccurs="0" name="NetMetrics" nillable="true" type="tns:ArrayOfNetMetric" />
+      <xs:element minOccurs="0" name="RamMetrics" nillable="true" type="tns:ArrayOfRamMetric" />
+      <xs:element minOccurs="0" name="VMUniqueName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VMMetricsResult" nillable="true" type="tns:VMMetricsResult" />
+  <xs:complexType name="ArrayOfCpuMetric">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CpuMetric" nillable="true" type="tns:CpuMetric" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCpuMetric" nillable="true" type="tns:ArrayOfCpuMetric" />
+  <xs:complexType name="CpuMetric">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Time" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CpuMetric" nillable="true" type="tns:CpuMetric" />
+  <xs:complexType name="ArrayOfDisksMetric">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DisksMetric" nillable="true" type="tns:DisksMetric" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDisksMetric" nillable="true" type="tns:ArrayOfDisksMetric" />
+  <xs:complexType name="DisksMetric">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Disks" nillable="true" type="tns:ArrayOfDiskInfo" />
+      <xs:element minOccurs="0" name="Time" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DisksMetric" nillable="true" type="tns:DisksMetric" />
+  <xs:complexType name="ArrayOfDiskInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DiskInfo" nillable="true" type="tns:DiskInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDiskInfo" nillable="true" type="tns:ArrayOfDiskInfo" />
+  <xs:complexType name="DiskInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Capacity" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="DiskPath" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FreeSpace" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="UsedSpace" nillable="true" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DiskInfo" nillable="true" type="tns:DiskInfo" />
+  <xs:complexType name="ArrayOfNetMetric">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NetMetric" nillable="true" type="tns:NetMetric" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNetMetric" nillable="true" type="tns:ArrayOfNetMetric" />
+  <xs:complexType name="NetMetric">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NetKbpsIn" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="NetKbpsOut" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Time" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NetMetric" nillable="true" type="tns:NetMetric" />
+  <xs:complexType name="ArrayOfRamMetric">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RamMetric" nillable="true" type="tns:RamMetric" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRamMetric" nillable="true" type="tns:ArrayOfRamMetric" />
+  <xs:complexType name="RamMetric">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Time" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RamMetric" nillable="true" type="tns:RamMetric" />
+</xs:schema>

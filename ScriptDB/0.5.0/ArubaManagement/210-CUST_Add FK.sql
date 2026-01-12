@@ -1,0 +1,220 @@
+BEGIN TRANSACTION
+
+/*
+************* FK CUST_Brands *************
+*/
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Brands_CUST_BrandStatus')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Brands]  WITH CHECK ADD CONSTRAINT [FK_CUST_Brands_CUST_BrandStatus] FOREIGN KEY([StatusId])
+	REFERENCES [dbo].[CUST_BrandStatus] ([StatusId])
+	
+
+	ALTER TABLE [dbo].[CUST_Brands] CHECK CONSTRAINT [FK_CUST_Brands_CUST_BrandStatus]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Brands_CUST_Companies')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Brands]  WITH CHECK ADD  CONSTRAINT [FK_CUST_Brands_CUST_Companies] FOREIGN KEY([CompanyId])
+	REFERENCES [dbo].[CUST_Companies] ([CompanyId])
+	
+
+	ALTER TABLE [dbo].[CUST_Brands] CHECK CONSTRAINT [FK_CUST_Brands_CUST_Companies]
+END 
+GO
+
+
+/*
+************* FK CUST_Companies *************
+*/
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Companies_CUST_CompanyStatus')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Companies]  WITH CHECK ADD  CONSTRAINT [FK_CUST_Companies_CUST_CompanyStatus] FOREIGN KEY([StatusId])
+	REFERENCES [dbo].[CUST_CompanyStatus] ([StatusId])
+	
+
+	ALTER TABLE [dbo].[CUST_Companies] CHECK CONSTRAINT [FK_CUST_Companies_CUST_CompanyStatus]
+END 
+GO
+
+
+/*
+************* FK CUST_CustomerIdentities *************
+*/
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_CustomerIdentities_CUST_Cities')
+BEGIN
+	ALTER TABLE [dbo].[CUST_CustomerIdentities]  WITH CHECK ADD  CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Cities] FOREIGN KEY([BirthCityID])
+	REFERENCES [dbo].[CUST_Cities] ([CityID])
+	
+
+	ALTER TABLE [dbo].[CUST_CustomerIdentities] CHECK CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Cities]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_CustomerIdentities_CUST_Cities1')
+BEGIN
+	ALTER TABLE [dbo].[CUST_CustomerIdentities]  WITH CHECK ADD  CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Cities1] FOREIGN KEY([CityID])
+	REFERENCES [dbo].[CUST_Cities] ([CityID])
+	
+
+	ALTER TABLE [dbo].[CUST_CustomerIdentities] CHECK CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Cities1]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_CustomerIdentities_CUST_Countries')
+BEGIN
+	ALTER TABLE [dbo].[CUST_CustomerIdentities]  WITH CHECK ADD  CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Countries] FOREIGN KEY([BirthCountryID])
+	REFERENCES [dbo].[CUST_Countries] ([CountryID])
+
+	
+	ALTER TABLE [dbo].[CUST_CustomerIdentities] CHECK CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Countries]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_CustomerIdentities_CUST_Countries1')
+BEGIN
+	ALTER TABLE [dbo].[CUST_CustomerIdentities]  WITH CHECK ADD  CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Countries1] FOREIGN KEY([CountryID])
+	REFERENCES [dbo].[CUST_Countries] ([CountryID])
+
+
+	ALTER TABLE [dbo].[CUST_CustomerIdentities] CHECK CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Countries1]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_CustomerIdentities_CUST_CustomerIdentityTypes')
+BEGIN
+	ALTER TABLE [dbo].[CUST_CustomerIdentities]  WITH CHECK ADD  CONSTRAINT [FK_CUST_CustomerIdentities_CUST_CustomerIdentityTypes] FOREIGN KEY([IdentityTypeId])
+	REFERENCES [dbo].[CUST_CustomerIdentityTypes] ([IdentityTypeId])
+
+
+	ALTER TABLE [dbo].[CUST_CustomerIdentities] CHECK CONSTRAINT [FK_CUST_CustomerIdentities_CUST_CustomerIdentityTypes]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_CustomerIdentities_CUST_Customers')
+BEGIN
+	ALTER TABLE [dbo].[CUST_CustomerIdentities]  WITH CHECK ADD  CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Customers] FOREIGN KEY([CustomerId])
+	REFERENCES [dbo].[CUST_Customers] ([CustomerId])
+
+
+	ALTER TABLE [dbo].[CUST_CustomerIdentities] CHECK CONSTRAINT [FK_CUST_CustomerIdentities_CUST_Customers]
+END 
+GO
+
+
+/*
+************* FK CUST_CustomerIdentities *************
+*/
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_CustomerNotes_CUST_Customers')
+BEGIN
+	ALTER TABLE [dbo].[CUST_CustomerNotes]  WITH CHECK ADD  CONSTRAINT [FK_CUST_CustomerNotes_CUST_Customers] FOREIGN KEY([CustomerId])
+	REFERENCES [dbo].[CUST_Customers] ([CustomerId])
+
+
+	ALTER TABLE [dbo].[CUST_CustomerNotes] CHECK CONSTRAINT [FK_CUST_CustomerNotes_CUST_Customers]
+END 
+GO
+
+
+/*
+************* FK CUST_CustomerIdentities *************
+*/
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Customers_CUST_Companies')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Customers]  WITH CHECK ADD  CONSTRAINT [FK_CUST_Customers_CUST_Companies] FOREIGN KEY([CompanyId])
+	REFERENCES [dbo].[CUST_Companies] ([CompanyId])
+
+
+	ALTER TABLE [dbo].[CUST_Customers] CHECK CONSTRAINT [FK_CUST_Customers_CUST_Companies]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Customers_CUST_CustomerStatus')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Customers]  WITH CHECK ADD  CONSTRAINT [FK_CUST_Customers_CUST_CustomerStatus] FOREIGN KEY([StatusId])
+	REFERENCES [dbo].[CUST_CustomerStatus] ([StatusId])
+
+
+	ALTER TABLE [dbo].[CUST_Customers] CHECK CONSTRAINT [FK_CUST_Customers_CUST_CustomerStatus]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Customers_CUST_Users')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Customers]  WITH CHECK ADD  CONSTRAINT [FK_CUST_Customers_CUST_Users] FOREIGN KEY([UserId])
+	REFERENCES [dbo].[CUST_Users] ([UserId])
+
+
+	ALTER TABLE [dbo].[CUST_Customers] CHECK CONSTRAINT [FK_CUST_Customers_CUST_Users]
+END 
+GO
+
+
+/*
+************* FK CUST_Operators *************
+*/
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Operators_CUST_Companies')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Operators]  WITH CHECK ADD  CONSTRAINT [FK_CUST_Operators_CUST_Companies] FOREIGN KEY([CompanyId])
+	REFERENCES [dbo].[CUST_Companies] ([CompanyId])
+
+	ALTER TABLE [dbo].[CUST_Operators] CHECK CONSTRAINT [FK_CUST_Operators_CUST_Companies]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Operators_CUST_OperatorStatus')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Operators]  WITH CHECK ADD  CONSTRAINT [FK_CUST_Operators_CUST_OperatorStatus] FOREIGN KEY([StatusId])
+	REFERENCES [dbo].[CUST_OperatorStatus] ([StatusId])
+
+
+	ALTER TABLE [dbo].[CUST_Operators] CHECK CONSTRAINT [FK_CUST_Operators_CUST_OperatorStatus]
+END 
+GO
+
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Operators_CUST_Users')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Operators]  WITH CHECK ADD  CONSTRAINT [FK_CUST_Operators_CUST_Users] FOREIGN KEY([UserId])
+	REFERENCES [dbo].[CUST_Users] ([UserId])
+	
+
+	ALTER TABLE [dbo].[CUST_Operators] CHECK CONSTRAINT [FK_CUST_Operators_CUST_Users]
+END 
+GO
+
+
+/*
+************* FK CUST_Users *************
+*/
+IF NOT EXISTS (SELECT *  FROM INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS 
+    WHERE CONSTRAINT_NAME = 'FK_CUST_Users_CUST_UserStatus')
+BEGIN
+	ALTER TABLE [dbo].[CUST_Users]  WITH CHECK ADD  CONSTRAINT [FK_CUST_Users_CUST_UserStatus] FOREIGN KEY([StatusId])
+	REFERENCES [dbo].[CUST_UserStatus] ([StatusId])
+
+
+	ALTER TABLE [dbo].[CUST_Users] CHECK CONSTRAINT [FK_CUST_Users_CUST_UserStatus]
+END 
+
+GO
+
+
+COMMIT
+
+GO

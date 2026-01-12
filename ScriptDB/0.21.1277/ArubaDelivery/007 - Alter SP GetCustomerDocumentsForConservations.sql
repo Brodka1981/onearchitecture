@@ -1,0 +1,37 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF EXISTS (SELECT 1 FROM sys.objects WHERE [type] = 'P' AND [name] = 'GetCustomerDocumentsForConservations')
+    DROP PROCEDURE [dbo].[GetCustomerDocumentsForConservations]
+GO
+
+CREATE PROCEDURE [dbo].[GetCustomerDocumentsForConservations]
+AS
+BEGIN
+  
+    SELECT DISTINCT
+        scd.ServiceCustomerDocumentId,
+        scd.ServiceCustomerDocumentStatusId,
+		scd.ServiceCustomerDocumentTypeId,
+        scd.ServiceCustomerDocumentConservationStatusId,
+  	    scd.Login as Username,
+        scd.Name,
+        scd.Surname,
+        scd.ExpirationDateOnUtc,
+        scd.IdentityDocumentNumber,
+		scd.PdaId,
+        scd.PdvId,
+        scd.LoginId
+	FROM ServiceCustomerDocuments scd		
+	    INNER JOIN ServiceCustomerDocumentRelatedServices scdrs on scd.ServiceCustomerDocumentId = scdrs.ServiceCustomerDocumentId
+		WHERE   
+        scd.ServiceCustomerDocumentStatusId = 3 
+		AND scd.ServiceCustomerDocumentConservationStatusId IN (2,4) 
+		AND scdrs.Active = 1		
+END
+

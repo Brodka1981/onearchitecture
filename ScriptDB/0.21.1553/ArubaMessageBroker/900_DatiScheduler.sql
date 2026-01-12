@@ -1,0 +1,6 @@
+USE [ArubaMessageBroker]
+GO
+
+UPDATE Scheduler 
+SET NextDate = DATEADD(MINUTE, 15, GETDATE())
+WHERE [Name] = 'CONNECTIVITY_AUTORENEW'

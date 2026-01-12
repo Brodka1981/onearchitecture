@@ -1,0 +1,12 @@
+USE [ArubaCommSys]
+GO
+
+IF NOT EXISTS (SELECT TOP 1 1 FROM sys.indexes WHERE [name] = 'IDX_CUST_BlackListItems_CreatedOnUtc_ItemTypeID' AND [object_id] = OBJECT_ID('[dbo].[CUST_BlackListItems]'))
+BEGIN
+	CREATE NONCLUSTERED INDEX [IDX_CUST_BlackListItems_CreatedOnUtc_ItemTypeID] ON [dbo].[CUST_BlackListItems]
+	(
+		[CreatedOnUtc] ASC,
+		[ItemTypeID] ASC
+	)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = ON, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY]
+END
+GO

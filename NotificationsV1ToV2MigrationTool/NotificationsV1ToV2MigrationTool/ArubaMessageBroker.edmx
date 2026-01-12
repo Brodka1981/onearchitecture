@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaMessageBrokerModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Scheduler">
+          <Key>
+            <PropertyRef Name="SchedulerID" />
+          </Key>
+          <Property Name="SchedulerID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" />
+          <Property Name="ConsoleID" Type="int" Nullable="false" />
+          <Property Name="CompanyID" Type="int" Nullable="false" />
+          <Property Name="BrandID" Type="int" Nullable="false" />
+          <Property Name="Login" Type="varchar" MaxLength="64" />
+          <Property Name="WorkflowClassAssembly" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="WorkflowClassName" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="MessageBrokerRequest" Type="nvarchar(max)" />
+          <Property Name="Enabled" Type="bit" Nullable="false" />
+          <Property Name="InitialDate" Type="datetime" Nullable="false" />
+          <Property Name="NextDate" Type="datetime" />
+          <Property Name="ExpiryDate" Type="datetime" />
+          <Property Name="LastExecutionDate" Type="datetime" />
+          <Property Name="UM" Type="char" MaxLength="2" />
+          <Property Name="NextQuantity" Type="int" Nullable="false" />
+          <Property Name="IsRunning" Type="bit" />
+          <Property Name="CurrentSchedulerExecutionsID" Type="int" />
+          <Property Name="DeltaTryExecutionQuantity" Type="int" />
+          <Property Name="DeltaTryExecutionUM" Type="char" MaxLength="2" />
+          <Property Name="UpdateDate" Type="datetime" />
+          <Property Name="FilterConsoleHostIP" Type="nvarchar" MaxLength="50" />
+          <Property Name="FilterConsoleHostName" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityContainer Name="ArubaMessageBrokerModelStoreContainer">
+          <EntitySet Name="Scheduler" EntityType="Self.Scheduler" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaMessageBrokerModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaMessageBrokerEntities" annotation:LazyLoadingEnabled="true" >
+          <EntitySet Name="Schedulers" EntityType="ArubaMessageBrokerModel.Scheduler" />
+        </EntityContainer>
+        <EntityType Name="Scheduler">
+          <Key>
+            <PropertyRef Name="SchedulerID" />
+          </Key>
+          <Property Name="SchedulerID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="ConsoleID" Type="Int32" Nullable="false" />
+          <Property Name="CompanyID" Type="Int32" Nullable="false" />
+          <Property Name="BrandID" Type="Int32" Nullable="false" />
+          <Property Name="Login" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="WorkflowClassAssembly" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="WorkflowClassName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="MessageBrokerRequest" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Enabled" Type="Boolean" Nullable="false" />
+          <Property Name="InitialDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="NextDate" Type="DateTime" Precision="3" />
+          <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="LastExecutionDate" Type="DateTime" Precision="3" />
+          <Property Name="UM" Type="String" MaxLength="2" FixedLength="true" Unicode="false" />
+          <Property Name="NextQuantity" Type="Int32" Nullable="false" />
+          <Property Name="IsRunning" Type="Boolean" />
+          <Property Name="CurrentSchedulerExecutionsID" Type="Int32" />
+          <Property Name="DeltaTryExecutionQuantity" Type="Int32" />
+          <Property Name="DeltaTryExecutionUM" Type="String" MaxLength="2" FixedLength="true" Unicode="false" />
+          <Property Name="UpdateDate" Type="DateTime" Precision="3" />
+          <Property Name="FilterConsoleHostIP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FilterConsoleHostName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaMessageBrokerModelStoreContainer" CdmEntityContainer="ArubaMessageBrokerEntities" >
+          <EntitySetMapping Name="Schedulers">
+            <EntityTypeMapping TypeName="ArubaMessageBrokerModel.Scheduler">
+              <MappingFragment StoreEntitySet="Scheduler">
+                <ScalarProperty Name="FilterConsoleHostName" ColumnName="FilterConsoleHostName" />
+                <ScalarProperty Name="FilterConsoleHostIP" ColumnName="FilterConsoleHostIP" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+                <ScalarProperty Name="DeltaTryExecutionUM" ColumnName="DeltaTryExecutionUM" />
+                <ScalarProperty Name="DeltaTryExecutionQuantity" ColumnName="DeltaTryExecutionQuantity" />
+                <ScalarProperty Name="CurrentSchedulerExecutionsID" ColumnName="CurrentSchedulerExecutionsID" />
+                <ScalarProperty Name="IsRunning" ColumnName="IsRunning" />
+                <ScalarProperty Name="NextQuantity" ColumnName="NextQuantity" />
+                <ScalarProperty Name="UM" ColumnName="UM" />
+                <ScalarProperty Name="LastExecutionDate" ColumnName="LastExecutionDate" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="NextDate" ColumnName="NextDate" />
+                <ScalarProperty Name="InitialDate" ColumnName="InitialDate" />
+                <ScalarProperty Name="Enabled" ColumnName="Enabled" />
+                <ScalarProperty Name="MessageBrokerRequest" ColumnName="MessageBrokerRequest" />
+                <ScalarProperty Name="WorkflowClassName" ColumnName="WorkflowClassName" />
+                <ScalarProperty Name="WorkflowClassAssembly" ColumnName="WorkflowClassAssembly" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="BrandID" ColumnName="BrandID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="ConsoleID" ColumnName="ConsoleID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="SchedulerID" ColumnName="SchedulerID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

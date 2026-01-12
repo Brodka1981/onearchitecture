@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="redirectModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="getDomainRedirection" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="domainName" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="setDomainRedirection" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="domainId" Type="numeric" Mode="In" />
+          <Parameter Name="domainName" Type="nvarchar" Mode="In" />
+          <Parameter Name="asciiDomainName" Type="varchar" Mode="In" />
+          <Parameter Name="destinationUrl" Type="varchar" Mode="In" />
+          <Parameter Name="redirectionStatus" Type="numeric" Mode="In" />
+          <Parameter Name="Mask" Type="bit" Mode="In" />
+          <Parameter Name="Prefix" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="USP_GetHostDomainInfo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Domain" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_GetProtocols" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="USP_GetRedirectTypes" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="USP_SetHostDomain" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Domain" Type="varchar" Mode="In" />
+          <Parameter Name="DomainRedirect" Type="nvarchar" Mode="In" />
+          <Parameter Name="Protocol" Type="varchar" Mode="In" />
+          <Parameter Name="RedirectType" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="redirectModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="redirectModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="redirectEntities" annotation:LazyLoadingEnabled="true">
+          <FunctionImport Name="getDomainRedirection" ReturnType="Collection(redirectModel.getDomainRedirection_Result)">
+          <Parameter Name="domainName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="setDomainRedirection">
+            <Parameter Name="domainId" Mode="In" Type="Decimal" />
+            <Parameter Name="domainName" Mode="In" Type="String" />
+            <Parameter Name="asciiDomainName" Mode="In" Type="String" />
+            <Parameter Name="destinationUrl" Mode="In" Type="String" />
+            <Parameter Name="redirectionStatus" Mode="In" Type="Decimal" />
+            <Parameter Name="Mask" Mode="In" Type="Boolean" />
+            <Parameter Name="Prefix" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_GetHostDomainInfo" ReturnType="Collection(redirectModel.USP_GetHostDomainInfo_Result)">
+            <Parameter Name="Domain" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_GetProtocols" ReturnType="Collection(redirectModel.USP_GetProtocols_Result)" />
+          <FunctionImport Name="USP_GetRedirectTypes" ReturnType="Collection(redirectModel.USP_GetRedirectTypes_Result)" />
+          <FunctionImport Name="USP_SetHostDomain">
+            <Parameter Name="Domain" Mode="In" Type="String" />
+            <Parameter Name="DomainRedirect" Mode="In" Type="String" />
+            <Parameter Name="Protocol" Mode="In" Type="String" />
+            <Parameter Name="RedirectType" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="getDomainRedirection_Result">
+          <Property Type="Int32" Name="domainId" Nullable="false" />
+          <Property Type="String" Name="domainName" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="asciiDomainname" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="DestinationUrl" Nullable="false" MaxLength="200" />
+          <Property Type="Boolean" Name="Status" Nullable="false" />
+          <Property Type="Boolean" Name="Mask" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="USP_GetHostDomainInfo_Result">
+          <Property Type="Int32" Name="IDHostDomain" Nullable="false" />
+          <Property Type="String" Name="Dominio" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="DomainRedirect" Nullable="false" MaxLength="200" />
+          <Property Type="Boolean" Name="mask" Nullable="false" />
+          <Property Type="Boolean" Name="Sospeso" Nullable="false" />
+          <Property Type="String" Name="Tipo" Nullable="true" MaxLength="20" />
+          <Property Type="DateTime" Name="DataInserimento" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Protocol" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="RedirectType" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="USP_GetProtocols_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Protocol" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="USP_GetRedirectTypes_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="RedirectType" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Description" Nullable="true" MaxLength="500" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="redirectModelStoreContainer" CdmEntityContainer="redirectEntities">
+          <FunctionImportMapping FunctionImportName="getDomainRedirection" FunctionName="redirectModel.Store.getDomainRedirection">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="redirectModel.getDomainRedirection_Result">
+                <ScalarProperty Name="domainId" ColumnName="domainId" />
+                <ScalarProperty Name="domainName" ColumnName="domainName" />
+                <ScalarProperty Name="asciiDomainname" ColumnName="asciiDomainname" />
+                <ScalarProperty Name="DestinationUrl" ColumnName="DestinationUrl" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Mask" ColumnName="Mask" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="setDomainRedirection" FunctionName="redirectModel.Store.setDomainRedirection" />
+          <FunctionImportMapping FunctionImportName="USP_GetHostDomainInfo" FunctionName="redirectModel.Store.USP_GetHostDomainInfo">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="redirectModel.USP_GetHostDomainInfo_Result">
+                <ScalarProperty Name="IDHostDomain" ColumnName="IDHostDomain" />
+                <ScalarProperty Name="Dominio" ColumnName="Dominio" />
+                <ScalarProperty Name="DomainRedirect" ColumnName="DomainRedirect" />
+                <ScalarProperty Name="mask" ColumnName="mask" />
+                <ScalarProperty Name="Sospeso" ColumnName="Sospeso" />
+                <ScalarProperty Name="Tipo" ColumnName="Tipo" />
+                <ScalarProperty Name="DataInserimento" ColumnName="DataInserimento" />
+                <ScalarProperty Name="Protocol" ColumnName="Protocol" />
+                <ScalarProperty Name="RedirectType" ColumnName="RedirectType" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_GetProtocols" FunctionName="redirectModel.Store.USP_GetProtocols">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="redirectModel.USP_GetProtocols_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Protocol" ColumnName="Protocol" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_GetRedirectTypes" FunctionName="redirectModel.Store.USP_GetRedirectTypes">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="redirectModel.USP_GetRedirectTypes_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RedirectType" ColumnName="RedirectType" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_SetHostDomain" FunctionName="redirectModel.Store.USP_SetHostDomain" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

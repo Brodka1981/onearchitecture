@@ -1,0 +1,11 @@
+USE [ArubaConnectivityAddresses]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF EXISTS (SELECT 1 FROM sys.objects WHERE [type] = 'P' AND [name] = 'GetFiberAddressAvailibility')
+    DROP PROCEDURE [dbo].[GetFiberAddressAvailibility]
+GO

@@ -1,0 +1,1409 @@
+﻿using System;
+using System.Linq;
+using System.Diagnostics;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using Aruba.Business.DTO.Enums;
+using Aruba.Business.DTO.ExternalServices.Exentrica;
+using Aruba.Business.DTO.ExternalServices.Request.Exentrica;
+using Aruba.Business.DTO.ExternalServices.Response.Excentrica;
+using Aruba.Interfaces.Esecurity.Interfaces;
+using Aruba.ServiceReferences;
+using Aruba.ServiceReferences.ExentricaAdminService;
+using Aruba.ServiceReferences.ExentricaSignUpService;
+using Aruba.Business.Entities.Mapping.Esecurity.Spid.Interface;
+
+namespace Aruba.Interfaces.Esecurity
+{
+    public class ExentricaSpidProvider : ISpidProvisioningProvider
+    {
+        private bool disposed;
+        private readonly IProviderMapper _providerMapper;
+        private readonly IBusinessMapper _businessMapper;
+        private readonly string domain;
+        private readonly string idpCode;
+        private readonly AIdPAdminService adminClient;
+        private readonly AIdPSignUpService signUpClient;
+        private readonly ServiceReferences.ExentricaAdminService.spidAuthSysSecret adminAuthSecret;
+        private readonly ServiceReferences.ExentricaSignUpService.spidAuthSysSecret signUpAuthSecret;
+        private readonly ServiceReferences.ExentricaSignUpService.spidAuthSysUser signUpSysUser;
+
+        private tipiStepPratiche[] steps;
+        private bool executeAllSteps = false;
+
+        private static readonly Regex apostropheReplacementRegex = new Regex("([aeiouAEIOU])'", RegexOptions.Compiled);
+        private static readonly IDictionary<string, string> accentedVowelsMap = new Dictionary<string, string>
+        {
+            { "a", "à" },
+            { "e", "è" },
+            { "i", "ì" },
+            { "o", "ò" },
+            { "u", "ù" },
+        };
+
+        public ExentricaSpidProvider(IProviderMapper providerMapper, IBusinessMapper businessMapper, string domain, string username, string password)
+        {
+            this.disposed = false;
+            this.domain = domain;
+            this.idpCode = "AIDP";
+
+            var serviceManager = new ServiceManager();
+            adminClient = serviceManager.GetExentricaAdminService();
+            signUpClient = serviceManager.GetExentricaSignUpService();
+
+            // usata solo per crypt
+            adminAuthSecret = new ServiceReferences.ExentricaAdminService.spidAuthSysSecret
+            {
+                sysDomain = domain,
+                sysUsername = username,
+                sysPassword = password
+            };
+
+            signUpSysUser = new ServiceReferences.ExentricaSignUpService.spidAuthSysUser
+            {
+                sysDomain = domain,
+                sysUsername = username,
+                sysPassword = password
+            };
+
+            signUpAuthSecret = new ServiceReferences.ExentricaSignUpService.spidAuthSysSecret
+            {
+                sysDomain = domain,
+                sysUsername = username,
+                sysPassword = password
+            };
+
+            _businessMapper = businessMapper;
+            _providerMapper = providerMapper;
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposed)
+                return;
+
+            if (disposing)
+            {
+                try
+                {
+                    //wcf service disposal may throw exceptions..
+                    ((IDisposable)signUpClient).Dispose();
+
+                    ((IDisposable)adminClient).Dispose();
+                }
+                catch { }
+            }
+            disposed = true;
+        }
+
+        #region public Methods
+
+        public spidResultIdentityUsersList GetSpidServiceByFiscalCode(string cf, tipoIdentitaEnum tipoIdentity, tipoStatoIdentitaEnum[] states)
+        {
+            var reqObj = new spidRequestListIdentitiesFull()
+            {
+                codiceFiscale = cf,
+                listaTipiStatoIdentita = states,
+                pageIndex = 0,
+                pageIndexSpecified = true,
+                pageSize = 10,
+                pageSizeSpecified = true,
+                tipoIdentita = tipoIdentity,
+                tipoIdentitaSpecified=true
+
+            };
+            var result = signUpClient.listIdentitiesFull(signUpAuthSecret, reqObj);
+            return result;
+
+
+
+        }
+
+        public spidResultIdentityLevelsAndCredentials GetCredentialLevel(string idSpid)
+        {
+            return signUpClient.getIdentitySpidLevels(signUpAuthSecret, new spidRequestIdentity()
+            {
+                idSpid = idSpid
+            });
+        }
+
+        /// <summary>
+        /// Ottiene la lista delle credenziali associate ad uno spid
+        /// </summary>
+        /// <param name="idSpid">AIDP string</param>
+        /// <returns></returns>
+        public spidResultIdentityLevelsAndCredentials GetIdentityCredentialsRaw(string idSpid)
+        {
+            return signUpClient.getIdentityCredentials(signUpAuthSecret, new spidRequestIdentitySpidLevel()
+            {
+                idSpid = idSpid
+            });
+        }
+        /// <summary>
+        /// Ottiene la lista delle credenziali associate ad uno spid per il tipo livello richiesto
+        /// </summary>
+        /// <param name="idSpid">AIDP string</param>
+        /// <param name="tipoLivelloSpid">Tipo Livello (L1,L2,L3)</param>
+        /// <returns></returns>
+        public spidResultIdentityLevelsAndCredentials GetIdentityCredentialsRaw(string idSpid, tipoLivelloSpidEnum tipoLivelloSpid)
+        {
+            return signUpClient.getIdentityCredentials(signUpAuthSecret, new spidRequestIdentitySpidLevel()
+            {
+                idSpid = idSpid,
+                tipoLivelloSpid = tipoLivelloSpid
+            });
+        }
+
+        public Spid GetEntireSpidService(string aidp, SpidDevisuType identificationType)
+        {
+            var identityStatus = GetIdentityStatus(aidp);
+            if (identityStatus == null)
+                return null;
+
+            SpidIdentityDetails identity = GetIdentity(aidp);
+            List<SpidCredentialBase> l1Cred = GetSPID1Credentials(aidp);
+            List<SpidOTPDetails> l2Cred = GetSPID2Credentials(aidp);
+            List<SpidL3Details> l3Cred = GetSPID3Credentials(aidp);
+
+            SpidDvoDetails identification = null;
+            // if identificationType Equals DEVISU_ONLINE and is not RIFIUTATA
+            if (identificationType.Equals(SpidDevisuType.DEVISU_ONLINE)
+                && identity != null
+                && identity.Status.Equals(AidpIdentityStates.RICHIESTA))
+                identification = GetDevisuDetails(aidp, identificationType);
+
+            return new Spid(_businessMapper.ToExentricaDevisuType(identificationType), identity, l1Cred, l2Cred, l3Cred, identification);
+        }
+
+        public AddIdentityCredentialResponse AddIdentityCredential(AddIdentityCredentialRequest request)
+        {
+            CheckDisposed();
+
+            var addCredentialRequest = new spidRequestAddIdentityCredential
+            {
+                tipoCredenziale = _providerMapper.ToExentricaCredentialType(request.TipoCredenziale),
+                durataCredenziale = request.DurataCredenziale, /* Exentrica expects months */
+                idSpid = request.SpidId,
+                tipoToken = _providerMapper.ToExentricaTokenType(request.TipoToken),
+                tipoTokenSpecified = _providerMapper.ToExentricaTokenType(request.TipoToken) != tipoTokenEnum.UNDEFINED,
+                scadenzaSupporto = request.ScadenzaSupporto.GetValueOrDefault(),
+                scadenzaSupportoSpecified = request.ScadenzaSupporto.HasValue
+            };
+
+            var addCredentialResponse = signUpClient.addIdentityCredential(signUpSysUser, addCredentialRequest);
+
+            return new AddIdentityCredentialResponse(
+                "ok".Equals(addCredentialResponse.status, StringComparison.InvariantCultureIgnoreCase),
+                addCredentialResponse.code,
+                addCredentialResponse.message,
+                addCredentialResponse.idCredenziale
+            );
+        }
+
+        public AllocateAidpDeVisuResponse AllocateAidpDeVisu(AllocateAidpDeVisuRequest request)
+        {
+            CheckDisposed();
+
+            var aidpDeVisuType = _providerMapper.ToExentricaRecognitionType(request.DeVisuType);
+            var devisuRequest = new spidRequestIdentityDevisuType
+            {
+                idSpid = request.IdentityId,
+                tipoDevisu = aidpDeVisuType
+            };
+
+            if (aidpDeVisuType == ServiceReferences.ExentricaSignUpService.tipoDevisuEnum.DI_PERSONA)
+            {
+                devisuRequest.tipoDelegatoDevisu = ServiceReferences.ExentricaSignUpService.tipoDelegatoDevisuEnum.CGN;
+                devisuRequest.tipoDelegatoDevisuSpecified = true;
+            }
+            else if (aidpDeVisuType == ServiceReferences.ExentricaSignUpService.tipoDevisuEnum.ON_LINE)
+            {
+                devisuRequest.tipoDelegatoDevisu = ServiceReferences.ExentricaSignUpService.tipoDelegatoDevisuEnum.TOC;
+                devisuRequest.tipoDelegatoDevisuSpecified = true;
+            }
+
+            var addDeVisuResponse = signUpClient.addIdentityDevisuType(signUpSysUser, devisuRequest);
+            var success = "ok".Equals(addDeVisuResponse.status, StringComparison.InvariantCultureIgnoreCase) || addDeVisuResponse.code == "0387"; //0387 = already active
+
+            return new AllocateAidpDeVisuResponse(
+                success,
+                success ? null : addDeVisuResponse.code,
+                success ? null : addDeVisuResponse.message,
+                request.IdentityId
+            );
+        }
+
+        public DeleteSpidServiceResponse DeleteIdentity(string IdSpid)
+        {
+            CheckDisposed();
+
+            var deleteIdentityFullResponse = signUpClient.deleteIdentityFull(signUpSysUser,
+                new spidRequestIdentityDelete() { idSpid = IdSpid });
+
+            var success = "ok".Equals(deleteIdentityFullResponse.status, StringComparison.InvariantCultureIgnoreCase)
+                            || deleteIdentityFullResponse.code == "0251"; //0251 = id not found
+
+            return new DeleteSpidServiceResponse(
+                success,
+                success ? null : deleteIdentityFullResponse.code,
+                success ? null : deleteIdentityFullResponse.message
+            );
+        }
+
+        /// <summary>
+        /// Used to request modify status of credentialId in SPID BE
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public SetIdentityCredentialStatusResponse SetIdentityCredentialStatus(SetIdentityCredentialStatusRequest request)
+        {
+            CheckDisposed();
+
+            var setIdentityCredentialStatusResponse = signUpClient.setIdentityCredentialStatus(signUpSysUser,
+                new spidRequestIdentityCredentialStatus()
+                {
+                    idSpid = request.AIDP,
+                    idCredenziale = request.CredenzialeID,
+                    tipoStatoCredenziale = _providerMapper.ToExcentricaCredentialState(request.StatoCredenziale),
+                    tipoCausaStatoCredenziale = _providerMapper.ToExcentricaCauseCredentialState(request.CausaStatoCredenziale)
+                });
+
+            var success = "ok".Equals(setIdentityCredentialStatusResponse.status, StringComparison.InvariantCultureIgnoreCase)
+                            || setIdentityCredentialStatusResponse.code == "0251"; //0251 = id not found
+
+            return new SetIdentityCredentialStatusResponse
+            (
+                success,
+                success ? null : setIdentityCredentialStatusResponse.code,
+                success ? null : setIdentityCredentialStatusResponse.message
+            );
+        }
+
+        public AllocateAidpIdentityResponse AllocateAidpIdentity(AllocateAidpIdentityRequest request)
+        {
+            CheckDisposed();
+
+            string streetNumber;
+            string streetName;
+            var customer = request.Customer;
+            if (customer.Type.Equals(AidpCustomerType.Unknown))
+            {
+                throw new InvalidOperationException("Customer {0} has no Customer Type.".FormatEx(customer.Id));
+            }
+
+            var IsIndividualProduct = customer.Type.Equals(AidpCustomerType.Individual);
+<<<<<<< .working
+            var IsProfessionalProduct=customer.Type.Equals(AidpCustomerType.Professional);
+            var IsUnderageProduct =customer.Type.Equals(AidpCustomerType.Underage);
+            
+||||||| .merge-left.r725716
+            var IsProfessionalProduct=customer.Type.Equals(AidpCustomerType.Professional);
+            
+=======
+            var IsProfessionalProduct = customer.Type.Equals(AidpCustomerType.Professional);
+
+>>>>>>> .merge-right.r725717
+            var identityTypeEx = _providerMapper.ToExentricaIdentityType(customer.Type);
+            var devisuTypeEx = _providerMapper.ToExentricaRecognitionType(request.DeVisuType);
+
+            if (devisuTypeEx.Equals(ServiceReferences.ExentricaSignUpService.tipoDevisuEnum.CON_IDENTITA_SPID))
+            {
+                switch (request.LevelRecognitionSpid)
+                {
+                    case 1:
+                        devisuTypeEx = ServiceReferences.ExentricaSignUpService.tipoDevisuEnum.CON_IDENTITA_LIVELLO_SPID1;
+                        break;
+                    case 2:
+                        devisuTypeEx = ServiceReferences.ExentricaSignUpService.tipoDevisuEnum.CON_IDENTITA_LIVELLO_SPID2;
+                        break;
+                    case 3:
+                        devisuTypeEx = ServiceReferences.ExentricaSignUpService.tipoDevisuEnum.CON_IDENTITA_LIVELLO_SPID3;
+                        break;
+                    default:
+                        throw new InvalidOperationException("LevelRecognitionSpid unknow");
+                }
+            }
+
+
+            var allocReq = new spidRequestAllocateIdentity
+            {
+                codiceIdp = request.IdpCode ?? this.idpCode,
+                dominio = request.Domain ?? this.domain,
+                externalId = request.ExternalId,
+                tipoDevisu = devisuTypeEx,
+                tipoDevisuSpecified = true,
+                tipoIdentita = identityTypeEx,
+                tipoIdentitaSpecified = true,
+                durataContrattuale = request.DurataContrattuale
+            };
+
+           
+            
+
+            if (devisuTypeEx == ServiceReferences.ExentricaSignUpService.tipoDevisuEnum.DI_PERSONA)
+            {
+                allocReq.tipoDelegatoDevisu = ServiceReferences.ExentricaSignUpService.tipoDelegatoDevisuEnum.CGN;
+                allocReq.tipoDelegatoDevisuSpecified = true;
+            }
+            else if (devisuTypeEx == ServiceReferences.ExentricaSignUpService.tipoDevisuEnum.ON_LINE)
+            {
+                allocReq.tipoDelegatoDevisu = ServiceReferences.ExentricaSignUpService.tipoDelegatoDevisuEnum.TOC;
+                allocReq.tipoDelegatoDevisuSpecified = true;
+            }
+            
+            int? countryId = GetExentricaCountryId(customer.Country);
+            int? municipalityId = GetExentricaMunicipalityIdFromCode(customer.MunicipalityCode)
+                ?? GetExentricaMunicipalityIdFromName(customer.Municipality);
+            int? zipCodeId = GetExentricaZipCodeId(municipalityId, customer.ZipCode);
+
+            //fill steps array
+            //if a step is present in the array then that step is to be executed
+            string getStepsSpidIdentityId = GetSteps(request);
+
+            spidResultIdentity allocIdentityResponse;
+            bool success = false;
+            string errMsg = string.Empty;
+            string spidId = string.Empty;
+            string encryptedSpidId = string.Empty;
+
+            // dati subaccount
+            if (IsUnderageProduct)
+            {
+                // controllo dati
+                // controllo dati
+                if (request.SubAccountData == null || string.IsNullOrEmpty(request.SubAccountData.Name) || string.IsNullOrEmpty(request.SubAccountData.ParentAidp))
+                {
+                    errMsg = $"Missing subaccount data (name and parentSpidId) for spid underage.";
+                    Trace.WriteLine(errMsg);
+                    throw new InvalidOperationException(errMsg);
+                }
+
+                allocReq.idSpidParent = request.SubAccountData.ParentAidp;
+            }
+
+            //SWVS-398
+            if (!String.IsNullOrEmpty(getStepsSpidIdentityId))
+            {
+                allocIdentityResponse = new spidResultIdentity
+                {
+                    code = "0000",
+                    message = string.Empty,
+                    status = "OK",
+                    idSpid = getStepsSpidIdentityId,
+                };
+                spidId = getStepsSpidIdentityId;
+                success = true;
+                //encryptedSpidId = request.SpidEncryptedIdentityId;
+                spidResultCipher cryptResponse = EncriptIdentityId(spidId);
+                encryptedSpidId = cryptResponse.output;
+            }
+            else
+            {
+                allocIdentityResponse = signUpClient.allocateIdentity(
+                    signUpSysUser,
+                    allocReq);
+
+                spidId = allocIdentityResponse.idSpid;
+                success = !string.IsNullOrWhiteSpace(spidId);
+                errMsg = "{0} - {1}".FormatEx(
+                    allocIdentityResponse.status ?? "unknown status",
+                    allocIdentityResponse.message ?? "no message");
+
+                if (!success)
+                {
+                    if (allocIdentityResponse.code == "1052" || allocIdentityResponse.code == "0384")
+                    {
+                        success = TryRecoverIdentityId(allocReq.dominio, request.ExternalId, out spidId);
+
+                        if (!success)
+                        {
+                            return new AllocateAidpIdentityResponse(
+                                success: false,
+                                errorMessage: errMsg,
+                                errorCode: allocIdentityResponse.code ?? "unknown error code",
+                                identityId: null,
+                                encryptedIdentityId: null);
+                        }
+                    }
+                    else
+                    {
+                        return new AllocateAidpIdentityResponse(
+                            success: false,
+                            errorMessage: errMsg,
+                            errorCode: allocIdentityResponse.code ?? "unknown error code",
+                            identityId: null,
+                            encryptedIdentityId: null);
+                    }
+
+                }
+                spidResultCipher cryptResponse = EncriptIdentityId(spidId);
+                encryptedSpidId = cryptResponse.output;
+            }
+
+            // set and lock customer data:
+
+            if (IsStepToDo(tipoStepPraticaEnum.DATI_ANAGRAFICI_ALLOCATI))
+            {
+                
+                //NOTA per minori non serve, non abbiamo i dati
+                if (IsIndividualProduct || IsProfessionalProduct ) 
+                {
+                    if (!Utils.FiscalValidator.IsFormalFiscalCodeValid(customer.FiscalCode, customer.Country, true))
+                    {
+                        errMsg = $"FiscaleCode empty or not valid.";
+                        Trace.WriteLine(errMsg);
+                        throw new InvalidOperationException(errMsg);
+                    }
+
+                    var updateIdAnagraphicalDataResponse = signUpClient.updateIdentityAnagraphicalData(
+                    signUpSysUser,
+                    new spidRequestUpdateIdentityAnagraphicalData
+                    {
+                        idSpid = spidId,
+                        codiceFiscale = customer.FiscalCode,
+                        dataNascitaSpecified = false,
+                        sessoSpecified = false,
+                        locked = true
+                    });
+
+                    // Non sollevare eccezione per i codici 0593 e 0592 (err code per registrazione già avvenuta in precedenza->continuare).
+                    if (updateIdAnagraphicalDataResponse.status != "OK"
+                            && updateIdAnagraphicalDataResponse.code != "0233"
+                            && updateIdAnagraphicalDataResponse.code != "0592"
+                            && updateIdAnagraphicalDataResponse.code != "0593")
+                    {
+                        errMsg = $"Unable to update FiscaleCode for SPID :{spidId} - {ToSpidResultString(updateIdAnagraphicalDataResponse)}.";
+                        Trace.WriteLine(errMsg);
+
+                        throw new InvalidOperationException(errMsg);
+                    }
+                }
+                if (IsUnderageProduct) // solo spid minori
+                {
+                    
+
+                    var updateIdAnagraphicalDataResponse = signUpClient.updateIdentityAnagraphicalData(
+                          signUpSysUser,
+                          new spidRequestUpdateIdentityAnagraphicalData
+                          {
+                              idSpid = spidId,
+                              nome = request.SubAccountData.Name,
+                              dataNascitaSpecified = false,
+                              sessoSpecified = false,
+                              locked = false,
+                              idSpidParent=request.SubAccountData.ParentAidp
+
+                          });
+
+                    if (updateIdAnagraphicalDataResponse.status != "OK"
+                        && updateIdAnagraphicalDataResponse.code != "0233"
+                        && updateIdAnagraphicalDataResponse.code != "0592"
+                        && updateIdAnagraphicalDataResponse.code != "0593")
+                    {
+                        Trace.WriteLine($"Unable to update spid underage name: {request.SubAccountData.Name} and parentspidid: {request.SubAccountData.ParentAidp} for SPIDID:{spidId} - {ToSpidResultString(updateIdAnagraphicalDataResponse)}");
+                    }
+
+                }
+                else
+                {
+                    // tutti gli altri spid
+                    var fullName = (customer.FirstName ?? "" + customer.LastName ?? "").Trim();
+                    if (!string.IsNullOrWhiteSpace(fullName))
+                    {
+                        var updateIdAnagraphicalDataResponse = signUpClient.updateIdentityAnagraphicalData(
+                          signUpSysUser,
+                          new spidRequestUpdateIdentityAnagraphicalData
+                          {
+                              idSpid = spidId,
+                              nome =  customer.FirstName,
+                              cognome =  customer.LastName,
+                              dataNascitaSpecified = false,
+                              sessoSpecified = false,
+                              locked = false
+                              
+                          });
+
+                        if (updateIdAnagraphicalDataResponse.status != "OK"
+                            && updateIdAnagraphicalDataResponse.code != "0233"
+                            && updateIdAnagraphicalDataResponse.code != "0592"
+                            && updateIdAnagraphicalDataResponse.code != "0593")
+                        {
+                            Trace.WriteLine($"Unable to update FirstName or LastName for SPIDID:{spidId} - {ToSpidResultString(updateIdAnagraphicalDataResponse)}");
+                        }
+                    }
+                }
+                
+            }
+
+            // Nota per underage non mando i dati di residenza e domicilio
+            if ((IsIndividualProduct || IsProfessionalProduct ) && IsStepToDo(tipoStepPraticaEnum.DATI_RESIDENZA_E_DOMICILIO_ALLOCATI))
+            {
+                GetStreetNumber(customer.Address, out streetNumber, out streetName);
+
+                var updateIdResidentialDataReq = new spidRequestUpdateIdentityResidentialData
+                {
+                    idSpid = spidId,
+                    indirizzoResidenza = streetName,
+                    civicoResidenza = streetNumber,
+                    vlCapResidenza = zipCodeId.HasValue ? null : customer.ZipCode,
+                    locked = false
+                };
+
+                if (countryId.HasValue)
+                {
+                    updateIdResidentialDataReq.idNazioneResidenza = countryId.GetValueOrDefault(0);
+                    updateIdResidentialDataReq.idNazioneResidenzaSpecified = true;
+                }
+
+                if (municipalityId.HasValue)
+                {
+                    updateIdResidentialDataReq.idComuneResidenza = municipalityId.GetValueOrDefault(0);
+                    updateIdResidentialDataReq.idComuneResidenzaSpecified = true;
+
+                }
+
+                if (zipCodeId.HasValue)
+                {
+                    updateIdResidentialDataReq.idCapResidenza = zipCodeId.GetValueOrDefault(0);
+                    updateIdResidentialDataReq.idCapResidenzaSpecified = true;
+                }
+
+                // SWVS-400 - copy residential dato to domicile data
+                CopyResidentialDataToDomicileFields(updateIdResidentialDataReq);
+
+                var updateIdentityResidentialDataResp = signUpClient.updateIdentityResidentialData(
+                    signUpSysUser,
+                    updateIdResidentialDataReq);
+
+                if (updateIdentityResidentialDataResp.status != "OK")
+                {
+                    // non sono campi locked quindi non diamo errore in nel caso in sui non siano validi
+                    errMsg = $"Unable to update SPID Identity Residential Data. {ToSpidResultString(updateIdentityResidentialDataResp)}";
+                    Trace.WriteLine(errMsg);
+                }
+
+            }
+            else if (!(IsIndividualProduct || IsProfessionalProduct || IsUnderageProduct) && IsStepToDo(tipoStepPraticaEnum.DATI_AZIENDA_ALLOCATI))
+            {
+
+                var updateIdCompanyLockedDataReq = new spidRequestUpdateIdentityCompanyData
+                {
+                    idSpid = spidId,
+                    partitaIva = customer.VatNo,
+                    locked = true,
+                };
+
+                // update locked fields first
+                var updateIdentityCompanyLockedDataResp = signUpClient.updateIdentityCompanyData(
+                    signUpSysUser,
+                    updateIdCompanyLockedDataReq);
+
+                if (updateIdentityCompanyLockedDataResp.status != "OK")
+                {
+                    errMsg = $"Unable to update SPID Identity Company Data (locked fields). {ToSpidResultString(updateIdentityCompanyLockedDataResp)}";
+                    throw new InvalidOperationException(updateIdentityCompanyLockedDataResp.message, new Exception(errMsg));
+
+                }
+
+                GetStreetNumber(customer.Address, out streetNumber, out streetName);
+
+                var updateIdCompanyNonLockedDataReq = new spidRequestUpdateIdentityCompanyData
+                {
+                    idSpid = spidId,
+                    ragioneSociale = customer.BusinessName,
+                    indirizzoSedeLegale = streetName,
+                    civicoSedeLegale = streetNumber,
+                    vlCapSedeLegale = zipCodeId.HasValue ? null : customer.ZipCode,
+                    codiceFiscale = !string.IsNullOrWhiteSpace(customer.FiscalCode) ? customer.FiscalCode : customer.VatNo,
+                    locked = false
+                };
+
+                if (countryId.HasValue) updateIdCompanyNonLockedDataReq.idNazioneSedeLegale = countryId.GetValueOrDefault(0);
+                if (municipalityId.HasValue) updateIdCompanyNonLockedDataReq.idComuneSedeLegale = municipalityId.GetValueOrDefault(0);
+                if (zipCodeId.HasValue) updateIdCompanyNonLockedDataReq.idCapSedeLegale = zipCodeId.GetValueOrDefault(0);
+
+                // then update non-locked data
+                var updateIdentityCompanyNonLockedDataResp = signUpClient.updateIdentityCompanyData(
+                    signUpSysUser,
+                    updateIdCompanyNonLockedDataReq);
+
+                if (updateIdentityCompanyNonLockedDataResp.status != "OK")
+                {
+                    Trace.WriteLine($"Error while updating SPID Identity Company Data: {ToSpidResultString(updateIdentityCompanyNonLockedDataResp)}");
+                }
+            }
+
+            // per spid minore non vanno eseguite
+            //https://arubasw.atlassian.net/browse/VS-192
+            if (!IsUnderageProduct && !string.IsNullOrWhiteSpace(request.Customer.RegistryCellNumber) && IsStepToDo(tipoStepPraticaEnum.TELEFONO_ALLOCATO))
+            {
+                try
+                {
+                    var updateMobilePhoneResult = signUpClient.modifyIdentityPhoneRequest(signUpSysUser,
+                        new spidRequestIdentityPhone()
+                        {
+                            idSpid = spidId,
+                            telefono = request.Customer.RegistryCellNumber
+                        });
+                    if (!"ok".Equals(updateMobilePhoneResult.status, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        Trace.WriteLine("Cell number not updated");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Trace.WriteLine("Unable to update cell number: {0}".FormatEx(ex));
+                }
+            }
+            if (!IsUnderageProduct && !string.IsNullOrWhiteSpace(request.Customer.RegistryEmail) && IsStepToDo(tipoStepPraticaEnum.EMAIL_ALLOCATA))
+            {
+                try
+                {
+                    var updateEmailResult = signUpClient.modifyIdentityEmailRequest(signUpSysUser,
+                        new spidRequestIdentityEmail()
+                        {
+                            idSpid = spidId,
+                            email = request.Customer.RegistryEmail
+                        });
+                    if (!"ok".Equals(updateEmailResult.status, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        Trace.WriteLine("Email address not updated");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Trace.WriteLine("Unable to update email address: {0}".FormatEx(ex));
+                }
+
+            }
+
+            return new AllocateAidpIdentityResponse(
+              success: success,
+              errorMessage: errMsg,
+              errorCode: allocIdentityResponse.code ?? "unknown error code",
+              identityId: spidId,
+              encryptedIdentityId: encryptedSpidId
+            );
+        }
+
+        public AddOtpDeviceResponse AddOtpDevice(AddOtpDeviceRequest request)
+        {
+            CheckDisposed();
+
+            bool success;
+
+            var levelResponse = signUpClient.addIdentitySpidLevel(signUpSysUser,
+                new spidRequestIdentitySpidLevel
+                {
+                    idSpid = request.IdentityId,
+                    tipoLivelloSpid = tipoLivelloSpidEnum.SPID2
+                });
+            //errorcode 0260: spid is already level 2
+            success = string.Equals("ok", levelResponse.status, StringComparison.InvariantCultureIgnoreCase) ||
+                        levelResponse.code == "0260";
+            if (!success)
+            {
+                var errorMsg = "unable to add {0} to identity {1}: {2} - {3}".FormatEx(
+                                    request.DeviceType,
+                                    request.IdentityId,
+                                    levelResponse.status ?? "unknown status",
+                                    levelResponse.message ?? "no message");
+
+                return new AddOtpDeviceResponse(
+                    success: false,
+                    errorCode: levelResponse.code,
+                    errorMessage: errorMsg,
+                    deviceId: null
+                    );
+
+            }
+
+            var tokenType = GetTypeTokenFromDeviceType(request.DeviceType);
+            var response = signUpClient.addIdentityCredential(
+                    signUpSysUser,
+                    new spidRequestAddIdentityCredential
+                    {
+                        durataCredenziale = request.DurationInYears /* Exentrica expects months */,
+                        idSpid = request.IdentityId,
+                        tipoCredenziale = _providerMapper.ToExentricaCredentialType(request.DeviceType),
+                        tipoToken = tokenType,
+                        tipoTokenSpecified = (tokenType != tipoTokenEnum.UNDEFINED)
+                    });
+
+            Trace.WriteLine(string.Format("addIdentityCredential: idSpid {0},tipoCredenziale {1},tipoToken {2}  ",
+                          request.IdentityId, _providerMapper.ToExentricaCredentialType(request.DeviceType), tokenType));
+
+            success = !string.IsNullOrWhiteSpace(response.idSpid);
+            var errMsg = "unable to add {0} to identity {1}: {2} - {3}".FormatEx(
+                request.DeviceType,
+                request.IdentityId,
+                response.status ?? "unknown status",
+                response.message ?? "no message");
+
+            return new AddOtpDeviceResponse(
+                success: success,
+                errorMessage: errMsg,
+                errorCode: response.code ?? "unknown error code",
+                deviceId: success ? (int?)response.idCredenziale : null
+            );
+        }
+
+        public RenewIdentityCredentialResponse UpdateIdentityCredential(RenewIdentityCredentialRequest toUpdate)
+        {
+            CheckDisposed();
+
+            try
+            {
+                spidResultRenewIdentityCredential res = signUpClient.renewIdentityCredential(signUpSysUser, new spidRequestRenewIdentityCredential
+                {
+                    durataCredenziale = toUpdate.DurataCredenziale,
+                    idCredenziale = toUpdate.IdCredenziale,
+                    idSpid = toUpdate.IdSpid
+                });
+
+                return new RenewIdentityCredentialResponse(res.code.ToInt(), res.status, res.message);
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine("Unable to update IdentityCredential: {0}".FormatEx(toUpdate.IdCredenziale));
+                return new RenewIdentityCredentialResponse(-1, "KO", ex.Message);
+            }
+
+        }
+
+        /// <summary>
+        /// Get identification's informations from Exentrica
+        /// </summary>
+        /// <param name="spidID">Service ID of SPID service on Delivery</param>
+        /// <returns>SpidDvoIdentity</returns>
+        public SpidDvoDetails GetDevisuDetails(string spidID, SpidDevisuType type)
+        {
+            CheckDisposed();
+
+            // init
+            string formatMessage = "[GetDevisuDetails] Error with SpidId : {0} Message : {1}";
+
+            try
+            {
+                // check services
+                if (signUpClient == null)
+                    throw new Exception("signUpClient not initialized");
+
+                // check input
+                if (string.IsNullOrEmpty(spidID))
+                    throw new ArgumentNullException("spidID");
+
+                // call service 'loadIdentityDevisu'
+                spidResultIdentityDevisu response = signUpClient.loadIdentityDevisu(signUpAuthSecret,
+                    new spidRequestIdentity()
+                    {
+                        idSpid = spidID
+                    });
+
+                // if not OK - nel caso logghiamo che è andata KO
+                if (response == null || response.status == null)
+                    throw new Exception("Error calling 'loadIdentityDevisu' ");
+
+                if (!response.status.Equals("OK"))
+                    throw new Exception(response.status + " - " + response.message);
+
+                if (response.listaDevisu != null
+                    && response.listaDevisu.Any()
+                    && !response.listaDevisu.Any(s => s.tipoEsitoDevisu != null && s.tipoEsitoDevisu.codiceEnum.Equals(tipoEsitoDevisuEnum.SUCCESS)))
+                {
+                    //Entrano i tipoEsitoDevisu nulli o diversi da SUCCESS.
+
+                    ServiceReferences.ExentricaSignUpService.tipoDevisuEnum devisuType = _providerMapper.ToExentricaRecognitionType(_businessMapper.ToExentricaDevisuType(type));
+
+                    // Get identification
+                    utentiDevisu devisu = response.listaDevisu
+                        .Where(o => o.tipoDevisu.codiceEnum.Equals(devisuType))
+                        .OrderByDescending(i => i.idDevisu)
+                        .FirstOrDefault();
+
+                    if (type.Equals(SpidDevisuType.DEVISU_ONLINE)
+                        && !string.IsNullOrWhiteSpace(devisu.attributo)
+                        && devisu != null
+                        && devisu.tipoDevisu != null
+                        && devisu.tipoDevisu.codiceEnum.Equals(ServiceReferences.ExentricaSignUpService.tipoDevisuEnum.ON_LINE))
+                    {
+
+                        // call 'getIdentityDevisuOnLineLink'
+                        spidResultIdentityDevisuInfo dvoResponse = signUpClient.getIdentityDevisuOnLineLink(signUpSysUser,
+                            new spidRequestIdentityDvoCode()
+                            {
+                                idSpid = spidID,
+                                codiceDVO = devisu.attributo
+                            });
+
+                        // check if is OK
+                        if (dvoResponse == null || dvoResponse.status == null)
+                            throw new Exception("Dvo session not founded");
+
+                        if (!dvoResponse.status.Equals("OK"))
+                            throw new Exception(dvoResponse.status + " - " + dvoResponse.message);
+
+                        if (dvoResponse.devisuInfo != null)
+                            return new SpidDvoDetails(dvoResponse.devisuInfo.idDevisu, devisu.attributo, dvoResponse.devisuInfo.link);
+                    }
+
+                }
+            }// catch error's type
+            catch (ArgumentNullException argEx)
+            {
+                throw new Exception(string.Format(formatMessage, spidID, "Missing input " + argEx.ParamName));
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(string.Format(formatMessage, spidID, ex.Message));
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// the level 1 is not identity, but it's the level 1 "password" credential.
+        /// For our purpose, the "password" credential exists together identity,
+        /// so we update data from identity into password credential
+        /// </summary>
+        /// <param name="aidp">string</param>
+        /// <returns>utentiCredenziali</returns>
+        public SpidIdentityDetails GetIdentity(string aidp)
+        {
+            //CheckDisposed();
+
+            // get full identity spid data service
+            var resIdentity = LoadIdentityFull(aidp);
+            if (resIdentity == null
+                || resIdentity.utente == null
+                || resIdentity.utente.tsScadenzaContrattuale == null
+                || resIdentity.utente.tipiStatiIdentita == null
+                || resIdentity.utente.tsScadenzaPassword == null
+                || resIdentity.utente.tsScadenzaContrattuale == null
+                )
+                throw new NullReferenceException("LoadIdentityFull");
+
+            return new SpidIdentityDetails(
+                     resIdentity.idSpid,
+                     resIdentity.utente.durataContrattuale,
+                     _businessMapper.ToSpidIdentityType(resIdentity.utente.tipoIdentita),
+                     _businessMapper.ToSpidIdentityStates(resIdentity.utente.tipiStatiIdentita.codiceEnum),
+                     resIdentity.utente.tsScadenzaContrattuale.Equals(DateTime.MinValue) ? resIdentity.utente.tsScadenzaPassword : resIdentity.utente.tsScadenzaContrattuale
+                    );
+        }
+
+        private List<utentiCredenziali> GetSPIDCredentials(string aidp, tipoLivelloSpidEnum level)
+        {
+            CheckDisposed();
+            string errorPattern = string.Concat("GetSPIDCredentials : {0} is null for LevelType : ", level.ToString());
+            var temp = GetIdentityCredentials(aidp, level);
+            if (temp != null && temp.Any())
+            {
+                foreach (var item in temp)
+                {
+                    if (item.tipoCredenziale == null)
+                        throw new Exception(string.Format(errorPattern, "tipoCredenziale"));
+                    if (item.tipoStatoCredenziale == null)
+                        throw new Exception(string.Format(errorPattern, "tipoStatoCredenziale"));
+                    if (item.tsScadenzaCredenziale == null)
+                        throw new Exception(string.Format(errorPattern, "tsScadenzaCredenziale"));
+                }
+            }
+            return temp;
+        }
+
+        public List<SpidCredentialBase> GetSPID1Credentials(string aidp)
+        {
+            CheckDisposed();
+
+            List<SpidCredentialBase> response = new List<SpidCredentialBase>();
+            var temp = GetSPIDCredentials(aidp, tipoLivelloSpidEnum.SPID1);
+            if (temp != null && temp.Any())
+            {
+                foreach (var item in temp)
+                {
+                    response.Add(new SpidCredentialBase(
+                        item.idCredenziale,
+                        item.tipoCredenziale.descrizione,
+                        _businessMapper.ToSpidCredentialStates(item.tipoStatoCredenziale.codiceEnum),
+                        _businessMapper.ToSpidCredentialType(item.tipoCredenziale.codiceEnum),
+                        item.tsScadenzaCredenziale
+                        ));
+                }
+            }
+            return response;
+        }
+
+        public List<SpidOTPDetails> GetSPID2Credentials(string aidp)
+        {
+            CheckDisposed();
+
+            List<SpidOTPDetails> response = new List<SpidOTPDetails>();
+            var temp = GetSPIDCredentials(aidp, tipoLivelloSpidEnum.SPID2);
+
+            if (temp != null && temp.Any())
+            {
+                foreach (var item in temp)
+                {
+                    string serial =
+                        item.dettaglioCredenzialeSpid2 != null && !string.IsNullOrWhiteSpace(item.dettaglioCredenzialeSpid2.seriale)
+                        ? item.dettaglioCredenzialeSpid2.seriale
+                        : string.Empty;
+
+                    response.Add(new SpidOTPDetails(
+                        item.idCredenziale,
+                        item.tipoCredenziale.descrizione,
+                        _businessMapper.ToSpidCredentialStates(item.tipoStatoCredenziale.codiceEnum),
+                        _businessMapper.ToSpidCredentialType(item.tipoCredenziale.codiceEnum),
+                        item.tsScadenzaCredenziale,
+                        serial
+                        ));
+                }
+            }
+            return response;
+        }
+
+        public List<SpidL3Details> GetSPID3Credentials(string aidp)
+        {
+            CheckDisposed();
+
+            List<SpidL3Details> response = new List<SpidL3Details>();
+            var temp = GetSPIDCredentials(aidp, tipoLivelloSpidEnum.SPID3);
+            if (temp != null && temp.Any())
+            {
+                foreach (var item in temp)
+                {
+                    string serialeSmartcard = string.Empty;
+                    AidpCertifiedType? certifiedType = null;
+                    DateTime? expireCert = null;
+
+                    if (item.dettaglioCredenzialeSpid3 != null)
+                    {
+                        if (!string.IsNullOrWhiteSpace(item.dettaglioCredenzialeSpid3.serialeSmartcard))
+                            serialeSmartcard = item.dettaglioCredenzialeSpid3.serialeSmartcard;
+
+                        if (item.dettaglioCredenzialeSpid3.tipoCertificato != null)
+                            certifiedType = _businessMapper.ToSpidCertifiedType(item.dettaglioCredenzialeSpid3.tipoCertificato.codiceEnum);
+
+                        if (item.dettaglioCredenzialeSpid3.tsScadenzaCertificato != null)
+                            expireCert = item.dettaglioCredenzialeSpid3.tsScadenzaCertificato;
+                    }
+
+                    response.Add(new SpidL3Details(
+                       item.idCredenziale,
+                       item.tipoCredenziale.descrizione,
+                       _businessMapper.ToSpidCredentialStates(item.tipoStatoCredenziale.codiceEnum),
+                       _businessMapper.ToSpidCredentialType(item.tipoCredenziale.codiceEnum),
+                       item.tsScadenzaCredenziale,
+                       serialeSmartcard,
+                       certifiedType,
+                       expireCert
+                        )
+                       );
+                }
+            }
+            return response;
+        }
+
+        public SpidIdentityStatus GetIdentityStatus(string aidp)
+        {
+            SpidIdentityStatus result = null;
+
+            var response = signUpClient.getIdentityStatus(signUpAuthSecret,
+                new spidRequestIdentity
+                {
+                    idSpid = aidp
+                });
+
+            if (   response.status.ToUpperInvariant().Equals("OK") 
+                && response.code.ToUpperInvariant().Equals("0000")
+                && response.tipoStatoIdentita.codiceEnumSpecified
+                && response.tipoCausaStatoIdentita.codiceEnumSpecified
+            )
+            {
+                result = new SpidIdentityStatus(
+                    _businessMapper.ToSpidIdentityStates(response.tipoStatoIdentita.codiceEnum),
+                    _businessMapper.ToSpidIdentityCauseStates(response.tipoCausaStatoIdentita.codiceEnum)
+                    );
+            }
+            
+            return result;
+        }
+
+        public bool RemoveIdentityDevisuType(string aidp, int idDevisu)
+        {
+            var response = signUpClient.removeIdentityDevisuType(
+                signUpSysUser,
+                new spidRequestRemoveIdentityDevisuType()
+                {
+                    idDevisu = idDevisu,
+                    idSpid = aidp
+                }
+            );
+
+            return response.status.ToUpperInvariant().Equals("OK") && response.code.ToUpperInvariant().Equals("0000");
+
+        }
+
+        #endregion public Methods
+
+        #region private Methods
+
+        private void CheckDisposed()
+        {
+            if (this.disposed)
+                throw new ObjectDisposedException("ExentricaSpidProvider");
+        }
+
+        private bool IsStepToDo(tipoStepPraticaEnum step)
+        {
+            if (executeAllSteps)
+                return true;
+
+            return steps.Any(x => x.codiceEnum.Equals(step));
+        }
+
+        private string GetSteps(AllocateAidpIdentityRequest request)
+        {
+            string outAidp = null;
+            steps = GetIdentityPendingAllocateSteps(null, request.ExternalId, out outAidp).listaTipiStepPratiche;
+
+            if (string.IsNullOrEmpty(outAidp))
+                executeAllSteps = true;
+            else
+                executeAllSteps = false;
+
+            return outAidp;
+        }
+
+        private spidResultIdentityDossiersStepsTypes GetIdentityPendingAllocateSteps(string domain, string externalId, out string spidId)
+        {
+            spidResultIdentityDossiersStepsTypes response = signUpClient.getIdentityPendingAllocateSteps(signUpAuthSecret,
+                new spidRequestIdentityExternal
+                {
+                    dominio = domain ?? this.domain,
+                    externalId = externalId
+                });
+
+            spidId = response.idSpid;
+            return response;
+        }
+
+        private string ToSpidResultString(ServiceReferences.ExentricaSignUpService.spidResult result)
+        {
+            if (result != null)
+                return string.Format("Status: {0}; Code: {1}; Msg: {2}", result.status, result.code, result.message);
+            return null;
+        }
+
+        private string ToSpidResultString(ServiceReferences.ExentricaAdminService.spidResult result)
+        {
+            if (result != null)
+                return string.Format("Status: {0}; Code: {1}; Msg: {2}", result.status, result.code, result.message);
+            return null;
+        }
+
+        private tipoTokenEnum GetTypeTokenFromDeviceType(AidpDeviceType credType)
+        {
+            switch (credType)
+            {
+                case AidpDeviceType.OtpDisplay:
+                    return tipoTokenEnum.C200;
+
+                case AidpDeviceType.OtpUsb:
+                    return tipoTokenEnum.YUBICO8;
+
+                case AidpDeviceType.OtpDisplayCard:
+                    return tipoTokenEnum.C400;
+
+                default:
+                    return tipoTokenEnum.UNDEFINED;
+            }
+        }
+
+        #region Call Provider
+
+        private void CopyResidentialDataToDomicileFields(spidRequestUpdateIdentityResidentialData updateIdResidentialDataReq)
+        {
+            updateIdResidentialDataReq.indirizzoDomicilio = updateIdResidentialDataReq.indirizzoResidenza;
+            updateIdResidentialDataReq.civicoDomicilio = updateIdResidentialDataReq.civicoResidenza;
+            updateIdResidentialDataReq.vlCapDomicilio = updateIdResidentialDataReq.vlCapResidenza;
+
+            if (updateIdResidentialDataReq.idComuneResidenzaSpecified)
+            {
+                updateIdResidentialDataReq.idComuneDomicilio = updateIdResidentialDataReq.idComuneResidenza;
+                updateIdResidentialDataReq.idComuneDomicilioSpecified = true;
+            }
+
+            if (updateIdResidentialDataReq.idCapResidenzaSpecified)
+            {
+                updateIdResidentialDataReq.idCapDomicilio = updateIdResidentialDataReq.idCapResidenza;
+                updateIdResidentialDataReq.idCapDomicilioSpecified = true;
+            }
+
+            if (updateIdResidentialDataReq.idNazioneResidenzaSpecified)
+            {
+                updateIdResidentialDataReq.idNazioneDomicilio = updateIdResidentialDataReq.idNazioneResidenza;
+                updateIdResidentialDataReq.idNazioneDomicilioSpecified = true;
+            }
+        }
+
+        private bool GetStreetNumber(string fullAddress, out string streetNumber, out string streetName)
+        {
+            streetNumber = string.Empty;
+            streetName = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(fullAddress))
+                return false;
+
+            try
+            {
+                string filterAddressNumber = @"[0-9]+[\/a-zA-Z0-9]{0,4}[\s]*$";
+                string filterAddressName = @"^[\w\W]+[\w]{1}(?=[\W\s]+[0-9]+[\/a-zA-Z0-9]{0,4}[\s]*$)";
+
+                Regex filter = new Regex(filterAddressNumber);
+
+                Match match = filter.Match(fullAddress);
+                if (match.Success)
+                {
+                    streetNumber = match.Value;
+                    streetName = fullAddress.Substring(0, fullAddress.Length - streetNumber.Length);
+
+                    filter = new Regex(filterAddressName);
+                    match = filter.Match(fullAddress);
+                    if (match.Success)
+                    {
+                        streetName = match.Value;
+                        return true;
+                    }
+                    return true;
+                }
+            }
+            catch { }
+
+            streetName = fullAddress;
+            return false;
+        }
+
+        private int? GetExentricaCountryId(string country)
+        {
+            var response = signUpClient.listElencoNazioni(signUpAuthSecret,
+                new spidRequestListaNazioni
+                {
+                    denominazioneNazione = country,
+                });
+
+            if (response.code != "0000")
+            {
+                throw new InvalidOperationException(string.Format("Unable to obtain a Country Id from string \"{0}\". {1}",
+                    country,
+                    ToSpidResultString(response)));
+            }
+
+            var countryId = (response.listaNazioni ?? new nazioni[0])
+                .Where(c => (c.codiceAlpha2 ?? "").ToUpperInvariant() == country.ToUpperInvariant())
+                .Select(c => c.idNazioneSpecified ? (int?)c.idNazione : null).FirstOrDefault();
+
+            return countryId;
+        }
+
+        private int? GetExentricaMunicipalityIdFromCode(string municipalityCode)
+        {
+            var req = new spidRequestListaComuni
+            {
+                codiceIstatComune = municipalityCode,
+                includiSoppressi = ServiceReferences.ExentricaSignUpService.trueFalseEnum.FALSE,
+            };
+
+            var resp = signUpClient.listElencoComuni(
+                signUpAuthSecret,
+                req);
+
+            var municipalities = (resp.listaComuni ?? new comuni[0]);
+            var municipalityId = municipalities
+                .Where(c => municipalities.Count() == 1)
+                .Select(c => c.idComuneSpecified ? (int?)c.idComune : null)
+                .FirstOrDefault();
+
+            return municipalityId;
+        }
+
+        private int? GetExentricaMunicipalityIdFromName(string municipality)
+        {
+            var id = GetExentricaMunicipalityIdFromNameCore(municipality);
+            if (id != null) return id;
+            var fixedMunicipality = TurnVowelAndApostropheToAccentedVowel(municipality);
+            Trace.WriteLine("Customer Municipality \"{0}\" changed to \"{1}\".".FormatEx(municipality, fixedMunicipality));
+            id = GetExentricaMunicipalityIdFromNameCore(fixedMunicipality);
+            return id;
+        }
+
+        private int? GetExentricaMunicipalityIdFromNameCore(string municipality)
+        {
+            var response = signUpClient.listElencoComuni(
+                signUpAuthSecret,
+                new spidRequestListaComuni
+                {
+                    denominazioneComune = municipality,
+                    includiSoppressi = ServiceReferences.ExentricaSignUpService.trueFalseEnum.FALSE,
+                });
+
+            var municipalities = (response.listaComuni ?? new comuni[0]);
+            var municipalityId = municipalities
+                .Where(c => municipalities.Count() == 1)
+                .Select(c => c.idComuneSpecified ? (int?)c.idComune : null)
+                .FirstOrDefault();
+
+            return municipalityId;
+        }
+
+        private int? GetExentricaZipCodeId(int? municipalityId, string zipCode)
+        {
+            var req = new spidRequestListaCap()
+            {
+                idComune = municipalityId.GetValueOrDefault(0)
+            };
+            var resp = signUpClient.listElencoCap(signUpAuthSecret, req);
+
+            var zipCodeId = (resp.listaCap ?? new cap[0])
+                .Where(zc => (zc.cap1 ?? "").Trim() == zipCode.Trim())
+                .Select(zc => zc.idCapSpecified ? (int?)zc.idCap : null)
+                .FirstOrDefault();
+
+            return zipCodeId;
+        }
+
+        private spidResultCipher EncriptIdentityId(string spidId)
+        {
+            var cryptResponse = adminClient.crypt(
+                adminAuthSecret,
+                new spidRequestCipher { input = spidId });
+
+            if (cryptResponse.status != "OK")
+            {
+                throw new InvalidOperationException($"Unable to encrypt SPID Identity ID. {ToSpidResultString(cryptResponse)}");
+            }
+
+            return cryptResponse;
+        }
+
+        private spidResultIdentityUser LoadIdentityFull(string idSpid)
+        {
+            spidResultIdentityUser response = signUpClient.loadIdentityFullExt(signUpAuthSecret, new spidRequestLoadIdentityFullExt()
+            {
+                idSpid = idSpid,
+                includiFileRevocaSpecified = true, // indicia di leggere il campo corrispettivo
+                includiFileCodiceFiscaleSpecified = true, // indicia di leggere il campo corrispettivo
+                includiFileModuloSpecified = true, // indicia di leggere il campo corrispettivo
+                includiFileDocumentoSpecified = true, // indicia di leggere il campo corrispettivo
+                includiFileProcuraSpecified = true, // indicia di leggere il campo corrispettivo
+                includiFileDocumento = ServiceReferences.ExentricaSignUpService.trueFalseEnum.FALSE,
+                includiFileCodiceFiscale = ServiceReferences.ExentricaSignUpService.trueFalseEnum.FALSE,
+                includiFileModulo = ServiceReferences.ExentricaSignUpService.trueFalseEnum.FALSE,
+                includiFileProcura = ServiceReferences.ExentricaSignUpService.trueFalseEnum.FALSE,
+                includiFileRevoca = ServiceReferences.ExentricaSignUpService.trueFalseEnum.FALSE,
+            });
+
+            if (response == null || !response.status.ToUpperInvariant().Equals("OK"))
+                throw new InvalidOperationException(string.Format("loadIdentityFullExt : unable to retrieve data for SPID Services {0} - Error : {1}", idSpid, response == null ? string.Empty : ToSpidResultString(response)));
+
+            return response;
+
+        }
+
+        /// <summary>
+        /// Return a List Credentials based on IdentityId and Spid Level. If not find any, return empty list.
+        /// </summary>
+        /// <param name="idSpid">IdentityId</param>
+        /// <param name="tipoLivello">tipoLivello</param>
+        private List<utentiCredenziali> GetIdentityCredentials(string idSpid, tipoLivelloSpidEnum tipoLivello)
+        {
+            List<utentiCredenziali> result = new List<utentiCredenziali>();
+
+            var response = signUpClient.getIdentityCredentials(signUpAuthSecret,
+                new spidRequestIdentitySpidLevel
+                {
+                    idSpid = idSpid,
+                    tipoLivelloSpid = tipoLivello
+                });
+
+            if (response.status == "OK")
+            {
+                if (response.listaLivelli.Any())
+                {
+                    if (response.listaLivelli.First().listaCredenziali.Any())
+                    {
+                        result = response.listaLivelli.First().listaCredenziali.ToList();
+                    }
+                }
+            }
+            else
+            {
+                throw new InvalidOperationException($"Unable to retrieve credential for SPID services {idSpid}. {ToSpidResultString(response)}");
+            }
+
+            return result;
+        }
+
+        private bool TryRecoverIdentityId(string domain, string externalId, out string spidId)
+        {
+            var response = signUpClient.getIdentityPendingAllocateSteps(signUpAuthSecret,
+                new spidRequestIdentityExternal
+                {
+                    dominio = domain,
+                    externalId = externalId
+                });
+
+            spidId = response.idSpid;
+            return response.status == "OK";
+        }
+
+        #endregion Call Provider 
+
+        #endregion private Methods
+
+        #region Tools
+
+        public string TurnVowelAndApostropheToAccentedVowel(string municipality)
+        {
+            Func<string, bool> isUpperCase = input =>
+            {
+                for (int i = 0; i < input.Length; i++)
+                {
+                    if (char.IsLetter(input[i]) && !char.IsUpper(input[i]))
+                        return false;
+                }
+                return true;
+            };
+
+            if (string.IsNullOrEmpty(municipality)) return "";
+            municipality = municipality.Trim();
+            var fixedMunicipality = apostropheReplacementRegex.Replace(municipality,
+                delegate (Match match)
+                {
+                    var foundToReplace = (match.Value ?? "").Replace("'", "");
+                    var isUpper = isUpperCase(municipality);
+
+                    var key = foundToReplace.ToLowerInvariant();
+                    string vowel;
+                    if (!accentedVowelsMap.TryGetValue(key, out vowel))
+                    {
+                        return vowel;
+                    }
+
+                    return isUpper ? vowel.ToUpper() : vowel;
+                });
+
+            return fixedMunicipality;
+        }
+
+        #endregion Tools
+
+    }
+}

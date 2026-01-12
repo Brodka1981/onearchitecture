@@ -1,0 +1,3219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/services/domini" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/services/domini" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/services/domini">
+      <s:element name="GetDomains_SollecitoPagamento">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetDomains_SollecitoPagamentoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomains_SollecitoPagamentoResult" type="tns:WebServiceResultOfListOfW_Domini_Mini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfW_Domini_Mini">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfW_Domini_Mini" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfW_Domini_Mini">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="W_Domini_Mini" nillable="true" type="tns:W_Domini_Mini" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="W_Domini_Mini">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDPagamento" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataOrdine" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAttivazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Annullato" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoConversione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServizioPrecedente" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloConversione" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizioOrdine" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDDominio" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizio" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeDominio" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenzaDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastUpdDataScadenzaDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Trasferimento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Mantainer" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastUpdMantainer" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DurataAnni" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SpazioWeb" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamento">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoResult" type="tns:WebServiceResultOfListOfW_ServiziDomini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfW_ServiziDomini">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfW_ServiziDomini" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfW_ServiziDomini">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="W_ServiziDomini" nillable="true" type="tns:W_ServiziDomini" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="W_ServiziDomini">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataOrdine" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenzaOrdine" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDRivAna" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IpAddress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Annullato" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoConversione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServizioPrecedente" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloCOnversione" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDItems" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo_Items" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAreaVendita" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagFat" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Descrizione_Item" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Costo" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="Durata" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantita" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagEvaso" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataEvasione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataInizioCompetenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataFineCompetenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Rinnovo" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDPagamento" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoPagamenti" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagFatturaChiusura" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoConversione" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoVendita" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioDominio" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDDominio" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeDominio" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizio" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAttivazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataDisattivazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataCancellazioneServizio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTabDettagli" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTabDettagli" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizioDominio" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetServiziDomini_Conv2008_SollecitoPagamento">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServiziDomini_Conv2008_SollecitoPagamentoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServiziDomini_Conv2008_SollecitoPagamentoResult" type="tns:WebServiceResultOfListOfW_ServiziDomini_SollecitoPagamento" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfW_ServiziDomini_SollecitoPagamento">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfW_ServiziDomini_SollecitoPagamento" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfW_ServiziDomini_SollecitoPagamento">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="W_ServiziDomini_SollecitoPagamento" nillable="true" type="tns:W_ServiziDomini_SollecitoPagamento" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="W_ServiziDomini_SollecitoPagamento">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDDominio" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeDominio" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataOrdine" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Costo" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="GiorniDallOrdine" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="GiorniUltimoAvviso" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailFat" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomains_DominiOccupatiDoppiPersFis">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetDomains_DominiOccupatiDoppiPersFisResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomains_DominiOccupatiDoppiPersFisResult" type="tns:WebServiceResultOfListOfW_Domini_OccupatiDoppiPersFis" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfW_Domini_OccupatiDoppiPersFis">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfW_Domini_OccupatiDoppiPersFis" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfW_Domini_OccupatiDoppiPersFis">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="W_Domini_OccupatiDoppiPersFis" nillable="true" type="tns:W_Domini_OccupatiDoppiPersFis" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="W_Domini_OccupatiDoppiPersFis">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeDominio" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailInt" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailFat" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDDominio" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainByIDDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idDomain" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainByIDDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainByIDDomainResult" type="tns:WebServiceResultOfDomini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfDomini">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:Domini" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Domini">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDDominio" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDFat" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDInt" nillable="true" type="s:float" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeDominio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Mantainer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Trasferimento" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Attivo" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagCambioProprieta" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenzaDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAttivazioneDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataRegistrazioneDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataTrasferimentoDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DiffAnni" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastUpdDataScadenzaDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastUpdMantainer" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DaDisattivare" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagComunicazioni" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizio" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainByIDOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idOrderDomain" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainByIDOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainByIDOrderResult" type="tns:WebServiceResultOfW_Domini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfW_Domini">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:W_Domini" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="W_Domini">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDPagamento" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoPagamento" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataOrdine" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAttivazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDRivAna" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IpAddress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Annullato" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoConversione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServizioPrecedente" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloConversione" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizioOrdine" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Attivato" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Rinnovo" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceSeriale" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAreaVendita" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CostoDominio" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDDominio" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDFat" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDInt" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizio" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeDominio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Trasferimento" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagComunicazioni" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Mantainer" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastUpdMantainer" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenzaDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastUpdDataScadenzaDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataRegistrazioneDominio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainByStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="status" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainByStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainByStatusResult" type="tns:WebServiceResultOfListOfW_Domini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfW_Domini">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfW_Domini" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfW_Domini">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="W_Domini" nillable="true" type="tns:W_Domini" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainServiceByIdOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idOrder" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainServiceByIdOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainServiceByIdOrderResult" type="tns:WebServiceResultOfW_ServiziDomini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfW_ServiziDomini">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:W_ServiziDomini" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="UpdateDomainStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idDomain" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="domainStatus" type="tns:DomainStatus" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="DomainStatus">
+        <s:restriction base="s:string">
+          <s:enumeration value="Non_Valido" />
+          <s:enumeration value="OK_Registrare" />
+          <s:enumeration value="Dominio_Attivo" />
+          <s:enumeration value="Attesa_Registrazione" />
+          <s:enumeration value="Attesa_Pagamento" />
+          <s:enumeration value="Pagato_Contabilità" />
+          <s:enumeration value="Dominio_da_Trasferire" />
+          <s:enumeration value="Dominio_Importato" />
+          <s:enumeration value="Redeption_Period" />
+          <s:enumeration value="No_Mantainer" />
+          <s:enumeration value="Registrato_Attivare" />
+          <s:enumeration value="Dominio_in_trasferimento" />
+          <s:enumeration value="Attesa_NO_MNT_NIC_IT" />
+          <s:enumeration value="Preregistrazioni" />
+          <s:enumeration value="Registrazione_Sospesa" />
+          <s:enumeration value="Attesa_Scadenza_P_R_NIC" />
+          <s:enumeration value="IT_Doppio_per_Persona_Fisica" />
+          <s:enumeration value="Domini_Disdetti" />
+          <s:enumeration value="Dominio_Disdetto_da_Cliente" />
+          <s:enumeration value="Dominio_Occupato" />
+          <s:enumeration value="Falliti_Opensrs" />
+          <s:enumeration value="Registrato_DNS" />
+          <s:enumeration value="Dominio_IT_NO_PROVIDER_MNT" />
+          <s:enumeration value="Dominio_Disdetto_da_Aruba" />
+          <s:enumeration value="Perdita_Credito" />
+          <s:enumeration value="Rinnovi_Falliti_Opensrs" />
+          <s:enumeration value="DNS_Modulo" />
+          <s:enumeration value="Modulo_Fatto" />
+          <s:enumeration value="Attesa_Att_Dati_Errati" />
+          <s:enumeration value="Vecchi_IT" />
+          <s:enumeration value="Modulo_Scaduto" />
+          <s:enumeration value="Trasferimenti_Falliti" />
+          <s:enumeration value="Rinuncia_del_Credito" />
+          <s:enumeration value="Dominio_Sequestrato" />
+          <s:enumeration value="Sunrise_EU" />
+          <s:enumeration value="Attesa_Attivazione" />
+          <s:enumeration value="DNS_AutoBag" />
+          <s:enumeration value="Quarantena_EU" />
+          <s:enumeration value="Attesa_Registrazione_ES" />
+          <s:enumeration value="Dominio_Parcheggiato" />
+          <s:enumeration value="Registrazione_Fallita" />
+          <s:enumeration value="Attesa_Validazione_DNS" />
+          <s:enumeration value="Scaduto" />
+          <s:enumeration value="Disdetta_Inviata" />
+          <s:enumeration value="Cancellato" />
+          <s:enumeration value="Dominio_in_Registrazione" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="UpdateDomainStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateDomainStatusResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domain" type="tns:Domini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateDomainResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainByDomainName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainByDomainNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainByDomainNameResult" type="tns:WebServiceResultOfListOfW_Domini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainsByLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainsByLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainsByLoginResult" type="tns:WebServiceResultOfListOfW_Domini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetW_DomainByIdOrdine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetW_DomainByIdOrdineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetW_DomainByIdOrdineResult" type="tns:WebServiceResultOfListOfW_Domini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDataScadenzaW_DomainbyIdDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idDomain" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDataScadenzaW_DomainbyIdDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDataScadenzaW_DomainbyIdDomainResult" type="tns:WebServiceResultOfW_Domini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertDomainNote">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdDominio" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Operatore" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Request" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertDomainNoteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertDomainNoteResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get3LevelDomainData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get3LevelDomainDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Get3LevelDomainDataResult" type="tns:WebServiceResultOfW_TerziLivelli" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfW_TerziLivelli">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:W_TerziLivelli" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="W_TerziLivelli">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo_Ordine" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataOrdine" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenza_Ordine" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Annullato" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizioOrdine" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDItems" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo_Items" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAreaVendita" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Costo" nillable="true" type="s:double" />
+          <s:element minOccurs="1" maxOccurs="1" name="Durata" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagEvaso" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataEvasione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataInizioCompetenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataFineCompetenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Rinnovo" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDPagamento" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoPagamenti" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoConversione" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoVendita" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDCollegamento" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTabCollegamento" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTerzoLivello" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTerzoLivello" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAttivazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataScadenza" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataDisattivazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataCancellazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticoloServizio" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="StatoServizio" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagRipristinaServizioPrecedente" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDUserAccount" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeAccount" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PasswordAccount" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDDominio" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeDominio" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetLoginByDomainName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginByDomainNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginByDomainNameResult" type="tns:WebServiceResultOfListOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfString" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertServiziDomini_PrimoOrdine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listOrdini" type="tns:ArrayOfUSP_ServiziDomini_InserisciPrimoOrdine" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfUSP_ServiziDomini_InserisciPrimoOrdine">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="USP_ServiziDomini_InserisciPrimoOrdine" nillable="true" type="tns:USP_ServiziDomini_InserisciPrimoOrdine" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="USP_ServiziDomini_InserisciPrimoOrdine">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoPagamento" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDRivAna" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAreaVendita" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CostoServizio" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDDominio" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTabDettagli" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTabDettagli" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdineDominio" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagImpostaAccount" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeAccount" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertServiziDomini_PrimoOrdineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertServiziDomini_PrimoOrdineResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="InsertServiziDomini_Rinnovo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listOrdini" type="tns:ArrayOfUSP_ServiziDomini_InserisciOrdineRinnovo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfUSP_ServiziDomini_InserisciOrdineRinnovo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="USP_ServiziDomini_InserisciOrdineRinnovo" nillable="true" type="tns:USP_ServiziDomini_InserisciOrdineRinnovo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="USP_ServiziDomini_InserisciOrdineRinnovo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioDominio" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoPagamento" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDRivAna" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAreaVendita" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CostoServizio" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="DurataServizio" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdineDominio" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertServiziDomini_RinnovoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertServiziDomini_RinnovoResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertServiziDomini_Upgrade">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listOrdini" type="tns:ArrayOfUSP_ServiziDomini_InserisciOrdineUpgrade" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfUSP_ServiziDomini_InserisciOrdineUpgrade">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="USP_ServiziDomini_InserisciOrdineUpgrade" nillable="true" type="tns:USP_ServiziDomini_InserisciOrdineUpgrade" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="USP_ServiziDomini_InserisciOrdineUpgrade">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDServizioDominio" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoPagamento" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDRivAna" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDArticolo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAreaVendita" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CostoServizio" nillable="true" type="s:float" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoConversione" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="QuantitaOrdinata" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Rinnovo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdineDominio" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertServiziDomini_UpgradeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertServiziDomini_UpgradeResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertServiziTerziLivelli_PrimoOrdine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ThirdLevelName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ThirdLevelType" type="tns:ThirdLevelType" />
+            <s:element minOccurs="1" maxOccurs="1" name="IDDominio" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="IDOrdineDominio" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="SendMail" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ThirdLevelType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Hosting_Windows" />
+          <s:enumeration value="Hosting_Linux" />
+          <s:enumeration value="Hosting_Windows_e_Linux" />
+          <s:enumeration value="Gestione_DNS_e_Posta" />
+          <s:enumeration value="Redirect_e_Posta" />
+          <s:enumeration value="Gestione_DNS_senza_Posta" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="InsertServiziTerziLivelli_PrimoOrdineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertServiziTerziLivelli_PrimoOrdineResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SuggestDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAreaVendita" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SuggestDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SuggestDomainResult" type="tns:WebServiceResultOfListOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ASP_SuggestDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAreaVendita" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ASP_SuggestDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ASP_SuggestDomainResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ASP_LookupDomainAvailablePromoDomini">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ASP_LookupDomainAvailablePromoDominiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ASP_LookupDomainAvailablePromoDominiResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LookupDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LookupDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LookupDomainResult" type="tns:WebServiceResultOfListOfOpenDomain" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfOpenDomain">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfOpenDomain" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfOpenDomain">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="OpenDomain" nillable="true" type="tns:OpenDomain" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="OpenDomain">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="DomainName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertWebsPasswordRestore">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:InsertWebsPasswordRestoreRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="InsertWebsPasswordRestoreRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="WebsiteName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPRequest" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertWebsPasswordRestoreResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertWebsPasswordRestoreResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertNukePasswordRestore">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:InsertNukePasswordRestoreRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="InsertNukePasswordRestoreRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IPDatabase" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DatabaseName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPRequest" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertNukePasswordRestoreResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertNukePasswordRestoreResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertDatabase_MultiRenewal">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="renewalMultiData" type="tns:USP_Database_InserisciRinnovoMultiplo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="USP_Database_InserisciRinnovoMultiplo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="RenewalOrderList" type="tns:ArrayOfDatabase_OrdineRinnovoWithBackupOrder" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDatabase_OrdineRinnovoWithBackupOrder">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Database_OrdineRinnovoWithBackupOrder" nillable="true" type="tns:Database_OrdineRinnovoWithBackupOrder" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Database_OrdineRinnovoWithBackupOrder">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TipoPagamento" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAreaVendita" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Durata" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdDatabase" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDRivAna" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdAnagFat" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDOrdineDominio" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SpazioOrdinato" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="HaveBackup" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="DatabaseType" type="tns:DomainDatabaseType" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="DomainDatabaseType">
+        <s:restriction base="s:string">
+          <s:enumeration value="MySql" />
+          <s:enumeration value="MsSql" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="InsertDatabase_MultiRenewalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertDatabase_MultiRenewalResult" type="tns:WebServiceResultOfListOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetW_Domini_Reminder_Preregistrazioni">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetW_Domini_Reminder_PreregistrazioniResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetW_Domini_Reminder_PreregistrazioniResult" type="tns:WebServiceResultOfListOfW_Domini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWDominiPremium_SollecitoPagamento">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetWDominiPremium_SollecitoPagamentoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetWDominiPremium_SollecitoPagamentoResult" type="tns:WebServiceResultOfListOfW_Domini" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DominioInTrasferimento">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomedominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DominioInTrasferimentoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DominioInTrasferimentoResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfBoolean">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="FinalizeTransfer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="finalizeTransferRequest" type="tns:FinalizeTransferRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="FinalizeTransferRequest">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:GenericFinalizeTransferRequest">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="NotifyUser" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="GenericFinalizeTransferRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="DomainName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DomainId" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="FinalizeTransferResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FinalizeTransferResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AssignArubaNameServers">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="assignArubaNameServersRequest" type="tns:AssignArubaNameServersRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AssignArubaNameServersRequest">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:FinalizeTransferRequest" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="AssignArubaNameServersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AssignArubaNameServersResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AssignNameServers">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="assignNameServersRequest" type="tns:AssignNameServersRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AssignNameServersRequest">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:FinalizeTransferRequest">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="NameServers" type="tns:ArrayOfString" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="AssignNameServersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AssignNameServersResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendFinalizeTransferEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:SendFinalizeTransferEmailRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SendFinalizeTransferEmailRequest">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:GenericFinalizeTransferRequest" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SendFinalizeTransferEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendFinalizeTransferEmailResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendTransferTakenEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:SendTransferTakenEmailRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SendTransferTakenEmailRequest">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:GenericFinalizeTransferRequest" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SendTransferTakenEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendTransferTakenEmailResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsTLBusy">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strTLName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsTLBusyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IsTLBusyResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WebServiceResultOfListOfW_Domini_Mini" nillable="true" type="tns:WebServiceResultOfListOfW_Domini_Mini" />
+      <s:element name="WebServiceResultOfListOfW_ServiziDomini" nillable="true" type="tns:WebServiceResultOfListOfW_ServiziDomini" />
+      <s:element name="WebServiceResultOfListOfW_ServiziDomini_SollecitoPagamento" nillable="true" type="tns:WebServiceResultOfListOfW_ServiziDomini_SollecitoPagamento" />
+      <s:element name="WebServiceResultOfListOfW_Domini_OccupatiDoppiPersFis" nillable="true" type="tns:WebServiceResultOfListOfW_Domini_OccupatiDoppiPersFis" />
+      <s:element name="WebServiceResultOfDomini" nillable="true" type="tns:WebServiceResultOfDomini" />
+      <s:element name="WebServiceResultOfW_Domini" nillable="true" type="tns:WebServiceResultOfW_Domini" />
+      <s:element name="WebServiceResultOfListOfW_Domini" nillable="true" type="tns:WebServiceResultOfListOfW_Domini" />
+      <s:element name="WebServiceResultOfW_ServiziDomini" nillable="true" type="tns:WebServiceResultOfW_ServiziDomini" />
+      <s:element name="WebServiceResult" nillable="true" type="tns:WebServiceResult" />
+      <s:element name="WebServiceResultOfW_TerziLivelli" nillable="true" type="tns:WebServiceResultOfW_TerziLivelli" />
+      <s:element name="WebServiceResultOfListOfString" nillable="true" type="tns:WebServiceResultOfListOfString" />
+      <s:element name="WebServiceResultOfString" nillable="true" type="tns:WebServiceResultOfString" />
+      <s:element name="WebServiceResultOfListOfOpenDomain" nillable="true" type="tns:WebServiceResultOfListOfOpenDomain" />
+      <s:element name="WebServiceResultOfBoolean" nillable="true" type="tns:WebServiceResultOfBoolean" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetDomains_SollecitoPagamentoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomains_SollecitoPagamento" />
+  </wsdl:message>
+  <wsdl:message name="GetDomains_SollecitoPagamentoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomains_SollecitoPagamentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServiziDomini_WhoIsPrivacy_SollecitoPagamento" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziDomini_Conv2008_SollecitoPagamentoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServiziDomini_Conv2008_SollecitoPagamento" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziDomini_Conv2008_SollecitoPagamentoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServiziDomini_Conv2008_SollecitoPagamentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomains_DominiOccupatiDoppiPersFisSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomains_DominiOccupatiDoppiPersFis" />
+  </wsdl:message>
+  <wsdl:message name="GetDomains_DominiOccupatiDoppiPersFisSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomains_DominiOccupatiDoppiPersFisResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainByIDDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainByIDDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainByIDOrder" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainByIDOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainByStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainByStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainServiceByIdOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainServiceByIdOrder" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainServiceByIdOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainServiceByIdOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateDomainStatus" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateDomainStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateDomain" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByDomainNameSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainByDomainName" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByDomainNameSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainByDomainNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainsByLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainsByLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainsByLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainsByLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetW_DomainByIdOrdineSoapIn">
+    <wsdl:part name="parameters" element="tns:GetW_DomainByIdOrdine" />
+  </wsdl:message>
+  <wsdl:message name="GetW_DomainByIdOrdineSoapOut">
+    <wsdl:part name="parameters" element="tns:GetW_DomainByIdOrdineResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDataScadenzaW_DomainbyIdDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDataScadenzaW_DomainbyIdDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetDataScadenzaW_DomainbyIdDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDataScadenzaW_DomainbyIdDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainNoteSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertDomainNote" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainNoteSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertDomainNoteResponse" />
+  </wsdl:message>
+  <wsdl:message name="Get3LevelDomainDataSoapIn">
+    <wsdl:part name="parameters" element="tns:Get3LevelDomainData" />
+  </wsdl:message>
+  <wsdl:message name="Get3LevelDomainDataSoapOut">
+    <wsdl:part name="parameters" element="tns:Get3LevelDomainDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByDomainNameSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginByDomainName" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByDomainNameSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginByDomainNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziDomini_PrimoOrdineSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertServiziDomini_PrimoOrdine" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziDomini_PrimoOrdineSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertServiziDomini_PrimoOrdineResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziDomini_RinnovoSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertServiziDomini_Rinnovo" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziDomini_RinnovoSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertServiziDomini_RinnovoResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziDomini_UpgradeSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertServiziDomini_Upgrade" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziDomini_UpgradeSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertServiziDomini_UpgradeResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziTerziLivelli_PrimoOrdineSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertServiziTerziLivelli_PrimoOrdine" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziTerziLivelli_PrimoOrdineSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertServiziTerziLivelli_PrimoOrdineResponse" />
+  </wsdl:message>
+  <wsdl:message name="SuggestDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:SuggestDomain" />
+  </wsdl:message>
+  <wsdl:message name="SuggestDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:SuggestDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="ASP_SuggestDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:ASP_SuggestDomain" />
+  </wsdl:message>
+  <wsdl:message name="ASP_SuggestDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:ASP_SuggestDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="ASP_LookupDomainAvailablePromoDominiSoapIn">
+    <wsdl:part name="parameters" element="tns:ASP_LookupDomainAvailablePromoDomini" />
+  </wsdl:message>
+  <wsdl:message name="ASP_LookupDomainAvailablePromoDominiSoapOut">
+    <wsdl:part name="parameters" element="tns:ASP_LookupDomainAvailablePromoDominiResponse" />
+  </wsdl:message>
+  <wsdl:message name="LookupDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:LookupDomain" />
+  </wsdl:message>
+  <wsdl:message name="LookupDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:LookupDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertWebsPasswordRestoreSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertWebsPasswordRestore" />
+  </wsdl:message>
+  <wsdl:message name="InsertWebsPasswordRestoreSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertWebsPasswordRestoreResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertNukePasswordRestoreSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertNukePasswordRestore" />
+  </wsdl:message>
+  <wsdl:message name="InsertNukePasswordRestoreSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertNukePasswordRestoreResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertDatabase_MultiRenewalSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertDatabase_MultiRenewal" />
+  </wsdl:message>
+  <wsdl:message name="InsertDatabase_MultiRenewalSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertDatabase_MultiRenewalResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetW_Domini_Reminder_PreregistrazioniSoapIn">
+    <wsdl:part name="parameters" element="tns:GetW_Domini_Reminder_Preregistrazioni" />
+  </wsdl:message>
+  <wsdl:message name="GetW_Domini_Reminder_PreregistrazioniSoapOut">
+    <wsdl:part name="parameters" element="tns:GetW_Domini_Reminder_PreregistrazioniResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetWDominiPremium_SollecitoPagamentoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetWDominiPremium_SollecitoPagamento" />
+  </wsdl:message>
+  <wsdl:message name="GetWDominiPremium_SollecitoPagamentoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetWDominiPremium_SollecitoPagamentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="DominioInTrasferimentoSoapIn">
+    <wsdl:part name="parameters" element="tns:DominioInTrasferimento" />
+  </wsdl:message>
+  <wsdl:message name="DominioInTrasferimentoSoapOut">
+    <wsdl:part name="parameters" element="tns:DominioInTrasferimentoResponse" />
+  </wsdl:message>
+  <wsdl:message name="FinalizeTransferSoapIn">
+    <wsdl:part name="parameters" element="tns:FinalizeTransfer" />
+  </wsdl:message>
+  <wsdl:message name="FinalizeTransferSoapOut">
+    <wsdl:part name="parameters" element="tns:FinalizeTransferResponse" />
+  </wsdl:message>
+  <wsdl:message name="AssignArubaNameServersSoapIn">
+    <wsdl:part name="parameters" element="tns:AssignArubaNameServers" />
+  </wsdl:message>
+  <wsdl:message name="AssignArubaNameServersSoapOut">
+    <wsdl:part name="parameters" element="tns:AssignArubaNameServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="AssignNameServersSoapIn">
+    <wsdl:part name="parameters" element="tns:AssignNameServers" />
+  </wsdl:message>
+  <wsdl:message name="AssignNameServersSoapOut">
+    <wsdl:part name="parameters" element="tns:AssignNameServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendFinalizeTransferEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:SendFinalizeTransferEmail" />
+  </wsdl:message>
+  <wsdl:message name="SendFinalizeTransferEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:SendFinalizeTransferEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendTransferTakenEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:SendTransferTakenEmail" />
+  </wsdl:message>
+  <wsdl:message name="SendTransferTakenEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:SendTransferTakenEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsTLBusySoapIn">
+    <wsdl:part name="parameters" element="tns:IsTLBusy" />
+  </wsdl:message>
+  <wsdl:message name="IsTLBusySoapOut">
+    <wsdl:part name="parameters" element="tns:IsTLBusyResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomains_SollecitoPagamentoHttpGetIn" />
+  <wsdl:message name="GetDomains_SollecitoPagamentoHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini_Mini" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoHttpGetIn" />
+  <wsdl:message name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_ServiziDomini" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziDomini_Conv2008_SollecitoPagamentoHttpGetIn" />
+  <wsdl:message name="GetServiziDomini_Conv2008_SollecitoPagamentoHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_ServiziDomini_SollecitoPagamento" />
+  </wsdl:message>
+  <wsdl:message name="GetDomains_DominiOccupatiDoppiPersFisHttpGetIn" />
+  <wsdl:message name="GetDomains_DominiOccupatiDoppiPersFisHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini_OccupatiDoppiPersFis" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDDomainHttpGetIn">
+    <wsdl:part name="idDomain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDDomainHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDomini" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDOrderHttpGetIn">
+    <wsdl:part name="idOrderDomain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDOrderHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByStatusHttpGetIn">
+    <wsdl:part name="status" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByStatusHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainServiceByIdOrderHttpGetIn">
+    <wsdl:part name="idOrder" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainServiceByIdOrderHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfW_ServiziDomini" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainStatusHttpGetIn">
+    <wsdl:part name="idDomain" type="s:string" />
+    <wsdl:part name="domainStatus" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainStatusHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByDomainNameHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByDomainNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainsByLoginHttpGetIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainsByLoginHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetW_DomainByIdOrdineHttpGetIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetW_DomainByIdOrdineHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetDataScadenzaW_DomainbyIdDomainHttpGetIn">
+    <wsdl:part name="idDomain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDataScadenzaW_DomainbyIdDomainHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainNoteHttpGetIn">
+    <wsdl:part name="IdDominio" type="s:string" />
+    <wsdl:part name="Operatore" type="s:string" />
+    <wsdl:part name="Request" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainNoteHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="Get3LevelDomainDataHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Get3LevelDomainDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfW_TerziLivelli" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByDomainNameHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByDomainNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfString" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziTerziLivelli_PrimoOrdineHttpGetIn">
+    <wsdl:part name="ThirdLevelName" type="s:string" />
+    <wsdl:part name="ThirdLevelType" type="s:string" />
+    <wsdl:part name="IDDominio" type="s:string" />
+    <wsdl:part name="IDOrdineDominio" type="s:string" />
+    <wsdl:part name="Login" type="s:string" />
+    <wsdl:part name="IPAddress" type="s:string" />
+    <wsdl:part name="SendMail" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziTerziLivelli_PrimoOrdineHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="SuggestDomainHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="idAreaVendita" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SuggestDomainHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfString" />
+  </wsdl:message>
+  <wsdl:message name="ASP_SuggestDomainHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="idAreaVendita" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ASP_SuggestDomainHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="ASP_LookupDomainAvailablePromoDominiHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ASP_LookupDomainAvailablePromoDominiHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="LookupDomainHttpGetIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LookupDomainHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfOpenDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetW_Domini_Reminder_PreregistrazioniHttpGetIn" />
+  <wsdl:message name="GetW_Domini_Reminder_PreregistrazioniHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetWDominiPremium_SollecitoPagamentoHttpGetIn" />
+  <wsdl:message name="GetWDominiPremium_SollecitoPagamentoHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="DominioInTrasferimentoHttpGetIn">
+    <wsdl:part name="nomedominio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DominioInTrasferimentoHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="IsTLBusyHttpGetIn">
+    <wsdl:part name="strTLName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsTLBusyHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetDomains_SollecitoPagamentoHttpPostIn" />
+  <wsdl:message name="GetDomains_SollecitoPagamentoHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini_Mini" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoHttpPostIn" />
+  <wsdl:message name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_ServiziDomini" />
+  </wsdl:message>
+  <wsdl:message name="GetServiziDomini_Conv2008_SollecitoPagamentoHttpPostIn" />
+  <wsdl:message name="GetServiziDomini_Conv2008_SollecitoPagamentoHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_ServiziDomini_SollecitoPagamento" />
+  </wsdl:message>
+  <wsdl:message name="GetDomains_DominiOccupatiDoppiPersFisHttpPostIn" />
+  <wsdl:message name="GetDomains_DominiOccupatiDoppiPersFisHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini_OccupatiDoppiPersFis" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDDomainHttpPostIn">
+    <wsdl:part name="idDomain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDDomainHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDomini" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDOrderHttpPostIn">
+    <wsdl:part name="idOrderDomain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByIDOrderHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByStatusHttpPostIn">
+    <wsdl:part name="status" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByStatusHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainServiceByIdOrderHttpPostIn">
+    <wsdl:part name="idOrder" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainServiceByIdOrderHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfW_ServiziDomini" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainStatusHttpPostIn">
+    <wsdl:part name="idDomain" type="s:string" />
+    <wsdl:part name="domainStatus" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDomainStatusHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByDomainNameHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainByDomainNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainsByLoginHttpPostIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainsByLoginHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetW_DomainByIdOrdineHttpPostIn">
+    <wsdl:part name="idOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetW_DomainByIdOrdineHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetDataScadenzaW_DomainbyIdDomainHttpPostIn">
+    <wsdl:part name="idDomain" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDataScadenzaW_DomainbyIdDomainHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainNoteHttpPostIn">
+    <wsdl:part name="IdDominio" type="s:string" />
+    <wsdl:part name="Operatore" type="s:string" />
+    <wsdl:part name="Request" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertDomainNoteHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="Get3LevelDomainDataHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Get3LevelDomainDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfW_TerziLivelli" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByDomainNameHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByDomainNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfString" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziTerziLivelli_PrimoOrdineHttpPostIn">
+    <wsdl:part name="ThirdLevelName" type="s:string" />
+    <wsdl:part name="ThirdLevelType" type="s:string" />
+    <wsdl:part name="IDDominio" type="s:string" />
+    <wsdl:part name="IDOrdineDominio" type="s:string" />
+    <wsdl:part name="Login" type="s:string" />
+    <wsdl:part name="IPAddress" type="s:string" />
+    <wsdl:part name="SendMail" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziTerziLivelli_PrimoOrdineHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="SuggestDomainHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="idAreaVendita" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SuggestDomainHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfString" />
+  </wsdl:message>
+  <wsdl:message name="ASP_SuggestDomainHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+    <wsdl:part name="idAreaVendita" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ASP_SuggestDomainHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="ASP_LookupDomainAvailablePromoDominiHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ASP_LookupDomainAvailablePromoDominiHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="LookupDomainHttpPostIn">
+    <wsdl:part name="domainName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LookupDomainHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfOpenDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetW_Domini_Reminder_PreregistrazioniHttpPostIn" />
+  <wsdl:message name="GetW_Domini_Reminder_PreregistrazioniHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="GetWDominiPremium_SollecitoPagamentoHttpPostIn" />
+  <wsdl:message name="GetWDominiPremium_SollecitoPagamentoHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfW_Domini" />
+  </wsdl:message>
+  <wsdl:message name="DominioInTrasferimentoHttpPostIn">
+    <wsdl:part name="nomedominio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DominioInTrasferimentoHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="IsTLBusyHttpPostIn">
+    <wsdl:part name="strTLName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsTLBusyHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:portType name="DominiSoap">
+    <wsdl:operation name="GetDomains_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetDomains_SollecitoPagamentoSoapIn" />
+      <wsdl:output message="tns:GetDomains_SollecitoPagamentoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva gli ordini WhoIsPrivacy da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoSoapIn" />
+      <wsdl:output message="tns:GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_Conv2008_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva gli ordini Conversione Win2003-Win2008 da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetServiziDomini_Conv2008_SollecitoPagamentoSoapIn" />
+      <wsdl:output message="tns:GetServiziDomini_Conv2008_SollecitoPagamentoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomains_DominiOccupatiDoppiPersFis">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetDomains_DominiOccupatiDoppiPersFisSoapIn" />
+      <wsdl:output message="tns:GetDomains_DominiOccupatiDoppiPersFisSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da IDDominio</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByIDDomainSoapIn" />
+      <wsdl:output message="tns:GetDomainByIDDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da IDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByIDOrderSoapIn" />
+      <wsdl:output message="tns:GetDomainByIDOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati dei domini nello stato specificato</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByStatusSoapIn" />
+      <wsdl:output message="tns:GetDomainByStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainServiceByIdOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera il record da W_ServiziDomini in base all'idOrdine del servizio</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainServiceByIdOrderSoapIn" />
+      <wsdl:output message="tns:GetDomainServiceByIdOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Aggiornamento Status del Dominio</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDomainStatusSoapIn" />
+      <wsdl:output message="tns:UpdateDomainStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Aggiornamento dati del Dominio</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDomainSoapIn" />
+      <wsdl:output message="tns:UpdateDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByDomainName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da NomeDominio</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByDomainNameSoapIn" />
+      <wsdl:output message="tns:GetDomainByDomainNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainsByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce i dati dei domini associati a una login</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainsByLoginSoapIn" />
+      <wsdl:output message="tns:GetDomainsByLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetW_DomainByIdOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da W_Dominio</wsdl:documentation>
+      <wsdl:input message="tns:GetW_DomainByIdOrdineSoapIn" />
+      <wsdl:output message="tns:GetW_DomainByIdOrdineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDataScadenzaW_DomainbyIdDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati relativi all'ultimo ordine effettuato relativo al dominio tramite l'Id del dominio</wsdl:documentation>
+      <wsdl:input message="tns:GetDataScadenzaW_DomainbyIdDomainSoapIn" />
+      <wsdl:output message="tns:GetDataScadenzaW_DomainbyIdDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainNote">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo per aggiungere note ad un dominio</wsdl:documentation>
+      <wsdl:input message="tns:InsertDomainNoteSoapIn" />
+      <wsdl:output message="tns:InsertDomainNoteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get3LevelDomainData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del terzo livello da NomeTerzoLivello</wsdl:documentation>
+      <wsdl:input message="tns:Get3LevelDomainDataSoapIn" />
+      <wsdl:output message="tns:Get3LevelDomainDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByDomainName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera le login associate al dominio. Funziona sia per i secondi livelli che per i terzi livelli</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByDomainNameSoapIn" />
+      <wsdl:output message="tns:GetLoginByDomainNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziDomini_PrimoOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce un primo ordine di ServiziDomini; se specificati più elementi in listOrdini genera il MultiOrdine relativo ai singoli ordini di ciascun servizio</wsdl:documentation>
+      <wsdl:input message="tns:InsertServiziDomini_PrimoOrdineSoapIn" />
+      <wsdl:output message="tns:InsertServiziDomini_PrimoOrdineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziDomini_Rinnovo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce un ordine di Rinnovo di ServiziDomini; se specificati più elementi in listOrdini genera il MultiOrdine relativo ai singoli ordini di ciascun servizio</wsdl:documentation>
+      <wsdl:input message="tns:InsertServiziDomini_RinnovoSoapIn" />
+      <wsdl:output message="tns:InsertServiziDomini_RinnovoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziDomini_Upgrade">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce un ordine di Upgrade di ServiziDomini; se specificati più elementi in listOrdini genera il MultiOrdine relativo ai singoli ordini di ciascun servizio</wsdl:documentation>
+      <wsdl:input message="tns:InsertServiziDomini_UpgradeSoapIn" />
+      <wsdl:output message="tns:InsertServiziDomini_UpgradeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziTerziLivelli_PrimoOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce un primo ordine di ServiziTerziLivelli</wsdl:documentation>
+      <wsdl:input message="tns:InsertServiziTerziLivelli_PrimoOrdineSoapIn" />
+      <wsdl:output message="tns:InsertServiziTerziLivelli_PrimoOrdineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SuggestDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Chiama le API di OpenSRS per ottenere un elenco di nomi Dominio suggeriti. IdAreaVendita serve per determinare la lingua</wsdl:documentation>
+      <wsdl:input message="tns:SuggestDomainSoapIn" />
+      <wsdl:output message="tns:SuggestDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ASP_SuggestDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">[ASP] Chiama le API di OpenSRS per ottenere un elenco di nomi Dominio suggeriti</wsdl:documentation>
+      <wsdl:input message="tns:ASP_SuggestDomainSoapIn" />
+      <wsdl:output message="tns:ASP_SuggestDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ASP_LookupDomainAvailablePromoDomini">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">[ASP] Chiama le API di OpenSRS per ottenere un elenco dei domini liberi (sono verificate solo le estensioni della promozione domini)</wsdl:documentation>
+      <wsdl:input message="tns:ASP_LookupDomainAvailablePromoDominiSoapIn" />
+      <wsdl:output message="tns:ASP_LookupDomainAvailablePromoDominiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LookupDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Chiama le API di OpenSRS per fare il lookup di un dominio (al momento sono verificate solo le estensioni della promozione domini), il nome del dominio non deve contenere l'estensione</wsdl:documentation>
+      <wsdl:input message="tns:LookupDomainSoapIn" />
+      <wsdl:output message="tns:LookupDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertWebsPasswordRestore">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce una richiesta di allineamento password per ClientSpostamenti</wsdl:documentation>
+      <wsdl:input message="tns:InsertWebsPasswordRestoreSoapIn" />
+      <wsdl:output message="tns:InsertWebsPasswordRestoreSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertNukePasswordRestore">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce una richiesta di allineamento password per installazione di Nuke</wsdl:documentation>
+      <wsdl:input message="tns:InsertNukePasswordRestoreSoapIn" />
+      <wsdl:output message="tns:InsertNukePasswordRestoreSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDatabase_MultiRenewal">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce multipli ordini di rinnovo relativi ai database MySql e MsSql, restituisce gli IdDatabase creati</wsdl:documentation>
+      <wsdl:input message="tns:InsertDatabase_MultiRenewalSoapIn" />
+      <wsdl:output message="tns:InsertDatabase_MultiRenewalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetW_Domini_Reminder_Preregistrazioni">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini da processare per l'invio del Reminder di preregistrazione</wsdl:documentation>
+      <wsdl:input message="tns:GetW_Domini_Reminder_PreregistrazioniSoapIn" />
+      <wsdl:output message="tns:GetW_Domini_Reminder_PreregistrazioniSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWDominiPremium_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini Premium da processare per l'invio del sollecito di pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetWDominiPremium_SollecitoPagamentoSoapIn" />
+      <wsdl:output message="tns:GetWDominiPremium_SollecitoPagamentoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DominioInTrasferimento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Controlla se il dominio è in fase di trasferimento</wsdl:documentation>
+      <wsdl:input message="tns:DominioInTrasferimentoSoapIn" />
+      <wsdl:output message="tns:DominioInTrasferimentoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FinalizeTransfer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update domain NameServers and update table DettagliTrasferimento</wsdl:documentation>
+      <wsdl:input message="tns:FinalizeTransferSoapIn" />
+      <wsdl:output message="tns:FinalizeTransferSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignArubaNameServers">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update domain NS with Aruba NameServers</wsdl:documentation>
+      <wsdl:input message="tns:AssignArubaNameServersSoapIn" />
+      <wsdl:output message="tns:AssignArubaNameServersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignNameServers">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update domain NS with specified NameServers</wsdl:documentation>
+      <wsdl:input message="tns:AssignNameServersSoapIn" />
+      <wsdl:output message="tns:AssignNameServersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendFinalizeTransferEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send email of domain transfer finalization to domain owner</wsdl:documentation>
+      <wsdl:input message="tns:SendFinalizeTransferEmailSoapIn" />
+      <wsdl:output message="tns:SendFinalizeTransferEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendTransferTakenEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Send email of domain transfer taken to domain owner</wsdl:documentation>
+      <wsdl:input message="tns:SendTransferTakenEmailSoapIn" />
+      <wsdl:output message="tns:SendTransferTakenEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsTLBusy">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica esiste già un TerzoLivello avente lo stesso nome passato in ingresso</wsdl:documentation>
+      <wsdl:input message="tns:IsTLBusySoapIn" />
+      <wsdl:output message="tns:IsTLBusySoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="DominiHttpGet">
+    <wsdl:operation name="GetDomains_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetDomains_SollecitoPagamentoHttpGetIn" />
+      <wsdl:output message="tns:GetDomains_SollecitoPagamentoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva gli ordini WhoIsPrivacy da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoHttpGetIn" />
+      <wsdl:output message="tns:GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_Conv2008_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva gli ordini Conversione Win2003-Win2008 da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetServiziDomini_Conv2008_SollecitoPagamentoHttpGetIn" />
+      <wsdl:output message="tns:GetServiziDomini_Conv2008_SollecitoPagamentoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomains_DominiOccupatiDoppiPersFis">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetDomains_DominiOccupatiDoppiPersFisHttpGetIn" />
+      <wsdl:output message="tns:GetDomains_DominiOccupatiDoppiPersFisHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da IDDominio</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByIDDomainHttpGetIn" />
+      <wsdl:output message="tns:GetDomainByIDDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da IDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByIDOrderHttpGetIn" />
+      <wsdl:output message="tns:GetDomainByIDOrderHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati dei domini nello stato specificato</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByStatusHttpGetIn" />
+      <wsdl:output message="tns:GetDomainByStatusHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainServiceByIdOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera il record da W_ServiziDomini in base all'idOrdine del servizio</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainServiceByIdOrderHttpGetIn" />
+      <wsdl:output message="tns:GetDomainServiceByIdOrderHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Aggiornamento Status del Dominio</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDomainStatusHttpGetIn" />
+      <wsdl:output message="tns:UpdateDomainStatusHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByDomainName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da NomeDominio</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByDomainNameHttpGetIn" />
+      <wsdl:output message="tns:GetDomainByDomainNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainsByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce i dati dei domini associati a una login</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainsByLoginHttpGetIn" />
+      <wsdl:output message="tns:GetDomainsByLoginHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetW_DomainByIdOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da W_Dominio</wsdl:documentation>
+      <wsdl:input message="tns:GetW_DomainByIdOrdineHttpGetIn" />
+      <wsdl:output message="tns:GetW_DomainByIdOrdineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDataScadenzaW_DomainbyIdDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati relativi all'ultimo ordine effettuato relativo al dominio tramite l'Id del dominio</wsdl:documentation>
+      <wsdl:input message="tns:GetDataScadenzaW_DomainbyIdDomainHttpGetIn" />
+      <wsdl:output message="tns:GetDataScadenzaW_DomainbyIdDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainNote">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo per aggiungere note ad un dominio</wsdl:documentation>
+      <wsdl:input message="tns:InsertDomainNoteHttpGetIn" />
+      <wsdl:output message="tns:InsertDomainNoteHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get3LevelDomainData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del terzo livello da NomeTerzoLivello</wsdl:documentation>
+      <wsdl:input message="tns:Get3LevelDomainDataHttpGetIn" />
+      <wsdl:output message="tns:Get3LevelDomainDataHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByDomainName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera le login associate al dominio. Funziona sia per i secondi livelli che per i terzi livelli</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByDomainNameHttpGetIn" />
+      <wsdl:output message="tns:GetLoginByDomainNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziTerziLivelli_PrimoOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce un primo ordine di ServiziTerziLivelli</wsdl:documentation>
+      <wsdl:input message="tns:InsertServiziTerziLivelli_PrimoOrdineHttpGetIn" />
+      <wsdl:output message="tns:InsertServiziTerziLivelli_PrimoOrdineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SuggestDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Chiama le API di OpenSRS per ottenere un elenco di nomi Dominio suggeriti. IdAreaVendita serve per determinare la lingua</wsdl:documentation>
+      <wsdl:input message="tns:SuggestDomainHttpGetIn" />
+      <wsdl:output message="tns:SuggestDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ASP_SuggestDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">[ASP] Chiama le API di OpenSRS per ottenere un elenco di nomi Dominio suggeriti</wsdl:documentation>
+      <wsdl:input message="tns:ASP_SuggestDomainHttpGetIn" />
+      <wsdl:output message="tns:ASP_SuggestDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ASP_LookupDomainAvailablePromoDomini">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">[ASP] Chiama le API di OpenSRS per ottenere un elenco dei domini liberi (sono verificate solo le estensioni della promozione domini)</wsdl:documentation>
+      <wsdl:input message="tns:ASP_LookupDomainAvailablePromoDominiHttpGetIn" />
+      <wsdl:output message="tns:ASP_LookupDomainAvailablePromoDominiHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LookupDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Chiama le API di OpenSRS per fare il lookup di un dominio (al momento sono verificate solo le estensioni della promozione domini), il nome del dominio non deve contenere l'estensione</wsdl:documentation>
+      <wsdl:input message="tns:LookupDomainHttpGetIn" />
+      <wsdl:output message="tns:LookupDomainHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetW_Domini_Reminder_Preregistrazioni">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini da processare per l'invio del Reminder di preregistrazione</wsdl:documentation>
+      <wsdl:input message="tns:GetW_Domini_Reminder_PreregistrazioniHttpGetIn" />
+      <wsdl:output message="tns:GetW_Domini_Reminder_PreregistrazioniHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWDominiPremium_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini Premium da processare per l'invio del sollecito di pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetWDominiPremium_SollecitoPagamentoHttpGetIn" />
+      <wsdl:output message="tns:GetWDominiPremium_SollecitoPagamentoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DominioInTrasferimento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Controlla se il dominio è in fase di trasferimento</wsdl:documentation>
+      <wsdl:input message="tns:DominioInTrasferimentoHttpGetIn" />
+      <wsdl:output message="tns:DominioInTrasferimentoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsTLBusy">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica esiste già un TerzoLivello avente lo stesso nome passato in ingresso</wsdl:documentation>
+      <wsdl:input message="tns:IsTLBusyHttpGetIn" />
+      <wsdl:output message="tns:IsTLBusyHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="DominiHttpPost">
+    <wsdl:operation name="GetDomains_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetDomains_SollecitoPagamentoHttpPostIn" />
+      <wsdl:output message="tns:GetDomains_SollecitoPagamentoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva gli ordini WhoIsPrivacy da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoHttpPostIn" />
+      <wsdl:output message="tns:GetServiziDomini_WhoIsPrivacy_SollecitoPagamentoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_Conv2008_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva gli ordini Conversione Win2003-Win2008 da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetServiziDomini_Conv2008_SollecitoPagamentoHttpPostIn" />
+      <wsdl:output message="tns:GetServiziDomini_Conv2008_SollecitoPagamentoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomains_DominiOccupatiDoppiPersFis">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini da processare per l'invio della &lt;br/&gt; Mail di Sollecito Pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetDomains_DominiOccupatiDoppiPersFisHttpPostIn" />
+      <wsdl:output message="tns:GetDomains_DominiOccupatiDoppiPersFisHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da IDDominio</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByIDDomainHttpPostIn" />
+      <wsdl:output message="tns:GetDomainByIDDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da IDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByIDOrderHttpPostIn" />
+      <wsdl:output message="tns:GetDomainByIDOrderHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati dei domini nello stato specificato</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByStatusHttpPostIn" />
+      <wsdl:output message="tns:GetDomainByStatusHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainServiceByIdOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera il record da W_ServiziDomini in base all'idOrdine del servizio</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainServiceByIdOrderHttpPostIn" />
+      <wsdl:output message="tns:GetDomainServiceByIdOrderHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Aggiornamento Status del Dominio</wsdl:documentation>
+      <wsdl:input message="tns:UpdateDomainStatusHttpPostIn" />
+      <wsdl:output message="tns:UpdateDomainStatusHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByDomainName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da NomeDominio</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainByDomainNameHttpPostIn" />
+      <wsdl:output message="tns:GetDomainByDomainNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainsByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce i dati dei domini associati a una login</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainsByLoginHttpPostIn" />
+      <wsdl:output message="tns:GetDomainsByLoginHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetW_DomainByIdOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del dominio da W_Dominio</wsdl:documentation>
+      <wsdl:input message="tns:GetW_DomainByIdOrdineHttpPostIn" />
+      <wsdl:output message="tns:GetW_DomainByIdOrdineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDataScadenzaW_DomainbyIdDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati relativi all'ultimo ordine effettuato relativo al dominio tramite l'Id del dominio</wsdl:documentation>
+      <wsdl:input message="tns:GetDataScadenzaW_DomainbyIdDomainHttpPostIn" />
+      <wsdl:output message="tns:GetDataScadenzaW_DomainbyIdDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainNote">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Metodo per aggiungere note ad un dominio</wsdl:documentation>
+      <wsdl:input message="tns:InsertDomainNoteHttpPostIn" />
+      <wsdl:output message="tns:InsertDomainNoteHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get3LevelDomainData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i dati del terzo livello da NomeTerzoLivello</wsdl:documentation>
+      <wsdl:input message="tns:Get3LevelDomainDataHttpPostIn" />
+      <wsdl:output message="tns:Get3LevelDomainDataHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByDomainName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera le login associate al dominio. Funziona sia per i secondi livelli che per i terzi livelli</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByDomainNameHttpPostIn" />
+      <wsdl:output message="tns:GetLoginByDomainNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziTerziLivelli_PrimoOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce un primo ordine di ServiziTerziLivelli</wsdl:documentation>
+      <wsdl:input message="tns:InsertServiziTerziLivelli_PrimoOrdineHttpPostIn" />
+      <wsdl:output message="tns:InsertServiziTerziLivelli_PrimoOrdineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SuggestDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Chiama le API di OpenSRS per ottenere un elenco di nomi Dominio suggeriti. IdAreaVendita serve per determinare la lingua</wsdl:documentation>
+      <wsdl:input message="tns:SuggestDomainHttpPostIn" />
+      <wsdl:output message="tns:SuggestDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ASP_SuggestDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">[ASP] Chiama le API di OpenSRS per ottenere un elenco di nomi Dominio suggeriti</wsdl:documentation>
+      <wsdl:input message="tns:ASP_SuggestDomainHttpPostIn" />
+      <wsdl:output message="tns:ASP_SuggestDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ASP_LookupDomainAvailablePromoDomini">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">[ASP] Chiama le API di OpenSRS per ottenere un elenco dei domini liberi (sono verificate solo le estensioni della promozione domini)</wsdl:documentation>
+      <wsdl:input message="tns:ASP_LookupDomainAvailablePromoDominiHttpPostIn" />
+      <wsdl:output message="tns:ASP_LookupDomainAvailablePromoDominiHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LookupDomain">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Chiama le API di OpenSRS per fare il lookup di un dominio (al momento sono verificate solo le estensioni della promozione domini), il nome del dominio non deve contenere l'estensione</wsdl:documentation>
+      <wsdl:input message="tns:LookupDomainHttpPostIn" />
+      <wsdl:output message="tns:LookupDomainHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetW_Domini_Reminder_Preregistrazioni">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini da processare per l'invio del Reminder di preregistrazione</wsdl:documentation>
+      <wsdl:input message="tns:GetW_Domini_Reminder_PreregistrazioniHttpPostIn" />
+      <wsdl:output message="tns:GetW_Domini_Reminder_PreregistrazioniHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWDominiPremium_SollecitoPagamento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Preleva i Domini Premium da processare per l'invio del sollecito di pagamento</wsdl:documentation>
+      <wsdl:input message="tns:GetWDominiPremium_SollecitoPagamentoHttpPostIn" />
+      <wsdl:output message="tns:GetWDominiPremium_SollecitoPagamentoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DominioInTrasferimento">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Controlla se il dominio è in fase di trasferimento</wsdl:documentation>
+      <wsdl:input message="tns:DominioInTrasferimentoHttpPostIn" />
+      <wsdl:output message="tns:DominioInTrasferimentoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsTLBusy">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica esiste già un TerzoLivello avente lo stesso nome passato in ingresso</wsdl:documentation>
+      <wsdl:input message="tns:IsTLBusyHttpPostIn" />
+      <wsdl:output message="tns:IsTLBusyHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DominiSoap" type="tns:DominiSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomains_SollecitoPagamento">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomains_SollecitoPagamento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamento">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetServiziDomini_WhoIsPrivacy_SollecitoPagamento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_Conv2008_SollecitoPagamento">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetServiziDomini_Conv2008_SollecitoPagamento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomains_DominiOccupatiDoppiPersFis">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomains_DominiOccupatiDoppiPersFis" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDDomain">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainByIDDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDOrder">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainByIDOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByStatus">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainByStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainServiceByIdOrder">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainServiceByIdOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/UpdateDomainStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomain">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/UpdateDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByDomainName">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainByDomainName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainsByLogin">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainsByLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetW_DomainByIdOrdine">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetW_DomainByIdOrdine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDataScadenzaW_DomainbyIdDomain">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDataScadenzaW_DomainbyIdDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainNote">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertDomainNote" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get3LevelDomainData">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/Get3LevelDomainData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByDomainName">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetLoginByDomainName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziDomini_PrimoOrdine">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertServiziDomini_PrimoOrdine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziDomini_Rinnovo">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertServiziDomini_Rinnovo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziDomini_Upgrade">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertServiziDomini_Upgrade" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziTerziLivelli_PrimoOrdine">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertServiziTerziLivelli_PrimoOrdine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SuggestDomain">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/SuggestDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASP_SuggestDomain">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/ASP_SuggestDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASP_LookupDomainAvailablePromoDomini">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/ASP_LookupDomainAvailablePromoDomini" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LookupDomain">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/LookupDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertWebsPasswordRestore">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertWebsPasswordRestore" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertNukePasswordRestore">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertNukePasswordRestore" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDatabase_MultiRenewal">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertDatabase_MultiRenewal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetW_Domini_Reminder_Preregistrazioni">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetW_Domini_Reminder_Preregistrazioni" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWDominiPremium_SollecitoPagamento">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetWDominiPremium_SollecitoPagamento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DominioInTrasferimento">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/DominioInTrasferimento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FinalizeTransfer">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/FinalizeTransfer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignArubaNameServers">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/AssignArubaNameServers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignNameServers">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/AssignNameServers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendFinalizeTransferEmail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/SendFinalizeTransferEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendTransferTakenEmail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/SendTransferTakenEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsTLBusy">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/IsTLBusy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DominiSoap12" type="tns:DominiSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomains_SollecitoPagamento">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomains_SollecitoPagamento" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamento">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetServiziDomini_WhoIsPrivacy_SollecitoPagamento" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_Conv2008_SollecitoPagamento">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetServiziDomini_Conv2008_SollecitoPagamento" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomains_DominiOccupatiDoppiPersFis">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomains_DominiOccupatiDoppiPersFis" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDDomain">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainByIDDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDOrder">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainByIDOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByStatus">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainByStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainServiceByIdOrder">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainServiceByIdOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/UpdateDomainStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomain">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/UpdateDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByDomainName">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainByDomainName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainsByLogin">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDomainsByLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetW_DomainByIdOrdine">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetW_DomainByIdOrdine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDataScadenzaW_DomainbyIdDomain">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetDataScadenzaW_DomainbyIdDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainNote">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertDomainNote" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get3LevelDomainData">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/Get3LevelDomainData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByDomainName">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetLoginByDomainName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziDomini_PrimoOrdine">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertServiziDomini_PrimoOrdine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziDomini_Rinnovo">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertServiziDomini_Rinnovo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziDomini_Upgrade">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertServiziDomini_Upgrade" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziTerziLivelli_PrimoOrdine">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertServiziTerziLivelli_PrimoOrdine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SuggestDomain">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/SuggestDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASP_SuggestDomain">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/ASP_SuggestDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASP_LookupDomainAvailablePromoDomini">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/ASP_LookupDomainAvailablePromoDomini" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LookupDomain">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/LookupDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertWebsPasswordRestore">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertWebsPasswordRestore" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertNukePasswordRestore">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertNukePasswordRestore" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDatabase_MultiRenewal">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/InsertDatabase_MultiRenewal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetW_Domini_Reminder_Preregistrazioni">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetW_Domini_Reminder_Preregistrazioni" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWDominiPremium_SollecitoPagamento">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/GetWDominiPremium_SollecitoPagamento" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DominioInTrasferimento">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/DominioInTrasferimento" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FinalizeTransfer">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/FinalizeTransfer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignArubaNameServers">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/AssignArubaNameServers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignNameServers">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/AssignNameServers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendFinalizeTransferEmail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/SendFinalizeTransferEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendTransferTakenEmail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/SendTransferTakenEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsTLBusy">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/domini/IsTLBusy" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DominiHttpGet" type="tns:DominiHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetDomains_SollecitoPagamento">
+      <http:operation location="/GetDomains_SollecitoPagamento" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamento">
+      <http:operation location="/GetServiziDomini_WhoIsPrivacy_SollecitoPagamento" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_Conv2008_SollecitoPagamento">
+      <http:operation location="/GetServiziDomini_Conv2008_SollecitoPagamento" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomains_DominiOccupatiDoppiPersFis">
+      <http:operation location="/GetDomains_DominiOccupatiDoppiPersFis" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDDomain">
+      <http:operation location="/GetDomainByIDDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDOrder">
+      <http:operation location="/GetDomainByIDOrder" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByStatus">
+      <http:operation location="/GetDomainByStatus" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainServiceByIdOrder">
+      <http:operation location="/GetDomainServiceByIdOrder" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <http:operation location="/UpdateDomainStatus" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByDomainName">
+      <http:operation location="/GetDomainByDomainName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainsByLogin">
+      <http:operation location="/GetDomainsByLogin" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetW_DomainByIdOrdine">
+      <http:operation location="/GetW_DomainByIdOrdine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDataScadenzaW_DomainbyIdDomain">
+      <http:operation location="/GetDataScadenzaW_DomainbyIdDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainNote">
+      <http:operation location="/InsertDomainNote" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get3LevelDomainData">
+      <http:operation location="/Get3LevelDomainData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByDomainName">
+      <http:operation location="/GetLoginByDomainName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziTerziLivelli_PrimoOrdine">
+      <http:operation location="/InsertServiziTerziLivelli_PrimoOrdine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SuggestDomain">
+      <http:operation location="/SuggestDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASP_SuggestDomain">
+      <http:operation location="/ASP_SuggestDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASP_LookupDomainAvailablePromoDomini">
+      <http:operation location="/ASP_LookupDomainAvailablePromoDomini" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LookupDomain">
+      <http:operation location="/LookupDomain" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetW_Domini_Reminder_Preregistrazioni">
+      <http:operation location="/GetW_Domini_Reminder_Preregistrazioni" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWDominiPremium_SollecitoPagamento">
+      <http:operation location="/GetWDominiPremium_SollecitoPagamento" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DominioInTrasferimento">
+      <http:operation location="/DominioInTrasferimento" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsTLBusy">
+      <http:operation location="/IsTLBusy" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DominiHttpPost" type="tns:DominiHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetDomains_SollecitoPagamento">
+      <http:operation location="/GetDomains_SollecitoPagamento" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_WhoIsPrivacy_SollecitoPagamento">
+      <http:operation location="/GetServiziDomini_WhoIsPrivacy_SollecitoPagamento" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiziDomini_Conv2008_SollecitoPagamento">
+      <http:operation location="/GetServiziDomini_Conv2008_SollecitoPagamento" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomains_DominiOccupatiDoppiPersFis">
+      <http:operation location="/GetDomains_DominiOccupatiDoppiPersFis" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDDomain">
+      <http:operation location="/GetDomainByIDDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByIDOrder">
+      <http:operation location="/GetDomainByIDOrder" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByStatus">
+      <http:operation location="/GetDomainByStatus" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainServiceByIdOrder">
+      <http:operation location="/GetDomainServiceByIdOrder" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDomainStatus">
+      <http:operation location="/UpdateDomainStatus" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainByDomainName">
+      <http:operation location="/GetDomainByDomainName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainsByLogin">
+      <http:operation location="/GetDomainsByLogin" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetW_DomainByIdOrdine">
+      <http:operation location="/GetW_DomainByIdOrdine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDataScadenzaW_DomainbyIdDomain">
+      <http:operation location="/GetDataScadenzaW_DomainbyIdDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertDomainNote">
+      <http:operation location="/InsertDomainNote" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get3LevelDomainData">
+      <http:operation location="/Get3LevelDomainData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByDomainName">
+      <http:operation location="/GetLoginByDomainName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziTerziLivelli_PrimoOrdine">
+      <http:operation location="/InsertServiziTerziLivelli_PrimoOrdine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SuggestDomain">
+      <http:operation location="/SuggestDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASP_SuggestDomain">
+      <http:operation location="/ASP_SuggestDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ASP_LookupDomainAvailablePromoDomini">
+      <http:operation location="/ASP_LookupDomainAvailablePromoDomini" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LookupDomain">
+      <http:operation location="/LookupDomain" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetW_Domini_Reminder_Preregistrazioni">
+      <http:operation location="/GetW_Domini_Reminder_Preregistrazioni" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWDominiPremium_SollecitoPagamento">
+      <http:operation location="/GetWDominiPremium_SollecitoPagamento" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DominioInTrasferimento">
+      <http:operation location="/DominioInTrasferimento" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsTLBusy">
+      <http:operation location="/IsTLBusy" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Domini">
+    <wsdl:port name="DominiSoap" binding="tns:DominiSoap">
+      <soap:address location="http://private.ws.aruba.it/aruba/services/domini/domini.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DominiSoap12" binding="tns:DominiSoap12">
+      <soap12:address location="http://private.ws.aruba.it/aruba/services/domini/domini.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DominiHttpGet" binding="tns:DominiHttpGet">
+      <http:address location="http://private.ws.aruba.it/aruba/services/domini/domini.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DominiHttpPost" binding="tns:DominiHttpPost">
+      <http:address location="http://private.ws.aruba.it/aruba/services/domini/domini.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

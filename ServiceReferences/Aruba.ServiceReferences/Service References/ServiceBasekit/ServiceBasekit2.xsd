@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:53349/ServiceBasekit.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://localhost:53349/ServiceBasekit.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+  <xs:import schemaLocation="http://localhost:53349/ServiceBasekit.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.DBTechnorailClasses" />
+  <xs:import schemaLocation="http://localhost:53349/ServiceBasekit.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Aruba.Business.ReadModel.Voucher" />
+  <xs:complexType name="WSResultOfboolean">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="boolean" Namespace="http://www.w3.org/2001/XMLSchema" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfboolean" nillable="true" type="tns:WSResultOfboolean" />
+  <xs:complexType name="WSResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ExceptionInfo" nillable="true" type="tns:ExceptionInfo" />
+      <xs:element minOccurs="0" name="MessageLevel" type="tns:Severity" />
+      <xs:element minOccurs="0" name="ResultCode" type="xs:int" />
+      <xs:element minOccurs="0" name="ResultMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceId" type="xs:int" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WSResult" nillable="true" type="tns:WSResult" />
+  <xs:complexType name="ExceptionInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Source" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StackTrace" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ExceptionInfo" nillable="true" type="tns:ExceptionInfo" />
+  <xs:simpleType name="Severity">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ERROR" />
+      <xs:enumeration value="WARNING" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Severity" nillable="true" type="tns:Severity" />
+  <xs:complexType name="WSResultOfArrayOfstring">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfstring" Namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Value" nillable="true" type="q1:ArrayOfstring" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfArrayOfstring" nillable="true" type="tns:WSResultOfArrayOfstring" />
+  <xs:complexType name="WSResultOfArrayOfBKTemplate">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfBKTemplate" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q2:ArrayOfBKTemplate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfArrayOfBKTemplate" nillable="true" type="tns:WSResultOfArrayOfBKTemplate" />
+  <xs:complexType name="WSResultOfBKTemplate">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BKTemplate" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q3:BKTemplate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfBKTemplate" nillable="true" type="tns:WSResultOfBKTemplate" />
+  <xs:complexType name="WSResultOfArrayOfBKCategory">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfBKCategory" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q4:ArrayOfBKCategory" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfArrayOfBKCategory" nillable="true" type="tns:WSResultOfArrayOfBKCategory" />
+  <xs:complexType name="WSResultOfOrder">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="Order" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q5:Order" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfOrder" nillable="true" type="tns:WSResultOfOrder" />
+  <xs:complexType name="WSResultOfArrayOfBasekitService">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfBasekitService" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q6:ArrayOfBasekitService" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfArrayOfBasekitService" nillable="true" type="tns:WSResultOfArrayOfBasekitService" />
+  <xs:complexType name="WSResultOfstring">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="string" Namespace="http://www.w3.org/2001/XMLSchema" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfstring" nillable="true" type="tns:WSResultOfstring" />
+  <xs:complexType name="WSResultOfBaseKit">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BaseKit" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.DBTechnorailClasses" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.DBTechnorailClasses" minOccurs="0" name="Value" nillable="true" type="q7:BaseKit" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfBaseKit" nillable="true" type="tns:WSResultOfBaseKit" />
+  <xs:complexType name="WSResultOfdecimal">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="decimal" Namespace="http://www.w3.org/2001/XMLSchema" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfdecimal" nillable="true" type="tns:WSResultOfdecimal" />
+  <xs:complexType name="WSResultOfArrayOfKeyValueOfstringanyType">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfKeyValueOf{0}{1}{#}" Namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+            <GenericParameter Name="string" Namespace="http://www.w3.org/2001/XMLSchema" />
+            <GenericParameter Name="anyType" Namespace="http://www.w3.org/2001/XMLSchema" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q8="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Value" nillable="true" type="q8:ArrayOfKeyValueOfstringanyType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfArrayOfKeyValueOfstringanyType" nillable="true" type="tns:WSResultOfArrayOfKeyValueOfstringanyType" />
+  <xs:complexType name="WSResultOfBKCreatedSite">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BKCreatedSite" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q9:BKCreatedSite" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfBKCreatedSite" nillable="true" type="tns:WSResultOfBKCreatedSite" />
+  <xs:complexType name="WSResultOfint">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="int" Namespace="http://www.w3.org/2001/XMLSchema" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfint" nillable="true" type="tns:WSResultOfint" />
+  <xs:complexType name="WSResultOfVoucherDiscountResult">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="VoucherDiscountResult" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Business.ReadModel.Voucher" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Business.ReadModel.Voucher" minOccurs="0" name="Value" nillable="true" type="q10:VoucherDiscountResult" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfVoucherDiscountResult" nillable="true" type="tns:WSResultOfVoucherDiscountResult" />
+  <xs:complexType name="WSResultOfBkAccountHolder">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BkAccountHolder" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q11:BkAccountHolder" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfBkAccountHolder" nillable="true" type="tns:WSResultOfBkAccountHolder" />
+  <xs:complexType name="WSResultOfBKDomainHost">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BKDomainHost" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q12:BKDomainHost" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfBKDomainHost" nillable="true" type="tns:WSResultOfBKDomainHost" />
+  <xs:complexType name="WSResultOfArrayOfBKDomainHost">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfBKDomainHost" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q13:ArrayOfBKDomainHost" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfArrayOfBKDomainHost" nillable="true" type="tns:WSResultOfArrayOfBKDomainHost" />
+  <xs:complexType name="WSResultOfBKSite">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BKSite" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q14:BKSite" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfBKSite" nillable="true" type="tns:WSResultOfBKSite" />
+  <xs:complexType name="WSResultOfBKInstallSSLResult">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BKInstallSSLResult" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q15:BKInstallSSLResult" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfBKInstallSSLResult" nillable="true" type="tns:WSResultOfBKInstallSSLResult" />
+  <xs:complexType name="WSResultOfArrayOfBKEditSiteResult">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfBKEditSiteResult" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q16:ArrayOfBKEditSiteResult" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfArrayOfBKEditSiteResult" nillable="true" type="tns:WSResultOfArrayOfBKEditSiteResult" />
+  <xs:complexType name="WSResultOfBKEditSiteResult">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WSResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.FrameWork.Common.Interface" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BKEditSiteResult" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WSResult">
+        <xs:sequence>
+          <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Aruba.Framework.Basekit.PresentationObjects" minOccurs="0" name="Value" nillable="true" type="q17:BKEditSiteResult" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WSResultOfBKEditSiteResult" nillable="true" type="tns:WSResultOfBKEditSiteResult" />
+</xs:schema>

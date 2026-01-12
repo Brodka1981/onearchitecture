@@ -1,0 +1,773 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaNotificationModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="ExistsNotificationEventByContextCode" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationTypeId" Type="int" Mode="In" />
+          <Parameter Name="UniqueContextCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetActiveAdditionalNotifications" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetDeliveryStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="GetLanguageId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IsoCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetLanguageIdByNotificationTypeId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationTypeId" Type="int" Mode="In" />
+          <Parameter Name="IsoCode" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="GetNotificationEventByDeliveryID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DeliveryID" Type="uniqueidentifier" Mode="In" />
+        </Function>
+        <Function Name="GetNotificationID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CompanyID" Type="int" Mode="In" />
+          <Parameter Name="BrandID" Type="int" Mode="In" />
+          <Parameter Name="ProductID" Type="int" Mode="In" />
+          <Parameter Name="ProductFamilyID" Type="int" Mode="In" />
+          <Parameter Name="NotificationTypeID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetNotificationParameters" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetNotifications" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationID" Type="int" Mode="In" />
+          <Parameter Name="CompanyID" Type="int" Mode="In" />
+          <Parameter Name="BrandID" Type="int" Mode="In" />
+          <Parameter Name="ProductID" Type="int" Mode="In" />
+          <Parameter Name="ProductFamilyID" Type="int" Mode="In" />
+          <Parameter Name="NotificationTypeID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetNotificationsEvent" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CountOnly" Type="bit" Mode="In" />
+          <Parameter Name="CustomerID" Type="int" Mode="In" />
+          <Parameter Name="NotificationTypeID" Type="int" Mode="In" />
+          <Parameter Name="ProductFamilyID" Type="int" Mode="In" />
+          <Parameter Name="ProductID" Type="int" Mode="In" />
+          <Parameter Name="ServiceTypeID" Type="int" Mode="In" />
+          <Parameter Name="IsExpired" Type="bit" Mode="In" />
+          <Parameter Name="IsRead" Type="bit" Mode="In" />
+          <Parameter Name="SortBy" Type="varchar" Mode="In" />
+          <Parameter Name="SortMode" Type="varchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="ContractCode" Type="varchar" Mode="In" />
+          <Parameter Name="UniqueContextCode" Type="varchar" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="GetNotificationsEventParameters" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationEventID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetNotificationTemplate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationID" Type="int" Mode="In" />
+          <Parameter Name="LanguageID" Type="int" Mode="In" />
+          <Parameter Name="ChannelID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetNotificationTemplateAttachments" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationID" Type="int" Mode="In" />
+          <Parameter Name="LanguageID" Type="int" Mode="In" />
+          <Parameter Name="ChannelID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="InsertDeliverData" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="NotificationEventID" Type="int" Mode="In" />
+          <Parameter Name="StatusID" Type="int" Mode="In" />
+          <Parameter Name="ChannelID" Type="int" Mode="In" />
+          <Parameter Name="Recipient" Type="varchar" Mode="In" />
+          <Parameter Name="Sender" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="InsertNotificationEvent" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationID" Type="int" Mode="In" />
+          <Parameter Name="CompanyID" Type="int" Mode="In" />
+          <Parameter Name="CustomerID" Type="int" Mode="In" />
+          <Parameter Name="NotifiedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="IsRead" Type="bit" Mode="In" />
+          <Parameter Name="IsExpired" Type="bit" Mode="In" />
+          <Parameter Name="OrderID" Type="int" Mode="In" />
+          <Parameter Name="ServiceID" Type="int" Mode="In" />
+          <Parameter Name="CreatedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="CreatedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ContractCode" Type="varchar" Mode="In" />
+          <Parameter Name="UniqueContextCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="InsertNotificationEventParameter" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationEventID" Type="int" Mode="In" />
+          <Parameter Name="NotificationID" Type="int" Mode="In" />
+          <Parameter Name="ParameterName" Type="nvarchar" Mode="In" />
+          <Parameter Name="ParameterValue" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="CreatedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="CreatedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ModifiedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="SearchNotificationsEvent" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CountOnly" Type="bit" Mode="In" />
+          <Parameter Name="CustomerID" Type="int" Mode="In" />
+          <Parameter Name="NotificationTypeID" Type="int" Mode="In" />
+          <Parameter Name="ProductFamilyID" Type="int" Mode="In" />
+          <Parameter Name="ProductID" Type="int" Mode="In" />
+          <Parameter Name="ServiceTypeID" Type="int" Mode="In" />
+          <Parameter Name="IsExpired" Type="bit" Mode="In" />
+          <Parameter Name="IsRead" Type="bit" Mode="In" />
+          <Parameter Name="SortBy" Type="varchar" Mode="In" />
+          <Parameter Name="SortMode" Type="varchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="OrderCode" Type="varchar" Mode="In" />
+          <Parameter Name="ServiceID" Type="int" Mode="In" />
+          <Parameter Name="IsCopy" Type="bit" Mode="In" />
+          <Parameter Name="DeliveryID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Select_ResourceByCid" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Cid" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="UpdateDeliverDataStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="StatusID" Type="int" Mode="In" />
+          <Parameter Name="IsCopy" Type="bit" Mode="In" />
+          <Parameter Name="LanguageID" Type="int" Mode="In" />
+          <Parameter Name="Title" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="Content" Type="nvarchar(max)" Mode="In" />
+        </Function>
+        <Function Name="UpdateNotificationEvent" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationEventID" Type="int" Mode="In" />
+          <Parameter Name="NotificationID" Type="int" Mode="In" />
+          <Parameter Name="CompanyID" Type="int" Mode="In" />
+          <Parameter Name="CustomerID" Type="int" Mode="In" />
+          <Parameter Name="NotifiedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="IsRead" Type="bit" Mode="In" />
+          <Parameter Name="IsExpired" Type="bit" Mode="In" />
+          <Parameter Name="OrderID" Type="int" Mode="In" />
+          <Parameter Name="ServiceID" Type="int" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ModifiedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="ContractCode" Type="varchar" Mode="In" />
+          <Parameter Name="UniqueContextCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="UpdateNotificationEventAsExpired" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationEventID" Type="int" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ModifiedOnUtc" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="UpdateNotificationEventAsRead" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationEventID" Type="int" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ModifiedOnUtc" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="USP_DeleteInternalPaymentNotification" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="InternalPaymentNotificationID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_GetInternalPaymentNotifications" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="USP_Pick_Next_InternalPaymentNotifications" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="USP_SetSent_InternalPaymentNotification" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="InternalPaymentNotificationID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_UnlockInternalPaymentNotification" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="InternalPaymentNotificationID" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="ArubaNotificationModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaNotificationModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaNotificationEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="GetNotificationID" ReturnType="Collection(Int32)">
+            <Parameter Name="CompanyID" Mode="In" Type="Int32" />
+            <Parameter Name="BrandID" Mode="In" Type="Int32" />
+            <Parameter Name="ProductID" Mode="In" Type="Int32" />
+            <Parameter Name="ProductFamilyID" Mode="In" Type="Int32" />
+            <Parameter Name="NotificationTypeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetNotificationParameters" ReturnType="Collection(ArubaNotificationModel.GetNotificationParameters_Result)">
+          <Parameter Name="NotificationID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetNotificationsEvent" ReturnType="Collection(ArubaNotificationModel.GetNotificationsEvent_Result)">
+            <Parameter Name="CountOnly" Mode="In" Type="Boolean" />
+            <Parameter Name="CustomerID" Mode="In" Type="Int32" />
+            <Parameter Name="NotificationTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="ProductFamilyID" Mode="In" Type="Int32" />
+            <Parameter Name="ProductID" Mode="In" Type="Int32" />
+            <Parameter Name="ServiceTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="IsExpired" Mode="In" Type="Boolean" />
+            <Parameter Name="IsRead" Mode="In" Type="Boolean" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="ContractCode" Mode="In" Type="String" />
+            <Parameter Name="UniqueContextCode" Mode="In" Type="String" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetNotificationsEventParameters" ReturnType="Collection(ArubaNotificationModel.GetNotificationsEventParameters_Result)">
+          <Parameter Name="NotificationEventID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="InsertDeliverData">
+            <Parameter Name="ID" Mode="In" Type="Guid" />
+            <Parameter Name="NotificationEventID" Mode="In" Type="Int32" />
+            <Parameter Name="StatusID" Mode="In" Type="Int32" />
+            <Parameter Name="ChannelID" Mode="In" Type="Int32" />
+            <Parameter Name="Recipient" Mode="In" Type="String" />
+            <Parameter Name="Sender" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="InsertNotificationEvent" ReturnType="Collection(Int32)">
+            <Parameter Name="NotificationID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyID" Mode="In" Type="Int32" />
+            <Parameter Name="CustomerID" Mode="In" Type="Int32" />
+            <Parameter Name="NotifiedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="IsRead" Mode="In" Type="Boolean" />
+            <Parameter Name="IsExpired" Mode="In" Type="Boolean" />
+            <Parameter Name="OrderID" Mode="In" Type="Int32" />
+            <Parameter Name="ServiceID" Mode="In" Type="Int32" />
+            <Parameter Name="CreatedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="CreatedBy" Mode="In" Type="String" />
+            <Parameter Name="ContractCode" Mode="In" Type="String" />
+            <Parameter Name="UniqueContextCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="InsertNotificationEventParameter">
+            <Parameter Name="NotificationEventID" Mode="In" Type="Int32" />
+            <Parameter Name="NotificationID" Mode="In" Type="Int32" />
+            <Parameter Name="ParameterName" Mode="In" Type="String" />
+            <Parameter Name="ParameterValue" Mode="In" Type="String" />
+            <Parameter Name="CreatedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="CreatedBy" Mode="In" Type="String" />
+            <Parameter Name="ModifiedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="UpdateNotificationEvent">
+            <Parameter Name="NotificationEventID" Mode="In" Type="Int32" />
+            <Parameter Name="NotificationID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyID" Mode="In" Type="Int32" />
+            <Parameter Name="CustomerID" Mode="In" Type="Int32" />
+            <Parameter Name="NotifiedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="IsRead" Mode="In" Type="Boolean" />
+            <Parameter Name="IsExpired" Mode="In" Type="Boolean" />
+            <Parameter Name="OrderID" Mode="In" Type="Int32" />
+            <Parameter Name="ServiceID" Mode="In" Type="Int32" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+            <Parameter Name="ModifiedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="ContractCode" Mode="In" Type="String" />
+            <Parameter Name="UniqueContextCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="UpdateNotificationEventAsExpired">
+            <Parameter Name="NotificationEventID" Mode="In" Type="Int32" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+            <Parameter Name="ModifiedOnUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="UpdateNotificationEventAsRead">
+            <Parameter Name="NotificationEventID" Mode="In" Type="Int32" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+            <Parameter Name="ModifiedOnUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="GetLanguageId" ReturnType="Collection(Int32)">
+          <Parameter Name="IsoCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetNotificationTemplate" ReturnType="Collection(ArubaNotificationModel.GetNotificationTemplate_Result)">
+            <Parameter Name="NotificationID" Mode="In" Type="Int32" />
+            <Parameter Name="LanguageID" Mode="In" Type="Int32" />
+            <Parameter Name="ChannelID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetDeliveryStatus" ReturnType="Collection(Int32)">
+          <Parameter Name="ID" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetNotifications" ReturnType="Collection(ArubaNotificationModel.GetNotifications_Result)">
+            <Parameter Name="NotificationID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyID" Mode="In" Type="Int32" />
+            <Parameter Name="BrandID" Mode="In" Type="Int32" />
+            <Parameter Name="ProductID" Mode="In" Type="Int32" />
+            <Parameter Name="ProductFamilyID" Mode="In" Type="Int32" />
+            <Parameter Name="NotificationTypeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetActiveAdditionalNotifications" ReturnType="Collection(ArubaNotificationModel.GetActiveAdditionalNotifications_Result)">
+          <Parameter Name="NotificationID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="UpdateDeliverDataStatus">
+            <Parameter Name="ID" Mode="In" Type="Guid" />
+            <Parameter Name="StatusID" Mode="In" Type="Int32" />
+            <Parameter Name="IsCopy" Mode="In" Type="Boolean" />
+            <Parameter Name="LanguageID" Mode="In" Type="Int32" />
+            <Parameter Name="Title" Mode="In" Type="String" />
+            <Parameter Name="Content" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetNotificationEventByDeliveryID" ReturnType="Collection(ArubaNotificationModel.GetNotificationEventByDeliveryID_Result)">
+          <Parameter Name="DeliveryID" Mode="In" Type="Guid" />
+          </FunctionImport>
+          <FunctionImport Name="SearchNotificationsEvent" ReturnType="Collection(ArubaNotificationModel.SearchNotificationsEvent_Result)">
+            <Parameter Name="CountOnly" Mode="In" Type="Boolean" />
+            <Parameter Name="CustomerID" Mode="In" Type="Int32" />
+            <Parameter Name="NotificationTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="ProductFamilyID" Mode="In" Type="Int32" />
+            <Parameter Name="ProductID" Mode="In" Type="Int32" />
+            <Parameter Name="ServiceTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="IsExpired" Mode="In" Type="Boolean" />
+            <Parameter Name="IsRead" Mode="In" Type="Boolean" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="OrderCode" Mode="In" Type="String" />
+            <Parameter Name="ServiceID" Mode="In" Type="Int32" />
+            <Parameter Name="IsCopy" Mode="In" Type="Boolean" />
+            <Parameter Name="DeliveryID" Mode="In" Type="Guid" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_ResourceByCid" ReturnType="Collection(ArubaNotificationModel.Select_ResourceByCid_Result)">
+          <Parameter Name="Cid" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetLanguageIdByNotificationTypeId" ReturnType="Collection(Int32)">
+            <Parameter Name="NotificationTypeId" Mode="In" Type="Int32" />
+            <Parameter Name="IsoCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetNotificationTemplateAttachments" ReturnType="Collection(ArubaNotificationModel.GetNotificationTemplateAttachments_Result)">
+            <Parameter Name="NotificationID" Mode="In" Type="Int32" />
+            <Parameter Name="LanguageID" Mode="In" Type="Int32" />
+            <Parameter Name="ChannelID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_DeleteInternalPaymentNotification">
+          <Parameter Name="InternalPaymentNotificationID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_GetInternalPaymentNotifications" ReturnType="Collection(ArubaNotificationModel.USP_GetInternalPaymentNotifications_Result)" />
+          <FunctionImport Name="USP_Pick_Next_InternalPaymentNotifications" ReturnType="Collection(ArubaNotificationModel.USP_Pick_Next_InternalPaymentNotifications_Result)" />
+          <FunctionImport Name="USP_UnlockInternalPaymentNotification">
+          <Parameter Name="InternalPaymentNotificationID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_SetSent_InternalPaymentNotification">
+          <Parameter Name="InternalPaymentNotificationID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="ExistsNotificationEventByContextCode" ReturnType="Collection(Boolean)">
+            <Parameter Name="NotificationTypeId" Mode="In" Type="Int32" />
+            <Parameter Name="UniqueContextCode" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="GetNotificationParameters_Result">
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="String" Name="ParameterName" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="ParameterTypeID" Nullable="false" />
+          <Property Type="Boolean" Name="IsMandatory" Nullable="false" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="true" MaxLength="64" />
+          <Property Type="DateTime" Name="ModifiedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="true" MaxLength="64" />
+        </ComplexType>
+        <ComplexType Name="GetNotificationsEvent_Result">
+          <Property Type="Int32" Name="NotificationEventID" Nullable="false" />
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="Int32" Name="CompanyID" Nullable="true" />
+          <Property Type="Int32" Name="CustomerID" Nullable="false" />
+          <Property Type="DateTime" Name="NotifiedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="Boolean" Name="IsRead" Nullable="false" />
+          <Property Type="Boolean" Name="IsExpired" Nullable="false" />
+          <Property Type="Int32" Name="OrderID" Nullable="true" />
+          <Property Type="Int32" Name="ServiceTypeID" Nullable="true" />
+          <Property Type="Int32" Name="ServiceID" Nullable="true" />
+          <Property Type="String" Name="Description" Nullable="false" />
+          <Property Type="Int32" Name="NotificationTypeID" Nullable="false" />
+          <Property Type="Int32" Name="ProductFamilyID" Nullable="true" />
+          <Property Type="Int32" Name="ProductID" Nullable="true" />
+          <Property Type="String" Name="ServiceTypeName" Nullable="true" MaxLength="50" />
+          <Property Type="Int64" Name="RowNum" Nullable="true" />
+          <Property Type="Int32" Name="Par_NotificationEventID" Nullable="true" />
+          <Property Type="String" Name="Par_ParameterName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Par_ParameterValue" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="Par_IsMandatory" Nullable="true" />
+          <Property Type="Int32" Name="Par_ParameterTypeID" Nullable="true" />
+          <Property Type="String" Name="Par_ParameterTypeDescription" Nullable="true" />
+          <Property Type="String" Name="ContractCode" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="UniqueContextCode" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="GetNotificationsEventParameters_Result">
+          <Property Type="Int32" Name="NotificationEventID" Nullable="false" />
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="String" Name="ParameterName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="ParameterValue" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="ParameterTypeID" Nullable="false" />
+          <Property Type="String" Name="ParameterTypeDescription" Nullable="false" />
+          <Property Type="Boolean" Name="IsMandatory" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="GetNotificationTemplate_Result">
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="Int32" Name="LanguageID" Nullable="false" />
+          <Property Type="Int32" Name="ChannelID" Nullable="false" />
+          <Property Type="String" Name="TemplateContent" Nullable="false" MaxLength="4000" />
+          <Property Type="String" Name="TemplateTitle" Nullable="false" MaxLength="1000" />
+          <Property Type="String" Name="MailFormat" Nullable="false" MaxLength="16" />
+        </ComplexType>
+        <ComplexType Name="GetNotifications_Result">
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" />
+          <Property Type="Int32" Name="CompanyID" Nullable="true" />
+          <Property Type="Int32" Name="NotificationTypeID" Nullable="false" />
+          <Property Type="Int32" Name="ProductFamilyID" Nullable="true" />
+          <Property Type="Int32" Name="ProductID" Nullable="true" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="true" MaxLength="64" />
+          <Property Type="DateTime" Name="ModifiedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="true" MaxLength="64" />
+          <Property Type="Int32" Name="ServiceTypeID" Nullable="true" />
+          <Property Type="Int32" Name="BrandID" Nullable="false" />
+          <Property Type="String" Name="DefaultSender" Nullable="true" MaxLength="255" />
+        </ComplexType>
+        <ComplexType Name="GetActiveAdditionalNotifications_Result">
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" />
+          <Property Type="Int32" Name="CompanyID" Nullable="true" />
+          <Property Type="Int32" Name="NotificationTypeID" Nullable="false" />
+          <Property Type="Int32" Name="ProductFamilyID" Nullable="true" />
+          <Property Type="Int32" Name="ProductID" Nullable="true" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="true" MaxLength="64" />
+          <Property Type="DateTime" Name="ModifiedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="true" MaxLength="64" />
+          <Property Type="Int32" Name="ServiceTypeID" Nullable="true" />
+          <Property Type="Int32" Name="BrandID" Nullable="false" />
+          <Property Type="String" Name="DefaultSender" Nullable="true" MaxLength="255" />
+          <Property Type="Boolean" Name="MustHavePrvCons" Nullable="false" />
+          <Property Type="String" Name="ValidIf" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="NotValidIf" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="GetNotificationEventByDeliveryID_Result">
+          <Property Type="Int32" Name="NotificationEventID" Nullable="false" />
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="Int32" Name="CompanyID" Nullable="true" />
+          <Property Type="Int32" Name="CustomerID" Nullable="false" />
+          <Property Type="DateTime" Name="NotifiedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="Boolean" Name="IsRead" Nullable="false" />
+          <Property Type="Boolean" Name="IsExpired" Nullable="false" />
+          <Property Type="Int32" Name="OrderID" Nullable="true" />
+          <Property Type="Int32" Name="ServiceTypeID" Nullable="true" />
+          <Property Type="Int32" Name="ServiceID" Nullable="true" />
+          <Property Type="String" Name="Description" Nullable="false" />
+          <Property Type="Int32" Name="NotificationTypeID" Nullable="false" />
+          <Property Type="Int32" Name="ProductFamilyID" Nullable="true" />
+          <Property Type="Int32" Name="ProductID" Nullable="true" />
+          <Property Type="String" Name="ServiceTypeName" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="IsCopy" Nullable="true" />
+          <Property Type="String" Name="Recipient" Nullable="false" MaxLength="254" />
+          <Property Type="String" Name="Sender" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Title" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="StatusID" Nullable="false" />
+          <Property Type="String" Name="Content" Nullable="true" />
+          <Property Type="Guid" Name="DeliveryID" Nullable="false" />
+          <Property Type="String" Name="OrderCode" Nullable="true" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="SearchNotificationsEvent_Result">
+          <Property Type="Int32" Name="NotificationEventID" Nullable="false" />
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="Int32" Name="CompanyID" Nullable="true" />
+          <Property Type="Int32" Name="CustomerID" Nullable="false" />
+          <Property Type="DateTime" Name="NotifiedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="Boolean" Name="IsRead" Nullable="false" />
+          <Property Type="Boolean" Name="IsExpired" Nullable="false" />
+          <Property Type="Int32" Name="OrderID" Nullable="true" />
+          <Property Type="Int32" Name="ServiceTypeID" Nullable="true" />
+          <Property Type="Int32" Name="ServiceID" Nullable="true" />
+          <Property Type="String" Name="Description" Nullable="false" />
+          <Property Type="Int32" Name="NotificationTypeID" Nullable="false" />
+          <Property Type="Int32" Name="ProductFamilyID" Nullable="true" />
+          <Property Type="Int32" Name="ProductID" Nullable="true" />
+          <Property Type="String" Name="ServiceTypeName" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="IsCopy" Nullable="true" />
+          <Property Type="String" Name="Recipient" Nullable="false" MaxLength="254" />
+          <Property Type="String" Name="Sender" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Title" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="StatusID" Nullable="false" />
+          <Property Type="Guid" Name="DeliveryID" Nullable="false" />
+          <Property Type="String" Name="OrderCode" Nullable="true" MaxLength="100" />
+          <Property Type="Int64" Name="RowNum" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Select_ResourceByCid_Result">
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Cid" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="FileName" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="CheckSum" Nullable="false" MaxLength="128" />
+          <Property Type="String" Name="MimeType" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="Size" Nullable="false" />
+          <Property Type="String" Name="FileExtension" Nullable="false" MaxLength="5" />
+          <Property Type="Binary" Name="Content" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetNotificationTemplateAttachments_Result">
+          <Property Type="Int32" Name="NotificationTemplateAttachmentsID" Nullable="false" />
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="Int32" Name="LanguageID" Nullable="false" />
+          <Property Type="Int32" Name="ChannelID" Nullable="false" />
+          <Property Type="String" Name="AttachmentFileName" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="USP_GetInternalPaymentNotifications_Result">
+          <Property Type="Int32" Name="InternalPaymentNotificationID" Nullable="false" />
+          <Property Type="Int32" Name="PaymentID" Nullable="false" />
+          <Property Type="Boolean" Name="IsProcessing" Nullable="false" />
+          <Property Type="Boolean" Name="MailSent" Nullable="false" />
+          <Property Type="DateTime" Name="MailDate" Nullable="true" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="USP_Pick_Next_InternalPaymentNotifications_Result">
+          <Property Type="Int32" Name="InternalPaymentNotificationID" Nullable="false" />
+          <Property Type="Int32" Name="PaymentID" Nullable="false" />
+          <Property Type="Boolean" Name="IsProcessing" Nullable="false" />
+          <Property Type="Boolean" Name="MailSent" Nullable="false" />
+          <Property Type="DateTime" Name="MailDate" Nullable="true" Precision="23" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaNotificationModelStoreContainer" CdmEntityContainer="ArubaNotificationEntities" >
+          <FunctionImportMapping FunctionImportName="GetNotificationID" FunctionName="ArubaNotificationModel.Store.GetNotificationID" />
+          <FunctionImportMapping FunctionImportName="GetNotificationParameters" FunctionName="ArubaNotificationModel.Store.GetNotificationParameters">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.GetNotificationParameters_Result">
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="ParameterName" ColumnName="ParameterName" />
+                <ScalarProperty Name="ParameterTypeID" ColumnName="ParameterTypeID" />
+                <ScalarProperty Name="IsMandatory" ColumnName="IsMandatory" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetNotificationsEvent" FunctionName="ArubaNotificationModel.Store.GetNotificationsEvent">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.GetNotificationsEvent_Result">
+                <ScalarProperty Name="NotificationEventID" ColumnName="NotificationEventID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="NotifiedOnUtc" ColumnName="NotifiedOnUtc" />
+                <ScalarProperty Name="IsRead" ColumnName="IsRead" />
+                <ScalarProperty Name="IsExpired" ColumnName="IsExpired" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+                <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="ProductFamilyID" ColumnName="ProductFamilyID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="ServiceTypeName" ColumnName="ServiceTypeName" />
+                <ScalarProperty Name="RowNum" ColumnName="RowNum" />
+                <ScalarProperty Name="Par_NotificationEventID" ColumnName="Par_NotificationEventID" />
+                <ScalarProperty Name="Par_ParameterName" ColumnName="Par_ParameterName" />
+                <ScalarProperty Name="Par_ParameterValue" ColumnName="Par_ParameterValue" />
+                <ScalarProperty Name="Par_IsMandatory" ColumnName="Par_IsMandatory" />
+                <ScalarProperty Name="Par_ParameterTypeID" ColumnName="Par_ParameterTypeID" />
+                <ScalarProperty Name="Par_ParameterTypeDescription" ColumnName="Par_ParameterTypeDescription" />
+                <ScalarProperty Name="ContractCode" ColumnName="ContractCode" />
+                <ScalarProperty Name="UniqueContextCode" ColumnName="UniqueContextCode" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetNotificationsEventParameters" FunctionName="ArubaNotificationModel.Store.GetNotificationsEventParameters">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.GetNotificationsEventParameters_Result">
+                <ScalarProperty Name="NotificationEventID" ColumnName="NotificationEventID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="ParameterName" ColumnName="ParameterName" />
+                <ScalarProperty Name="ParameterValue" ColumnName="ParameterValue" />
+                <ScalarProperty Name="ParameterTypeID" ColumnName="ParameterTypeID" />
+                <ScalarProperty Name="ParameterTypeDescription" ColumnName="ParameterTypeDescription" />
+                <ScalarProperty Name="IsMandatory" ColumnName="IsMandatory" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="InsertDeliverData" FunctionName="ArubaNotificationModel.Store.InsertDeliverData" />
+          <FunctionImportMapping FunctionImportName="InsertNotificationEvent" FunctionName="ArubaNotificationModel.Store.InsertNotificationEvent" />
+          <FunctionImportMapping FunctionImportName="InsertNotificationEventParameter" FunctionName="ArubaNotificationModel.Store.InsertNotificationEventParameter" />
+          <FunctionImportMapping FunctionImportName="UpdateNotificationEvent" FunctionName="ArubaNotificationModel.Store.UpdateNotificationEvent" />
+          <FunctionImportMapping FunctionImportName="UpdateNotificationEventAsExpired" FunctionName="ArubaNotificationModel.Store.UpdateNotificationEventAsExpired" />
+          <FunctionImportMapping FunctionImportName="UpdateNotificationEventAsRead" FunctionName="ArubaNotificationModel.Store.UpdateNotificationEventAsRead" />
+          <FunctionImportMapping FunctionImportName="GetLanguageId" FunctionName="ArubaNotificationModel.Store.GetLanguageId" />
+          <FunctionImportMapping FunctionImportName="GetNotificationTemplate" FunctionName="ArubaNotificationModel.Store.GetNotificationTemplate">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.GetNotificationTemplate_Result">
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="TemplateContent" ColumnName="TemplateContent" />
+                <ScalarProperty Name="TemplateTitle" ColumnName="TemplateTitle" />
+                <ScalarProperty Name="MailFormat" ColumnName="MailFormat" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetDeliveryStatus" FunctionName="ArubaNotificationModel.Store.GetDeliveryStatus" />
+          <FunctionImportMapping FunctionImportName="GetNotifications" FunctionName="ArubaNotificationModel.Store.GetNotifications">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.GetNotifications_Result">
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="ProductFamilyID" ColumnName="ProductFamilyID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+                <ScalarProperty Name="BrandID" ColumnName="BrandID" />
+                <ScalarProperty Name="DefaultSender" ColumnName="DefaultSender" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetActiveAdditionalNotifications" FunctionName="ArubaNotificationModel.Store.GetActiveAdditionalNotifications">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.GetActiveAdditionalNotifications_Result">
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="ProductFamilyID" ColumnName="ProductFamilyID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+                <ScalarProperty Name="BrandID" ColumnName="BrandID" />
+                <ScalarProperty Name="DefaultSender" ColumnName="DefaultSender" />
+                <ScalarProperty Name="MustHavePrvCons" ColumnName="MustHavePrvCons" />
+                <ScalarProperty Name="ValidIf" ColumnName="ValidIf" />
+                <ScalarProperty Name="NotValidIf" ColumnName="NotValidIf" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="UpdateDeliverDataStatus" FunctionName="ArubaNotificationModel.Store.UpdateDeliverDataStatus" />
+          <FunctionImportMapping FunctionImportName="GetNotificationEventByDeliveryID" FunctionName="ArubaNotificationModel.Store.GetNotificationEventByDeliveryID">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.GetNotificationEventByDeliveryID_Result">
+                <ScalarProperty Name="NotificationEventID" ColumnName="NotificationEventID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="NotifiedOnUtc" ColumnName="NotifiedOnUtc" />
+                <ScalarProperty Name="IsRead" ColumnName="IsRead" />
+                <ScalarProperty Name="IsExpired" ColumnName="IsExpired" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+                <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="ProductFamilyID" ColumnName="ProductFamilyID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="ServiceTypeName" ColumnName="ServiceTypeName" />
+                <ScalarProperty Name="IsCopy" ColumnName="IsCopy" />
+                <ScalarProperty Name="Recipient" ColumnName="Recipient" />
+                <ScalarProperty Name="Sender" ColumnName="Sender" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="Content" ColumnName="Content" />
+                <ScalarProperty Name="DeliveryID" ColumnName="DeliveryID" />
+                <ScalarProperty Name="OrderCode" ColumnName="OrderCode" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SearchNotificationsEvent" FunctionName="ArubaNotificationModel.Store.SearchNotificationsEvent">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.SearchNotificationsEvent_Result">
+                <ScalarProperty Name="NotificationEventID" ColumnName="NotificationEventID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="NotifiedOnUtc" ColumnName="NotifiedOnUtc" />
+                <ScalarProperty Name="IsRead" ColumnName="IsRead" />
+                <ScalarProperty Name="IsExpired" ColumnName="IsExpired" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+                <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="ProductFamilyID" ColumnName="ProductFamilyID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="ServiceTypeName" ColumnName="ServiceTypeName" />
+                <ScalarProperty Name="IsCopy" ColumnName="IsCopy" />
+                <ScalarProperty Name="Recipient" ColumnName="Recipient" />
+                <ScalarProperty Name="Sender" ColumnName="Sender" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="DeliveryID" ColumnName="DeliveryID" />
+                <ScalarProperty Name="OrderCode" ColumnName="OrderCode" />
+                <ScalarProperty Name="RowNum" ColumnName="RowNum" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_ResourceByCid" FunctionName="ArubaNotificationModel.Store.Select_ResourceByCid">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.Select_ResourceByCid_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Cid" ColumnName="Cid" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="CheckSum" ColumnName="CheckSum" />
+                <ScalarProperty Name="MimeType" ColumnName="MimeType" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+                <ScalarProperty Name="FileExtension" ColumnName="FileExtension" />
+                <ScalarProperty Name="Content" ColumnName="Content" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetLanguageIdByNotificationTypeId" FunctionName="ArubaNotificationModel.Store.GetLanguageIdByNotificationTypeId" />
+          <FunctionImportMapping FunctionImportName="GetNotificationTemplateAttachments" FunctionName="ArubaNotificationModel.Store.GetNotificationTemplateAttachments">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.GetNotificationTemplateAttachments_Result">
+                <ScalarProperty Name="NotificationTemplateAttachmentsID" ColumnName="NotificationTemplateAttachmentsID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="AttachmentFileName" ColumnName="AttachmentFileName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_DeleteInternalPaymentNotification" FunctionName="ArubaNotificationModel.Store.USP_DeleteInternalPaymentNotification" />
+          <FunctionImportMapping FunctionImportName="USP_GetInternalPaymentNotifications" FunctionName="ArubaNotificationModel.Store.USP_GetInternalPaymentNotifications">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.USP_GetInternalPaymentNotifications_Result">
+                <ScalarProperty Name="InternalPaymentNotificationID" ColumnName="InternalPaymentNotificationID" />
+                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+                <ScalarProperty Name="IsProcessing" ColumnName="IsProcessing" />
+                <ScalarProperty Name="MailSent" ColumnName="MailSent" />
+                <ScalarProperty Name="MailDate" ColumnName="MailDate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Pick_Next_InternalPaymentNotifications" FunctionName="ArubaNotificationModel.Store.USP_Pick_Next_InternalPaymentNotifications">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.USP_Pick_Next_InternalPaymentNotifications_Result">
+                <ScalarProperty Name="InternalPaymentNotificationID" ColumnName="InternalPaymentNotificationID" />
+                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+                <ScalarProperty Name="IsProcessing" ColumnName="IsProcessing" />
+                <ScalarProperty Name="MailSent" ColumnName="MailSent" />
+                <ScalarProperty Name="MailDate" ColumnName="MailDate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_UnlockInternalPaymentNotification" FunctionName="ArubaNotificationModel.Store.USP_UnlockInternalPaymentNotification" />
+          <FunctionImportMapping FunctionImportName="USP_SetSent_InternalPaymentNotification" FunctionName="ArubaNotificationModel.Store.USP_SetSent_InternalPaymentNotification" />
+          <FunctionImportMapping FunctionImportName="ExistsNotificationEventByContextCode" FunctionName="ArubaNotificationModel.Store.ExistsNotificationEventByContextCode" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

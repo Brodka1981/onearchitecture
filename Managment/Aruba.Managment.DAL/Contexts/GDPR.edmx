@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GDPRModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="USP_Consensi_Insert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="JsonConsensi" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="CodiceServizio" Type="nvarchar" Mode="In" />
+          <Parameter Name="IDRiferimento" Type="int" Mode="In" />
+          <Parameter Name="IDTipoRiferimento" Type="tinyint" Mode="In" />
+          <Parameter Name="Operatore" Type="nvarchar" Mode="In" />
+          <Parameter Name="IPAddress" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="USP_GetConsensiDati" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdTipoRiferimento" Type="tinyint" Mode="In" />
+          <Parameter Name="IdRiferimento" Type="int" Mode="In" />
+          <Parameter Name="CodiceInformativa" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="USP_GetConsensiInformativaAutoAffini" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CodiceInformativa" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="USP_GetInformative" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Servizio" Type="nvarchar" Mode="In" />
+          <Parameter Name="Lingua" Type="nvarchar" Mode="In" />
+          <Parameter Name="TipoInformativa" Type="nvarchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="GDPRModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GDPRModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="GDPREntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="USP_GetInformative" ReturnType="Collection(GDPRModel.USP_GetInformative_Result)">
+            <Parameter Name="Servizio" Mode="In" Type="String" />
+            <Parameter Name="Lingua" Mode="In" Type="String" />
+            <Parameter Name="TipoInformativa" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Consensi_Insert">
+            <Parameter Name="JsonConsensi" Mode="In" Type="String" />
+            <Parameter Name="CodiceServizio" Mode="In" Type="String" />
+            <Parameter Name="IDRiferimento" Mode="In" Type="Int32" />
+            <Parameter Name="IDTipoRiferimento" Mode="In" Type="Byte" />
+            <Parameter Name="Operatore" Mode="In" Type="String" />
+            <Parameter Name="IPAddress" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_GetConsensiInformativaAutoAffini" ReturnType="Collection(GDPRModel.USP_GetConsensiInformativaAutoAffini_Result)">
+          <Parameter Name="CodiceInformativa" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_GetConsensiDati" ReturnType="Collection(GDPRModel.USP_GetConsensiDati_Result)">
+            <Parameter Name="IdTipoRiferimento" Mode="In" Type="Byte" />
+            <Parameter Name="IdRiferimento" Mode="In" Type="Int32" />
+            <Parameter Name="CodiceInformativa" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="USP_GetInformative_Result">
+          <Property Type="Int16" Name="IDInformativa" Nullable="false" />
+          <Property Type="String" Name="FileURLFrontEnd" Nullable="true" MaxLength="512" />
+          <Property Type="String" Name="FileURLBackEnd" Nullable="true" MaxLength="512" />
+          <Property Type="String" Name="TestoFrontEnd" Nullable="true" />
+          <Property Type="Decimal" Name="Versione" Nullable="true" Precision="5" Scale="2" />
+          <Property Type="String" Name="Lingua" Nullable="false" MaxLength="8" />
+          <Property Type="String" Name="CodiceInformativa" Nullable="false" MaxLength="8" />
+          <Property Type="Boolean" Name="Obbligatorio" Nullable="false" />
+          <Property Type="Byte" Name="Ordinamento" Nullable="false" />
+          <Property Type="Boolean" Name="ConsensoImplicito" Nullable="true" />
+          <Property Type="String" Name="TestoDettaglioFrontEnd" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_GetConsensiInformativaAutoAffini_Result">
+          <Property Type="Int32" Name="IDConsenso" Nullable="false" />
+          <Property Type="Int16" Name="IDInformativa" Nullable="false" />
+          <Property Type="Byte" Name="IDCanaleContatto" Nullable="false" />
+          <Property Type="Int32" Name="IdRiferimento" Nullable="false" />
+          <Property Type="Boolean" Name="Consenso" Nullable="false" />
+          <Property Type="Boolean" Name="IsAutoAffini" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="USP_GetConsensiDati_Result">
+          <Property Type="Int16" Name="IDInformativa" Nullable="false" />
+          <Property Type="String" Name="CodiceInformativa" Nullable="false" MaxLength="8" />
+          <Property Type="Boolean" Name="Consenso" Nullable="false" />
+          <Property Type="Byte" Name="IDCanaleContatto" Nullable="false" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GDPRModelStoreContainer" CdmEntityContainer="GDPREntities" >
+          <FunctionImportMapping FunctionImportName="USP_GetInformative" FunctionName="GDPRModel.Store.USP_GetInformative">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GDPRModel.USP_GetInformative_Result">
+                <ScalarProperty Name="IDInformativa" ColumnName="IDInformativa" />
+                <ScalarProperty Name="FileURLFrontEnd" ColumnName="FileURLFrontEnd" />
+                <ScalarProperty Name="FileURLBackEnd" ColumnName="FileURLBackEnd" />
+                <ScalarProperty Name="TestoFrontEnd" ColumnName="TestoFrontEnd" />
+                <ScalarProperty Name="Versione" ColumnName="Versione" />
+                <ScalarProperty Name="Lingua" ColumnName="Lingua" />
+                <ScalarProperty Name="CodiceInformativa" ColumnName="CodiceInformativa" />
+                <ScalarProperty Name="Obbligatorio" ColumnName="Obbligatorio" />
+                <ScalarProperty Name="Ordinamento" ColumnName="Ordinamento" />
+                <ScalarProperty Name="ConsensoImplicito" ColumnName="ConsensoImplicito" />
+                <ScalarProperty Name="TestoDettaglioFrontEnd" ColumnName="TestoDettaglioFrontEnd" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Consensi_Insert" FunctionName="GDPRModel.Store.USP_Consensi_Insert" />
+          <FunctionImportMapping FunctionImportName="USP_GetConsensiInformativaAutoAffini" FunctionName="GDPRModel.Store.USP_GetConsensiInformativaAutoAffini">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GDPRModel.USP_GetConsensiInformativaAutoAffini_Result">
+                <ScalarProperty Name="IDConsenso" ColumnName="IDConsenso" />
+                <ScalarProperty Name="IDInformativa" ColumnName="IDInformativa" />
+                <ScalarProperty Name="IDCanaleContatto" ColumnName="IDCanaleContatto" />
+                <ScalarProperty Name="IdRiferimento" ColumnName="IdRiferimento" />
+                <ScalarProperty Name="Consenso" ColumnName="Consenso" />
+                <ScalarProperty Name="IsAutoAffini" ColumnName="IsAutoAffini" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_GetConsensiDati" FunctionName="GDPRModel.Store.USP_GetConsensiDati">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GDPRModel.USP_GetConsensiDati_Result">
+                <ScalarProperty Name="IDInformativa" ColumnName="IDInformativa" />
+                <ScalarProperty Name="CodiceInformativa" ColumnName="CodiceInformativa" />
+                <ScalarProperty Name="Consenso" ColumnName="Consenso" />
+                <ScalarProperty Name="IDCanaleContatto" ColumnName="IDCanaleContatto" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

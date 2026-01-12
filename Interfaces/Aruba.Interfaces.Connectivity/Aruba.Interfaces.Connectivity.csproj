@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{51BB1C72-DC05-45DE-86C3-DA4C9937888D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Interfaces.Connectivity</RootNamespace>
+    <AssemblyName>Aruba.Interfaces.Connectivity</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Acdc\ApiClient.cs" />
+    <Compile Include="Acdc\ApiModel.cs" />
+    <Compile Include="Acs\ApiClient.cs" />
+    <Compile Include="Acs\ApiModel.cs" />
+    <Compile Include="Acs\IApiClient.cs" />
+    <Compile Include="Egon\ApiClient.cs" />
+    <Compile Include="Egon\ApiModel.cs" />
+    <Compile Include="Opnet\ApiClient.cs" />
+    <Compile Include="Opnet\ApiModel.cs" />
+    <Compile Include="Opnet\CoverageChecker.cs" />
+    <Compile Include="Eolo\CoverageChecker.cs" />
+    <Compile Include="Egon\EgonServiceProvider.cs" />
+    <Compile Include="Egon\IEgonServiceProvider.cs" />
+    <Compile Include="Eolo\ApiClient.cs" />
+    <Compile Include="Eolo\ApiModel.cs" />
+    <Compile Include="Eolo\ApiTokenStore.cs" />
+    <Compile Include="Epay\ApiClient.cs" />
+    <Compile Include="Epay\ApiModel.cs" />
+    <Compile Include="Helpers\RestPayloadSerializer.cs" />
+    <Compile Include="FiberMigrationCodeInfoUtility.cs" />
+    <Compile Include="MessageNet\ApiClient.cs" />
+    <Compile Include="MessageNet\ApiClientSerializer.cs" />
+    <Compile Include="MessageNet\ApiResult.cs" />
+    <Compile Include="MessageNet\CallHistoryParser.cs" />
+    <Compile Include="MessageNet\CommonFormKeyNames.cs" />
+    <Compile Include="MessageNet\IMessageNetServiceProvider.cs" />
+    <Compile Include="MessageNet\MessageNetServiceProviderMock.cs" />
+    <Compile Include="MessageNet\MessageNetServiceProvider.cs" />
+    <Compile Include="MessageNet\MessageNetServiceProviderFactory.cs" />
+    <Compile Include="MessageNet\MockedModels.cs" />
+    <Compile Include="Olo2olo\ApiModel.cs" />
+    <Compile Include="Olo2olo\ApiClient.cs" />
+    <Compile Include="OtpManager\ApiClient.cs" />
+    <Compile Include="OtpManager\ApiModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RadiusLog\ApiClient.cs" />
+    <Compile Include="RadiusLog\ApiModel.cs" />
+    <Compile Include="Radius\ApiClient.cs" />
+    <Compile Include="Radius\ApiModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35d52aef-8844-42f3-9403-b4009c5d31e8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2c4c261c-98e3-4e8c-86c0-cb66d6b65c57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.Business.ReadModel\Aruba.Business.ReadModel.csproj">
+      <Project>{67aae350-0f6b-4731-b91d-177c9a3c523e}</Project>
+      <Name>Aruba.Business.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{aa608eec-3e50-4120-a995-92a67d3bd31f}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Managment\Aruba.Managment.DAL\Aruba.Managment.DAL.csproj">
+      <Project>{2DFFB2DE-6CEA-4F11-BB35-073D4B53EF82}</Project>
+      <Name>Aruba.Managment.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{a857dc0d-8d0f-434a-856d-c7aee2ecbe39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

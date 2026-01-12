@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+  <xs:complexType name="HybridLinkResourceType">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" base="q1:EnumValue">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ID" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="HybridLinkResourceType" nillable="true" type="tns:HybridLinkResourceType" />
+  <xs:complexType name="GetOperationsLogRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ExecutionStatus" type="tns:ExecutionStatus" />
+      <xs:element minOccurs="0" name="From" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ServerId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="To" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetOperationsLogRequest" nillable="true" type="tns:GetOperationsLogRequest" />
+  <xs:simpleType name="ExecutionStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="All" />
+      <xs:enumeration value="InProgress" />
+      <xs:enumeration value="Completed" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ExecutionStatus" nillable="true" type="tns:ExecutionStatus" />
+  <xs:complexType name="GetTemplateLicensesRequest">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="HypervisorType" nillable="true" type="q2:HypervisorTypes" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q3:Pagination" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Sort" nillable="true" type="q4:Sorting" />
+      <xs:element minOccurs="0" name="TemplateID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetTemplateLicensesRequest" nillable="true" type="tns:GetTemplateLicensesRequest" />
+  <xs:complexType name="ArrayOfTemplateLicenseInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TemplateLicenseInfo" nillable="true" type="tns:TemplateLicenseInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTemplateLicenseInfo" nillable="true" type="tns:ArrayOfTemplateLicenseInfo" />
+  <xs:complexType name="TemplateLicenseInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdentificationCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsPersistent" type="xs:boolean" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="LicenseMode" type="q5:OSTemplateLicenseMode" />
+      <xs:element minOccurs="0" name="LicenseModeID" type="xs:int" />
+      <xs:element minOccurs="0" name="MinValue" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="TemplateLicenseID" type="xs:int" />
+      <xs:element minOccurs="0" name="Unit" type="xs:int" />
+      <xs:element minOccurs="0" name="UserOffer" nillable="true" type="tns:UserOffer" />
+      <xs:element minOccurs="0" name="VMMServerTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachinePricingTypeID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TemplateLicenseInfo" nillable="true" type="tns:TemplateLicenseInfo" />
+  <xs:complexType name="UserOffer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descriptions" nillable="true" type="tns:ArrayOfLocalizedText" />
+      <xs:element minOccurs="0" name="Duration" type="xs:int" />
+      <xs:element minOccurs="0" name="PeriodA" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PeriodFrom" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserOffer" nillable="true" type="tns:UserOffer" />
+  <xs:complexType name="ArrayOfLocalizedText">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LocalizedText" nillable="true" type="tns:LocalizedText" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLocalizedText" nillable="true" type="tns:ArrayOfLocalizedText" />
+  <xs:complexType name="LocalizedText">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LanguageDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LanguageID" type="xs:int" />
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocalizedText" nillable="true" type="tns:LocalizedText" />
+  <xs:complexType name="VMPerformanceResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BANDWIDTH" nillable="true" type="tns:VMPerformanceResult.BandwidthResult" />
+      <xs:element minOccurs="0" name="CPU" nillable="true" type="tns:VMPerformanceResult.CpuResult" />
+      <xs:element minOccurs="0" name="IO" nillable="true" type="tns:VMPerformanceResult.IOResult" />
+      <xs:element minOccurs="0" name="NET" nillable="true" type="tns:VMPerformanceResult.NetResult" />
+      <xs:element minOccurs="0" name="VMUniqueName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VMPerformanceResult" nillable="true" type="tns:VMPerformanceResult" />
+  <xs:complexType name="VMPerformanceResult.BandwidthResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BwLimit" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxTraffic" type="xs:int" />
+      <xs:element minOccurs="0" name="MonthlyTraffic" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VMPerformanceResult.BandwidthResult" nillable="true" type="tns:VMPerformanceResult.BandwidthResult" />
+  <xs:complexType name="VMPerformanceResult.CpuResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CpuDemandMhz" type="xs:int" />
+      <xs:element minOccurs="0" name="CpuLimit" type="xs:int" />
+      <xs:element minOccurs="0" name="CpuNum" type="xs:int" />
+      <xs:element minOccurs="0" name="CpuUsageMhz" type="xs:int" />
+      <xs:element minOccurs="0" name="CpuUsagePerc" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VMPerformanceResult.CpuResult" nillable="true" type="tns:VMPerformanceResult.CpuResult" />
+  <xs:complexType name="VMPerformanceResult.IOResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ReadIO" type="xs:int" />
+      <xs:element minOccurs="0" name="ReadKbps" type="xs:int" />
+      <xs:element minOccurs="0" name="WriteIO" type="xs:int" />
+      <xs:element minOccurs="0" name="WriteKbps" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VMPerformanceResult.IOResult" nillable="true" type="tns:VMPerformanceResult.IOResult" />
+  <xs:complexType name="VMPerformanceResult.NetResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NetKbpsIn" type="xs:int" />
+      <xs:element minOccurs="0" name="NetKbpsInReal" type="xs:int" />
+      <xs:element minOccurs="0" name="NetKbpsOut" type="xs:int" />
+      <xs:element minOccurs="0" name="NetKbpsOutReal" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VMPerformanceResult.NetResult" nillable="true" type="tns:VMPerformanceResult.NetResult" />
+  <xs:complexType name="ArrayOfVMPerformanceResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="VMPerformanceResult" nillable="true" type="tns:VMPerformanceResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfVMPerformanceResult" nillable="true" type="tns:ArrayOfVMPerformanceResult" />
+</xs:schema>

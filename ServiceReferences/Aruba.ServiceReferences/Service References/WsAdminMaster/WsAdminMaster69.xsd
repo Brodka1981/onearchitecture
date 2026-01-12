@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:16423/WsAdminMaster.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+  <xs:import schemaLocation="http://localhost:16423/WsAdminMaster.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsCommon.Business.Entities" />
+  <xs:import schemaLocation="http://localhost:16423/WsAdminMaster.svc?xsd=xsd7" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="GetArubaUsersWithChangedStatusFilters">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DtRiferimento" type="xs:dateTime" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q1:Pagination" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetArubaUsersWithChangedStatusFilters" nillable="true" type="tns:GetArubaUsersWithChangedStatusFilters" />
+  <xs:complexType name="GetUsersContactsFilters">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UsersIdsAndDates" nillable="true" type="tns:ArrayOfGetUsersContactsFiltersItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUsersContactsFilters" nillable="true" type="tns:GetUsersContactsFilters" />
+  <xs:complexType name="ArrayOfGetUsersContactsFiltersItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetUsersContactsFiltersItem" nillable="true" type="tns:GetUsersContactsFiltersItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetUsersContactsFiltersItem" nillable="true" type="tns:ArrayOfGetUsersContactsFiltersItem" />
+  <xs:complexType name="GetUsersContactsFiltersItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="ValidityDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUsersContactsFiltersItem" nillable="true" type="tns:GetUsersContactsFiltersItem" />
+  <xs:complexType name="ArrayOfUserContactsByDate">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserContactsByDate" nillable="true" type="tns:UserContactsByDate" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserContactsByDate" nillable="true" type="tns:ArrayOfUserContactsByDate" />
+  <xs:complexType name="UserContactsByDate">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserContacts" nillable="true" type="tns:ArrayOfUserContactEx" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="ValidityDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserContactsByDate" nillable="true" type="tns:UserContactsByDate" />
+  <xs:complexType name="ArrayOfUserContactEx">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserContactEx" nillable="true" type="tns:UserContactEx" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserContactEx" nillable="true" type="tns:ArrayOfUserContactEx" />
+  <xs:complexType name="UserContactEx">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ContactType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserContactID" type="xs:int" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserContactEx" nillable="true" type="tns:UserContactEx" />
+  <xs:complexType name="GetBalanceResultRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrentDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetBalanceResultRequest" nillable="true" type="tns:GetBalanceResultRequest" />
+  <xs:complexType name="ArrayOfBalancePaidResourcesInfoExtended">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BalancePaidResourcesInfoExtended" nillable="true" type="tns:BalancePaidResourcesInfoExtended" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBalancePaidResourcesInfoExtended" nillable="true" type="tns:ArrayOfBalancePaidResourcesInfoExtended" />
+  <xs:complexType name="BalancePaidResourcesInfoExtended">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="BalancedAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Exceedance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="UserResources" nillable="true" type="tns:ArrayOfUserResourceExtended" />
+      <xs:element minOccurs="0" name="VirtualAmount" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BalancePaidResourcesInfoExtended" nillable="true" type="tns:BalancePaidResourcesInfoExtended" />
+  <xs:complexType name="ArrayOfUserResourceExtended">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserResourceExtended" nillable="true" type="tns:UserResourceExtended" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserResourceExtended" nillable="true" type="tns:ArrayOfUserResourceExtended" />
+  <xs:complexType name="UserResourceExtended">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsCommon.Business.Entities" base="q2:UserResource">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ProductDescription" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ProductId" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UserResourceExtended" nillable="true" type="tns:UserResourceExtended" />
+  <xs:complexType name="GetLatestCreditResultRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Begin" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="End" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetLatestCreditResultRequest" nillable="true" type="tns:GetLatestCreditResultRequest" />
+  <xs:complexType name="GetLatestCreditResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="value" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetLatestCreditResult" nillable="true" type="tns:GetLatestCreditResult" />
+  <xs:complexType name="ChangePasswordPrivateRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NewPassword" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ChangePasswordPrivateRequest" nillable="true" type="tns:ChangePasswordPrivateRequest" />
+  <xs:complexType name="GetChangedServicesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ReferenceDate" type="xs:dateTime" />
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="UserIds" nillable="true" type="q3:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetChangedServicesRequest" nillable="true" type="tns:GetChangedServicesRequest" />
+  <xs:complexType name="GetChangedServicesResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="GetChangeServicesData" nillable="true" type="tns:ArrayOfGetChangeServicesData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetChangedServicesResult" nillable="true" type="tns:GetChangedServicesResult" />
+  <xs:complexType name="ArrayOfGetChangeServicesData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetChangeServicesData" nillable="true" type="tns:GetChangeServicesData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetChangeServicesData" nillable="true" type="tns:ArrayOfGetChangeServicesData" />
+  <xs:complexType name="GetChangeServicesData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeServicesDataID" type="xs:int" />
+      <xs:element minOccurs="0" name="ChangeType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Datacenter" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Delta" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Quantity" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ReferenceDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceChangeType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetChangeServicesData" nillable="true" type="tns:GetChangeServicesData" />
+</xs:schema>

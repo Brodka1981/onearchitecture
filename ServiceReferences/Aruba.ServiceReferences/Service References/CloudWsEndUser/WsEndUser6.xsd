@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:complexType name="ArrayOfSharedStorageResourcesProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SharedStorageResourcesProduct" nillable="true" type="tns:SharedStorageResourcesProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSharedStorageResourcesProduct" nillable="true" type="tns:ArrayOfSharedStorageResourcesProduct" />
+  <xs:complexType name="SharedStorageResourcesProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="MaxBound" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="MinCreateBound" nillable="true" type="xs:int" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ProductInfo" nillable="true" type="q1:ProductInfo" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ResourceType" nillable="true" type="q2:EnumValue" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UpgradeBound" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorageResourcesProduct" nillable="true" type="tns:SharedStorageResourcesProduct" />
+  <xs:complexType name="SharedStorageDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Addons" nillable="true" type="tns:ArrayOfSharedStorageAddon" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="ConnectedVMs" nillable="true" type="tns:ArrayOfConnectedVM" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MountPoint" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ProtocolType" nillable="true" type="q3:EnumValue" />
+      <xs:element minOccurs="0" name="Resources" nillable="true" type="tns:ArrayOfSharedStorageDetailsResource" />
+      <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="Status" nillable="true" type="q4:EnumValue" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserPrivateVLAN" nillable="true" type="tns:UserPrivateVLAN" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorageDetails" nillable="true" type="tns:SharedStorageDetails" />
+  <xs:complexType name="ArrayOfSharedStorageAddon">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SharedStorageAddon" nillable="true" type="tns:SharedStorageAddon" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSharedStorageAddon" nillable="true" type="tns:ArrayOfSharedStorageAddon" />
+  <xs:complexType name="SharedStorageAddon">
+    <xs:sequence>
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="AddonType" nillable="true" type="q5:EnumValue" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ModifiedDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="SharedStorageAddonID" type="xs:int" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="Status" nillable="true" type="q6:EnumValue" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorageAddon" nillable="true" type="tns:SharedStorageAddon" />
+  <xs:complexType name="ArrayOfConnectedVM">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ConnectedVM" nillable="true" type="tns:ConnectedVM" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfConnectedVM" nillable="true" type="tns:ArrayOfConnectedVM" />
+  <xs:complexType name="ConnectedVM">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="VirtualMachineID" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ConnectedVM" nillable="true" type="tns:ConnectedVM" />
+  <xs:complexType name="ArrayOfSharedStorageDetailsResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SharedStorageDetailsResource" nillable="true" type="tns:SharedStorageDetailsResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSharedStorageDetailsResource" nillable="true" type="tns:ArrayOfSharedStorageDetailsResource" />
+  <xs:complexType name="SharedStorageDetailsResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceProduct" nillable="true" type="tns:SharedStorageResourcesProduct" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ResourceType" nillable="true" type="q7:EnumValue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorageDetailsResource" nillable="true" type="tns:SharedStorageDetailsResource" />
+  <xs:complexType name="UserPrivateVLAN">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserPrivateVLANID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VlanCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserPrivateVLAN" nillable="true" type="tns:UserPrivateVLAN" />
+  <xs:complexType name="ArrayOfSharedStorage">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SharedStorage" nillable="true" type="tns:SharedStorage" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSharedStorage" nillable="true" type="tns:ArrayOfSharedStorage" />
+  <xs:complexType name="SharedStorage">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MountPoint" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrivateVlan" nillable="true" type="tns:PrivateVlan" />
+      <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedStorageIQNs" nillable="true" type="tns:ArrayOfSharedStorageIQN" />
+      <xs:element minOccurs="0" name="SharedStorageName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="SharedStorageProtocolType" type="q8:SharedStorageProtocolType" />
+      <xs:element minOccurs="0" name="SharedStorageResources" nillable="true" type="tns:ArrayOfSharedStorageResource" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Status" type="q9:SharedStorageStatus" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorage" nillable="true" type="tns:SharedStorage" />
+  <xs:complexType name="PrivateVlan">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="PrivateVlanCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrivateVlanID" type="xs:int" />
+      <xs:element minOccurs="0" name="PrivateVlanName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PrivateVlan" nillable="true" type="tns:PrivateVlan" />
+  <xs:complexType name="ArrayOfSharedStorageIQN">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SharedStorageIQN" nillable="true" type="tns:SharedStorageIQN" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSharedStorageIQN" nillable="true" type="tns:ArrayOfSharedStorageIQN" />
+  <xs:complexType name="SharedStorageIQN">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SharedStorageIQNID" type="xs:int" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Status" type="q10:SharedStorageStatus" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorageIQN" nillable="true" type="tns:SharedStorageIQN" />
+  <xs:complexType name="ArrayOfSharedStorageResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SharedStorageResource" nillable="true" type="tns:SharedStorageResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSharedStorageResource" nillable="true" type="tns:ArrayOfSharedStorageResource" />
+  <xs:complexType name="SharedStorageResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorageResource" nillable="true" type="tns:SharedStorageResource" />
+  <xs:complexType name="EnqueuePurchaseSharedStorageRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedStorageIQNs" nillable="true" type="tns:ArrayOfSharedStorageIQN" />
+      <xs:element minOccurs="0" name="SharedStorageName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="SharedStorageProtocolType" type="q11:SharedStorageProtocolType" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EnqueuePurchaseSharedStorageRequest" nillable="true" type="tns:EnqueuePurchaseSharedStorageRequest" />
+  <xs:complexType name="EnqueueRemoveSharedStorageRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EnqueueRemoveSharedStorageRequest" nillable="true" type="tns:EnqueueRemoveSharedStorageRequest" />
+  <xs:complexType name="EnqueueModifySharedStorageRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EnqueueModifySharedStorageRequest" nillable="true" type="tns:EnqueueModifySharedStorageRequest" />
+  <xs:complexType name="EnqueueAddIQNSharedStorageRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedStorageIQNs" nillable="true" type="tns:ArrayOfSharedStorageIQN" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EnqueueAddIQNSharedStorageRequest" nillable="true" type="tns:EnqueueAddIQNSharedStorageRequest" />
+  <xs:complexType name="EnqueueRemoveIQNSharedStorageRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedStorageIQNs" nillable="true" type="tns:ArrayOfSharedStorageIQN" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EnqueueRemoveIQNSharedStorageRequest" nillable="true" type="tns:EnqueueRemoveIQNSharedStorageRequest" />
+  <xs:complexType name="RenameSharedStorageRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SharedStorageID" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedStorageName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RenameSharedStorageRequest" nillable="true" type="tns:RenameSharedStorageRequest" />
+</xs:schema>

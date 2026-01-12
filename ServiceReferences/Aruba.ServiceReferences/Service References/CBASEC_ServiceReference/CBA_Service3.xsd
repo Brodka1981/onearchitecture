@@ -1,0 +1,2946 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" elementFormDefault="qualified" targetNamespace="https://wcfcba.aruba.it/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://wcfcbasec.aruba.it/CBA_Service.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="https://wcfcbasec.aruba.it/CBA_Service.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" />
+  <xs:import schemaLocation="https://wcfcbasec.aruba.it/CBA_Service.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://wcfcbasec.aruba.it/CBA_Service.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Response" />
+  <xs:import schemaLocation="https://wcfcbasec.aruba.it/CBA_Service.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.Fabrick.Contracts.Models.Requests" />
+  <xs:import schemaLocation="https://wcfcbasec.aruba.it/CBA_Service.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.Fabrick.Contracts.Models.Responses" />
+  <xs:import schemaLocation="https://wcfcbasec.aruba.it/CBA_Service.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Fabrick.Response" />
+  <xs:import schemaLocation="https://wcfcbasec.aruba.it/CBA_Service.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.CBA.Request" />
+  <xs:element name="CreateAccount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q1:CreateAccount_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CreateAccount_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="https://wcfcba.aruba.it/" base="q2:RequestOfCreateAccount_RequestData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q3="https://wcfcba.aruba.it/" name="CreateAccount_Request" nillable="true" type="q3:CreateAccount_Request" />
+  <xs:complexType name="RequestOfCreateAccount_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CreateAccount_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="https://wcfcba.aruba.it/" base="q4:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q4:CreateAccount_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q5="https://wcfcba.aruba.it/" name="RequestOfCreateAccount_RequestData" nillable="true" type="q5:RequestOfCreateAccount_RequestData" />
+  <xs:complexType name="CBA_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="TestRun" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UserType_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_Login" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q6="https://wcfcba.aruba.it/" name="CBA_Request" nillable="true" type="q6:CBA_Request" />
+  <xs:complexType name="CreateAccount_RequestData">
+    <xs:sequence>
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Currency" nillable="true" type="q7:Currency" />
+      <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q8="https://wcfcba.aruba.it/" name="CreateAccount_RequestData" nillable="true" type="q8:CreateAccount_RequestData" />
+  <xs:element name="CreateAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="https://wcfcba.aruba.it/" minOccurs="0" name="CreateAccountResult" nillable="true" type="q9:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CBA_Response">
+    <xs:sequence>
+      <xs:element xmlns:q10="https://wcfcba.aruba.it/" minOccurs="0" name="Result_Data" nillable="true" type="q10:CBA_Result_Data" />
+      <xs:element minOccurs="0" name="UserTypeID_CBA" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="User_CBA" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q11="https://wcfcba.aruba.it/" name="CBA_Response" nillable="true" type="q11:CBA_Response" />
+  <xs:complexType name="CBA_Result_Data">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" type="xs:int" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element xmlns:q12="https://wcfcba.aruba.it/" minOccurs="0" name="Result" type="q12:CBA_Result_Data.Response_Result" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q13="https://wcfcba.aruba.it/" name="CBA_Result_Data" nillable="true" type="q13:CBA_Result_Data" />
+  <xs:simpleType name="CBA_Result_Data.Response_Result">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Failed" />
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="Warning" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element xmlns:q14="https://wcfcba.aruba.it/" name="CBA_Result_Data.Response_Result" nillable="true" type="q14:CBA_Result_Data.Response_Result" />
+  <xs:element name="CheckAccount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q15:CheckAccount_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CheckAccount_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q16="https://wcfcba.aruba.it/" base="q16:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q17="https://wcfcba.aruba.it/" name="CheckAccount_Request" nillable="true" type="q17:CheckAccount_Request" />
+  <xs:element name="CheckAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="https://wcfcba.aruba.it/" minOccurs="0" name="CheckAccountResult" nillable="true" type="q18:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDevices">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q19:GetDevices_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetDevices_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q20="https://wcfcba.aruba.it/" base="q20:RequestOfGetDevices_RequestData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q21="https://wcfcba.aruba.it/" name="GetDevices_Request" nillable="true" type="q21:GetDevices_Request" />
+  <xs:complexType name="RequestOfGetDevices_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="GetDevices_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q22="https://wcfcba.aruba.it/" base="q22:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q22:GetDevices_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q23="https://wcfcba.aruba.it/" name="RequestOfGetDevices_RequestData" nillable="true" type="q23:RequestOfGetDevices_RequestData" />
+  <xs:complexType name="GetDevices_RequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EnrichProviderData" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ExpireRangeFrom" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExpireRangeTo" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q24:DeviceState" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q25="https://wcfcba.aruba.it/" name="GetDevices_RequestData" nillable="true" type="q25:GetDevices_RequestData" />
+  <xs:element name="GetDevicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="https://wcfcba.aruba.it/" minOccurs="0" name="GetDevicesResult" nillable="true" type="q26:GetDevices_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetDevices_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q27="https://wcfcba.aruba.it/" base="q27:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ArubaCloudWallets" nillable="true" type="q27:ArrayOfArubaCloudWalletData" />
+          <xs:element minOccurs="0" name="Cards" nillable="true" type="q27:ArrayOfCardData" />
+          <xs:element minOccurs="0" name="IngenicoTokens" nillable="true" type="q27:ArrayOfIngenicoTokenData" />
+          <xs:element minOccurs="0" name="Mandates" nillable="true" type="q27:ArrayOfMandateData" />
+          <xs:element minOccurs="0" name="PayPalAgreements" nillable="true" type="q27:ArrayOfPayPalAgreementData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q28="https://wcfcba.aruba.it/" name="GetDevices_Response" nillable="true" type="q28:GetDevices_Response" />
+  <xs:complexType name="ArrayOfArubaCloudWalletData">
+    <xs:sequence>
+      <xs:element xmlns:q29="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="ArubaCloudWalletData" nillable="true" type="q29:ArubaCloudWalletData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q30="https://wcfcba.aruba.it/" name="ArrayOfArubaCloudWalletData" nillable="true" type="q30:ArrayOfArubaCloudWalletData" />
+  <xs:complexType name="ArubaCloudWalletData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountCloud_Masked" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Balance" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q31:Device" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Limit" nillable="true" type="xs:double" />
+      <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q32:Provider" />
+      <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q33:DeviceState" />
+      <xs:element minOccurs="0" name="UserType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WalletValue_SHA2" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q34="https://wcfcba.aruba.it/" name="ArubaCloudWalletData" nillable="true" type="q34:ArubaCloudWalletData" />
+  <xs:complexType name="ArrayOfCardData">
+    <xs:sequence>
+      <xs:element xmlns:q35="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="CardData" nillable="true" type="q35:CardData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q36="https://wcfcba.aruba.it/" name="ArrayOfCardData" nillable="true" type="q36:ArrayOfCardData" />
+  <xs:complexType name="CardData">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q37="https://wcfcba.aruba.it/" base="q37:DeviceData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AuthenticationAmount" nillable="true" type="xs:decimal" />
+          <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q38:CardState" />
+          <xs:element minOccurs="0" name="TokenExpiryDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="TokenExpiryMonth" type="xs:int" />
+          <xs:element minOccurs="0" name="TokenExpiryYear" type="xs:int" />
+          <xs:element minOccurs="0" name="TokenMasked" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q39="https://wcfcba.aruba.it/" name="CardData" nillable="true" type="q39:CardData" />
+  <xs:complexType name="DeviceData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q40:Device" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q41:Provider" />
+      <xs:element minOccurs="0" name="Token_SHA2" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q42="https://wcfcba.aruba.it/" name="DeviceData" nillable="true" type="q42:DeviceData" />
+  <xs:complexType name="ArrayOfIngenicoTokenData">
+    <xs:sequence>
+      <xs:element xmlns:q43="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="IngenicoTokenData" nillable="true" type="q43:IngenicoTokenData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q44="https://wcfcba.aruba.it/" name="ArrayOfIngenicoTokenData" nillable="true" type="q44:ArrayOfIngenicoTokenData" />
+  <xs:complexType name="IngenicoTokenData">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q45="https://wcfcba.aruba.it/" base="q45:DeviceData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AuthenticationAmount" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+          <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q46:DeviceState" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q47="https://wcfcba.aruba.it/" name="IngenicoTokenData" nillable="true" type="q47:IngenicoTokenData" />
+  <xs:complexType name="ArrayOfMandateData">
+    <xs:sequence>
+      <xs:element xmlns:q48="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="MandateData" nillable="true" type="q48:MandateData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q49="https://wcfcba.aruba.it/" name="ArrayOfMandateData" nillable="true" type="q49:ArrayOfMandateData" />
+  <xs:complexType name="MandateData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DebitorName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q50:Device" />
+      <xs:element minOccurs="0" name="IBANMasked" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="IbanTrusted" nillable="true" type="xs:string" />
+      <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q51:Provider" />
+      <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q52:DeviceState" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q53="https://wcfcba.aruba.it/" name="MandateData" nillable="true" type="q53:MandateData" />
+  <xs:complexType name="ArrayOfPayPalAgreementData">
+    <xs:sequence>
+      <xs:element xmlns:q54="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="PayPalAgreementData" nillable="true" type="q54:PayPalAgreementData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q55="https://wcfcba.aruba.it/" name="ArrayOfPayPalAgreementData" nillable="true" type="q55:ArrayOfPayPalAgreementData" />
+  <xs:complexType name="PayPalAgreementData">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q56="https://wcfcba.aruba.it/" base="q56:DeviceData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Login" nillable="true" type="xs:string" />
+          <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q57:DeviceState" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q58="https://wcfcba.aruba.it/" name="PayPalAgreementData" nillable="true" type="q58:PayPalAgreementData" />
+  <xs:element name="DeleteDevice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q59="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q59:DeleteDevice_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="DeleteDevice_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q60="https://wcfcba.aruba.it/" base="q60:RequestOfDeleteDevice_RequestData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q61="https://wcfcba.aruba.it/" name="DeleteDevice_Request" nillable="true" type="q61:DeleteDevice_Request" />
+  <xs:complexType name="RequestOfDeleteDevice_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="DeleteDevice_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q62="https://wcfcba.aruba.it/" base="q62:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q62:DeleteDevice_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q63="https://wcfcba.aruba.it/" name="RequestOfDeleteDevice_RequestData" nillable="true" type="q63:RequestOfDeleteDevice_RequestData" />
+  <xs:complexType name="DeleteDevice_RequestData">
+    <xs:sequence>
+      <xs:element xmlns:q64="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q64:Device" />
+      <xs:element minOccurs="0" name="Device_ID" type="xs:int" />
+      <xs:element xmlns:q65="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q65:Provider" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q66="https://wcfcba.aruba.it/" name="DeleteDevice_RequestData" nillable="true" type="q66:DeleteDevice_RequestData" />
+  <xs:element name="DeleteDeviceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q67="https://wcfcba.aruba.it/" minOccurs="0" name="DeleteDeviceResult" nillable="true" type="q67:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateDevice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q68="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q68:CreateDevice_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CreateDevice_Request">
+    <xs:sequence>
+      <xs:element xmlns:q69="https://wcfcba.aruba.it/" minOccurs="0" name="Accounts" nillable="true" type="q69:CreateDeviceAccounts_Request" />
+      <xs:element name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element name="Currency" nillable="true" type="xs:string" />
+      <xs:element xmlns:q70="https://wcfcba.aruba.it/" name="Device" nillable="true" type="q70:CreateDeviceDevice_Request" />
+      <xs:element name="Holder" nillable="true" type="xs:string" />
+      <xs:element name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q71="https://wcfcba.aruba.it/" name="CreateDevice_Request" nillable="true" type="q71:CreateDevice_Request" />
+  <xs:complexType name="CreateDeviceAccounts_Request">
+    <xs:sequence>
+      <xs:element xmlns:q72="https://wcfcba.aruba.it/" name="DeviceAccount" nillable="true" type="q72:CreateDeviceAccount_Request" />
+      <xs:element xmlns:q73="https://wcfcba.aruba.it/" minOccurs="0" name="RelatedAccount" nillable="true" type="q73:CreateDeviceAccount_Request" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q74="https://wcfcba.aruba.it/" name="CreateDeviceAccounts_Request" nillable="true" type="q74:CreateDeviceAccounts_Request" />
+  <xs:complexType name="CreateDeviceAccount_Request">
+    <xs:sequence>
+      <xs:element name="UserName" nillable="true" type="xs:string" />
+      <xs:element name="UserType_ID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q75="https://wcfcba.aruba.it/" name="CreateDeviceAccount_Request" nillable="true" type="q75:CreateDeviceAccount_Request" />
+  <xs:complexType name="CreateDeviceDevice_Request">
+    <xs:sequence>
+      <xs:element name="DeviceCredential" nillable="true" type="xs:string" />
+      <xs:element xmlns:q76="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" name="Provider" type="q76:Provider" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q77="https://wcfcba.aruba.it/" name="CreateDeviceDevice_Request" nillable="true" type="q77:CreateDeviceDevice_Request" />
+  <xs:element name="CreateDeviceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q78="https://wcfcba.aruba.it/" minOccurs="0" name="CreateDeviceResult" nillable="true" type="q78:CreateDevice_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CreateDevice_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q79="https://wcfcba.aruba.it/" base="q79:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Device_Id" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q80="https://wcfcba.aruba.it/" name="CreateDevice_Response" nillable="true" type="q80:CreateDevice_Response" />
+  <xs:element name="Refund">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q81="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q81:Refund_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="Refund_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q82="https://wcfcba.aruba.it/" base="q82:RequestOfRefund_RequestData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q83="https://wcfcba.aruba.it/" name="Refund_Request" nillable="true" type="q83:Refund_Request" />
+  <xs:complexType name="RequestOfRefund_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="Refund_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q84="https://wcfcba.aruba.it/" base="q84:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q84:Refund_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q85="https://wcfcba.aruba.it/" name="RequestOfRefund_RequestData" nillable="true" type="q85:RequestOfRefund_RequestData" />
+  <xs:complexType name="Refund_RequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CheckDispute" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Transaction_ID" type="ser:guid" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q86="https://wcfcba.aruba.it/" name="Refund_RequestData" nillable="true" type="q86:Refund_RequestData" />
+  <xs:element name="RefundResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q87="https://wcfcba.aruba.it/" minOccurs="0" name="RefundResult" nillable="true" type="q87:Refund_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="Refund_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q88="https://wcfcba.aruba.it/" base="q88:CBA_Response">
+        <xs:sequence>
+          <xs:element xmlns:q89="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Operation" type="q89:TransactionOperation" />
+          <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q90="https://wcfcba.aruba.it/" name="Refund_Response" nillable="true" type="q90:Refund_Response" />
+  <xs:element name="MergeCert">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q91="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q91:MergeCert_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="MergeCert_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q92="https://wcfcba.aruba.it/" base="q92:RequestOfMergeCert_RequestData">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q93="https://wcfcba.aruba.it/" name="MergeCert_Request" nillable="true" type="q93:MergeCert_Request" />
+  <xs:complexType name="RequestOfMergeCert_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="MergeCert_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q94="https://wcfcba.aruba.it/" base="q94:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q94:MergeCert_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q95="https://wcfcba.aruba.it/" name="RequestOfMergeCert_RequestData" nillable="true" type="q95:RequestOfMergeCert_RequestData" />
+  <xs:complexType name="MergeCert_RequestData">
+    <xs:sequence>
+      <xs:element xmlns:q96="https://wcfcba.aruba.it/" minOccurs="0" name="Alias" nillable="true" type="q96:Alias" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q97="https://wcfcba.aruba.it/" name="MergeCert_RequestData" nillable="true" type="q97:MergeCert_RequestData" />
+  <xs:complexType name="Alias">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserType_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="User_Login" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q98="https://wcfcba.aruba.it/" name="Alias" nillable="true" type="q98:Alias" />
+  <xs:element name="MergeCertResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q99="https://wcfcba.aruba.it/" minOccurs="0" name="MergeCertResult" nillable="true" type="q99:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableAccount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q100="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q100:DisableAccount_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="DisableAccount_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q101="https://wcfcba.aruba.it/" base="q101:CBA_Request">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q102="https://wcfcba.aruba.it/" name="DisableAccount_Request" nillable="true" type="q102:DisableAccount_Request" />
+  <xs:element name="DisableAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q103="https://wcfcba.aruba.it/" minOccurs="0" name="DisableAccountResult" nillable="true" type="q103:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetQueueCBAAutopay">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q104="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q104:SetQueueCBAAutopay_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SetQueueCBAAutopay_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q105="https://wcfcba.aruba.it/" base="q105:RequestOfSetQueueCBAAutopay_RequestData">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q106="https://wcfcba.aruba.it/" name="SetQueueCBAAutopay_Request" nillable="true" type="q106:SetQueueCBAAutopay_Request" />
+  <xs:complexType name="RequestOfSetQueueCBAAutopay_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="SetQueueCBAAutopay_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q107="https://wcfcba.aruba.it/" base="q107:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q107:SetQueueCBAAutopay_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q108="https://wcfcba.aruba.it/" name="RequestOfSetQueueCBAAutopay_RequestData" nillable="true" type="q108:RequestOfSetQueueCBAAutopay_RequestData" />
+  <xs:complexType name="SetQueueCBAAutopay_RequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element xmlns:q109="https://wcfcba.aruba.it/" minOccurs="0" name="CardPaymentMethodSpecificInput" nillable="true" type="q109:CardPaymentMethodSpecificInput" />
+      <xs:element xmlns:q110="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Currency" nillable="true" type="q110:Currency" />
+      <xs:element xmlns:q111="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CustomInfo" nillable="true" type="q111:ArrayOfstring" />
+      <xs:element xmlns:q112="https://wcfcba.aruba.it/" minOccurs="0" name="Customer" nillable="true" type="q112:Customer" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q113:Device" />
+      <xs:element minOccurs="0" name="Device_ID" type="xs:int" />
+      <xs:element xmlns:q114="https://wcfcba.aruba.it/" minOccurs="0" name="FraudFields" nillable="true" type="q114:FraudFields" />
+      <xs:element minOccurs="0" name="Hash" nillable="true" type="xs:string" />
+      <xs:element xmlns:q115="https://wcfcba.aruba.it/" minOccurs="0" name="Order" nillable="true" type="q115:Order" />
+      <xs:element minOccurs="0" name="OrderId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductTypeId" type="xs:int" />
+      <xs:element xmlns:q116="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q116:Provider" />
+      <xs:element minOccurs="0" name="RetryUntilDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q117="https://wcfcba.aruba.it/" name="SetQueueCBAAutopay_RequestData" nillable="true" type="q117:SetQueueCBAAutopay_RequestData" />
+  <xs:complexType name="CardPaymentMethodSpecificInput">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q118="https://wcfcba.aruba.it/" base="q118:AbstractCardPaymentMethodSpecificInput">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IsAutomaticPayment" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IsRecurring" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="ThreeDSecure" nillable="true" type="q118:ThreeDSecure" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q119="https://wcfcba.aruba.it/" name="CardPaymentMethodSpecificInput" nillable="true" type="q119:CardPaymentMethodSpecificInput" />
+  <xs:complexType name="AbstractCardPaymentMethodSpecificInput">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q120="https://wcfcba.aruba.it/" base="q120:AbstractPaymentMethodSpecificInput">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CustomerReference" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Recurring" nillable="true" type="q120:CardRecurrenceDetails" />
+          <xs:element minOccurs="0" name="TransactionChannel" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UnscheduledCardOnFileRequestor" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UnscheduledCardOnFileSequenceIndicator" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q121="https://wcfcba.aruba.it/" name="AbstractCardPaymentMethodSpecificInput" nillable="true" type="q121:AbstractCardPaymentMethodSpecificInput" />
+  <xs:complexType name="AbstractPaymentMethodSpecificInput">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element xmlns:q122="https://wcfcba.aruba.it/" name="AbstractPaymentMethodSpecificInput" nillable="true" type="q122:AbstractPaymentMethodSpecificInput" />
+  <xs:complexType name="CardRecurrenceDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MinFrequency" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RecurringPaymentSequenceIndicator" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q123="https://wcfcba.aruba.it/" name="CardRecurrenceDetails" nillable="true" type="q123:CardRecurrenceDetails" />
+  <xs:complexType name="ThreeDSecure">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q124="https://wcfcba.aruba.it/" base="q124:AbstractThreeDSecure">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ExternalCardholderAuthenticationData" nillable="true" type="q124:ExternalCardholderAuthenticationData" />
+          <xs:element minOccurs="0" name="RedirectionData" nillable="true" type="q124:RedirectionData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q125="https://wcfcba.aruba.it/" name="ThreeDSecure" nillable="true" type="q125:ThreeDSecure" />
+  <xs:complexType name="AbstractThreeDSecure">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AuthenticationAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="AuthenticationFlow" nillable="true" type="xs:string" />
+      <xs:element xmlns:q126="https://wcfcba.aruba.it/" minOccurs="0" name="PriorThreeDSecureData" nillable="true" type="q126:ThreeDSecureData" />
+      <xs:element minOccurs="0" name="SkipAuthentication" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="SkipNewChain" nillable="true" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q127="https://wcfcba.aruba.it/" name="AbstractThreeDSecure" nillable="true" type="q127:AbstractThreeDSecure" />
+  <xs:complexType name="ThreeDSecureData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AcsTransactionId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Method" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UtcTimestamp" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q128="https://wcfcba.aruba.it/" name="ThreeDSecureData" nillable="true" type="q128:ThreeDSecureData" />
+  <xs:complexType name="ExternalCardholderAuthenticationData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Eci" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PARes" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReferenceTransaction" nillable="true" type="ser:guid" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q129="https://wcfcba.aruba.it/" name="ExternalCardholderAuthenticationData" nillable="true" type="q129:ExternalCardholderAuthenticationData" />
+  <xs:complexType name="RedirectionData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ReturnUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Variant" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q130="https://wcfcba.aruba.it/" name="RedirectionData" nillable="true" type="q130:RedirectionData" />
+  <xs:complexType name="Customer">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q131="https://wcfcba.aruba.it/" base="q131:CustomerBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Account" nillable="true" type="q131:CustomerAccount" />
+          <xs:element minOccurs="0" name="AccountType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BillingAddress" nillable="true" type="q131:Address" />
+          <xs:element minOccurs="0" name="ContactDetails" nillable="true" type="q131:ContactDetails" />
+          <xs:element minOccurs="0" name="FiscalNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IsPreviousCustomer" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Locale" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PersonalInformation" nillable="true" type="q131:PersonalInformation" />
+          <xs:element minOccurs="0" name="ShippingAddress" nillable="true" type="q131:AddressPersonal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q132="https://wcfcba.aruba.it/" name="Customer" nillable="true" type="q132:Customer" />
+  <xs:complexType name="CustomerBase">
+    <xs:sequence>
+      <xs:element xmlns:q133="https://wcfcba.aruba.it/" minOccurs="0" name="CompanyInformation" nillable="true" type="q133:CompanyInformation" />
+      <xs:element minOccurs="0" name="MerchantCustomerId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VatNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q134="https://wcfcba.aruba.it/" name="CustomerBase" nillable="true" type="q134:CustomerBase" />
+  <xs:complexType name="CompanyInformation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q135="https://wcfcba.aruba.it/" name="CompanyInformation" nillable="true" type="q135:CompanyInformation" />
+  <xs:complexType name="CustomerAccount">
+    <xs:sequence>
+      <xs:element xmlns:q136="https://wcfcba.aruba.it/" minOccurs="0" name="Authentication" nillable="true" type="q136:CustomerAccountAuthentication" />
+      <xs:element minOccurs="0" name="ChangeDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ChangedDuringCheckout" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CreateDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HasForgottenPassword" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="HasPassword" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PasswordChangeDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PasswordChangedDuringCheckout" nillable="true" type="xs:boolean" />
+      <xs:element xmlns:q137="https://wcfcba.aruba.it/" minOccurs="0" name="PaymentAccountOnFile" nillable="true" type="q137:PaymentAccountOnFile" />
+      <xs:element xmlns:q138="https://wcfcba.aruba.it/" minOccurs="0" name="PaymentActivity" nillable="true" type="q138:CustomerPaymentActivity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q139="https://wcfcba.aruba.it/" name="CustomerAccount" nillable="true" type="q139:CustomerAccount" />
+  <xs:complexType name="CustomerAccountAuthentication">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Method" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UtcTimestamp" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q140="https://wcfcba.aruba.it/" name="CustomerAccountAuthentication" nillable="true" type="q140:CustomerAccountAuthentication" />
+  <xs:complexType name="PaymentAccountOnFile">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreateDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumberOfCardOnFileCreationAttemptsLast24Hours" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q141="https://wcfcba.aruba.it/" name="PaymentAccountOnFile" nillable="true" type="q141:PaymentAccountOnFile" />
+  <xs:complexType name="CustomerPaymentActivity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NumberOfPaymentAttemptsLast24Hours" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="NumberOfPaymentAttemptsLastYear" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="NumberOfPurchasesLast6Months" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q142="https://wcfcba.aruba.it/" name="CustomerPaymentActivity" nillable="true" type="q142:CustomerPaymentActivity" />
+  <xs:complexType name="Address">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdditionalInfo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HouseNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StateCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Street" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Zip" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q143="https://wcfcba.aruba.it/" name="Address" nillable="true" type="q143:Address" />
+  <xs:complexType name="ContactDetails">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q144="https://wcfcba.aruba.it/" base="q144:ContactDetailsBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="FaxNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="MobilePhoneNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PhoneNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="WorkPhoneNumber" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q145="https://wcfcba.aruba.it/" name="ContactDetails" nillable="true" type="q145:ContactDetails" />
+  <xs:complexType name="ContactDetailsBase">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EmailAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EmailMessageType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q146="https://wcfcba.aruba.it/" name="ContactDetailsBase" nillable="true" type="q146:ContactDetailsBase" />
+  <xs:complexType name="PersonalInformation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DateOfBirth" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Gender" nillable="true" type="xs:string" />
+      <xs:element xmlns:q147="https://wcfcba.aruba.it/" minOccurs="0" name="Name" nillable="true" type="q147:PersonalName" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q148="https://wcfcba.aruba.it/" name="PersonalInformation" nillable="true" type="q148:PersonalInformation" />
+  <xs:complexType name="PersonalName">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Surname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SurnamePrefix" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Title" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q149="https://wcfcba.aruba.it/" name="PersonalName" nillable="true" type="q149:PersonalName" />
+  <xs:complexType name="AddressPersonal">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q150="https://wcfcba.aruba.it/" base="q150:Address">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Name" nillable="true" type="q150:PersonalName" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q151="https://wcfcba.aruba.it/" name="AddressPersonal" nillable="true" type="q151:AddressPersonal" />
+  <xs:complexType name="FraudFields">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="OrderTimezone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RiskAssessmentOperationId" nillable="true" type="xs:string" />
+      <xs:element xmlns:q152="https://wcfcba.aruba.it/" minOccurs="0" name="UserData" nillable="true" type="q152:ArrayOfFraudFieldsUserData" />
+      <xs:element minOccurs="0" name="Website" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q153="https://wcfcba.aruba.it/" name="FraudFields" nillable="true" type="q153:FraudFields" />
+  <xs:complexType name="ArrayOfFraudFieldsUserData">
+    <xs:sequence>
+      <xs:element xmlns:q154="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="FraudFieldsUserData" nillable="true" type="q154:FraudFieldsUserData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q155="https://wcfcba.aruba.it/" name="ArrayOfFraudFieldsUserData" nillable="true" type="q155:ArrayOfFraudFieldsUserData" />
+  <xs:complexType name="FraudFieldsUserData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Key" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q156="https://wcfcba.aruba.it/" name="FraudFieldsUserData" nillable="true" type="q156:FraudFieldsUserData" />
+  <xs:complexType name="Order">
+    <xs:sequence>
+      <xs:element xmlns:q157="https://wcfcba.aruba.it/" minOccurs="0" name="AdditionalInput" nillable="true" type="q157:AdditionalOrderInput" />
+      <xs:element xmlns:q158="https://wcfcba.aruba.it/" minOccurs="0" name="ArubaCloudInfo" nillable="true" type="q158:ArubaCloudInfo" />
+      <xs:element minOccurs="0" name="BadReturnUrl" nillable="true" type="xs:string" />
+      <xs:element xmlns:q159="https://wcfcba.aruba.it/" minOccurs="0" name="Customer" nillable="true" type="q159:Customer" />
+      <xs:element minOccurs="0" name="GoodReturnUrl" nillable="true" type="xs:string" />
+      <xs:element xmlns:q160="https://wcfcba.aruba.it/" minOccurs="0" name="References" nillable="true" type="q160:OrderReferences" />
+      <xs:element xmlns:q161="https://wcfcba.aruba.it/" minOccurs="0" name="Shipping" nillable="true" type="q161:Shipping" />
+      <xs:element xmlns:q162="https://wcfcba.aruba.it/" minOccurs="0" name="ShoppingCart" nillable="true" type="q162:ShoppingCart" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q163="https://wcfcba.aruba.it/" name="Order" nillable="true" type="q163:Order" />
+  <xs:complexType name="AdditionalOrderInput">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NumberOfInstallments" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="OrderDate" nillable="true" type="xs:string" />
+      <xs:element xmlns:q164="https://wcfcba.aruba.it/" minOccurs="0" name="TypeInformation" nillable="true" type="q164:OrderTypeInformation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q165="https://wcfcba.aruba.it/" name="AdditionalOrderInput" nillable="true" type="q165:AdditionalOrderInput" />
+  <xs:complexType name="OrderTypeInformation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PurchaseType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransactionType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UsageType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q166="https://wcfcba.aruba.it/" name="OrderTypeInformation" nillable="true" type="q166:OrderTypeInformation" />
+  <xs:complexType name="ArubaCloudInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="dataCenter" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="productName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="resourceCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q167="https://wcfcba.aruba.it/" name="ArubaCloudInfo" nillable="true" type="q167:ArubaCloudInfo" />
+  <xs:complexType name="OrderReferences">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descriptor" nillable="true" type="xs:string" />
+      <xs:element xmlns:q168="https://wcfcba.aruba.it/" minOccurs="0" name="InvoiceData" nillable="true" type="q168:OrderInvoiceData" />
+      <xs:element minOccurs="0" name="MerchantOrderId" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="MerchantReference" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q169="https://wcfcba.aruba.it/" name="OrderReferences" nillable="true" type="q169:OrderReferences" />
+  <xs:complexType name="OrderInvoiceData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdditionalData" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InvoiceDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InvoiceNumber" nillable="true" type="xs:string" />
+      <xs:element xmlns:q170="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="TextQualifiers" nillable="true" type="q170:ArrayOfstring" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q171="https://wcfcba.aruba.it/" name="OrderInvoiceData" nillable="true" type="q171:OrderInvoiceData" />
+  <xs:complexType name="Shipping">
+    <xs:sequence>
+      <xs:element xmlns:q172="https://wcfcba.aruba.it/" minOccurs="0" name="Address" nillable="true" type="q172:AddressPersonal" />
+      <xs:element minOccurs="0" name="AddressIndicator" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Comments" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EmailAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FirstUsageDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsFirstUsage" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q173="https://wcfcba.aruba.it/" name="Shipping" nillable="true" type="q173:Shipping" />
+  <xs:complexType name="ShoppingCart">
+    <xs:sequence>
+      <xs:element xmlns:q174="https://wcfcba.aruba.it/" minOccurs="0" name="GiftCardPurchase" nillable="true" type="q174:GiftCardPurchase" />
+      <xs:element minOccurs="0" name="IsPreOrder" nillable="true" type="xs:boolean" />
+      <xs:element xmlns:q175="https://wcfcba.aruba.it/" minOccurs="0" name="Items" nillable="true" type="q175:ArrayOfLineItem" />
+      <xs:element minOccurs="0" name="PreOrderItemAvailabilityDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReOrderIndicator" nillable="true" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q176="https://wcfcba.aruba.it/" name="ShoppingCart" nillable="true" type="q176:ShoppingCart" />
+  <xs:complexType name="GiftCardPurchase">
+    <xs:sequence>
+      <xs:element xmlns:q177="https://wcfcba.aruba.it/" minOccurs="0" name="AmountOfMoney" nillable="true" type="q177:AmountOfMoney" />
+      <xs:element minOccurs="0" name="NumberOfGiftCards" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q178="https://wcfcba.aruba.it/" name="GiftCardPurchase" nillable="true" type="q178:GiftCardPurchase" />
+  <xs:complexType name="AmountOfMoney">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q179="https://wcfcba.aruba.it/" name="AmountOfMoney" nillable="true" type="q179:AmountOfMoney" />
+  <xs:complexType name="ArrayOfLineItem">
+    <xs:sequence>
+      <xs:element xmlns:q180="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="LineItem" nillable="true" type="q180:LineItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q181="https://wcfcba.aruba.it/" name="ArrayOfLineItem" nillable="true" type="q181:ArrayOfLineItem" />
+  <xs:complexType name="LineItem">
+    <xs:sequence>
+      <xs:element xmlns:q182="https://wcfcba.aruba.it/" minOccurs="0" name="AmountOfMoney" nillable="true" type="q182:AmountOfMoney" />
+      <xs:element xmlns:q183="https://wcfcba.aruba.it/" minOccurs="0" name="InvoiceData" nillable="true" type="q183:LineItemInvoiceData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q184="https://wcfcba.aruba.it/" name="LineItem" nillable="true" type="q184:LineItem" />
+  <xs:complexType name="LineItemInvoiceData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MerchantLinenumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MerchantPagenumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NrOfItems" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PricePerItem" nillable="true" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q185="https://wcfcba.aruba.it/" name="LineItemInvoiceData" nillable="true" type="q185:LineItemInvoiceData" />
+  <xs:element name="SetQueueCBAAutopayResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q186="https://wcfcba.aruba.it/" minOccurs="0" name="SetQueueCBAAutopayResult" nillable="true" type="q186:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DelQueueCBAAutopayByOrderID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q187="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q187:DelQueueCBAAutopayByOrderID_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="DelQueueCBAAutopayByOrderID_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q188="https://wcfcba.aruba.it/" base="q188:RequestOfDelQueueCBAAutopayByOrderID_RequestData">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q189="https://wcfcba.aruba.it/" name="DelQueueCBAAutopayByOrderID_Request" nillable="true" type="q189:DelQueueCBAAutopayByOrderID_Request" />
+  <xs:complexType name="RequestOfDelQueueCBAAutopayByOrderID_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="DelQueueCBAAutopayByOrderID_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q190="https://wcfcba.aruba.it/" base="q190:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q190:DelQueueCBAAutopayByOrderID_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q191="https://wcfcba.aruba.it/" name="RequestOfDelQueueCBAAutopayByOrderID_RequestData" nillable="true" type="q191:RequestOfDelQueueCBAAutopayByOrderID_RequestData" />
+  <xs:complexType name="DelQueueCBAAutopayByOrderID_RequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Hash" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrderId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q192="https://wcfcba.aruba.it/" name="DelQueueCBAAutopayByOrderID_RequestData" nillable="true" type="q192:DelQueueCBAAutopayByOrderID_RequestData" />
+  <xs:element name="DelQueueCBAAutopayByOrderIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q193="https://wcfcba.aruba.it/" minOccurs="0" name="DelQueueCBAAutopayByOrderIDResult" nillable="true" type="q193:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DelQueueCBAAutopayByDeviceID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q194="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q194:DelQueueCBAAutopayByDeviceID_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="DelQueueCBAAutopayByDeviceID_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q195="https://wcfcba.aruba.it/" base="q195:RequestOfDelQueueCBAAutopayByDeviceID_RequestData">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q196="https://wcfcba.aruba.it/" name="DelQueueCBAAutopayByDeviceID_Request" nillable="true" type="q196:DelQueueCBAAutopayByDeviceID_Request" />
+  <xs:complexType name="RequestOfDelQueueCBAAutopayByDeviceID_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="DelQueueCBAAutopayByDeviceID_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q197="https://wcfcba.aruba.it/" base="q197:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q197:DelQueueCBAAutopayByDeviceID_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q198="https://wcfcba.aruba.it/" name="RequestOfDelQueueCBAAutopayByDeviceID_RequestData" nillable="true" type="q198:RequestOfDelQueueCBAAutopayByDeviceID_RequestData" />
+  <xs:complexType name="DelQueueCBAAutopayByDeviceID_RequestData">
+    <xs:sequence>
+      <xs:element xmlns:q199="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q199:Device" />
+      <xs:element minOccurs="0" name="Device_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Hash" nillable="true" type="xs:string" />
+      <xs:element xmlns:q200="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q200:Provider" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q201="https://wcfcba.aruba.it/" name="DelQueueCBAAutopayByDeviceID_RequestData" nillable="true" type="q201:DelQueueCBAAutopayByDeviceID_RequestData" />
+  <xs:element name="DelQueueCBAAutopayByDeviceIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q202="https://wcfcba.aruba.it/" minOccurs="0" name="DelQueueCBAAutopayByDeviceIDResult" nillable="true" type="q202:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ModQueueCBAAutopayByOrderID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q203="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q203:ModQueueCBAAutopayByOrderID_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ModQueueCBAAutopayByOrderID_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q204="https://wcfcba.aruba.it/" base="q204:RequestOfModQueueCBAAutopayByOrderID_RequestData">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q205="https://wcfcba.aruba.it/" name="ModQueueCBAAutopayByOrderID_Request" nillable="true" type="q205:ModQueueCBAAutopayByOrderID_Request" />
+  <xs:complexType name="RequestOfModQueueCBAAutopayByOrderID_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ModQueueCBAAutopayByOrderID_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q206="https://wcfcba.aruba.it/" base="q206:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q206:ModQueueCBAAutopayByOrderID_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q207="https://wcfcba.aruba.it/" name="RequestOfModQueueCBAAutopayByOrderID_RequestData" nillable="true" type="q207:RequestOfModQueueCBAAutopayByOrderID_RequestData" />
+  <xs:complexType name="ModQueueCBAAutopayByOrderID_RequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Hash" nillable="true" type="xs:string" />
+      <xs:element xmlns:q208="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="New_Device" type="q208:Device" />
+      <xs:element minOccurs="0" name="New_Device_ID" type="xs:int" />
+      <xs:element xmlns:q209="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="New_Provider" type="q209:Provider" />
+      <xs:element minOccurs="0" name="OrderId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q210="https://wcfcba.aruba.it/" name="ModQueueCBAAutopayByOrderID_RequestData" nillable="true" type="q210:ModQueueCBAAutopayByOrderID_RequestData" />
+  <xs:element name="ModQueueCBAAutopayByOrderIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q211="https://wcfcba.aruba.it/" minOccurs="0" name="ModQueueCBAAutopayByOrderIDResult" nillable="true" type="q211:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ModQueueCBAAutopayByDeviceID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q212="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q212:ModQueueCBAAutopayByDeviceID_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ModQueueCBAAutopayByDeviceID_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q213="https://wcfcba.aruba.it/" base="q213:RequestOfModQueueCBAAutopayByDeviceID_RequestData">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q214="https://wcfcba.aruba.it/" name="ModQueueCBAAutopayByDeviceID_Request" nillable="true" type="q214:ModQueueCBAAutopayByDeviceID_Request" />
+  <xs:complexType name="RequestOfModQueueCBAAutopayByDeviceID_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ModQueueCBAAutopayByDeviceID_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q215="https://wcfcba.aruba.it/" base="q215:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q215:ModQueueCBAAutopayByDeviceID_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q216="https://wcfcba.aruba.it/" name="RequestOfModQueueCBAAutopayByDeviceID_RequestData" nillable="true" type="q216:RequestOfModQueueCBAAutopayByDeviceID_RequestData" />
+  <xs:complexType name="ModQueueCBAAutopayByDeviceID_RequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Hash" nillable="true" type="xs:string" />
+      <xs:element xmlns:q217="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="New_Device" type="q217:Device" />
+      <xs:element minOccurs="0" name="New_Device_ID" type="xs:int" />
+      <xs:element xmlns:q218="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="New_Provider" type="q218:Provider" />
+      <xs:element xmlns:q219="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Old_Device" type="q219:Device" />
+      <xs:element minOccurs="0" name="Old_Device_ID" type="xs:int" />
+      <xs:element xmlns:q220="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Old_Provider" type="q220:Provider" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q221="https://wcfcba.aruba.it/" name="ModQueueCBAAutopayByDeviceID_RequestData" nillable="true" type="q221:ModQueueCBAAutopayByDeviceID_RequestData" />
+  <xs:element name="ModQueueCBAAutopayByDeviceIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q222="https://wcfcba.aruba.it/" minOccurs="0" name="ModQueueCBAAutopayByDeviceIDResult" nillable="true" type="q222:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Pay">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q223="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q223:Pay_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="Pay_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q224="https://wcfcba.aruba.it/" base="q224:RequestOfPay_RequestData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="DueDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q225="https://wcfcba.aruba.it/" name="Pay_Request" nillable="true" type="q225:Pay_Request" />
+  <xs:complexType name="RequestOfPay_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="Pay_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q226="https://wcfcba.aruba.it/" base="q226:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q226:Pay_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q227="https://wcfcba.aruba.it/" name="RequestOfPay_RequestData" nillable="true" type="q227:RequestOfPay_RequestData" />
+  <xs:complexType name="Pay_RequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element xmlns:q228="https://wcfcba.aruba.it/" minOccurs="0" name="CardPaymentMethodSpecificInput" nillable="true" type="q228:CardPaymentMethodSpecificInput" />
+      <xs:element xmlns:q229="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Currency" nillable="true" type="q229:Currency" />
+      <xs:element xmlns:q230="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CustomInfo" nillable="true" type="q230:ArrayOfstring" />
+      <xs:element xmlns:q231="https://wcfcba.aruba.it/" minOccurs="0" name="Customer" nillable="true" type="q231:Customer" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element xmlns:q232="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q232:Device" />
+      <xs:element minOccurs="0" name="Device_ID" type="xs:int" />
+      <xs:element xmlns:q233="https://wcfcba.aruba.it/" minOccurs="0" name="FraudFields" nillable="true" type="q233:FraudFields" />
+      <xs:element xmlns:q234="https://wcfcba.aruba.it/" minOccurs="0" name="Order" nillable="true" type="q234:Order" />
+      <xs:element minOccurs="0" name="OrderId" nillable="true" type="xs:string" />
+      <xs:element xmlns:q235="https://wcfcba.aruba.it/" minOccurs="0" name="PaymentSchedule" nillable="true" type="q235:PaymentSchedule" />
+      <xs:element minOccurs="0" name="ProductTypeId" type="xs:int" />
+      <xs:element xmlns:q236="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q236:Provider" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q237="https://wcfcba.aruba.it/" name="Pay_RequestData" nillable="true" type="q237:Pay_RequestData" />
+  <xs:complexType name="PaymentSchedule">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DaysAfterDueDate" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DueDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q238="https://wcfcba.aruba.it/" name="PaymentSchedule" nillable="true" type="q238:PaymentSchedule" />
+  <xs:element name="PayResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q239="https://wcfcba.aruba.it/" minOccurs="0" name="PayResult" nillable="true" type="q239:Pay_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="Pay_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q240="https://wcfcba.aruba.it/" base="q240:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CBA_Transation_ID" nillable="true" type="ser:guid" />
+          <xs:element minOccurs="0" name="MerchantAction" nillable="true" type="q240:MerchantAction" />
+          <xs:element minOccurs="0" name="ProviderPayCode" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="SDDDueDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ShopTransactionId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q241="https://wcfcba.aruba.it/" name="Pay_Response" nillable="true" type="q241:Pay_Response" />
+  <xs:complexType name="MerchantAction">
+    <xs:sequence>
+      <xs:element xmlns:q242="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="ActionType" type="q242:MerchantActionType" />
+      <xs:element xmlns:q243="https://wcfcba.aruba.it/" minOccurs="0" name="RedirectData" nillable="true" type="q243:RedirectData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q244="https://wcfcba.aruba.it/" name="MerchantAction" nillable="true" type="q244:MerchantAction" />
+  <xs:complexType name="RedirectData">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q245="https://wcfcba.aruba.it/" base="q245:RedirectDataBase">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q246="https://wcfcba.aruba.it/" name="RedirectData" nillable="true" type="q246:RedirectData" />
+  <xs:complexType name="RedirectDataBase">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RETURNMAC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RedirectURL" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q247="https://wcfcba.aruba.it/" name="RedirectDataBase" nillable="true" type="q247:RedirectDataBase" />
+  <xs:element name="AuthorizeAutomaticPayments">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q248="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q248:AuthorizeAutomaticPayments_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="AuthorizeAutomaticPayments_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q249="https://wcfcba.aruba.it/" base="q249:RequestOfAuthorizeAutomaticPayments_RequestData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q250="https://wcfcba.aruba.it/" name="AuthorizeAutomaticPayments_Request" nillable="true" type="q250:AuthorizeAutomaticPayments_Request" />
+  <xs:complexType name="RequestOfAuthorizeAutomaticPayments_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="AuthorizeAutomaticPayments_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q251="https://wcfcba.aruba.it/" base="q251:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q251:AuthorizeAutomaticPayments_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q252="https://wcfcba.aruba.it/" name="RequestOfAuthorizeAutomaticPayments_RequestData" nillable="true" type="q252:RequestOfAuthorizeAutomaticPayments_RequestData" />
+  <xs:complexType name="AuthorizeAutomaticPayments_RequestData">
+    <xs:sequence>
+      <xs:element xmlns:q253="https://wcfcba.aruba.it/" minOccurs="0" name="CardPaymentMethodSpecificInput" nillable="true" type="q253:CardPaymentMethodSpecificInput" />
+      <xs:element xmlns:q254="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" name="Currency" nillable="true" type="q254:Currency" />
+      <xs:element xmlns:q255="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CustomInfo" nillable="true" type="q255:ArrayOfstring" />
+      <xs:element xmlns:q256="https://wcfcba.aruba.it/" minOccurs="0" name="Customer" nillable="true" type="q256:Customer" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element xmlns:q257="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q257:Device" />
+      <xs:element name="Device_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="ForceUpdateAuthenticationAmount" nillable="true" type="xs:boolean" />
+      <xs:element xmlns:q258="https://wcfcba.aruba.it/" minOccurs="0" name="FraudFields" nillable="true" type="q258:FraudFields" />
+      <xs:element minOccurs="0" name="PreviousOrderId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductTypeId" type="xs:int" />
+      <xs:element xmlns:q259="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" name="Provider" type="q259:Provider" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q260="https://wcfcba.aruba.it/" name="AuthorizeAutomaticPayments_RequestData" nillable="true" type="q260:AuthorizeAutomaticPayments_RequestData" />
+  <xs:element name="AuthorizeAutomaticPaymentsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q261="https://wcfcba.aruba.it/" minOccurs="0" name="AuthorizeAutomaticPaymentsResult" nillable="true" type="q261:Pay_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DecryptBancaSella">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+        <xs:element minOccurs="0" name="parA" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="parB" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DecryptBancaSellaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q262="https://wcfcba.aruba.it/" minOccurs="0" name="DecryptBancaSellaResult" nillable="true" type="q262:BancaSellaDecrypt_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="BancaSellaDecrypt_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q263="https://wcfcba.aruba.it/" base="q263:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AVSResultCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AVSResultDescription" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AlertCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AlertDescription" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Amount" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AuthorizationCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BankTransactionID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BuyerEmail" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BuyerName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CustomInfo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ErrorDescription" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Language" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ProductType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RiskResponseCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RiskResponseDescription" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ShopTransactionID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TDLevel" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TOKEN" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TokenExpiryMonth" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TokenExpiryYear" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TransactionKey" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TransactionResult" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="VbVFlag" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Vbv" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Vbvrisp" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q264="https://wcfcba.aruba.it/" name="BancaSellaDecrypt_Response" nillable="true" type="q264:BancaSellaDecrypt_Response" />
+  <xs:element name="HostedCheckoutCreate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q265="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q265:HostedCheckoutCreate_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="HostedCheckoutCreate_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q266="https://wcfcba.aruba.it/" base="q266:RequestOfHostedCheckoutCreate_RequestData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="User_Secret" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q267="https://wcfcba.aruba.it/" name="HostedCheckoutCreate_Request" nillable="true" type="q267:HostedCheckoutCreate_Request" />
+  <xs:complexType name="RequestOfHostedCheckoutCreate_RequestData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="RequestOf{0}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="HostedCheckoutCreate_RequestData" Namespace="https://wcfcba.aruba.it/" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q268="https://wcfcba.aruba.it/" base="q268:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Request_Data" nillable="true" type="q268:HostedCheckoutCreate_RequestData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q269="https://wcfcba.aruba.it/" name="RequestOfHostedCheckoutCreate_RequestData" nillable="true" type="q269:RequestOfHostedCheckoutCreate_RequestData" />
+  <xs:complexType name="HostedCheckoutCreate_RequestData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element xmlns:q270="https://wcfcba.aruba.it/" minOccurs="0" name="CardPaymentMethodSpecificInput" nillable="true" type="q270:CardPaymentMethodSpecificInputBase" />
+      <xs:element xmlns:q271="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Currency" nillable="true" type="q271:Currency" />
+      <xs:element xmlns:q272="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CustomInfo" nillable="true" type="q272:ArrayOfstring" />
+      <xs:element xmlns:q273="https://wcfcba.aruba.it/" minOccurs="0" name="Customer" nillable="true" type="q273:Customer" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element xmlns:q274="https://wcfcba.aruba.it/" minOccurs="0" name="FraudFields" nillable="true" type="q274:FraudFields" />
+      <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+      <xs:element xmlns:q275="https://wcfcba.aruba.it/" minOccurs="0" name="Ingenico" nillable="true" type="q275:HostedCheckoutCreateIngenico" />
+      <xs:element xmlns:q276="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Language" type="q276:Language" />
+      <xs:element xmlns:q277="https://wcfcba.aruba.it/" minOccurs="0" name="Order" nillable="true" type="q277:Order" />
+      <xs:element minOccurs="0" name="OrderId" nillable="true" type="xs:string" />
+      <xs:element xmlns:q278="https://wcfcba.aruba.it/" minOccurs="0" name="PayPal" nillable="true" type="q278:HostedCheckoutCreatePayPal" />
+      <xs:element minOccurs="0" name="ProductTypeId" type="xs:int" />
+      <xs:element xmlns:q279="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q279:Provider" />
+      <xs:element xmlns:q280="https://wcfcba.aruba.it/" minOccurs="0" name="Sella" nillable="true" type="q280:HostedCheckoutCreateSella" />
+      <xs:element minOccurs="0" name="Tokenize" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q281="https://wcfcba.aruba.it/" name="HostedCheckoutCreate_RequestData" nillable="true" type="q281:HostedCheckoutCreate_RequestData" />
+  <xs:complexType name="CardPaymentMethodSpecificInputBase">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q282="https://wcfcba.aruba.it/" base="q282:AbstractCardPaymentMethodSpecificInput">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ThreeDSecure" nillable="true" type="q282:ThreeDSecureBase" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q283="https://wcfcba.aruba.it/" name="CardPaymentMethodSpecificInputBase" nillable="true" type="q283:CardPaymentMethodSpecificInputBase" />
+  <xs:complexType name="ThreeDSecureBase">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q284="https://wcfcba.aruba.it/" base="q284:AbstractThreeDSecure">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q285="https://wcfcba.aruba.it/" name="ThreeDSecureBase" nillable="true" type="q285:ThreeDSecureBase" />
+  <xs:complexType name="HostedCheckoutCreateIngenico">
+    <xs:sequence>
+      <xs:element xmlns:q286="https://wcfcba.aruba.it/" minOccurs="0" name="DeviceRestrictTo" nillable="true" type="q286:HostedCheckoutCreateIngenicoDevice" />
+      <xs:element minOccurs="0" name="IsRecurring" nillable="true" type="xs:boolean" />
+      <xs:element xmlns:q287="https://wcfcba.aruba.it/" minOccurs="0" name="PaymentProductGroupsRestrictTo" nillable="true" type="q287:ArrayOfPaymentProductGroup" />
+      <xs:element minOccurs="0" name="ReturnURL" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShowResultPage" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Variant" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q288="https://wcfcba.aruba.it/" name="HostedCheckoutCreateIngenico" nillable="true" type="q288:HostedCheckoutCreateIngenico" />
+  <xs:complexType name="HostedCheckoutCreateIngenicoDevice">
+    <xs:sequence>
+      <xs:element xmlns:q289="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q289:Device" />
+      <xs:element minOccurs="0" name="Device_ID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q290="https://wcfcba.aruba.it/" name="HostedCheckoutCreateIngenicoDevice" nillable="true" type="q290:HostedCheckoutCreateIngenicoDevice" />
+  <xs:complexType name="ArrayOfPaymentProductGroup">
+    <xs:sequence>
+      <xs:element xmlns:q291="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="PaymentProductGroup" type="q291:PaymentProductGroup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q292="https://wcfcba.aruba.it/" name="ArrayOfPaymentProductGroup" nillable="true" type="q292:ArrayOfPaymentProductGroup" />
+  <xs:simpleType name="PaymentProductGroup">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ONLINE" />
+      <xs:enumeration value="DEFERRED" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element xmlns:q293="https://wcfcba.aruba.it/" name="PaymentProductGroup" nillable="true" type="q293:PaymentProductGroup" />
+  <xs:complexType name="HostedCheckoutCreatePayPal">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CancelURL" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReturnURL" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q294="https://wcfcba.aruba.it/" name="HostedCheckoutCreatePayPal" nillable="true" type="q294:HostedCheckoutCreatePayPal" />
+  <xs:complexType name="HostedCheckoutCreateSella">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SecureType" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q295="https://wcfcba.aruba.it/" name="HostedCheckoutCreateSella" nillable="true" type="q295:HostedCheckoutCreateSella" />
+  <xs:element name="HostedCheckoutCreateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q296="https://wcfcba.aruba.it/" minOccurs="0" name="HostedCheckoutCreateResult" nillable="true" type="q296:HostedCheckoutCreate_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="HostedCheckoutCreate_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q297="https://wcfcba.aruba.it/" base="q297:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CBA_Transation_ID" nillable="true" type="ser:guid" />
+          <xs:element minOccurs="0" name="Payment_Url" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ShopTransactionId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q298="https://wcfcba.aruba.it/" name="HostedCheckoutCreate_Response" nillable="true" type="q298:HostedCheckoutCreate_Response" />
+  <xs:element name="HostedCheckoutGet">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q299="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q299:HostedCheckoutGet_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="HostedCheckoutGet_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="Transaction_Item_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q300="https://wcfcba.aruba.it/" name="HostedCheckoutGet_Request" nillable="true" type="q300:HostedCheckoutGet_Request" />
+  <xs:element name="HostedCheckoutGetResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q301="https://wcfcba.aruba.it/" minOccurs="0" name="HostedCheckoutGetResult" nillable="true" type="q301:HostedCheckoutGet_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="HostedCheckoutGet_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q302="https://wcfcba.aruba.it/" base="q302:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Ingenico" nillable="true" type="q302:HostedCheckoutGet_Response.IngenicoCheckout" />
+          <xs:element minOccurs="0" name="IsNewDevice" type="xs:boolean" />
+          <xs:element xmlns:q303="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Response" minOccurs="0" name="OrderInfo" nillable="true" type="q303:OrderInfo" />
+          <xs:element xmlns:q304="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Status" nillable="true" type="q304:HostedCheckoutStatus" />
+          <xs:element minOccurs="0" name="TransactionInfo" nillable="true" type="q302:TransactionInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q305="https://wcfcba.aruba.it/" name="HostedCheckoutGet_Response" nillable="true" type="q305:HostedCheckoutGet_Response" />
+  <xs:complexType name="HostedCheckoutGet_Response.IngenicoCheckout">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AmountPaid" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PaymentMethod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusCategory" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusCode" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q306="https://wcfcba.aruba.it/" name="HostedCheckoutGet_Response.IngenicoCheckout" nillable="true" type="q306:HostedCheckoutGet_Response.IngenicoCheckout" />
+  <xs:complexType name="TransactionInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="AutomaticPayment" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element xmlns:q307="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Currency" type="q307:Currency" />
+      <xs:element minOccurs="0" name="CustomInfo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Date_Ins" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Date_Mod" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="Order_ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Paid_Date" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ProductType_ID" type="xs:int" />
+      <xs:element xmlns:q308="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q308:TransactionState" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TestPayment" type="xs:boolean" />
+      <xs:element xmlns:q309="https://wcfcba.aruba.it/" minOccurs="0" name="TransactionInfo_Items" nillable="true" type="q309:ArrayOfTransactionInfo_Item" />
+      <xs:element minOccurs="0" name="UserType_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="User_Certified" type="xs:boolean" />
+      <xs:element minOccurs="0" name="User_Ins" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_Mod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q310="https://wcfcba.aruba.it/" name="TransactionInfo" nillable="true" type="q310:TransactionInfo" />
+  <xs:complexType name="ArrayOfTransactionInfo_Item">
+    <xs:sequence>
+      <xs:element xmlns:q311="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="TransactionInfo_Item" nillable="true" type="q311:TransactionInfo_Item" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q312="https://wcfcba.aruba.it/" name="ArrayOfTransactionInfo_Item" nillable="true" type="q312:ArrayOfTransactionInfo_Item" />
+  <xs:complexType name="TransactionInfo_Item">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Amount_Fee" type="xs:decimal" />
+      <xs:element minOccurs="0" name="AuthorizationCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BankTransactionId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Date_Ins" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Date_Mod" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q313="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q313:Device" />
+      <xs:element minOccurs="0" name="Device_ID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Error_Code" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Error_Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="IsNewDevice" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Paid_Date" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q314="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q314:Provider" />
+      <xs:element minOccurs="0" name="Provider_Error_Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShopTransactionId" nillable="true" type="xs:string" />
+      <xs:element xmlns:q315="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q315:TransactionItemState" />
+      <xs:element minOccurs="0" name="UserError" type="xs:boolean" />
+      <xs:element minOccurs="0" name="User_Ins" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_Mod" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q316="https://wcfcba.aruba.it/" name="TransactionInfo_Item" nillable="true" type="q316:TransactionInfo_Item" />
+  <xs:element name="HostedCheckoutProductsGet">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q317="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q317:HostedCheckoutProductsGet_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="HostedCheckoutProductsGet_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AllowsTokenization" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q318="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Currency" nillable="true" type="q318:Currency" />
+      <xs:element xmlns:q319="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Providers" nillable="true" type="q319:ArrayOfProvider" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q320="https://wcfcba.aruba.it/" name="HostedCheckoutProductsGet_Request" nillable="true" type="q320:HostedCheckoutProductsGet_Request" />
+  <xs:element name="HostedCheckoutProductsGetResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q321="https://wcfcba.aruba.it/" minOccurs="0" name="HostedCheckoutProductsGetResult" nillable="true" type="q321:HostedCheckoutProductsGet_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="HostedCheckoutProductsGet_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q322="https://wcfcba.aruba.it/" base="q322:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Ingenico" nillable="true" type="q322:ArrayOfPaymentProductGroup" />
+          <xs:element minOccurs="0" name="PayPal" nillable="true" type="q322:ArrayOfPaymentProductGroup" />
+          <xs:element minOccurs="0" name="Sella" nillable="true" type="q322:ArrayOfPaymentProductGroup" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q323="https://wcfcba.aruba.it/" name="HostedCheckoutProductsGet_Response" nillable="true" type="q323:HostedCheckoutProductsGet_Response" />
+  <xs:element name="CompleteTransaction_BancaSella">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="shopLogin" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="paymentTransaction" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CompleteTransaction_BancaSellaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q324="https://wcfcba.aruba.it/" minOccurs="0" name="CompleteTransaction_BancaSellaResult" nillable="true" type="q324:CompleteTransaction_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CompleteTransaction_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q325="https://wcfcba.aruba.it/" base="q325:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+          <xs:element xmlns:q326="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Response" minOccurs="0" name="DecryptedData" nillable="true" type="q326:DecryptedData" />
+          <xs:element minOccurs="0" name="IsNewDevice" type="xs:boolean" />
+          <xs:element xmlns:q327="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Response" minOccurs="0" name="OrderInfo" nillable="true" type="q327:OrderInfo" />
+          <xs:element minOccurs="0" name="ProviderErrorCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SourceTypeValue" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Transation_ID" nillable="true" type="ser:guid" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q328="https://wcfcba.aruba.it/" name="CompleteTransaction_Response" nillable="true" type="q328:CompleteTransaction_Response" />
+  <xs:element name="CompleteTransaction_PayPal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="payerID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="transactionItem_ID" type="ser:guid" />
+        <xs:element minOccurs="0" name="correlation_ID" type="ser:guid" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CompleteTransaction_PayPalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q329="https://wcfcba.aruba.it/" minOccurs="0" name="CompleteTransaction_PayPalResult" nillable="true" type="q329:CompleteTransaction_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTransactionInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q330="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q330:GetTransactionInfo_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetTransactionInfo_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="Transaction_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q331="https://wcfcba.aruba.it/" name="GetTransactionInfo_Request" nillable="true" type="q331:GetTransactionInfo_Request" />
+  <xs:element name="GetTransactionInfoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q332="https://wcfcba.aruba.it/" minOccurs="0" name="GetTransactionInfoResult" nillable="true" type="q332:GetTransactionInfo_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetTransactionInfo_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q333="https://wcfcba.aruba.it/" base="q333:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="TransactionInfo" nillable="true" type="q333:TransactionInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q334="https://wcfcba.aruba.it/" name="GetTransactionInfo_Response" nillable="true" type="q334:GetTransactionInfo_Response" />
+  <xs:element name="GetDeviceInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q335="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q335:GetDeviceInfo_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetDeviceInfo_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element xmlns:q336="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q336:Device" />
+      <xs:element minOccurs="0" name="Device_ID" type="xs:int" />
+      <xs:element xmlns:q337="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q337:Provider" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q338="https://wcfcba.aruba.it/" name="GetDeviceInfo_Request" nillable="true" type="q338:GetDeviceInfo_Request" />
+  <xs:element name="GetDeviceInfoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q339="https://wcfcba.aruba.it/" minOccurs="0" name="GetDeviceInfoResult" nillable="true" type="q339:GetDeviceInfo_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetDeviceInfo_Response">
+    <xs:sequence>
+      <xs:element xmlns:q340="https://wcfcba.aruba.it/" minOccurs="0" name="Device" nillable="true" type="q340:GetDeviceInfo_Response.DeviceData" />
+      <xs:element xmlns:q341="https://wcfcba.aruba.it/" minOccurs="0" name="Result_Data" nillable="true" type="q341:CBA_Result_Data" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q342="https://wcfcba.aruba.it/" name="GetDeviceInfo_Response" nillable="true" type="q342:GetDeviceInfo_Response" />
+  <xs:complexType name="GetDeviceInfo_Response.DeviceData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q343="https://wcfcba.aruba.it/" minOccurs="0" name="Logins" nillable="true" type="q343:ArrayOfGetDeviceInfo_Response.Login" />
+      <xs:element xmlns:q344="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q344:DeviceState" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q345="https://wcfcba.aruba.it/" name="GetDeviceInfo_Response.DeviceData" nillable="true" type="q345:GetDeviceInfo_Response.DeviceData" />
+  <xs:complexType name="ArrayOfGetDeviceInfo_Response.Login">
+    <xs:sequence>
+      <xs:element xmlns:q346="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="GetDeviceInfo_Response.Login" nillable="true" type="q346:GetDeviceInfo_Response.Login" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q347="https://wcfcba.aruba.it/" name="ArrayOfGetDeviceInfo_Response.Login" nillable="true" type="q347:ArrayOfGetDeviceInfo_Response.Login" />
+  <xs:complexType name="GetDeviceInfo_Response.Login">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserTypeID_CBA" type="xs:int" />
+      <xs:element minOccurs="0" name="User_CBA" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q348="https://wcfcba.aruba.it/" name="GetDeviceInfo_Response.Login" nillable="true" type="q348:GetDeviceInfo_Response.Login" />
+  <xs:complexType name="GetDeviceInfo_Response.DeviceDataOfGetDeviceInfo_Response.MandateInfox1hpqbwX">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="GetDeviceInfo_Response.DeviceDataOf{0}{#}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="GetDeviceInfo_Response.MandateInfo" Namespace="https://wcfcba.aruba.it/" NestedLevel="1" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q349="https://wcfcba.aruba.it/" base="q349:GetDeviceInfo_Response.DeviceData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Metedata" nillable="true" type="q349:GetDeviceInfo_Response.MandateInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q350="https://wcfcba.aruba.it/" name="GetDeviceInfo_Response.DeviceDataOfGetDeviceInfo_Response.MandateInfox1hpqbwX" nillable="true" type="q350:GetDeviceInfo_Response.DeviceDataOfGetDeviceInfo_Response.MandateInfox1hpqbwX" />
+  <xs:complexType name="GetDeviceInfo_Response.MandateInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CancelledDatetime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DebitorIban" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DebitorName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpiredDatetime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IbanTrusted" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastRequestedPaymentDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MandateType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentFrequency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PreSignedDocumentUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StoredDatetime" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q351="https://wcfcba.aruba.it/" name="GetDeviceInfo_Response.MandateInfo" nillable="true" type="q351:GetDeviceInfo_Response.MandateInfo" />
+  <xs:complexType name="GetDeviceInfo_Response.DeviceDataOfGetDeviceInfo_Response.ArubaCloudWalletInfox1hpqbwX">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="GetDeviceInfo_Response.DeviceDataOf{0}{#}" Namespace="https://wcfcba.aruba.it/" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="GetDeviceInfo_Response.ArubaCloudWalletInfo" Namespace="https://wcfcba.aruba.it/" NestedLevel="1" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q352="https://wcfcba.aruba.it/" base="q352:GetDeviceInfo_Response.DeviceData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Metedata" nillable="true" type="q352:GetDeviceInfo_Response.ArubaCloudWalletInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q353="https://wcfcba.aruba.it/" name="GetDeviceInfo_Response.DeviceDataOfGetDeviceInfo_Response.ArubaCloudWalletInfox1hpqbwX" nillable="true" type="q353:GetDeviceInfo_Response.DeviceDataOfGetDeviceInfo_Response.ArubaCloudWalletInfox1hpqbwX" />
+  <xs:complexType name="GetDeviceInfo_Response.ArubaCloudWalletInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountCloud_Masked" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Balance" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Limit" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="UserType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WalletValue_SHA2" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q354="https://wcfcba.aruba.it/" name="GetDeviceInfo_Response.ArubaCloudWalletInfo" nillable="true" type="q354:GetDeviceInfo_Response.ArubaCloudWalletInfo" />
+  <xs:element name="GetTransactionStateByOrderId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q355="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q355:GetTransactionStateByOrderId_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetTransactionStateByOrderId_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="Order_ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q356="https://wcfcba.aruba.it/" name="GetTransactionStateByOrderId_Request" nillable="true" type="q356:GetTransactionStateByOrderId_Request" />
+  <xs:element name="GetTransactionStateByOrderIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q357="https://wcfcba.aruba.it/" minOccurs="0" name="GetTransactionStateByOrderIdResult" nillable="true" type="q357:GetTransactionStateByOrderId_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetTransactionStateByOrderId_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q358="https://wcfcba.aruba.it/" base="q358:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="FailedCount" type="xs:int" />
+          <xs:element xmlns:q359="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" nillable="true" type="q359:TransactionState" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q360="https://wcfcba.aruba.it/" name="GetTransactionStateByOrderId_Response" nillable="true" type="q360:GetTransactionStateByOrderId_Response" />
+  <xs:element name="SearchTransaction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q361="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q361:SearchTransaction_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchTransaction_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="Date_Ins_From" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Date_Ins_To" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IncludeAccountTransactions" type="xs:boolean" />
+      <xs:element xmlns:q362="https://wcfcba.aruba.it/" minOccurs="0" name="Logins" nillable="true" type="q362:ArrayOfSearchTransaction_Request.Login" />
+      <xs:element minOccurs="0" name="OrderId" nillable="true" type="xs:string" />
+      <xs:element xmlns:q363="https://wcfcba.aruba.it/" minOccurs="0" name="Pagination" nillable="true" type="q363:SearchTransaction_Request.SearchTransaction_RequestPagination" />
+      <xs:element minOccurs="0" name="PayPalLogin" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TokenMasked" nillable="true" type="xs:string" />
+      <xs:element xmlns:q364="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="TransactionState" nillable="true" type="q364:TransactionState" />
+      <xs:element minOccurs="0" name="Transation_ID" nillable="true" type="ser:guid" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q365="https://wcfcba.aruba.it/" name="SearchTransaction_Request" nillable="true" type="q365:SearchTransaction_Request" />
+  <xs:complexType name="ArrayOfSearchTransaction_Request.Login">
+    <xs:sequence>
+      <xs:element xmlns:q366="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchTransaction_Request.Login" nillable="true" type="q366:SearchTransaction_Request.Login" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q367="https://wcfcba.aruba.it/" name="ArrayOfSearchTransaction_Request.Login" nillable="true" type="q367:ArrayOfSearchTransaction_Request.Login" />
+  <xs:complexType name="SearchTransaction_Request.Login">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserType_ID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="User_Login" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q368="https://wcfcba.aruba.it/" name="SearchTransaction_Request.Login" nillable="true" type="q368:SearchTransaction_Request.Login" />
+  <xs:complexType name="SearchTransaction_Request.SearchTransaction_RequestPagination">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q369="https://wcfcba.aruba.it/" base="q369:Pagination">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Descending" type="xs:boolean" />
+          <xs:element minOccurs="0" name="OrderBy" type="q369:SearchTransaction_Request.SearchTransaction_RequestPagination.OrderByFields" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q370="https://wcfcba.aruba.it/" name="SearchTransaction_Request.SearchTransaction_RequestPagination" nillable="true" type="q370:SearchTransaction_Request.SearchTransaction_RequestPagination" />
+  <xs:complexType name="Pagination">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PageIndex" type="xs:int" />
+      <xs:element minOccurs="0" name="PageSize" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q371="https://wcfcba.aruba.it/" name="Pagination" nillable="true" type="q371:Pagination" />
+  <xs:simpleType name="SearchTransaction_Request.SearchTransaction_RequestPagination.OrderByFields">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ID" />
+      <xs:enumeration value="Order_ID" />
+      <xs:enumeration value="State" />
+      <xs:enumeration value="Amount" />
+      <xs:enumeration value="Description" />
+      <xs:enumeration value="Date_Ins" />
+      <xs:enumeration value="TokenMasked" />
+      <xs:enumeration value="Username" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element xmlns:q372="https://wcfcba.aruba.it/" name="SearchTransaction_Request.SearchTransaction_RequestPagination.OrderByFields" nillable="true" type="q372:SearchTransaction_Request.SearchTransaction_RequestPagination.OrderByFields" />
+  <xs:element name="SearchTransactionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q373="https://wcfcba.aruba.it/" minOccurs="0" name="SearchTransactionResult" nillable="true" type="q373:SearchTransaction_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchTransaction_Response">
+    <xs:sequence>
+      <xs:element xmlns:q374="https://wcfcba.aruba.it/" minOccurs="0" name="Result_Data" nillable="true" type="q374:CBA_Result_Data" />
+      <xs:element xmlns:q375="https://wcfcba.aruba.it/" minOccurs="0" name="Transactions" nillable="true" type="q375:ArrayOfSearchTransaction_Transaction" />
+      <xs:element minOccurs="0" name="VirtualItemCount" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q376="https://wcfcba.aruba.it/" name="SearchTransaction_Response" nillable="true" type="q376:SearchTransaction_Response" />
+  <xs:complexType name="ArrayOfSearchTransaction_Transaction">
+    <xs:sequence>
+      <xs:element xmlns:q377="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchTransaction_Transaction" nillable="true" type="q377:SearchTransaction_Transaction" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q378="https://wcfcba.aruba.it/" name="ArrayOfSearchTransaction_Transaction" nillable="true" type="q378:ArrayOfSearchTransaction_Transaction" />
+  <xs:complexType name="SearchTransaction_Transaction">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Account_ID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Autogenerated" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element xmlns:q379="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Currency" type="q379:Currency" />
+      <xs:element minOccurs="0" name="CustomInfo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Date_Ins" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Date_Mod" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="Order_ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Paid_Date" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ProductType_Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductType_ID" type="xs:int" />
+      <xs:element xmlns:q380="https://wcfcba.aruba.it/" minOccurs="0" name="SearchTransaction_Transaction_Items" nillable="true" type="q380:ArrayOfSearchTransaction_Transaction_Item" />
+      <xs:element xmlns:q381="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q381:TransactionState" />
+      <xs:element minOccurs="0" name="UserType_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="User_Certified" type="xs:boolean" />
+      <xs:element minOccurs="0" name="User_Ins" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_Mod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WCFMethod_ID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q382="https://wcfcba.aruba.it/" name="SearchTransaction_Transaction" nillable="true" type="q382:SearchTransaction_Transaction" />
+  <xs:complexType name="ArrayOfSearchTransaction_Transaction_Item">
+    <xs:sequence>
+      <xs:element xmlns:q383="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchTransaction_Transaction_Item" nillable="true" type="q383:SearchTransaction_Transaction_Item" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q384="https://wcfcba.aruba.it/" name="ArrayOfSearchTransaction_Transaction_Item" nillable="true" type="q384:ArrayOfSearchTransaction_Transaction_Item" />
+  <xs:complexType name="SearchTransaction_Transaction_Item">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="AuthorizationCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BankTransactionId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Date_Ins" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Date_Mod" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q385="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q385:Device" />
+      <xs:element minOccurs="0" name="Device_ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Device_ID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Device_Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Error_Code" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Error_Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="IsNewDevice" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Paid_Date" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q386="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q386:Provider" />
+      <xs:element minOccurs="0" name="ShopSella_Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShopTransactionId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Shop_ID" nillable="true" type="xs:int" />
+      <xs:element xmlns:q387="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q387:TransactionItemState" />
+      <xs:element minOccurs="0" name="TokenExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TokenMasked" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Transaction_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="User_Ins" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_Mod" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q388="https://wcfcba.aruba.it/" name="SearchTransaction_Transaction_Item" nillable="true" type="q388:SearchTransaction_Transaction_Item" />
+  <xs:element name="SearchTransactionByDevices">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q389="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q389:SearchTransactionDevice_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchTransactionDevice_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element xmlns:q390="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Devices_ID" nillable="true" type="q390:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q391="https://wcfcba.aruba.it/" name="SearchTransactionDevice_Request" nillable="true" type="q391:SearchTransactionDevice_Request" />
+  <xs:element name="SearchTransactionByDevicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q392="https://wcfcba.aruba.it/" minOccurs="0" name="SearchTransactionByDevicesResult" nillable="true" type="q392:SearchTransaction_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchCreditCard">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q393="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q393:SearchCreditCard_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchCreditCard_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Card_ExpiryDate_From" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Card_ExpiryDate_To" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Card_ID" nillable="true" type="xs:int" />
+      <xs:element xmlns:q394="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Card_State" nillable="true" type="q394:CardState" />
+      <xs:element minOccurs="0" name="Card_TokenMasked" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element xmlns:q395="https://wcfcba.aruba.it/" minOccurs="0" name="Logins" nillable="true" type="q395:ArrayOfSearchCreditCard_Request.Login" />
+      <xs:element xmlns:q396="https://wcfcba.aruba.it/" minOccurs="0" name="Pagination" nillable="true" type="q396:SearchCreditCard_Request.SearchCreditCard_RequestPagination" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q397="https://wcfcba.aruba.it/" name="SearchCreditCard_Request" nillable="true" type="q397:SearchCreditCard_Request" />
+  <xs:complexType name="ArrayOfSearchCreditCard_Request.Login">
+    <xs:sequence>
+      <xs:element xmlns:q398="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchCreditCard_Request.Login" nillable="true" type="q398:SearchCreditCard_Request.Login" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q399="https://wcfcba.aruba.it/" name="ArrayOfSearchCreditCard_Request.Login" nillable="true" type="q399:ArrayOfSearchCreditCard_Request.Login" />
+  <xs:complexType name="SearchCreditCard_Request.Login">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserType_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="User_Login" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q400="https://wcfcba.aruba.it/" name="SearchCreditCard_Request.Login" nillable="true" type="q400:SearchCreditCard_Request.Login" />
+  <xs:complexType name="SearchCreditCard_Request.SearchCreditCard_RequestPagination">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q401="https://wcfcba.aruba.it/" base="q401:Pagination">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Descending" type="xs:boolean" />
+          <xs:element minOccurs="0" name="OrderBy" type="q401:SearchCreditCard_Request.SearchCreditCard_RequestPagination.OrderByFields" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q402="https://wcfcba.aruba.it/" name="SearchCreditCard_Request.SearchCreditCard_RequestPagination" nillable="true" type="q402:SearchCreditCard_Request.SearchCreditCard_RequestPagination" />
+  <xs:simpleType name="SearchCreditCard_Request.SearchCreditCard_RequestPagination.OrderByFields">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ID" />
+      <xs:enumeration value="State" />
+      <xs:enumeration value="TokenMasked" />
+      <xs:enumeration value="TokenExpiryDate" />
+      <xs:enumeration value="Description" />
+      <xs:enumeration value="Date_Ins" />
+      <xs:enumeration value="User_Ins" />
+      <xs:enumeration value="Date_Mod" />
+      <xs:enumeration value="User_Mod" />
+      <xs:enumeration value="Rank" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element xmlns:q403="https://wcfcba.aruba.it/" name="SearchCreditCard_Request.SearchCreditCard_RequestPagination.OrderByFields" nillable="true" type="q403:SearchCreditCard_Request.SearchCreditCard_RequestPagination.OrderByFields" />
+  <xs:element name="SearchCreditCardResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q404="https://wcfcba.aruba.it/" minOccurs="0" name="SearchCreditCardResult" nillable="true" type="q404:SearchCreditCard_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchCreditCard_Response">
+    <xs:sequence>
+      <xs:element xmlns:q405="https://wcfcba.aruba.it/" minOccurs="0" name="CreditCards" nillable="true" type="q405:ArrayOfSearchCreditCard_Response.CreditCard" />
+      <xs:element xmlns:q406="https://wcfcba.aruba.it/" minOccurs="0" name="Result_Data" nillable="true" type="q406:CBA_Result_Data" />
+      <xs:element minOccurs="0" name="VirtualItemCount" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q407="https://wcfcba.aruba.it/" name="SearchCreditCard_Response" nillable="true" type="q407:SearchCreditCard_Response" />
+  <xs:complexType name="ArrayOfSearchCreditCard_Response.CreditCard">
+    <xs:sequence>
+      <xs:element xmlns:q408="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchCreditCard_Response.CreditCard" nillable="true" type="q408:SearchCreditCard_Response.CreditCard" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q409="https://wcfcba.aruba.it/" name="ArrayOfSearchCreditCard_Response.CreditCard" nillable="true" type="q409:ArrayOfSearchCreditCard_Response.CreditCard" />
+  <xs:complexType name="SearchCreditCard_Response.CreditCard">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Date_Ins" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Date_Mod" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DeviceId" type="xs:int" />
+      <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element xmlns:q410="https://wcfcba.aruba.it/" minOccurs="0" name="Logins" nillable="true" type="q410:ArrayOfSearchCreditCard_Response.CreditCard.Login" />
+      <xs:element minOccurs="0" name="Rank" type="xs:int" />
+      <xs:element xmlns:q411="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q411:CardState" />
+      <xs:element minOccurs="0" name="TokenExpiryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TokenMasked" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_Ins" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_Mod" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q412="https://wcfcba.aruba.it/" name="SearchCreditCard_Response.CreditCard" nillable="true" type="q412:SearchCreditCard_Response.CreditCard" />
+  <xs:complexType name="ArrayOfSearchCreditCard_Response.CreditCard.Login">
+    <xs:sequence>
+      <xs:element xmlns:q413="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchCreditCard_Response.CreditCard.Login" nillable="true" type="q413:SearchCreditCard_Response.CreditCard.Login" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q414="https://wcfcba.aruba.it/" name="ArrayOfSearchCreditCard_Response.CreditCard.Login" nillable="true" type="q414:ArrayOfSearchCreditCard_Response.CreditCard.Login" />
+  <xs:complexType name="SearchCreditCard_Response.CreditCard.Login">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserTypeID_CBA" type="xs:int" />
+      <xs:element minOccurs="0" name="User_CBA" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q415="https://wcfcba.aruba.it/" name="SearchCreditCard_Response.CreditCard.Login" nillable="true" type="q415:SearchCreditCard_Response.CreditCard.Login" />
+  <xs:element name="SearchCreditCardGroup">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q416="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q416:SearchCreditCard_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchCreditCardGroupResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q417="https://wcfcba.aruba.it/" minOccurs="0" name="SearchCreditCardGroupResult" nillable="true" type="q417:SearchCreditCardGroup_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchCreditCardGroup_Response">
+    <xs:sequence>
+      <xs:element xmlns:q418="https://wcfcba.aruba.it/" minOccurs="0" name="CreditCardGroups" nillable="true" type="q418:ArrayOfSearchCreditCardGroup_Response.CreditCardGroup" />
+      <xs:element xmlns:q419="https://wcfcba.aruba.it/" minOccurs="0" name="Result_Data" nillable="true" type="q419:CBA_Result_Data" />
+      <xs:element minOccurs="0" name="VirtualItemCount" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q420="https://wcfcba.aruba.it/" name="SearchCreditCardGroup_Response" nillable="true" type="q420:SearchCreditCardGroup_Response" />
+  <xs:complexType name="ArrayOfSearchCreditCardGroup_Response.CreditCardGroup">
+    <xs:sequence>
+      <xs:element xmlns:q421="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchCreditCardGroup_Response.CreditCardGroup" nillable="true" type="q421:SearchCreditCardGroup_Response.CreditCardGroup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q422="https://wcfcba.aruba.it/" name="ArrayOfSearchCreditCardGroup_Response.CreditCardGroup" nillable="true" type="q422:ArrayOfSearchCreditCardGroup_Response.CreditCardGroup" />
+  <xs:complexType name="SearchCreditCardGroup_Response.CreditCardGroup">
+    <xs:sequence>
+      <xs:element xmlns:q423="https://wcfcba.aruba.it/" minOccurs="0" name="CreditCards" nillable="true" type="q423:ArrayOfSearchCreditCardGroup_Response.CreditCard" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Rank" type="xs:int" />
+      <xs:element minOccurs="0" name="TokenMasked" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q424="https://wcfcba.aruba.it/" name="SearchCreditCardGroup_Response.CreditCardGroup" nillable="true" type="q424:SearchCreditCardGroup_Response.CreditCardGroup" />
+  <xs:complexType name="ArrayOfSearchCreditCardGroup_Response.CreditCard">
+    <xs:sequence>
+      <xs:element xmlns:q425="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchCreditCardGroup_Response.CreditCard" nillable="true" type="q425:SearchCreditCardGroup_Response.CreditCard" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q426="https://wcfcba.aruba.it/" name="ArrayOfSearchCreditCardGroup_Response.CreditCard" nillable="true" type="q426:ArrayOfSearchCreditCardGroup_Response.CreditCard" />
+  <xs:complexType name="SearchCreditCardGroup_Response.CreditCard">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Account_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeviceId" type="xs:int" />
+      <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element xmlns:q427="https://wcfcba.aruba.it/" minOccurs="0" name="Logins" nillable="true" type="q427:ArrayOfSearchCreditCardGroup_Response.CreditCard.Login" />
+      <xs:element xmlns:q428="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q428:CardState" />
+      <xs:element minOccurs="0" name="TokenExpiryDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q429="https://wcfcba.aruba.it/" name="SearchCreditCardGroup_Response.CreditCard" nillable="true" type="q429:SearchCreditCardGroup_Response.CreditCard" />
+  <xs:complexType name="ArrayOfSearchCreditCardGroup_Response.CreditCard.Login">
+    <xs:sequence>
+      <xs:element xmlns:q430="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchCreditCardGroup_Response.CreditCard.Login" nillable="true" type="q430:SearchCreditCardGroup_Response.CreditCard.Login" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q431="https://wcfcba.aruba.it/" name="ArrayOfSearchCreditCardGroup_Response.CreditCard.Login" nillable="true" type="q431:ArrayOfSearchCreditCardGroup_Response.CreditCard.Login" />
+  <xs:complexType name="SearchCreditCardGroup_Response.CreditCard.Login">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserTypeID_CBA" type="xs:int" />
+      <xs:element minOccurs="0" name="User_CBA" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q432="https://wcfcba.aruba.it/" name="SearchCreditCardGroup_Response.CreditCard.Login" nillable="true" type="q432:SearchCreditCardGroup_Response.CreditCard.Login" />
+  <xs:element name="SearchExpiringDevices">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q433="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q433:SearchExpiringDevices_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchExpiringDevices_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Card_ExpiryDate_From" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Card_ExpiryDate_To" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q434="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Card_State" nillable="true" type="q434:CardState" />
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element xmlns:q435="https://wcfcba.aruba.it/" minOccurs="0" name="Pagination" nillable="true" type="q435:SearchExpiringDevices_Request.SearchExpiringDevices_RequestPagination" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q436="https://wcfcba.aruba.it/" name="SearchExpiringDevices_Request" nillable="true" type="q436:SearchExpiringDevices_Request" />
+  <xs:complexType name="SearchExpiringDevices_Request.SearchExpiringDevices_RequestPagination">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q437="https://wcfcba.aruba.it/" base="q437:Pagination">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Descending" type="xs:boolean" />
+          <xs:element minOccurs="0" name="OrderBy" type="q437:SearchExpiringDevices_Request.SearchExpiringDevices_RequestPagination.OrderByFields" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q438="https://wcfcba.aruba.it/" name="SearchExpiringDevices_Request.SearchExpiringDevices_RequestPagination" nillable="true" type="q438:SearchExpiringDevices_Request.SearchExpiringDevices_RequestPagination" />
+  <xs:simpleType name="SearchExpiringDevices_Request.SearchExpiringDevices_RequestPagination.OrderByFields">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="TokenMasked" />
+      <xs:enumeration value="Description" />
+      <xs:enumeration value="Rank" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element xmlns:q439="https://wcfcba.aruba.it/" name="SearchExpiringDevices_Request.SearchExpiringDevices_RequestPagination.OrderByFields" nillable="true" type="q439:SearchExpiringDevices_Request.SearchExpiringDevices_RequestPagination.OrderByFields" />
+  <xs:element name="SearchExpiringDevicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q440="https://wcfcba.aruba.it/" minOccurs="0" name="SearchExpiringDevicesResult" nillable="true" type="q440:SearchExpiringDevices_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchExpiringDevices_Response">
+    <xs:sequence>
+      <xs:element xmlns:q441="https://wcfcba.aruba.it/" minOccurs="0" name="ExpiringDeviceGroups" nillable="true" type="q441:ArrayOfSearchExpiringDevices_Response.ExpiringDeviceGroup" />
+      <xs:element xmlns:q442="https://wcfcba.aruba.it/" minOccurs="0" name="Result_Data" nillable="true" type="q442:CBA_Result_Data" />
+      <xs:element minOccurs="0" name="VirtualItemCount" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q443="https://wcfcba.aruba.it/" name="SearchExpiringDevices_Response" nillable="true" type="q443:SearchExpiringDevices_Response" />
+  <xs:complexType name="ArrayOfSearchExpiringDevices_Response.ExpiringDeviceGroup">
+    <xs:sequence>
+      <xs:element xmlns:q444="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchExpiringDevices_Response.ExpiringDeviceGroup" nillable="true" type="q444:SearchExpiringDevices_Response.ExpiringDeviceGroup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q445="https://wcfcba.aruba.it/" name="ArrayOfSearchExpiringDevices_Response.ExpiringDeviceGroup" nillable="true" type="q445:ArrayOfSearchExpiringDevices_Response.ExpiringDeviceGroup" />
+  <xs:complexType name="SearchExpiringDevices_Response.ExpiringDeviceGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element xmlns:q446="https://wcfcba.aruba.it/" minOccurs="0" name="Devices" nillable="true" type="q446:ArrayOfSearchExpiringDevices_Response.ExpiringDevice" />
+      <xs:element minOccurs="0" name="Rank" type="xs:int" />
+      <xs:element minOccurs="0" name="TokenMasked" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q447="https://wcfcba.aruba.it/" name="SearchExpiringDevices_Response.ExpiringDeviceGroup" nillable="true" type="q447:SearchExpiringDevices_Response.ExpiringDeviceGroup" />
+  <xs:complexType name="ArrayOfSearchExpiringDevices_Response.ExpiringDevice">
+    <xs:sequence>
+      <xs:element xmlns:q448="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchExpiringDevices_Response.ExpiringDevice" nillable="true" type="q448:SearchExpiringDevices_Response.ExpiringDevice" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q449="https://wcfcba.aruba.it/" name="ArrayOfSearchExpiringDevices_Response.ExpiringDevice" nillable="true" type="q449:ArrayOfSearchExpiringDevices_Response.ExpiringDevice" />
+  <xs:complexType name="SearchExpiringDevices_Response.ExpiringDevice">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Account_ID" type="xs:int" />
+      <xs:element xmlns:q450="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q450:Device" />
+      <xs:element minOccurs="0" name="DeviceId" type="xs:int" />
+      <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element xmlns:q451="https://wcfcba.aruba.it/" minOccurs="0" name="Logins" nillable="true" type="q451:ArrayOfSearchExpiringDevices_Response.ExpiringDevice.Login" />
+      <xs:element xmlns:q452="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q452:Provider" />
+      <xs:element xmlns:q453="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q453:CardState" />
+      <xs:element minOccurs="0" name="TokenExpiryDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q454="https://wcfcba.aruba.it/" name="SearchExpiringDevices_Response.ExpiringDevice" nillable="true" type="q454:SearchExpiringDevices_Response.ExpiringDevice" />
+  <xs:complexType name="ArrayOfSearchExpiringDevices_Response.ExpiringDevice.Login">
+    <xs:sequence>
+      <xs:element xmlns:q455="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchExpiringDevices_Response.ExpiringDevice.Login" nillable="true" type="q455:SearchExpiringDevices_Response.ExpiringDevice.Login" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q456="https://wcfcba.aruba.it/" name="ArrayOfSearchExpiringDevices_Response.ExpiringDevice.Login" nillable="true" type="q456:ArrayOfSearchExpiringDevices_Response.ExpiringDevice.Login" />
+  <xs:complexType name="SearchExpiringDevices_Response.ExpiringDevice.Login">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserTypeID_CBA" type="xs:int" />
+      <xs:element minOccurs="0" name="User_CBA" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q457="https://wcfcba.aruba.it/" name="SearchExpiringDevices_Response.ExpiringDevice.Login" nillable="true" type="q457:SearchExpiringDevices_Response.ExpiringDevice.Login" />
+  <xs:element name="SearchPayPalAgreement">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q458="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q458:SearchPayPalAgreement_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchPayPalAgreement_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Agreement_ID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" type="ser:guid" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element xmlns:q459="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device_State" nillable="true" type="q459:DeviceState" />
+      <xs:element minOccurs="0" name="LoginPayPal" nillable="true" type="xs:string" />
+      <xs:element xmlns:q460="https://wcfcba.aruba.it/" minOccurs="0" name="Logins" nillable="true" type="q460:ArrayOfSearchPayPalAgreement_Request.Login" />
+      <xs:element xmlns:q461="https://wcfcba.aruba.it/" minOccurs="0" name="Pagination" nillable="true" type="q461:SearchPayPalAgreement_Request.SearchPayPalBillingAgreement" />
+      <xs:element minOccurs="0" name="User_IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q462="https://wcfcba.aruba.it/" name="SearchPayPalAgreement_Request" nillable="true" type="q462:SearchPayPalAgreement_Request" />
+  <xs:complexType name="ArrayOfSearchPayPalAgreement_Request.Login">
+    <xs:sequence>
+      <xs:element xmlns:q463="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchPayPalAgreement_Request.Login" nillable="true" type="q463:SearchPayPalAgreement_Request.Login" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q464="https://wcfcba.aruba.it/" name="ArrayOfSearchPayPalAgreement_Request.Login" nillable="true" type="q464:ArrayOfSearchPayPalAgreement_Request.Login" />
+  <xs:complexType name="SearchPayPalAgreement_Request.Login">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserType_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="User_Login" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q465="https://wcfcba.aruba.it/" name="SearchPayPalAgreement_Request.Login" nillable="true" type="q465:SearchPayPalAgreement_Request.Login" />
+  <xs:complexType name="SearchPayPalAgreement_Request.SearchPayPalBillingAgreement">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q466="https://wcfcba.aruba.it/" base="q466:Pagination">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Descending" type="xs:boolean" />
+          <xs:element minOccurs="0" name="OrderBy" type="q466:SearchPayPalAgreement_Request.SearchPayPalBillingAgreement.OrderByFields" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q467="https://wcfcba.aruba.it/" name="SearchPayPalAgreement_Request.SearchPayPalBillingAgreement" nillable="true" type="q467:SearchPayPalAgreement_Request.SearchPayPalBillingAgreement" />
+  <xs:simpleType name="SearchPayPalAgreement_Request.SearchPayPalBillingAgreement.OrderByFields">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ID" />
+      <xs:enumeration value="State" />
+      <xs:enumeration value="LoginPayPal" />
+      <xs:enumeration value="Description" />
+      <xs:enumeration value="Date_Ins" />
+      <xs:enumeration value="User_Ins" />
+      <xs:enumeration value="Date_Mod" />
+      <xs:enumeration value="User_Mod" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element xmlns:q468="https://wcfcba.aruba.it/" name="SearchPayPalAgreement_Request.SearchPayPalBillingAgreement.OrderByFields" nillable="true" type="q468:SearchPayPalAgreement_Request.SearchPayPalBillingAgreement.OrderByFields" />
+  <xs:element name="SearchPayPalAgreementResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q469="https://wcfcba.aruba.it/" minOccurs="0" name="SearchPayPalAgreementResult" nillable="true" type="q469:SearchPayPalAgreement_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="SearchPayPalAgreement_Response">
+    <xs:sequence>
+      <xs:element xmlns:q470="https://wcfcba.aruba.it/" minOccurs="0" name="Agreements" nillable="true" type="q470:ArrayOfSearchPayPalAgreement_Response.PayPalAgreement" />
+      <xs:element xmlns:q471="https://wcfcba.aruba.it/" minOccurs="0" name="Result_Data" nillable="true" type="q471:CBA_Result_Data" />
+      <xs:element minOccurs="0" name="VirtualItemCount" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q472="https://wcfcba.aruba.it/" name="SearchPayPalAgreement_Response" nillable="true" type="q472:SearchPayPalAgreement_Response" />
+  <xs:complexType name="ArrayOfSearchPayPalAgreement_Response.PayPalAgreement">
+    <xs:sequence>
+      <xs:element xmlns:q473="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchPayPalAgreement_Response.PayPalAgreement" nillable="true" type="q473:SearchPayPalAgreement_Response.PayPalAgreement" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q474="https://wcfcba.aruba.it/" name="ArrayOfSearchPayPalAgreement_Response.PayPalAgreement" nillable="true" type="q474:ArrayOfSearchPayPalAgreement_Response.PayPalAgreement" />
+  <xs:complexType name="SearchPayPalAgreement_Response.PayPalAgreement">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Date_Ins" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Date_Mod" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoginPayPal" nillable="true" type="xs:string" />
+      <xs:element xmlns:q475="https://wcfcba.aruba.it/" minOccurs="0" name="Logins" nillable="true" type="q475:ArrayOfSearchPayPalAgreement_Response.PayPalAgreement.Login" />
+      <xs:element xmlns:q476="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q476:DeviceState" />
+      <xs:element minOccurs="0" name="User_Ins" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_Mod" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q477="https://wcfcba.aruba.it/" name="SearchPayPalAgreement_Response.PayPalAgreement" nillable="true" type="q477:SearchPayPalAgreement_Response.PayPalAgreement" />
+  <xs:complexType name="ArrayOfSearchPayPalAgreement_Response.PayPalAgreement.Login">
+    <xs:sequence>
+      <xs:element xmlns:q478="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="SearchPayPalAgreement_Response.PayPalAgreement.Login" nillable="true" type="q478:SearchPayPalAgreement_Response.PayPalAgreement.Login" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q479="https://wcfcba.aruba.it/" name="ArrayOfSearchPayPalAgreement_Response.PayPalAgreement.Login" nillable="true" type="q479:ArrayOfSearchPayPalAgreement_Response.PayPalAgreement.Login" />
+  <xs:complexType name="SearchPayPalAgreement_Response.PayPalAgreement.Login">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserTypeID_CBA" type="xs:int" />
+      <xs:element minOccurs="0" name="User_CBA" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q480="https://wcfcba.aruba.it/" name="SearchPayPalAgreement_Response.PayPalAgreement.Login" nillable="true" type="q480:SearchPayPalAgreement_Response.PayPalAgreement.Login" />
+  <xs:element name="GetMethods">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetMethodsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q481="https://wcfcba.aruba.it/" minOccurs="0" name="GetMethodsResult" nillable="true" type="q481:GetMethods_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetMethods_Response">
+    <xs:sequence>
+      <xs:element xmlns:q482="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Method" type="q482:Method" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q483="https://wcfcba.aruba.it/" name="GetMethods_Response" nillable="true" type="q483:GetMethods_Response" />
+  <xs:element name="GestpayProviderDownload">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q484="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q484:GestpayProviderDownload_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GestpayProviderDownload_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AuthFrom" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AuthTo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CaptFrom" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CaptTo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Shop" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TypeMovement" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q485="https://wcfcba.aruba.it/" name="GestpayProviderDownload_Request" nillable="true" type="q485:GestpayProviderDownload_Request" />
+  <xs:element name="GestpayProviderDownloadResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q486="https://wcfcba.aruba.it/" minOccurs="0" name="GestpayProviderDownloadResult" nillable="true" type="q486:GestpayProviderDownload_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GestpayProviderDownload_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q487="https://wcfcba.aruba.it/" base="q487:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="GespayFile" nillable="true" type="xs:base64Binary" />
+          <xs:element minOccurs="0" name="GespayFileName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q488="https://wcfcba.aruba.it/" name="GestpayProviderDownload_Response" nillable="true" type="q488:GestpayProviderDownload_Response" />
+  <xs:element name="GestpayProviderDownloadDispute">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q489="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q489:GestpayProviderDownloadDispute_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GestpayProviderDownloadDispute_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q490="https://wcfcba.aruba.it/" base="q490:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AuthFrom" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AuthTo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CaptFrom" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CaptTo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ShopTransactionID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Shop_ID" type="xs:int" />
+          <xs:element minOccurs="0" name="TransactionID" type="ser:guid" />
+          <xs:element minOccurs="0" name="TypeMovement" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q491="https://wcfcba.aruba.it/" name="GestpayProviderDownloadDispute_Request" nillable="true" type="q491:GestpayProviderDownloadDispute_Request" />
+  <xs:element name="GestpayProviderDownloadDisputeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q492="https://wcfcba.aruba.it/" minOccurs="0" name="GestpayProviderDownloadDisputeResult" nillable="true" type="q492:GestpayProviderDownloadDispute_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GestpayProviderDownloadDispute_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q493="https://wcfcba.aruba.it/" base="q493:GestpayProviderDownload_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ContestazioneAperta" nillable="true" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q494="https://wcfcba.aruba.it/" name="GestpayProviderDownloadDispute_Response" nillable="true" type="q494:GestpayProviderDownloadDispute_Response" />
+  <xs:element name="KeepAlive">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="KeepAliveResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q495="https://wcfcba.aruba.it/" minOccurs="0" name="KeepAliveResult" nillable="true" type="q495:KeepAlive_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="KeepAlive_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q496="https://wcfcba.aruba.it/" base="q496:CBA_Response">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q497="https://wcfcba.aruba.it/" name="KeepAlive_Response" nillable="true" type="q497:KeepAlive_Response" />
+  <xs:element name="DisableBackgroundProcess">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="companyID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableBackgroundProcessResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q498="https://wcfcba.aruba.it/" minOccurs="0" name="DisableBackgroundProcessResult" nillable="true" type="q498:DisableBackgroundProcess_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="DisableBackgroundProcess_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q499="https://wcfcba.aruba.it/" base="q499:CBA_Response">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q500="https://wcfcba.aruba.it/" name="DisableBackgroundProcess_Response" nillable="true" type="q500:DisableBackgroundProcess_Response" />
+  <xs:element name="EnableBackgroundProcess">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="companyID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EnableBackgroundProcessResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q501="https://wcfcba.aruba.it/" minOccurs="0" name="EnableBackgroundProcessResult" nillable="true" type="q501:EnableBackgroundProcess_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="EnableBackgroundProcess_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q502="https://wcfcba.aruba.it/" base="q502:CBA_Response">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q503="https://wcfcba.aruba.it/" name="EnableBackgroundProcess_Response" nillable="true" type="q503:EnableBackgroundProcess_Response" />
+  <xs:element name="DownloadReportPayPal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q504="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q504:RequestReport" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="RequestReport">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="endDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="startDate" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q505="https://wcfcba.aruba.it/" name="RequestReport" nillable="true" type="q505:RequestReport" />
+  <xs:element name="DownloadReportPayPalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q506="https://wcfcba.aruba.it/" minOccurs="0" name="DownloadReportPayPalResult" nillable="true" type="q506:ResponseReport" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ResponseReport">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q507="https://wcfcba.aruba.it/" base="q507:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="responseDownloadReport" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q508="https://wcfcba.aruba.it/" name="ResponseReport" nillable="true" type="q508:ResponseReport" />
+  <xs:element name="CreateMandate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q509="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q509:CreateMandate_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CreateMandate_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q510="https://wcfcba.aruba.it/" base="q510:CBA_Request">
+        <xs:sequence>
+          <xs:element xmlns:q511="http://schemas.datacontract.org/2004/07/Aruba.CBA.Fabrick.Contracts.Models.Requests" minOccurs="0" name="Debtor" nillable="true" type="q511:CreateMandateDebtor" />
+          <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SddPaymentAccountHoldersCheckIban" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SkipNotification" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q512="https://wcfcba.aruba.it/" name="CreateMandate_Request" nillable="true" type="q512:CreateMandate_Request" />
+  <xs:element name="CreateMandateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q513="https://wcfcba.aruba.it/" minOccurs="0" name="CreateMandateResult" nillable="true" type="q513:CreateMandate_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CreateMandate_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q514="https://wcfcba.aruba.it/" base="q514:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="MandateId" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q515="https://wcfcba.aruba.it/" name="CreateMandate_Response" nillable="true" type="q515:CreateMandate_Response" />
+  <xs:element name="GetMandateTransactions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q516="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q516:GetTransactionMandate_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetTransactionMandate_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AnagraphicData" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BankTransactionId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EndPaidDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EndTransactionTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Iban" nillable="true" type="xs:string" />
+      <xs:element xmlns:q517="https://wcfcba.aruba.it/" minOccurs="0" name="Logins" nillable="true" type="q517:ArrayOfGetTransactionMandate_Request.Login" />
+      <xs:element minOccurs="0" name="MandateState" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="MandateWithoutTransaction" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OrderID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StartPaidDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="StartTransactionTime" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q518="https://wcfcba.aruba.it/" name="GetTransactionMandate_Request" nillable="true" type="q518:GetTransactionMandate_Request" />
+  <xs:complexType name="ArrayOfGetTransactionMandate_Request.Login">
+    <xs:sequence>
+      <xs:element xmlns:q519="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="GetTransactionMandate_Request.Login" nillable="true" type="q519:GetTransactionMandate_Request.Login" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q520="https://wcfcba.aruba.it/" name="ArrayOfGetTransactionMandate_Request.Login" nillable="true" type="q520:ArrayOfGetTransactionMandate_Request.Login" />
+  <xs:complexType name="GetTransactionMandate_Request.Login">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserType_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="User_Login" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q521="https://wcfcba.aruba.it/" name="GetTransactionMandate_Request.Login" nillable="true" type="q521:GetTransactionMandate_Request.Login" />
+  <xs:element name="GetMandateTransactionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q522="https://wcfcba.aruba.it/" minOccurs="0" name="GetMandateTransactionsResult" nillable="true" type="q522:GetTransactionMandate_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetTransactionMandate_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q523="https://wcfcba.aruba.it/" base="q523:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Mandates" nillable="true" type="q523:ArrayOfMandateInfo" />
+          <xs:element minOccurs="0" name="VirtualItemCount" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q524="https://wcfcba.aruba.it/" name="GetTransactionMandate_Response" nillable="true" type="q524:GetTransactionMandate_Response" />
+  <xs:complexType name="ArrayOfMandateInfo">
+    <xs:sequence>
+      <xs:element xmlns:q525="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="MandateInfo" nillable="true" type="q525:MandateInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q526="https://wcfcba.aruba.it/" name="ArrayOfMandateInfo" nillable="true" type="q526:ArrayOfMandateInfo" />
+  <xs:complexType name="MandateInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="BankTransactionId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CancelledDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CreditorName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q527="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Currency" type="q527:Currency" />
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpireDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FabrickMandateID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HasAccountSDDPayment" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Iban" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastRequestedPaymentDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Order_ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Paid_Date" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ProductTypeDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="SignatureDate" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q528="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="State" type="q528:DeviceState" />
+      <xs:element minOccurs="0" name="StoredDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TransactionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TransactionID" nillable="true" type="ser:guid" />
+      <xs:element xmlns:q529="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="TransactionState" nillable="true" type="q529:TransactionState" />
+      <xs:element minOccurs="0" name="UserTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q530="https://wcfcba.aruba.it/" name="MandateInfo" nillable="true" type="q530:MandateInfo" />
+  <xs:element name="GetAccountTransactions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q531="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q531:AccountTransaction_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="AccountTransaction_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q532="https://wcfcba.aruba.it/" base="q532:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccountID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="FromAccountingDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ToAccountingDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q533="https://wcfcba.aruba.it/" name="AccountTransaction_Request" nillable="true" type="q533:AccountTransaction_Request" />
+  <xs:element name="GetAccountTransactionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q534="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Fabrick.Response" minOccurs="0" name="GetAccountTransactionsResult" nillable="true" type="q534:AccountTransaction_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ArrayOfAccountTransactionData">
+    <xs:sequence>
+      <xs:element xmlns:q535="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="AccountTransactionData" nillable="true" type="q535:AccountTransactionData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q536="https://wcfcba.aruba.it/" name="ArrayOfAccountTransactionData" nillable="true" type="q536:ArrayOfAccountTransactionData" />
+  <xs:complexType name="AccountTransactionData">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q537="https://wcfcba.aruba.it/" base="q537:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccountingDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+          <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="OperationId" nillable="true" type="xs:string" />
+          <xs:element xmlns:q538="http://schemas.datacontract.org/2004/07/Aruba.CBA.Fabrick.Contracts.Models.Responses" minOccurs="0" name="Type" nillable="true" type="q538:TransactionType" />
+          <xs:element minOccurs="0" name="ValueDate" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q539="https://wcfcba.aruba.it/" name="AccountTransactionData" nillable="true" type="q539:AccountTransactionData" />
+  <xs:element name="CancelPaymentOrder">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q540="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q540:CancelPaymentOrder_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CancelPaymentOrder_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q541="https://wcfcba.aruba.it/" base="q541:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Order_ID" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q542="https://wcfcba.aruba.it/" name="CancelPaymentOrder_Request" nillable="true" type="q542:CancelPaymentOrder_Request" />
+  <xs:element name="CancelPaymentOrderResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q543="https://wcfcba.aruba.it/" minOccurs="0" name="CancelPaymentOrderResult" nillable="true" type="q543:CancelPaymentOrder_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="CancelPaymentOrder_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q544="https://wcfcba.aruba.it/" base="q544:CBA_Response">
+        <xs:sequence>
+          <xs:element xmlns:q545="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Messages" nillable="true" type="q545:ArrayOfstring" />
+          <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q546="https://wcfcba.aruba.it/" name="CancelPaymentOrder_Response" nillable="true" type="q546:CancelPaymentOrder_Response" />
+  <xs:element name="GetAccountFabricTransactions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q547="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q547:FabrickAccountTransaction_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="FabrickAccountTransaction_Request">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Company_ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Correlation_ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FromAccountingDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ToAccountingDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q548="https://wcfcba.aruba.it/" name="FabrickAccountTransaction_Request" nillable="true" type="q548:FabrickAccountTransaction_Request" />
+  <xs:element name="GetAccountFabricTransactionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q549="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Fabrick.Response" minOccurs="0" name="GetAccountFabricTransactionsResult" nillable="true" type="q549:FabricTransactions_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ArrayOfFabricTransactionData">
+    <xs:sequence>
+      <xs:element xmlns:q550="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="FabricTransactionData" nillable="true" type="q550:FabricTransactionData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q551="https://wcfcba.aruba.it/" name="ArrayOfFabricTransactionData" nillable="true" type="q551:ArrayOfFabricTransactionData" />
+  <xs:complexType name="FabricTransactionData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountingDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Amount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FabrickOperationId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="JiraTask" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MovementType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrderAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="OrderCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Order_ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransactionID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="endToEndID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="paidDatetime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="rejectedDatetime" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q552="https://wcfcba.aruba.it/" name="FabricTransactionData" nillable="true" type="q552:FabricTransactionData" />
+  <xs:element name="GetPSD2AlertByLogin">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q553="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q553:GetPSD2AlertByLogin_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetPSD2AlertByLogin_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q554="https://wcfcba.aruba.it/" base="q554:CBA_Request">
+        <xs:sequence>
+          <xs:element xmlns:q555="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.CBA.Request" minOccurs="0" name="Alert_Type" type="q555:EnumPSD2AlertByLogin" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q556="https://wcfcba.aruba.it/" name="GetPSD2AlertByLogin_Request" nillable="true" type="q556:GetPSD2AlertByLogin_Request" />
+  <xs:element name="GetPSD2AlertByLoginResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q557="https://wcfcba.aruba.it/" minOccurs="0" name="GetPSD2AlertByLoginResult" nillable="true" type="q557:GetPSD2AlertByLogin_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="GetPSD2AlertByLogin_Response">
+    <xs:sequence>
+      <xs:element xmlns:q558="https://wcfcba.aruba.it/" minOccurs="0" name="Devices" nillable="true" type="q558:ArrayOfPSD2Alert" />
+      <xs:element xmlns:q559="https://wcfcba.aruba.it/" minOccurs="0" name="Result_Data" nillable="true" type="q559:CBA_Result_Data" />
+      <xs:element minOccurs="0" name="result" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q560="https://wcfcba.aruba.it/" name="GetPSD2AlertByLogin_Response" nillable="true" type="q560:GetPSD2AlertByLogin_Response" />
+  <xs:complexType name="ArrayOfPSD2Alert">
+    <xs:sequence>
+      <xs:element xmlns:q561="https://wcfcba.aruba.it/" minOccurs="0" maxOccurs="unbounded" name="PSD2Alert" nillable="true" type="q561:PSD2Alert" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q562="https://wcfcba.aruba.it/" name="ArrayOfPSD2Alert" nillable="true" type="q562:ArrayOfPSD2Alert" />
+  <xs:complexType name="PSD2Alert">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DeviceID" type="xs:int" />
+      <xs:element minOccurs="0" name="LastAuthenticationDate" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q563="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Provider" type="q563:Provider" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element xmlns:q564="https://wcfcba.aruba.it/" name="PSD2Alert" nillable="true" type="q564:PSD2Alert" />
+  <xs:element name="UpdateHolderAccount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q565="https://wcfcba.aruba.it/" minOccurs="0" name="request" nillable="true" type="q565:UpdateHolderAccount_Request" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="UpdateHolderAccount_Request">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q566="https://wcfcba.aruba.it/" base="q566:CBA_Request">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Holder" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="User_Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:q567="https://wcfcba.aruba.it/" name="UpdateHolderAccount_Request" nillable="true" type="q567:UpdateHolderAccount_Request" />
+  <xs:element name="UpdateHolderAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q568="https://wcfcba.aruba.it/" minOccurs="0" name="UpdateHolderAccountResult" nillable="true" type="q568:CBA_Response" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

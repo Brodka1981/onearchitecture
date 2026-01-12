@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CustomProduct" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CustomProduct" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:complexType name="GetCustomProductResourcesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DatacenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCustomProductResourcesRequest" nillable="true" type="tns:GetCustomProductResourcesRequest" />
+  <xs:complexType name="CustomProductResources">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="PrivateCloudActiveResources" nillable="true" type="q1:ArrayOfCloudResource" />
+      <xs:element minOccurs="0" name="ProductCategories" nillable="true" type="tns:ArrayOfCustomProductCategory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomProductResources" nillable="true" type="tns:CustomProductResources" />
+  <xs:complexType name="ArrayOfCustomProductCategory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CustomProductCategory" nillable="true" type="tns:CustomProductCategory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCustomProductCategory" nillable="true" type="tns:ArrayOfCustomProductCategory" />
+  <xs:complexType name="CustomProductCategory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CustomProductCategoryID" type="xs:int" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomProductCategory" nillable="true" type="tns:CustomProductCategory" />
+  <xs:complexType name="CreateCustomProductRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AllowedNegativeBalance" nillable="true" type="xs:boolean" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="BillingType" type="q2:BillingType" />
+      <xs:element minOccurs="0" name="CategoryID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperatorName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ReferenceResourceID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreateCustomProductRequest" nillable="true" type="tns:CreateCustomProductRequest" />
+  <xs:complexType name="ModifyCustomProductRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CustomProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="NewDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewNotes" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewPrice" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NewQuantity" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="OperatorName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ModifyCustomProductRequest" nillable="true" type="tns:ModifyCustomProductRequest" />
+  <xs:complexType name="DeleteCustomProductRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CustomProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="OperatorName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeleteCustomProductRequest" nillable="true" type="tns:DeleteCustomProductRequest" />
+  <xs:complexType name="GetCustomProductsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" nillable="true" type="xs:int" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ProductStatus" nillable="true" type="q3:ArrayOfCustomPriceListElementStatus" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCustomProductsRequest" nillable="true" type="tns:GetCustomProductsRequest" />
+  <xs:complexType name="CustomProductsData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CustomProducts" nillable="true" type="tns:ArrayOfCustomProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomProductsData" nillable="true" type="tns:CustomProductsData" />
+  <xs:complexType name="ArrayOfCustomProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CustomProduct" nillable="true" type="tns:CustomProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCustomProduct" nillable="true" type="tns:ArrayOfCustomProduct" />
+  <xs:complexType name="CustomProduct">
+    <xs:sequence>
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="BillingType" type="q4:BillingType" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CustomPriceListElementStatus" type="q5:CustomPriceListElementStatus" />
+      <xs:element minOccurs="0" name="CustomProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="History" nillable="true" type="tns:ArrayOfCustomProductHistory" />
+      <xs:element minOccurs="0" name="InsertDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IsReadOnly" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ModifiedDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperatorName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PendingStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductCategory" nillable="true" type="tns:CustomProductCategory" />
+      <xs:element minOccurs="0" name="ProductDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="ReferencedResource" nillable="true" type="q6:CloudResource" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomProduct" nillable="true" type="tns:CustomProduct" />
+  <xs:complexType name="ArrayOfCustomProductHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CustomProductHistory" nillable="true" type="tns:CustomProductHistory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCustomProductHistory" nillable="true" type="tns:ArrayOfCustomProductHistory" />
+  <xs:complexType name="CustomProductHistory">
+    <xs:sequence>
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="BillingType" type="q7:BillingType" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="CustomPriceListElementStatus" type="q8:CustomPriceListElementStatus" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="HistoryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperatorName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductCategory" nillable="true" type="tns:CustomProductCategory" />
+      <xs:element minOccurs="0" name="ProductDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="ReferencedResource" nillable="true" type="q9:CloudResource" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomProductHistory" nillable="true" type="tns:CustomProductHistory" />
+</xs:schema>

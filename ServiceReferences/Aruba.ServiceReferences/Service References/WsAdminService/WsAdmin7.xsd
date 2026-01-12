@@ -1,0 +1,2760 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Platform" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CustomProduct" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd18" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd19" namespace="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd23" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CloudDBaaS" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd25" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.BaasM365" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd26" namespace="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" />
+  <xs:complexType name="WsResultOfboolean">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="boolean" Namespace="http://www.w3.org/2001/XMLSchema" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfboolean" nillable="true" type="tns:WsResultOfboolean" />
+  <xs:complexType name="WsResult">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="ExceptionInfo" nillable="true" type="q1:ExceptionInfo" />
+      <xs:element minOccurs="0" name="ResultCode" type="xs:int" />
+      <xs:element minOccurs="0" name="ResultMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WsResult" nillable="true" type="tns:WsResult" />
+  <xs:complexType name="WsResultOfstring">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="string" Namespace="http://www.w3.org/2001/XMLSchema" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfstring" nillable="true" type="tns:WsResultOfstring" />
+  <xs:complexType name="WsResultOfArrayOfAssistanceRequestDetails">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAssistanceRequestDetails" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Value" nillable="true" type="q2:ArrayOfAssistanceRequestDetails" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAssistanceRequestDetails" nillable="true" type="tns:WsResultOfArrayOfAssistanceRequestDetails" />
+  <xs:complexType name="WsResultOfArrayOfSharedStorage">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfSharedStorage" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q3:ArrayOfSharedStorage" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfSharedStorage" nillable="true" type="tns:WsResultOfArrayOfSharedStorage" />
+  <xs:complexType name="WCFResultOfArrayOfDomainTld">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WCFResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfDomainTld" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WCFResult">
+        <xs:sequence>
+          <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q4:ArrayOfDomainTld" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WCFResultOfArrayOfDomainTld" nillable="true" type="tns:WCFResultOfArrayOfDomainTld" />
+  <xs:complexType name="WCFResult">
+    <xs:sequence>
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="ExceptionInfo" nillable="true" type="q5:ExceptionInfo" />
+      <xs:element minOccurs="0" name="ResultCode" type="xs:int" />
+      <xs:element minOccurs="0" name="ResultMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WCFResult" nillable="true" type="tns:WCFResult" />
+  <xs:complexType name="WCFResultOfDomainInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WCFResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="DomainInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WCFResult">
+        <xs:sequence>
+          <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q6:DomainInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WCFResultOfDomainInfo" nillable="true" type="tns:WCFResultOfDomainInfo" />
+  <xs:complexType name="WCFResultOfArrayOfCloudDomain">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WCFResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCloudDomain" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WCFResult">
+        <xs:sequence>
+          <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q7:ArrayOfCloudDomain" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WCFResultOfArrayOfCloudDomain" nillable="true" type="tns:WCFResultOfArrayOfCloudDomain" />
+  <xs:complexType name="WCFResultOfArrayOfAdminDomainLog">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WCFResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminDomainLog" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WCFResult">
+        <xs:sequence>
+          <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q8:ArrayOfAdminDomainLog" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WCFResultOfArrayOfAdminDomainLog" nillable="true" type="tns:WCFResultOfArrayOfAdminDomainLog" />
+  <xs:complexType name="WCFResultOfArrayOfDnsTLD">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WCFResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfDnsTLD" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WCFResult">
+        <xs:sequence>
+          <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q9:ArrayOfDnsTLD" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WCFResultOfArrayOfDnsTLD" nillable="true" type="tns:WCFResultOfArrayOfDnsTLD" />
+  <xs:complexType name="WCFResultOfArrayOfDnsService">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WCFResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfDnsService" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WCFResult">
+        <xs:sequence>
+          <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q10:ArrayOfDnsService" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WCFResultOfArrayOfDnsService" nillable="true" type="tns:WCFResultOfArrayOfDnsService" />
+  <xs:complexType name="WCFResultOfArrayOfAdminDnsLog">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WCFResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminDnsLog" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WCFResult">
+        <xs:sequence>
+          <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q11:ArrayOfAdminDnsLog" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WCFResultOfArrayOfAdminDnsLog" nillable="true" type="tns:WCFResultOfArrayOfAdminDnsLog" />
+  <xs:complexType name="WsResultOfArrayOfLoadBalancer">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfLoadBalancer" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q12:ArrayOfLoadBalancer" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfLoadBalancer" nillable="true" type="tns:WsResultOfArrayOfLoadBalancer" />
+  <xs:complexType name="WsResultOfArrayOfCompanyIpAddressHistory">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCompanyIpAddressHistory" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q13:ArrayOfCompanyIpAddressHistory" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCompanyIpAddressHistory" nillable="true" type="tns:WsResultOfArrayOfCompanyIpAddressHistory" />
+  <xs:complexType name="WsResultOfArrayOfCompanyServers">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCompanyServers" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q14:ArrayOfCompanyServers" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCompanyServers" nillable="true" type="tns:WsResultOfArrayOfCompanyServers" />
+  <xs:complexType name="Pagination">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Skip" type="xs:int" />
+      <xs:element minOccurs="0" name="Take" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Pagination" nillable="true" type="tns:Pagination" />
+  <xs:complexType name="Sorting">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ByProperty" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descending" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Sorting" nillable="true" type="tns:Sorting" />
+  <xs:complexType name="WsResultOfPagedListOfVirtualMachineBaseInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="VirtualMachineBaseInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfVirtualMachineBaseInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfVirtualMachineBaseInfo" nillable="true" type="tns:WsResultOfPagedListOfVirtualMachineBaseInfo" />
+  <xs:complexType name="PagedListOfVirtualMachineBaseInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="VirtualMachineBaseInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q15:ArrayOfVirtualMachineBaseInfo" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfVirtualMachineBaseInfo" nillable="true" type="tns:PagedListOfVirtualMachineBaseInfo" />
+  <xs:complexType name="WsResultOfArrayOfMonitoringServiceEntity">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfMonitoringServiceEntity" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" minOccurs="0" name="Value" nillable="true" type="q16:ArrayOfMonitoringServiceEntity" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfMonitoringServiceEntity" nillable="true" type="tns:WsResultOfArrayOfMonitoringServiceEntity" />
+  <xs:complexType name="WsResultOfArrayOfMonitoringLogEntity">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfMonitoringLogEntity" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" minOccurs="0" name="Value" nillable="true" type="q17:ArrayOfMonitoringLogEntity" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfMonitoringLogEntity" nillable="true" type="tns:WsResultOfArrayOfMonitoringLogEntity" />
+  <xs:complexType name="WsResultOfArrayOfMonitoringClassOfServiceEntity">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfMonitoringClassOfServiceEntity" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" minOccurs="0" name="Value" nillable="true" type="q18:ArrayOfMonitoringClassOfServiceEntity" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfMonitoringClassOfServiceEntity" nillable="true" type="tns:WsResultOfArrayOfMonitoringClassOfServiceEntity" />
+  <xs:complexType name="WsResultOfArrayOfServiceStatusEntity">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfServiceStatusEntity" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.MonitoringSLA" minOccurs="0" name="Value" nillable="true" type="q19:ArrayOfServiceStatusEntity" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfServiceStatusEntity" nillable="true" type="tns:WsResultOfArrayOfServiceStatusEntity" />
+  <xs:complexType name="WsResultOfArrayOfAdditionalServiceDescriptor">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdditionalServiceDescriptor" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" minOccurs="0" name="Value" nillable="true" type="q20:ArrayOfAdditionalServiceDescriptor" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdditionalServiceDescriptor" nillable="true" type="tns:WsResultOfArrayOfAdditionalServiceDescriptor" />
+  <xs:complexType name="WsResultOfArrayOfPrivateCloudOrganizationBaseInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfPrivateCloudOrganizationBaseInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q21:ArrayOfPrivateCloudOrganizationBaseInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfPrivateCloudOrganizationBaseInfo" nillable="true" type="tns:WsResultOfArrayOfPrivateCloudOrganizationBaseInfo" />
+  <xs:complexType name="WsResultOfPrivateCloudOrganizationDetails">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PrivateCloudOrganizationDetails" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q22:PrivateCloudOrganizationDetails" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPrivateCloudOrganizationDetails" nillable="true" type="tns:WsResultOfPrivateCloudOrganizationDetails" />
+  <xs:complexType name="WsResultOfArrayOfPrivateCloudPricingType">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfPrivateCloudPricingType" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q23:ArrayOfPrivateCloudPricingType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfPrivateCloudPricingType" nillable="true" type="tns:WsResultOfArrayOfPrivateCloudPricingType" />
+  <xs:complexType name="WsResultOfPagedListOfPrivateCloudInstanceBase">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="PrivateCloudInstanceBase" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfPrivateCloudInstanceBase" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfPrivateCloudInstanceBase" nillable="true" type="tns:WsResultOfPagedListOfPrivateCloudInstanceBase" />
+  <xs:complexType name="PagedListOfPrivateCloudInstanceBase">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PrivateCloudInstanceBase" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q24:ArrayOfPrivateCloudInstanceBase" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfPrivateCloudInstanceBase" nillable="true" type="tns:PagedListOfPrivateCloudInstanceBase" />
+  <xs:complexType name="WsResultOfArrayOfPrivateCloud">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfPrivateCloud" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q25:ArrayOfPrivateCloud" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfPrivateCloud" nillable="true" type="tns:WsResultOfArrayOfPrivateCloud" />
+  <xs:complexType name="WsResultOfDedicatedNetworkDetail">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="DedicatedNetworkDetail" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" minOccurs="0" name="Value" nillable="true" type="q26:DedicatedNetworkDetail" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfDedicatedNetworkDetail" nillable="true" type="tns:WsResultOfDedicatedNetworkDetail" />
+  <xs:complexType name="WsResultOfPrivateCloudEntityDetails">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PrivateCloudEntityDetails" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="Value" nillable="true" type="q27:PrivateCloudEntityDetails" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPrivateCloudEntityDetails" nillable="true" type="tns:WsResultOfPrivateCloudEntityDetails" />
+  <xs:complexType name="WsResultOfPurchasePrivateCloudResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PurchasePrivateCloudResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Platform" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Platform" minOccurs="0" name="Value" nillable="true" type="q28:PurchasePrivateCloudResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPurchasePrivateCloudResponse" nillable="true" type="tns:WsResultOfPurchasePrivateCloudResponse" />
+  <xs:complexType name="WsResultOfArrayOfPrivateCloudCellType">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfPrivateCloudCellType" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q29:ArrayOfPrivateCloudCellType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfPrivateCloudCellType" nillable="true" type="tns:WsResultOfArrayOfPrivateCloudCellType" />
+  <xs:complexType name="WsResultOfCustomProductResources">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CustomProductResources" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CustomProduct" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CustomProduct" minOccurs="0" name="Value" nillable="true" type="q30:CustomProductResources" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCustomProductResources" nillable="true" type="tns:WsResultOfCustomProductResources" />
+  <xs:complexType name="WsResultOfCustomProductsData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CustomProductsData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CustomProduct" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CustomProduct" minOccurs="0" name="Value" nillable="true" type="q31:CustomProductsData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCustomProductsData" nillable="true" type="tns:WsResultOfCustomProductsData" />
+  <xs:complexType name="WsResultOfArrayOfCloudPackage">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCloudPackage" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q32:ArrayOfCloudPackage" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCloudPackage" nillable="true" type="tns:WsResultOfArrayOfCloudPackage" />
+  <xs:complexType name="WsResultOfCloudBackupAccounts">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudBackupAccounts" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q33:CloudBackupAccounts" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudBackupAccounts" nillable="true" type="tns:WsResultOfCloudBackupAccounts" />
+  <xs:complexType name="WsResultOfCloudBackupPricingTypes">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudBackupPricingTypes" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q34:CloudBackupPricingTypes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudBackupPricingTypes" nillable="true" type="tns:WsResultOfCloudBackupPricingTypes" />
+  <xs:complexType name="WsResultOfCloudBackupUserSummary">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudBackupUserSummary" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q35:CloudBackupUserSummary" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudBackupUserSummary" nillable="true" type="tns:WsResultOfCloudBackupUserSummary" />
+  <xs:complexType name="WsResultOfCloudBackupServers">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudBackupServers" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q36:CloudBackupServers" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudBackupServers" nillable="true" type="tns:WsResultOfCloudBackupServers" />
+  <xs:complexType name="WsResultOfCloudBackupAccount">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudBackupAccount" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q37:CloudBackupAccount" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudBackupAccount" nillable="true" type="tns:WsResultOfCloudBackupAccount" />
+  <xs:complexType name="WsResultOfCloudBackupLogs">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudBackupLogs" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q38:CloudBackupLogs" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudBackupLogs" nillable="true" type="tns:WsResultOfCloudBackupLogs" />
+  <xs:complexType name="WsResultOfCloudBackupJobs">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudBackupJobs" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q39:CloudBackupJobs" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudBackupJobs" nillable="true" type="tns:WsResultOfCloudBackupJobs" />
+  <xs:complexType name="WsResultOfCloudBackupRegions">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudBackupRegions" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q40:CloudBackupRegions" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudBackupRegions" nillable="true" type="tns:WsResultOfCloudBackupRegions" />
+  <xs:complexType name="WsResultOfPagedListOfCloudJelasticAccount">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="CloudJelasticAccount" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfCloudJelasticAccount" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfCloudJelasticAccount" nillable="true" type="tns:WsResultOfPagedListOfCloudJelasticAccount" />
+  <xs:complexType name="PagedListOfCloudJelasticAccount">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudJelasticAccount" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q41:ArrayOfCloudJelasticAccount" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfCloudJelasticAccount" nillable="true" type="tns:PagedListOfCloudJelasticAccount" />
+  <xs:complexType name="WsResultOfCloudJelasticAccount">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudJelasticAccount" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q42:CloudJelasticAccount" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudJelasticAccount" nillable="true" type="tns:WsResultOfCloudJelasticAccount" />
+  <xs:complexType name="WsResultOfCloudJelasticJobs">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudJelasticJobs" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q43:CloudJelasticJobs" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudJelasticJobs" nillable="true" type="tns:WsResultOfCloudJelasticJobs" />
+  <xs:complexType name="WsResultOfCloudJelasticLogs">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudJelasticLogs" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q44:CloudJelasticLogs" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudJelasticLogs" nillable="true" type="tns:WsResultOfCloudJelasticLogs" />
+  <xs:complexType name="WsResultOfTotalBillingAmountByResources">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="TotalBillingAmountByResources" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q45:TotalBillingAmountByResources" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfTotalBillingAmountByResources" nillable="true" type="tns:WsResultOfTotalBillingAmountByResources" />
+  <xs:complexType name="WsResultOfArrayOfResourceInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfResourceInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q46:ArrayOfResourceInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfResourceInfo" nillable="true" type="tns:WsResultOfArrayOfResourceInfo" />
+  <xs:complexType name="WsResultOfBalancePaidResourcesInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BalancePaidResourcesInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q47:BalancePaidResourcesInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfBalancePaidResourcesInfo" nillable="true" type="tns:WsResultOfBalancePaidResourcesInfo" />
+  <xs:complexType name="WsResultOfAuthenticationData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="AuthenticationData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q48:AuthenticationData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfAuthenticationData" nillable="true" type="tns:WsResultOfAuthenticationData" />
+  <xs:complexType name="WsResultOfArrayOfUserDetails">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfUserDetails" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q49:ArrayOfUserDetails" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfUserDetails" nillable="true" type="tns:WsResultOfArrayOfUserDetails" />
+  <xs:complexType name="WsResultOfServerInformations">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ServerInformations" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q50:ServerInformations" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfServerInformations" nillable="true" type="tns:WsResultOfServerInformations" />
+  <xs:complexType name="WsResultOfArrayOfTotalBilledAmountPerDataCenterInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfTotalBilledAmountPerDataCenterInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q51:ArrayOfTotalBilledAmountPerDataCenterInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfTotalBilledAmountPerDataCenterInfo" nillable="true" type="tns:WsResultOfArrayOfTotalBilledAmountPerDataCenterInfo" />
+  <xs:complexType name="WsResultOfArrayOfIPHistory">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfIPHistory" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q52:ArrayOfIPHistory" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfIPHistory" nillable="true" type="tns:WsResultOfArrayOfIPHistory" />
+  <xs:complexType name="WsResultOfArrayOfUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q53:ArrayOfUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfUser" nillable="true" type="tns:WsResultOfArrayOfUser" />
+  <xs:complexType name="WsResultOfGetJobsOperationStatusResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="GetJobsOperationStatusResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform" minOccurs="0" name="Value" nillable="true" type="q54:GetJobsOperationStatusResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfGetJobsOperationStatusResponse" nillable="true" type="tns:WsResultOfGetJobsOperationStatusResponse" />
+  <xs:complexType name="WsResultOfSetEnqueueDeleteCloudResourcesResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="SetEnqueueDeleteCloudResourcesResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" minOccurs="0" name="Value" nillable="true" type="q55:SetEnqueueDeleteCloudResourcesResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfSetEnqueueDeleteCloudResourcesResponse" nillable="true" type="tns:WsResultOfSetEnqueueDeleteCloudResourcesResponse" />
+  <xs:complexType name="WsResultOfCheckCloudBilledResourcesResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CheckCloudBilledResourcesResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform" minOccurs="0" name="Value" nillable="true" type="q56:CheckCloudBilledResourcesResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCheckCloudBilledResourcesResponse" nillable="true" type="tns:WsResultOfCheckCloudBilledResourcesResponse" />
+  <xs:complexType name="WsResultOfArrayOfPrivateCloudProduct">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfPrivateCloudProduct" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" minOccurs="0" name="Value" nillable="true" type="q57:ArrayOfPrivateCloudProduct" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfPrivateCloudProduct" nillable="true" type="tns:WsResultOfArrayOfPrivateCloudProduct" />
+  <xs:complexType name="WsResultOfArrayOfOperatorPrivateCloud">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfOperatorPrivateCloud" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q58="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" minOccurs="0" name="Value" nillable="true" type="q58:ArrayOfOperatorPrivateCloud" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfOperatorPrivateCloud" nillable="true" type="tns:WsResultOfArrayOfOperatorPrivateCloud" />
+  <xs:complexType name="WsResultOfArrayOfVirtualMachineLock">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfVirtualMachineLock" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q59="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q59:ArrayOfVirtualMachineLock" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfVirtualMachineLock" nillable="true" type="tns:WsResultOfArrayOfVirtualMachineLock" />
+  <xs:complexType name="WsResultOfArrayOfOfferData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfOfferData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q60="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" minOccurs="0" name="Value" nillable="true" type="q60:ArrayOfOfferData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfOfferData" nillable="true" type="tns:WsResultOfArrayOfOfferData" />
+  <xs:complexType name="WsResultOfGetCompanyTechnicalPanelRuleResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="GetCompanyTechnicalPanelRuleResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q61="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q61:GetCompanyTechnicalPanelRuleResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfGetCompanyTechnicalPanelRuleResponse" nillable="true" type="tns:WsResultOfGetCompanyTechnicalPanelRuleResponse" />
+  <xs:complexType name="WsResultOfBillingReportData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BillingReportData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q62="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q62:BillingReportData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfBillingReportData" nillable="true" type="tns:WsResultOfBillingReportData" />
+  <xs:complexType name="WsResultOfBackupAccountCOMMVault">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BackupAccountCOMMVault" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q63="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q63:BackupAccountCOMMVault" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfBackupAccountCOMMVault" nillable="true" type="tns:WsResultOfBackupAccountCOMMVault" />
+  <xs:complexType name="WsResultOfGetEmailTemplateTypesAndLanguagesResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="GetEmailTemplateTypesAndLanguagesResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q64="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q64:GetEmailTemplateTypesAndLanguagesResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfGetEmailTemplateTypesAndLanguagesResponse" nillable="true" type="tns:WsResultOfGetEmailTemplateTypesAndLanguagesResponse" />
+  <xs:complexType name="WsResultOfEmailTemplate">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="EmailTemplate" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q65="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q65:EmailTemplate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfEmailTemplate" nillable="true" type="tns:WsResultOfEmailTemplate" />
+  <xs:complexType name="WsResultOfUpdateUserPasswordResetCodeResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="UpdateUserPasswordResetCodeResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q66="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q66:UpdateUserPasswordResetCodeResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfUpdateUserPasswordResetCodeResponse" nillable="true" type="tns:WsResultOfUpdateUserPasswordResetCodeResponse" />
+  <xs:complexType name="WsResultOfArrayOfAdminCompanyUrls">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminCompanyUrls" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q67="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q67:ArrayOfAdminCompanyUrls" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdminCompanyUrls" nillable="true" type="tns:WsResultOfArrayOfAdminCompanyUrls" />
+  <xs:complexType name="WsResultOfGetUserMonthlyProjectionResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="GetUserMonthlyProjectionResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q68="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q68:GetUserMonthlyProjectionResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfGetUserMonthlyProjectionResponse" nillable="true" type="tns:WsResultOfGetUserMonthlyProjectionResponse" />
+  <xs:complexType name="WsResultOfGetDbaasInstanceCardResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="GetDbaasInstanceCardResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q69="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q69:GetDbaasInstanceCardResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfGetDbaasInstanceCardResponse" nillable="true" type="tns:WsResultOfGetDbaasInstanceCardResponse" />
+  <xs:complexType name="WsResultOfPagedListOfCloudDBaaSInstance">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="CloudDBaaSInstance" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CloudDBaaS" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfCloudDBaaSInstance" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfCloudDBaaSInstance" nillable="true" type="tns:WsResultOfPagedListOfCloudDBaaSInstance" />
+  <xs:complexType name="PagedListOfCloudDBaaSInstance">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudDBaaSInstance" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CloudDBaaS" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q70="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CloudDBaaS" minOccurs="0" name="Items" nillable="true" type="q70:ArrayOfCloudDBaaSInstance" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfCloudDBaaSInstance" nillable="true" type="tns:PagedListOfCloudDBaaSInstance" />
+  <xs:complexType name="WsResultOfCloudDBaaSLogs">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudDBaaSLogs" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q71="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q71:CloudDBaaSLogs" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudDBaaSLogs" nillable="true" type="tns:WsResultOfCloudDBaaSLogs" />
+  <xs:complexType name="WsResultOfArrayOfDBaaSRegion">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfDBaaSRegion" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CloudDBaaS" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q72="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.CloudDBaaS" minOccurs="0" name="Value" nillable="true" type="q72:ArrayOfDBaaSRegion" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfDBaaSRegion" nillable="true" type="tns:WsResultOfArrayOfDBaaSRegion" />
+  <xs:complexType name="WsResultOfArrayOfAdminUserExtended">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminUserExtended" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q73="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q73:ArrayOfAdminUserExtended" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdminUserExtended" nillable="true" type="tns:WsResultOfArrayOfAdminUserExtended" />
+  <xs:complexType name="WsResultOfPagedListOfRecursiveCredit">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="RecursiveCredit" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfRecursiveCredit" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfRecursiveCredit" nillable="true" type="tns:WsResultOfPagedListOfRecursiveCredit" />
+  <xs:complexType name="PagedListOfRecursiveCredit">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="RecursiveCredit" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q74:ArrayOfRecursiveCredit" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfRecursiveCredit" nillable="true" type="tns:PagedListOfRecursiveCredit" />
+  <xs:complexType name="WsResultOfArrayOfActiveMainResource">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfActiveMainResource" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q75="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q75:ArrayOfActiveMainResource" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfActiveMainResource" nillable="true" type="tns:WsResultOfArrayOfActiveMainResource" />
+  <xs:complexType name="WsResultOfSetRecursiveCreditResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="SetRecursiveCreditResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q76="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q76:SetRecursiveCreditResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfSetRecursiveCreditResponse" nillable="true" type="tns:WsResultOfSetRecursiveCreditResponse" />
+  <xs:complexType name="WsResultOfArrayOfPrivateCloudResurcesTypes">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfPrivateCloudResurcesTypes" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q77="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="Value" nillable="true" type="q77:ArrayOfPrivateCloudResurcesTypes" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfPrivateCloudResurcesTypes" nillable="true" type="tns:WsResultOfArrayOfPrivateCloudResurcesTypes" />
+  <xs:complexType name="WsResultOfArrayOfCountry">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCountry" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q78="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Value" nillable="true" type="q78:ArrayOfCountry" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCountry" nillable="true" type="tns:WsResultOfArrayOfCountry" />
+  <xs:complexType name="WsResultOfPrivateCloudNamingBlacklistsResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PrivateCloudNamingBlacklistsResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q79:PrivateCloudNamingBlacklistsResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPrivateCloudNamingBlacklistsResponse" nillable="true" type="tns:WsResultOfPrivateCloudNamingBlacklistsResponse" />
+  <xs:complexType name="WsResultOfPagedListOfBaasM365AccountExtended">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="BaasM365AccountExtended" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.BaasM365" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfBaasM365AccountExtended" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfBaasM365AccountExtended" nillable="true" type="tns:WsResultOfPagedListOfBaasM365AccountExtended" />
+  <xs:complexType name="PagedListOfBaasM365AccountExtended">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="BaasM365AccountExtended" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.BaasM365" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.BaasM365" minOccurs="0" name="Items" nillable="true" type="q80:ArrayOfBaasM365AccountExtended" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfBaasM365AccountExtended" nillable="true" type="tns:PagedListOfBaasM365AccountExtended" />
+  <xs:complexType name="WsResultOfArrayOfBaasM365Log">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfBaasM365Log" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.BaasM365" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q81="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.BaasM365" minOccurs="0" name="Value" nillable="true" type="q81:ArrayOfBaasM365Log" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfBaasM365Log" nillable="true" type="tns:WsResultOfArrayOfBaasM365Log" />
+  <xs:complexType name="WsResultOfResetExtraCreditResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ResetExtraCreditResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q82:ResetExtraCreditResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfResetExtraCreditResponse" nillable="true" type="tns:WsResultOfResetExtraCreditResponse" />
+  <xs:complexType name="WsResultOfPagedListOfSuspendedUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="SuspendedUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfSuspendedUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfSuspendedUser" nillable="true" type="tns:WsResultOfPagedListOfSuspendedUser" />
+  <xs:complexType name="PagedListOfSuspendedUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="SuspendedUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q83:ArrayOfSuspendedUser" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfSuspendedUser" nillable="true" type="tns:PagedListOfSuspendedUser" />
+  <xs:complexType name="WsResultOfPagedListOfFirstAccessUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="FirstAccessUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfFirstAccessUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfFirstAccessUser" nillable="true" type="tns:WsResultOfPagedListOfFirstAccessUser" />
+  <xs:complexType name="PagedListOfFirstAccessUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="FirstAccessUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q84="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q84:ArrayOfFirstAccessUser" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfFirstAccessUser" nillable="true" type="tns:PagedListOfFirstAccessUser" />
+  <xs:complexType name="WsResultOfArrayOfCheckUsersAccountActivity">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCheckUsersAccountActivity" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q85="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q85:ArrayOfCheckUsersAccountActivity" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCheckUsersAccountActivity" nillable="true" type="tns:WsResultOfArrayOfCheckUsersAccountActivity" />
+  <xs:complexType name="WsResultOfStatisticsConfigData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="StatisticsConfigData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q86="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q86:StatisticsConfigData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfStatisticsConfigData" nillable="true" type="tns:WsResultOfStatisticsConfigData" />
+  <xs:complexType name="WsResultOfArrayOfCompanyAggregatedBillingCostsData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCompanyAggregatedBillingCostsData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q87="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q87:ArrayOfCompanyAggregatedBillingCostsData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCompanyAggregatedBillingCostsData" nillable="true" type="tns:WsResultOfArrayOfCompanyAggregatedBillingCostsData" />
+  <xs:complexType name="WsResultOfArrayOfResourceTypeData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfResourceTypeData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q88="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q88:ArrayOfResourceTypeData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfResourceTypeData" nillable="true" type="tns:WsResultOfArrayOfResourceTypeData" />
+  <xs:complexType name="WsResultOfArrayOfCompanyDetailedBillingCostsData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCompanyDetailedBillingCostsData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q89="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q89:ArrayOfCompanyDetailedBillingCostsData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCompanyDetailedBillingCostsData" nillable="true" type="tns:WsResultOfArrayOfCompanyDetailedBillingCostsData" />
+  <xs:complexType name="WsResultOfArrayOfUserListStatistics">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfUserListStatistics" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q90="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q90:ArrayOfUserListStatistics" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfUserListStatistics" nillable="true" type="tns:WsResultOfArrayOfUserListStatistics" />
+  <xs:complexType name="WsResultOfArrayOfCompanyStatistics">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCompanyStatistics" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q91="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q91:ArrayOfCompanyStatistics" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCompanyStatistics" nillable="true" type="tns:WsResultOfArrayOfCompanyStatistics" />
+  <xs:complexType name="WsResultOfGetUsersResponse">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="GetUsersResponse" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q92="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q92:GetUsersResponse" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfGetUsersResponse" nillable="true" type="tns:WsResultOfGetUsersResponse" />
+  <xs:complexType name="WsResultOfUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="User" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q93="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q93:User" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfUser" nillable="true" type="tns:WsResultOfUser" />
+  <xs:complexType name="WsResultOfArrayOfAdministratorList">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdministratorList" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q94="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q94:ArrayOfAdministratorList" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdministratorList" nillable="true" type="tns:WsResultOfArrayOfAdministratorList" />
+  <xs:complexType name="WsResultOfArrayOfUserList">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfUserList" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q95="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q95:ArrayOfUserList" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfUserList" nillable="true" type="tns:WsResultOfArrayOfUserList" />
+  <xs:complexType name="WsResultOfArrayOfRelatedPriceListUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfRelatedPriceListUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q96="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q96:ArrayOfRelatedPriceListUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfRelatedPriceListUser" nillable="true" type="tns:WsResultOfArrayOfRelatedPriceListUser" />
+  <xs:complexType name="WsResultOfCreatedUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CreatedUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q97="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q97:CreatedUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCreatedUser" nillable="true" type="tns:WsResultOfCreatedUser" />
+  <xs:complexType name="WsResultOfResetPasswordInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ResetPasswordInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q98="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q98:ResetPasswordInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfResetPasswordInfo" nillable="true" type="tns:WsResultOfResetPasswordInfo" />
+  <xs:complexType name="WsResultOfArrayOfUserBalance">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfUserBalance" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q99="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q99:ArrayOfUserBalance" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfUserBalance" nillable="true" type="tns:WsResultOfArrayOfUserBalance" />
+  <xs:complexType name="WsResultOfAdminCreatedReseller">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="AdminCreatedReseller" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q100="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q100:AdminCreatedReseller" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfAdminCreatedReseller" nillable="true" type="tns:WsResultOfAdminCreatedReseller" />
+  <xs:complexType name="WsResultOfUserContact">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="UserContact" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q101="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" minOccurs="0" name="Value" nillable="true" type="q101:UserContact" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfUserContact" nillable="true" type="tns:WsResultOfUserContact" />
+  <xs:complexType name="WsResultOfArrayOfUserContact">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfUserContact" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q102="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" minOccurs="0" name="Value" nillable="true" type="q102:ArrayOfUserContact" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfUserContact" nillable="true" type="tns:WsResultOfArrayOfUserContact" />
+  <xs:complexType name="WsResultOfPagedListOfCreditProjectionUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="CreditProjectionUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfCreditProjectionUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfCreditProjectionUser" nillable="true" type="tns:WsResultOfPagedListOfCreditProjectionUser" />
+  <xs:complexType name="PagedListOfCreditProjectionUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CreditProjectionUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q103="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q103:ArrayOfCreditProjectionUser" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfCreditProjectionUser" nillable="true" type="tns:PagedListOfCreditProjectionUser" />
+  <xs:complexType name="WsResultOfPagedListOfUserActivity">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="UserActivity" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfUserActivity" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfUserActivity" nillable="true" type="tns:WsResultOfPagedListOfUserActivity" />
+  <xs:complexType name="PagedListOfUserActivity">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="UserActivity" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q104="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q104:ArrayOfUserActivity" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfUserActivity" nillable="true" type="tns:PagedListOfUserActivity" />
+  <xs:complexType name="WsResultOfPagedListOfUserUnresettedCredit">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="UserUnresettedCredit" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfUserUnresettedCredit" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfUserUnresettedCredit" nillable="true" type="tns:WsResultOfPagedListOfUserUnresettedCredit" />
+  <xs:complexType name="PagedListOfUserUnresettedCredit">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="UserUnresettedCredit" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q105="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q105:ArrayOfUserUnresettedCredit" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfUserUnresettedCredit" nillable="true" type="tns:PagedListOfUserUnresettedCredit" />
+  <xs:complexType name="WsResultOfUserInfoExtraCredit">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="UserInfoExtraCredit" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q106="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q106:UserInfoExtraCredit" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfUserInfoExtraCredit" nillable="true" type="tns:WsResultOfUserInfoExtraCredit" />
+  <xs:complexType name="WsResultOfPriceListData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PriceListData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q107="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q107:PriceListData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPriceListData" nillable="true" type="tns:WsResultOfPriceListData" />
+  <xs:complexType name="WsResultOfArrayOfCurrencyData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCurrencyData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q108="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" minOccurs="0" name="Value" nillable="true" type="q108:ArrayOfCurrencyData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCurrencyData" nillable="true" type="tns:WsResultOfArrayOfCurrencyData" />
+  <xs:complexType name="WsResultOfProductPriceLists">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ProductPriceLists" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q109="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q109:ProductPriceLists" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfProductPriceLists" nillable="true" type="tns:WsResultOfProductPriceLists" />
+  <xs:complexType name="WsResultOfArrayOfPriceListData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfPriceListData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q110="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q110:ArrayOfPriceListData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfPriceListData" nillable="true" type="tns:WsResultOfArrayOfPriceListData" />
+  <xs:complexType name="WsResultOfArrayOfCloudServiceData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCloudServiceData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q111="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q111:ArrayOfCloudServiceData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCloudServiceData" nillable="true" type="tns:WsResultOfArrayOfCloudServiceData" />
+  <xs:complexType name="WsResultOfMarketProducts">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="MarketProducts" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q112:MarketProducts" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfMarketProducts" nillable="true" type="tns:WsResultOfMarketProducts" />
+  <xs:complexType name="WsResultOfArrayOfBillingTypesData">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfBillingTypesData" Namespace="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" minOccurs="0" name="Value" nillable="true" type="q113:ArrayOfBillingTypesData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfBillingTypesData" nillable="true" type="tns:WsResultOfArrayOfBillingTypesData" />
+  <xs:complexType name="WsResultOfArrayOfAdminDatacenterConfig">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminDatacenterConfig" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q114="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q114:ArrayOfAdminDatacenterConfig" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdminDatacenterConfig" nillable="true" type="tns:WsResultOfArrayOfAdminDatacenterConfig" />
+  <xs:complexType name="WsResultOfAdminDataCenterResourcesAndCosts">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="AdminDataCenterResourcesAndCosts" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q115="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q115:AdminDataCenterResourcesAndCosts" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfAdminDataCenterResourcesAndCosts" nillable="true" type="tns:WsResultOfAdminDataCenterResourcesAndCosts" />
+  <xs:complexType name="WsResultOfArrayOfAdminServerDetails">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminServerDetails" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q116="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q116:ArrayOfAdminServerDetails" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdminServerDetails" nillable="true" type="tns:WsResultOfArrayOfAdminServerDetails" />
+  <xs:complexType name="WsResultOfArrayOfAdminLog">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminLog" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q117="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q117:ArrayOfAdminLog" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdminLog" nillable="true" type="tns:WsResultOfArrayOfAdminLog" />
+  <xs:complexType name="WsResultOfPaginatedListOfAdminLogrvouZqnb">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PaginatedListOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities">
+            <GenericParameter Name="AdminLog" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q118="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Value" nillable="true" type="q118:PaginatedListOfAdminLogrvouZqnb" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPaginatedListOfAdminLogrvouZqnb" nillable="true" type="tns:WsResultOfPaginatedListOfAdminLogrvouZqnb" />
+  <xs:complexType name="WsResultOfArrayOfAdminIpAddress">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminIpAddress" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q119="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q119:ArrayOfAdminIpAddress" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdminIpAddress" nillable="true" type="tns:WsResultOfArrayOfAdminIpAddress" />
+  <xs:complexType name="WsResultOfArrayOfIPAddressHistory">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfIPAddressHistory" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q120="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q120:ArrayOfIPAddressHistory" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfIPAddressHistory" nillable="true" type="tns:WsResultOfArrayOfIPAddressHistory" />
+  <xs:complexType name="WsResultOfArrayOfAdminVLan">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminVLan" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q121="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q121:ArrayOfAdminVLan" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdminVLan" nillable="true" type="tns:WsResultOfArrayOfAdminVLan" />
+  <xs:complexType name="WsResultOfArrayOfVLanHistory">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfVLanHistory" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q122="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q122:ArrayOfVLanHistory" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfVLanHistory" nillable="true" type="tns:WsResultOfArrayOfVLanHistory" />
+  <xs:complexType name="WsResultOfCreditInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CreditInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q123="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q123:CreditInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCreditInfo" nillable="true" type="tns:WsResultOfCreditInfo" />
+  <xs:complexType name="WsResultOfArrayOfTotalCurrencyCreditInfo">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfTotalCurrencyCreditInfo" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q124="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q124:ArrayOfTotalCurrencyCreditInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfTotalCurrencyCreditInfo" nillable="true" type="tns:WsResultOfArrayOfTotalCurrencyCreditInfo" />
+  <xs:complexType name="WsResultOfArrayOfBillingOperation">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfBillingOperation" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q125="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q125:ArrayOfBillingOperation" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfBillingOperation" nillable="true" type="tns:WsResultOfArrayOfBillingOperation" />
+  <xs:complexType name="WsResultOfAuthentication">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="Authentication" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q126="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q126:Authentication" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfAuthentication" nillable="true" type="tns:WsResultOfAuthentication" />
+  <xs:complexType name="WsResultOfArrayOfPleskLicense">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfPleskLicense" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q127="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q127:ArrayOfPleskLicense" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfPleskLicense" nillable="true" type="tns:WsResultOfArrayOfPleskLicense" />
+  <xs:complexType name="WsResultOfCompanySetting">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CompanySetting" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q128="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q128:CompanySetting" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCompanySetting" nillable="true" type="tns:WsResultOfCompanySetting" />
+  <xs:complexType name="WsResultOfArrayOfCompanyRelatedPriceList">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCompanyRelatedPriceList" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q129="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q129:ArrayOfCompanyRelatedPriceList" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCompanyRelatedPriceList" nillable="true" type="tns:WsResultOfArrayOfCompanyRelatedPriceList" />
+  <xs:complexType name="WsResultOfArrayOfPriceListTemplate">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfPriceListTemplate" Namespace="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q130="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" minOccurs="0" name="Value" nillable="true" type="q130:ArrayOfPriceListTemplate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfPriceListTemplate" nillable="true" type="tns:WsResultOfArrayOfPriceListTemplate" />
+  <xs:complexType name="WsResultOfAdminCreatedCompanyRoot">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="AdminCreatedCompanyRoot" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q131="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q131:AdminCreatedCompanyRoot" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfAdminCreatedCompanyRoot" nillable="true" type="tns:WsResultOfAdminCreatedCompanyRoot" />
+  <xs:complexType name="WsResultOfCompany">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="Company" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q132="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q132:Company" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCompany" nillable="true" type="tns:WsResultOfCompany" />
+  <xs:complexType name="WsResultOfUserProfile">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="UserProfile" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q133="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q133:UserProfile" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfUserProfile" nillable="true" type="tns:WsResultOfUserProfile" />
+  <xs:complexType name="WsResultOfArrayOfCompany">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCompany" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q134="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q134:ArrayOfCompany" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCompany" nillable="true" type="tns:WsResultOfArrayOfCompany" />
+  <xs:complexType name="WsResultOfdecimal">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="decimal" Namespace="http://www.w3.org/2001/XMLSchema" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfdecimal" nillable="true" type="tns:WsResultOfdecimal" />
+  <xs:complexType name="WsResultOfArrayOfAdminCompanyBanner">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminCompanyBanner" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q135="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q135:ArrayOfAdminCompanyBanner" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdminCompanyBanner" nillable="true" type="tns:WsResultOfArrayOfAdminCompanyBanner" />
+  <xs:complexType name="WsResultOfArrayOfAdminPlatformNews">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfAdminPlatformNews" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q136="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q136:ArrayOfAdminPlatformNews" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfAdminPlatformNews" nillable="true" type="tns:WsResultOfArrayOfAdminPlatformNews" />
+  <xs:complexType name="WsResultOfArrayOfUserProfile">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfUserProfile" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q137="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q137:ArrayOfUserProfile" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfUserProfile" nillable="true" type="tns:WsResultOfArrayOfUserProfile" />
+  <xs:complexType name="WsResultOfArrayOfUserProfiles">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfUserProfiles" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q138="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q138:ArrayOfUserProfiles" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfUserProfiles" nillable="true" type="tns:WsResultOfArrayOfUserProfiles" />
+  <xs:complexType name="WsResultOfArrayOfOperationPermission">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfOperationPermission" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q139="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q139:ArrayOfOperationPermission" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfOperationPermission" nillable="true" type="tns:WsResultOfArrayOfOperationPermission" />
+  <xs:complexType name="WsResultOfArrayOfCompanyTemplate">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCompanyTemplate" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q140="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q140:ArrayOfCompanyTemplate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCompanyTemplate" nillable="true" type="tns:WsResultOfArrayOfCompanyTemplate" />
+  <xs:complexType name="WsResultOfArrayOfCompanyPersonalTemplate">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ArrayOfCompanyPersonalTemplate" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q141="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q141:ArrayOfCompanyPersonalTemplate" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfArrayOfCompanyPersonalTemplate" nillable="true" type="tns:WsResultOfArrayOfCompanyPersonalTemplate" />
+  <xs:complexType name="WsResultOfCloudStorageAccounts">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudStorageAccounts" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q142="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q142:CloudStorageAccounts" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudStorageAccounts" nillable="true" type="tns:WsResultOfCloudStorageAccounts" />
+  <xs:complexType name="WsResultOfPagedListOfCloudStorageAccount">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common">
+            <GenericParameter Name="CloudStorageAccount" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+          </GenericParameter>
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Value" nillable="true" type="tns:PagedListOfCloudStorageAccount" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfPagedListOfCloudStorageAccount" nillable="true" type="tns:WsResultOfPagedListOfCloudStorageAccount" />
+  <xs:complexType name="PagedListOfCloudStorageAccount">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedListOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudStorageAccount" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element xmlns:q143="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Items" nillable="true" type="q143:ArrayOfCloudStorageAccount" />
+      <xs:element minOccurs="0" name="Total" type="xs:long" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedListOfCloudStorageAccount" nillable="true" type="tns:PagedListOfCloudStorageAccount" />
+  <xs:complexType name="WsResultOfCloudStorageRegions">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudStorageRegions" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q144="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q144:CloudStorageRegions" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudStorageRegions" nillable="true" type="tns:WsResultOfCloudStorageRegions" />
+  <xs:complexType name="WsResultOfCloudStorageAccountUsages">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudStorageAccountUsages" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q145="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q145:CloudStorageAccountUsages" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudStorageAccountUsages" nillable="true" type="tns:WsResultOfCloudStorageAccountUsages" />
+  <xs:complexType name="WsResultOfCloudStorageLogs">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudStorageLogs" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q146="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q146:CloudStorageLogs" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudStorageLogs" nillable="true" type="tns:WsResultOfCloudStorageLogs" />
+  <xs:complexType name="WsResultOfCloudStorageAccountUser">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="WsResultOf{0}" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="CloudStorageAccountUser" Namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:WsResult">
+        <xs:sequence>
+          <xs:element xmlns:q147="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" minOccurs="0" name="Value" nillable="true" type="q147:CloudStorageAccountUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WsResultOfCloudStorageAccountUser" nillable="true" type="tns:WsResultOfCloudStorageAccountUser" />
+</xs:schema>

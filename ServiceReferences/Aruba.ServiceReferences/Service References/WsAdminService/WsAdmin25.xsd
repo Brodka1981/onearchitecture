@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.DBaaSManager.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.DBaaSManager.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" />
+  <xs:complexType name="DBaaSAccountConfiguration">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DbaasPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="DbaasTypeCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InstanceID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Instances" nillable="true" type="tns:ArrayOfDBaaSAccountInstance" />
+      <xs:element minOccurs="0" name="OwnerID" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DBaaSAccountConfiguration" nillable="true" type="tns:DBaaSAccountConfiguration" />
+  <xs:complexType name="ArrayOfDBaaSAccountInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DBaaSAccountInstance" nillable="true" type="tns:DBaaSAccountInstance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDBaaSAccountInstance" nillable="true" type="tns:ArrayOfDBaaSAccountInstance" />
+  <xs:complexType name="DBaaSAccountInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreatedOnUtc" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Databases" nillable="true" type="tns:ArrayOfDatabaseDbaasInstance" />
+      <xs:element minOccurs="0" name="FarmStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Grants" nillable="true" type="tns:ArrayOfGrantDbaasInstance" />
+      <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IpAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastUpdatedOnUtc" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Location" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PortNumber" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Users" nillable="true" type="tns:ArrayOfUserDbaasInstance" />
+      <xs:element minOccurs="0" name="Version" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DBaaSAccountInstance" nillable="true" type="tns:DBaaSAccountInstance" />
+  <xs:complexType name="ArrayOfDatabaseDbaasInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DatabaseDbaasInstance" nillable="true" type="tns:DatabaseDbaasInstance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDatabaseDbaasInstance" nillable="true" type="tns:ArrayOfDatabaseDbaasInstance" />
+  <xs:complexType name="DatabaseDbaasInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Backups" nillable="true" type="tns:ArrayOfBackupDbaasInstance" />
+      <xs:element minOccurs="0" name="DatabaseId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Size" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DatabaseDbaasInstance" nillable="true" type="tns:DatabaseDbaasInstance" />
+  <xs:complexType name="ArrayOfBackupDbaasInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BackupDbaasInstance" nillable="true" type="tns:BackupDbaasInstance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBackupDbaasInstance" nillable="true" type="tns:ArrayOfBackupDbaasInstance" />
+  <xs:complexType name="BackupDbaasInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupFile" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BackupId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BackupName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BackupType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DatabaseId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DatabaseName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastModified" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Size" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BackupDbaasInstance" nillable="true" type="tns:BackupDbaasInstance" />
+  <xs:complexType name="ArrayOfGrantDbaasInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GrantDbaasInstance" nillable="true" type="tns:GrantDbaasInstance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGrantDbaasInstance" nillable="true" type="tns:ArrayOfGrantDbaasInstance" />
+  <xs:complexType name="GrantDbaasInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DatabaseId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DatabaseName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Role" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SerId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GrantDbaasInstance" nillable="true" type="tns:GrantDbaasInstance" />
+  <xs:complexType name="ArrayOfUserDbaasInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserDbaasInstance" nillable="true" type="tns:UserDbaasInstance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserDbaasInstance" nillable="true" type="tns:ArrayOfUserDbaasInstance" />
+  <xs:complexType name="UserDbaasInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserDbaasInstance" nillable="true" type="tns:UserDbaasInstance" />
+  <xs:complexType name="DBaaSAccountDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AutoRenewal" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DbaasAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="DbaasAccountPricingPacketID" type="xs:int" />
+      <xs:element minOccurs="0" name="DbaasAccountResources" nillable="true" type="tns:ArrayOfDBaaSAccountResource" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="DbaasAccountStatus" nillable="true" type="q1:EnumValue" />
+      <xs:element minOccurs="0" name="DbaasEngineDescriptions" nillable="true" type="tns:ArrayOfDBaaSEngineDescription" />
+      <xs:element minOccurs="0" name="DbaasPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="DbaasTypeCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DbaasUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Engine" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HasLock" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastCallbackDatetime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MonthlyCost" nillable="true" type="xs:decimal" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="OverlimitBehaviorType" nillable="true" type="q2:EnumValue" />
+      <xs:element minOccurs="0" name="Port" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductInfo" nillable="true" type="tns:ProductInfo" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="RenewalDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserCanEdit" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DBaaSAccountDetails" nillable="true" type="tns:DBaaSAccountDetails" />
+  <xs:complexType name="ArrayOfDBaaSAccountResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DBaaSAccountResource" nillable="true" type="tns:DBaaSAccountResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDBaaSAccountResource" nillable="true" type="tns:ArrayOfDBaaSAccountResource" />
+  <xs:complexType name="DBaaSAccountResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DbaasResourceProduct" nillable="true" type="tns:DbaasResourceProduct" />
+      <xs:element minOccurs="0" name="DbaasResourcesProductsMaxLimit" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PurchasedQuantity" nillable="true" type="xs:int" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ResourceType" nillable="true" type="q3:EnumValue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DBaaSAccountResource" nillable="true" type="tns:DBaaSAccountResource" />
+  <xs:complexType name="DbaasResourceProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="FreeQuantity" type="xs:int" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="OperationType" nillable="true" type="q4:EnumValue" />
+      <xs:element minOccurs="0" name="ProductInfo" nillable="true" type="tns:ProductInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DbaasResourceProduct" nillable="true" type="tns:DbaasResourceProduct" />
+  <xs:complexType name="ProductInfo">
+    <xs:sequence>
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="BillingType" nillable="true" type="q5:EnumValue" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserOffer" nillable="true" type="tns:UserOffer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProductInfo" nillable="true" type="tns:ProductInfo" />
+  <xs:complexType name="UserOffer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Descriptions" nillable="true" type="tns:ArrayOfLocalizedText" />
+      <xs:element minOccurs="0" name="Duration" type="xs:int" />
+      <xs:element minOccurs="0" name="PeriodA" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PeriodFrom" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserOffer" nillable="true" type="tns:UserOffer" />
+  <xs:complexType name="ArrayOfLocalizedText">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LocalizedText" nillable="true" type="tns:LocalizedText" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLocalizedText" nillable="true" type="tns:ArrayOfLocalizedText" />
+  <xs:complexType name="LocalizedText">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LanguageDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LanguageID" type="xs:int" />
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocalizedText" nillable="true" type="tns:LocalizedText" />
+  <xs:complexType name="ArrayOfDBaaSEngineDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DBaaSEngineDescription" nillable="true" type="tns:DBaaSEngineDescription" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDBaaSEngineDescription" nillable="true" type="tns:ArrayOfDBaaSEngineDescription" />
+  <xs:complexType name="DBaaSEngineDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LanguageCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DBaaSEngineDescription" nillable="true" type="tns:DBaaSEngineDescription" />
+</xs:schema>

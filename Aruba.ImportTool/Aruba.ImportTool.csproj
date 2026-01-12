@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{555CBF74-BE3B-4D5B-A0E1-239E8AEE9009}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.ImportTool</RootNamespace>
+    <AssemblyName>Aruba.ImportTool</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Excel">
+      <HintPath>..\lib\Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>..\lib\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\lib\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\Enums\CatalogRuleType.cs" />
+    <Compile Include="Exporters\Sql\Consts\CatalogRuleTypes.cs" />
+    <Compile Include="Exporters\Sql\Consts\PricingTypes.cs" />
+    <Compile Include="Exporters\Sql\Consts\ProductTechnorailMappingTypes.cs" />
+    <Compile Include="Exporters\Sql\Consts\UnitsOfMeasurements.cs" />
+    <Compile Include="Exporters\Sql\Consts\VatRates.cs" />
+    <Compile Include="Importers\Excel\Consts\CatalogRuleTypes.cs" />
+    <Compile Include="Importers\Excel\Enums\ColumnNames.cs" />
+    <Compile Include="Common\ExporterException.cs" />
+    <Compile Include="Exporters\Sql\Consts\Commons.cs" />
+    <Compile Include="Exporters\Sql\Consts\Parameters.cs" />
+    <Compile Include="Exporters\Sql\Consts\Tables.cs" />
+    <Compile Include="Exporters\SqlExporter.cs" />
+    <Compile Include="Common\ImporterException.cs" />
+    <Compile Include="Importers\ExcelImporter.cs" />
+    <Compile Include="Importers\Excel\SheetNotExistException.cs" />
+    <Compile Include="Interfaces\IExporter.cs" />
+    <Compile Include="Interfaces\IImporter.cs" />
+    <Compile Include="Importers\Excel\InvalidRecordDataException.cs" />
+    <Compile Include="Mappers\AddonProductsMapper.cs" />
+    <Compile Include="Mappers\BaseConfigurationMapper.cs" />
+    <Compile Include="Mappers\CatalogRuleMapper.cs" />
+    <Compile Include="Mappers\PriceModifierMapper.cs" />
+    <Compile Include="Models\ExportResult.cs" />
+    <Compile Include="Models\Helpers\AddonCustomColumn.cs" />
+    <Compile Include="Models\ImportAddonProduct.cs" />
+    <Compile Include="Models\ImportBaseConfiguration.cs" />
+    <Compile Include="Models\ImportBundleMapping.cs" />
+    <Compile Include="Models\ImportCatalogRule.cs" />
+    <Compile Include="Models\ImportCustomPriceModifier.cs" />
+    <Compile Include="Models\ImportFirewallMapping.cs" />
+    <Compile Include="Models\ImportMainProduct.cs" />
+    <Compile Include="Models\ImportNonValueProduct.cs" />
+    <Compile Include="Models\ImportProductCategory.cs" />
+    <Compile Include="Models\ImportProductFeature.cs" />
+    <Compile Include="Models\MappedBaseConfiguration.cs" />
+    <Compile Include="Models\MappedBaseConfigurationProduct.cs" />
+    <Compile Include="Common\PropertyEmptyException.cs" />
+    <Compile Include="ServerDedicatiImporter.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Manual.txt" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

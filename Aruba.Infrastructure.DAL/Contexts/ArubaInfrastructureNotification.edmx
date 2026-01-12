@@ -1,0 +1,281 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaNotificationModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="USP_Infrastructure_GetDeliveryDataSnapshot" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_Infrastructure_GetLookupValues_Languages" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="USP_Infrastructure_GetLookupValues_NotificationTypes" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="USP_Infrastructure_GetTemplateDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationId" Type="int" Mode="In" />
+          <Parameter Name="LanguageId" Type="int" Mode="In" />
+          <Parameter Name="ChannelId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_Infrastructure_GetTemplateParameters" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_Infrastructure_GetTemplates" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Contains" Type="nvarchar" Mode="In" />
+          <Parameter Name="CompanyId" Type="int" Mode="In" />
+          <Parameter Name="ProductId" Type="int" Mode="In" />
+          <Parameter Name="LanguageId" Type="int" Mode="In" />
+          <Parameter Name="ChannelId" Type="int" Mode="In" />
+          <Parameter Name="SortBy" Type="nvarchar" Mode="In" />
+          <Parameter Name="SortMode" Type="nvarchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Infrastructure_PutTemplate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="NotificationId" Type="int" Mode="In" />
+          <Parameter Name="LanguageId" Type="int" Mode="In" />
+          <Parameter Name="ChannelId" Type="int" Mode="In" />
+          <Parameter Name="TemplateTitle" Type="nvarchar" Mode="In" />
+          <Parameter Name="TemplateContent" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="TemplateContentParameters" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="USP_Infrastructure_RemoveDeliveryDataFromSnapshot" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_Infrastructure_TakeDeliveryDataSnapshot" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TimeOutForFailedDataInMinutes" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <EntityContainer Name="ArubaNotificationModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaNotificationModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaInfrastructureNotificationEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="USP_Infrastructure_GetTemplates" ReturnType="Collection(ArubaNotificationModel.USP_Infrastructure_GetTemplates_Result)">
+            <Parameter Name="Contains" Mode="In" Type="String" />
+            <Parameter Name="CompanyId" Mode="In" Type="Int32" />
+            <Parameter Name="ProductId" Mode="In" Type="Int32" />
+            <Parameter Name="LanguageId" Mode="In" Type="Int32" />
+            <Parameter Name="ChannelId" Mode="In" Type="Int32" />
+            <Parameter Name="SortBy" Mode="In" Type="String" />
+            <Parameter Name="SortMode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_GetTemplateParameters" ReturnType="Collection(ArubaNotificationModel.USP_Infrastructure_GetTemplateParameters_Result)">
+          <Parameter Name="NotificationId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_GetLookupValues_Languages" ReturnType="Collection(ArubaNotificationModel.USP_Infrastructure_GetLookupValues_Languages_Result)" />
+          <FunctionImport Name="USP_Infrastructure_GetLookupValues_NotificationTypes" ReturnType="Collection(ArubaNotificationModel.USP_Infrastructure_GetLookupValues_NotificationTypes_Result)" />
+          <FunctionImport Name="USP_Infrastructure_GetTemplateDetails" ReturnType="Collection(ArubaNotificationModel.USP_Infrastructure_GetTemplateDetails_Result)">
+            <Parameter Name="NotificationId" Mode="In" Type="Int32" />
+            <Parameter Name="LanguageId" Mode="In" Type="Int32" />
+            <Parameter Name="ChannelId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_PutTemplate">
+            <Parameter Name="NotificationId" Mode="In" Type="Int32" />
+            <Parameter Name="LanguageId" Mode="In" Type="Int32" />
+            <Parameter Name="ChannelId" Mode="In" Type="Int32" />
+            <Parameter Name="TemplateTitle" Mode="In" Type="String" />
+            <Parameter Name="TemplateContent" Mode="In" Type="String" />
+            <Parameter Name="TemplateContentParameters" Mode="In" Type="String" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_GetDeliveryDataSnapshot" ReturnType="Collection(ArubaNotificationModel.USP_Infrastructure_GetDeliveryDataSnapshot_Result)">
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_RemoveDeliveryDataFromSnapshot">
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Infrastructure_TakeDeliveryDataSnapshot">
+            <Parameter Name="TimeOutForFailedDataInMinutes" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="USP_Infrastructure_GetTemplates_Result">
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="250" />
+          <Property Type="Int32" Name="CompanyID" Nullable="true" />
+          <Property Type="Int32" Name="NotificationTypeID" Nullable="false" />
+          <Property Type="Int32" Name="ProductFamilyID" Nullable="true" />
+          <Property Type="Int32" Name="ProductID" Nullable="true" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="true" MaxLength="64" />
+          <Property Type="DateTime" Name="ModifiedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="true" MaxLength="64" />
+          <Property Type="Int32" Name="ServiceTypeID" Nullable="true" />
+          <Property Type="String" Name="ServiceTypeName" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="BrandID" Nullable="false" />
+          <Property Type="String" Name="DefaultSender" Nullable="true" MaxLength="255" />
+          <Property Type="Int32" Name="LanguageID" Nullable="false" />
+          <Property Type="Int32" Name="ChannelID" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetTemplateParameters_Result">
+          <Property Type="String" Name="ParameterName" Nullable="false" MaxLength="50" />
+          <Property Type="Boolean" Name="IsMandatory" Nullable="false" />
+          <Property Type="Int32" Name="ParameterTypeID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetLookupValues_Languages_Result">
+          <Property Type="Int32" Name="LanguageID" Nullable="false" />
+          <Property Type="String" Name="IsoCode" Nullable="false" MaxLength="8" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="64" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetLookupValues_NotificationTypes_Result">
+          <Property Type="Int32" Name="NotificationTypeID" Nullable="false" />
+          <Property Type="String" Name="NotificationTypeDescription" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetTemplateDetails_Result">
+          <Property Type="Int32" Name="NotificationID" Nullable="false" />
+          <Property Type="Int32" Name="LanguageID" Nullable="false" />
+          <Property Type="Int32" Name="ChannelID" Nullable="false" />
+          <Property Type="String" Name="TemplateContent" Nullable="false" />
+          <Property Type="String" Name="TemplateTitle" Nullable="false" MaxLength="1000" />
+          <Property Type="String" Name="MailFormat" Nullable="false" MaxLength="16" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="true" MaxLength="64" />
+          <Property Type="DateTime" Name="ModifiedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="true" MaxLength="64" />
+        </ComplexType>
+        <ComplexType Name="USP_Infrastructure_GetDeliveryDataSnapshot_Result">
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="Int64" Name="NotificationEventID" Nullable="false" />
+          <Property Type="Int32" Name="StatusID" Nullable="false" />
+          <Property Type="Int32" Name="ChannelID" Nullable="false" />
+          <Property Type="String" Name="Recipient" Nullable="false" MaxLength="254" />
+          <Property Type="String" Name="Sender" Nullable="true" MaxLength="255" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="ModifiedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="IsCopy" Nullable="true" />
+          <Property Type="Int32" Name="LanguageID" Nullable="false" />
+          <Property Type="String" Name="Title" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="Content" Nullable="true" />
+          <Property Type="Int32" Name="OrderID" Nullable="true" />
+          <Property Type="Int32" Name="ServiceID" Nullable="true" />
+          <Property Type="Int32" Name="ServiceTypeID" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaNotificationModelStoreContainer" CdmEntityContainer="ArubaInfrastructureNotificationEntities" >
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetTemplates" FunctionName="ArubaNotificationModel.Store.USP_Infrastructure_GetTemplates">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.USP_Infrastructure_GetTemplates_Result">
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="ProductFamilyID" ColumnName="ProductFamilyID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+                <ScalarProperty Name="ServiceTypeName" ColumnName="ServiceTypeName" />
+                <ScalarProperty Name="BrandID" ColumnName="BrandID" />
+                <ScalarProperty Name="DefaultSender" ColumnName="DefaultSender" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetTemplateParameters" FunctionName="ArubaNotificationModel.Store.USP_Infrastructure_GetTemplateParameters">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.USP_Infrastructure_GetTemplateParameters_Result">
+                <ScalarProperty Name="ParameterName" ColumnName="ParameterName" />
+                <ScalarProperty Name="IsMandatory" ColumnName="IsMandatory" />
+                <ScalarProperty Name="ParameterTypeID" ColumnName="ParameterTypeID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetLookupValues_Languages" FunctionName="ArubaNotificationModel.Store.USP_Infrastructure_GetLookupValues_Languages">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.USP_Infrastructure_GetLookupValues_Languages_Result">
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="IsoCode" ColumnName="IsoCode" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetLookupValues_NotificationTypes" FunctionName="ArubaNotificationModel.Store.USP_Infrastructure_GetLookupValues_NotificationTypes">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.USP_Infrastructure_GetLookupValues_NotificationTypes_Result">
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="NotificationTypeDescription" ColumnName="NotificationTypeDescription" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetTemplateDetails" FunctionName="ArubaNotificationModel.Store.USP_Infrastructure_GetTemplateDetails">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.USP_Infrastructure_GetTemplateDetails_Result">
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="TemplateContent" ColumnName="TemplateContent" />
+                <ScalarProperty Name="TemplateTitle" ColumnName="TemplateTitle" />
+                <ScalarProperty Name="MailFormat" ColumnName="MailFormat" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_PutTemplate" FunctionName="ArubaNotificationModel.Store.USP_Infrastructure_PutTemplate" />
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_GetDeliveryDataSnapshot" FunctionName="ArubaNotificationModel.Store.USP_Infrastructure_GetDeliveryDataSnapshot">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaNotificationModel.USP_Infrastructure_GetDeliveryDataSnapshot_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="NotificationEventID" ColumnName="NotificationEventID" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="Recipient" ColumnName="Recipient" />
+                <ScalarProperty Name="Sender" ColumnName="Sender" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="IsCopy" ColumnName="IsCopy" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Content" ColumnName="Content" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_RemoveDeliveryDataFromSnapshot" FunctionName="ArubaNotificationModel.Store.USP_Infrastructure_RemoveDeliveryDataFromSnapshot" />
+          <FunctionImportMapping FunctionImportName="USP_Infrastructure_TakeDeliveryDataSnapshot" FunctionName="ArubaNotificationModel.Store.USP_Infrastructure_TakeDeliveryDataSnapshot" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Nessuno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

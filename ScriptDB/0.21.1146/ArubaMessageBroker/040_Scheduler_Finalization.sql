@@ -1,0 +1,78 @@
+USE [ArubaMessageBroker]
+GO
+
+DECLARE @SchedulerID INT = (SELECT MAX(SchedulerID)+1 FROM [dbo].[Scheduler]);
+DECLARE @Name nvarchar(41) = 'CONNECTIVITY_MKIT_FINALIZATION';
+DECLARE @WorkflowClassAssembly varchar(250) = 'Aruba.Workflow.Connectivity';
+DECLARE @WorkflowClassName varchar(250);
+SET @WorkflowClassName = @WorkflowClassAssembly + '.MigrationKit.WFFinalization';
+DECLARE @MessageBrokerRequest nvarchar(max) = '{
+   "IsAsync":false,
+   "MessageId":null,
+   "ParentMessageId":null,
+   "WorkflowClassAssembly":null,
+   "WorkflowClassName":null,
+   "QueueConfigName":null,
+   "WorkflowParameters":[
+      {
+         "Name":"MigrationKitFinalizationParameters",
+         "Value":{
+         	"$type": "Aruba.Business.DTO.MigrationKitFinalizationParameters, Aruba.Business.DTO"
+         }
+      }
+   ],
+   "ReferenceId":null,
+   "ReferenceValue":null,
+   "ClientIP":"127.0.0.1",
+   "AppName":"Unit Test",
+   "SessionID":"34df42ed-591f-4f7c-be78-e66743e87825",
+   "RequestID":"d243b6b0-ba18-4e5c-9cf6-8d1112d688f8",
+   "Controller":null,
+   "Action":null,
+   "Version":"0.1.23",
+   "UserContext":{
+      "UserID":null,
+      "UserName":"admin-cart@aruba.it",
+      "UserStatus":1,
+      "Provider":null,
+      "ProviderLogin":null,
+      "SubjectID":null,
+      "SubjectCode":"10843396",
+      "SubjectTypeID":4,
+      "SubjectType":4,
+      "SubjectStatusID":1,
+      "CompanyID":1,
+      "CompanyCode":"ARUBA",
+      "CompanyTypeID":2,
+      "CompanyType":2,
+      "CompanyStatusID":1,
+      "CompanyCompatibilityLevelId":2,
+      "CompanyCompatibilityLevel":2,
+      "CompanyCerberoCompanyId":1,
+      "ParentCompanyBrandID":null,
+      "ParentCompanyBrandCode":null,
+      "IDAnagraficaTechnorail":10843396,
+      "IDLoginTechnorail":10045807,
+      "UseCache":false
+   },
+   "Login":"admin-cart@aruba.it",
+   "CompanyID":1,
+   "IsVolatile":null
+}';
+
+DECLARE @ConsoleId INT = 1;
+DECLARE @CompanyId INT = 1;
+DECLARE @BrandId INT = 2;
+DECLARE @Enabled bit = 1;
+-- Ora/Minuti di inizio schedulazione
+DECLARE @InitialDate DATETIME = CAST('2022-05-10 03:05' AS DATETIME);
+--'MI' minuti
+DECLARE @UM char(2) = 'MI';
+--10 minuti
+DECLARE @NextQuantity INT = 10;
+DECLARE @IsRunning bit = 0;
+
+IF((SELECT COUNT(Name) FROM [dbo].[Scheduler] WHERE Name=@Name) = 0)
+	INSERT INTO [dbo].[Scheduler] ([SchedulerID],[Name],[ConsoleID],[CompanyID],[BrandID],[WorkflowClassAssembly],[WorkflowClassName],[MessageBrokerRequest],[Enabled],[InitialDate],[UM],[NextQuantity],[IsRunning]) 
+			VALUES (@SchedulerID,@Name,@ConsoleId,@CompanyId,@BrandId,@WorkflowClassAssembly,@WorkflowClassName,@MessageBrokerRequest,@Enabled,@InitialDate,@UM,@NextQuantity,@IsRunning)
+GO

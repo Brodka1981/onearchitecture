@@ -1,0 +1,34 @@
+﻿using Aruba.MessageBrokerSystem.Entities;
+using Aruba.Workflow.ArubaWF.WFNotification;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DTO = Aruba.Business.DTO;
+using ReadModel = Aruba.Business.ReadModel;
+
+namespace Aruba.Workflow.Connectivity
+{
+    public class WFSendMailForConnectivityAutoRenew : WorkflowBase<DTO.SendMailForConnectivityAutomaticRenewalRequest, bool, NullWorkflowOperationValidator<DTO.SendMailForConnectivityAutomaticRenewalRequest>>
+    {
+
+        public override bool CanReverse { get { return false; } }
+        public override bool CanRetry { get { return true; } }
+
+        public WFSendMailForConnectivityAutoRenew(MessageBrokerRequest message) : base(message) { }
+
+        public override ObservableCollection<IOperationBase> GetSteps()
+        {
+            var steps = new ObservableCollection<IOperationBase>();
+            steps.Add(new OPSendMailForConnectivityAutoRenew(Parameter));
+
+            return steps;
+        }
+
+        public override void SetOperationParameter(IOperationBase operation, IOperationBase previousOperation)
+        {
+        }
+    }
+}

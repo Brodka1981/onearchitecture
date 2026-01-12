@@ -1,0 +1,46 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF EXISTS (SELECT 1 FROM sys.objects WHERE [type] = 'P' AND [name] = 'CustomerGetFiberServices')
+	DROP PROCEDURE [dbo].[CustomerGetFiberServices]
+GO
+
+CREATE PROCEDURE [dbo].[CustomerGetFiberServices]
+    @LoginId INT
+AS
+BEGIN
+
+SELECT     
+     S.ServiceID as ServiceId,			
+     S.LoginID as LoginId ,
+	 FS.ConnectivityServiceStatusId as ServiceStatusId,
+     S.ExpiresOnUtc,     
+     FST.Code,
+	 FS.ActivationCity as City,
+     FS.ActivationAddress as Address,
+	 FS.ActivationAddressNumber as AddressNumber,
+	 FS.ActivationZipCode as ZipCode,
+	 FS.ActivationProvinceCode as ProvinceCode,
+     FS.ContactFirstName as FirstName,
+	 FS.ContactLastName as LastName,
+	 FS.ContactPhoneNumber as PhoneNumber,
+	 FS.ActivationAppointmentDate as ActivationAppointmentDate,
+	 FS.IsActivationAppointmentDateConfirmed,
+	 FS.OFResourceId as IdentificationCode,
+	 FS.DeactivationRequestedOnUtc
+     FROM  FiberServices FS
+     INNER JOIN FiberServiceTypes FST ON FS.FiberServiceType = FST.Id    
+	 INNER JOIN  Services S ON S.ServiceID = FS.ServiceId
+     WHERE  S.LoginID = @LoginId
+	   AND ( FS.ConnectivityServiceStatusId != 3 OR EXISTS  
+	   (SELECT 1 
+	    FROM FiberServiceWorkOrders FSWO 
+	 	WHERE FSWO.FiberServiceId = FS.ServiceId AND FiberServiceWorkOrderTypeId = 1))	 
+
+END

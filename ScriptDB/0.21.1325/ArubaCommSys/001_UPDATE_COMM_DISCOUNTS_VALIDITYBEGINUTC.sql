@@ -1,0 +1,6 @@
+USE [ArubaCommSys]
+
+UPDATE [COMM_Discounts]
+SET [ValidityBeginUtc] = CONVERT(DATETIME,'05-12-2022',103)
+  where DiscountCode in ('SETUPFEE_AVI101_22D','SETUPFEE_AVI102_22D','SETUPFEE_AVI103_22D')
+

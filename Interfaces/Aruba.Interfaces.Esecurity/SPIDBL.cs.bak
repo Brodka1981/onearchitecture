@@ -1,0 +1,1525 @@
+﻿using System;
+using System.Linq;
+using System.Configuration;
+using System.Collections.Generic;
+using Aruba.Business.DTO;
+using Aruba.Business.DTO.Enums;
+using Aruba.Business.DTO.ESecurity;
+using Aruba.Business.DTO.TECHNORAIL;
+using Aruba.Business.DTO.ESecurity.Response;
+using Aruba.Business.DTO.ExternalServices.Exentrica;
+using Aruba.Business.Entities.Mapping.Esecurity.Spid.Interface;
+using Aruba.Business.ReadModel;
+using Aruba.Interfaces.Common;
+using Aruba.Interfaces.Model;
+using Aruba.Interfaces.ReadModel;
+using Aruba.Interfaces.Esecurity.Interfaces;
+
+namespace Aruba.Interfaces.Esecurity
+{
+    public class SPIDBL : BusinessLayer, ISpidBusinessLayer
+    {
+        private bool transactionTechnoOpen;
+        private bool transactionPaymentOpen;
+        private bool transactionDeliveryOpen;
+
+        private readonly DELIVERY_ModelInterface _deliveryModel;
+        private readonly DELIVERY_ReadModelInterface _deliveryReadModel;
+        private readonly TECHNO_PEC_ReadModelInterface _technoReadOnly;
+        private readonly TECHNO_SERV_ReadModelInterface _technoService;
+        private readonly TECHNO_COMM_ReadModelInterface _technoCommReadOnly;
+        private readonly Payment_ModelInterface _paymentInterface;
+        private readonly COMM_ReadModelInterface _commReadModel;
+        private readonly IBusinessMapper _businessMapper;
+        private readonly IProviderMapper _providerMapper;
+
+        protected readonly SpidBusinessConfiguration _config;
+
+        public SPIDBL(
+            IProviderMapper providerMapper,
+            IBusinessMapper businessMapper,
+            UserContext userContext,
+            SpidBusinessConfiguration config
+            ) : base(userContext)
+        {
+            transactionTechnoOpen = false;
+            transactionPaymentOpen = false;
+            transactionDeliveryOpen = false;
+            _deliveryModel = new DELIVERY_ModelInterface(_userContext);
+            _deliveryReadModel = new DELIVERY_ReadModelInterface(_userContext);
+            _technoReadOnly = new TECHNO_PEC_ReadModelInterface(_userContext);
+            _technoService = new TECHNO_SERV_ReadModelInterface(_userContext);
+            _technoCommReadOnly = new TECHNO_COMM_ReadModelInterface(_userContext);
+            _paymentInterface = new Payment_ModelInterface(_userContext);
+            _commReadModel = new COMM_ReadModelInterface(_userContext);
+            _providerMapper = providerMapper;
+            _businessMapper = businessMapper;
+            _config = config;
+        }
+
+        public ServiceStatus ToArubaDeliveryCredentialStateID(ServiceStatus actualState, SpidCredentialType credentialType, AidpCredentialStates newState)
+        {
+           
+            switch (newState)
+            {
+                case AidpCredentialStates.ATTIVA:
+                    return ServiceStatus.Active;
+                // for this 3 cases
+                case AidpCredentialStates.DA_ATTIVARE:
+                case AidpCredentialStates.DA_CONFERMARE:
+                case AidpCredentialStates.DA_TESTARE_OTP:
+                    // for only OTP_DISPLAY, don't update if in delivery ( State 8 = ToBeAactivated )
+                    if (!credentialType.Equals(SpidCredentialType.OTP_DISPLAY) || !actualState.Equals(ServiceStatus.ToBeActivated))
+                        return ServiceStatus.Active;
+                    break;
+                case AidpCredentialStates.CANCELLATA:
+                case AidpCredentialStates.REVOCATA:
+                    return ServiceStatus.Deleted;
+                case AidpCredentialStates.SCADUTA:
+                case AidpCredentialStates.SOSPESA:
+                    return ServiceStatus.Suspended;
+            }
+
+            return actualState;
+        }
+
+        public static List<int> LoadListFomConfig(string key, char separator = ',')
+        {
+            List<int> result = null;
+            var keyValue = ConfigurationManager.AppSettings[key];
+            result = keyValue.SplitEx(',').Select(x => int.Parse(x)).ToList();
+
+            return result;
+        }
+
+        /// <summary>
+        /// Check locking condition on Spid renew order.
+        /// </summary>
+        /// <param name="serviceId">ServiceID (parent or child to check)</param>
+        /// <param name="articleId">Article to check if a renew order to be processed exist. If Null no check is done</param>
+        /// <param name="provisioningDetails"></param>
+        public RenewLockingCondition GetSpidRenewLockingConditions(int serviceId, int? articleId, Spid spidProvider)
+        {
+            var result = new RenewLockingCondition();
+            SpidOTPDetails otp = null;
+            SpidL3Details l3 = null;
+
+            //Get the service detail
+            var serviceDetails = _deliveryReadModel.GetSpidServiceDetail(serviceId);
+
+            // check on ArubaDleivery
+            if (serviceDetails != null)
+            {
+                if (spidProvider == null)
+                {
+                    if (serviceDetails.ServiceStatusID == 1)
+                    {
+                        result.StatusLock = true;
+                        result.StatusLockDescription = "Il servizio è in stato 'In attesa di attivazione'";
+                    }
+                    else if (serviceDetails.ServiceStatusID == 10)
+                    {
+                        result.StatusLock = true;
+                        result.StatusLockDescription = "Il servizio è in stato 'Cancellato'";
+                    }
+                    else
+                    {
+                        throw new Exception("Error reading provisioning detail.");
+                    }
+                }
+
+
+                //Getting service expire date from spid provisioning data
+                DateTime? serviceExpDate = null;
+                if (spidProvider != null)
+                {
+                    if (spidProvider.OTPs != null && spidProvider.OTPs.Any() && serviceDetails.OTPExternatID.HasValue)
+                        otp = spidProvider.OTPs.FirstOrDefault(t => t.CredentialID.Equals(serviceDetails.OTPExternatID.Value));
+
+                    if (spidProvider.L3s != null && spidProvider.L3s.Any() && serviceDetails.L3ExternalId.HasValue)
+                        l3 = spidProvider.L3s.FirstOrDefault(t => t.CredentialID.Equals(serviceDetails.L3ExternalId.Value));
+
+                    if ((otp != null) && (otp.ExpireUtcTime != DateTime.MinValue))
+                    {
+                        serviceExpDate = otp.ExpireUtcTime;
+                    }
+                    else if ((l3 != null) && (l3.ExpireUtcTime != DateTime.MinValue))
+                    {
+                        serviceExpDate = l3.ExpireUtcTime;
+                    }
+                    else
+                    {   //if no OTPExternatID and no L3ExternalId is a identity
+                        if (spidProvider.Identity != null)
+                        {
+                            serviceExpDate = spidProvider.Identity.ExpireUtcTime.Equals(DateTime.MinValue) ? default(DateTime?) : spidProvider.Identity.ExpireUtcTime;
+                        }
+                    }
+                }
+
+                //SPID can be renewed 90 days from expire
+                if (!serviceExpDate.HasValue || serviceExpDate > DateTime.Now.AddDays(_config.RenewDaysLimit))
+                {
+                    result.ExpireDateLock = true;
+                    result.ExpireDateLockValue = serviceExpDate;
+                }
+            }
+
+            //Check on service status from Provider
+            if (spidProvider != null)
+            {
+                if ((serviceDetails.OTPExternatID.HasValue) || (serviceDetails.L3ExternalId.HasValue))
+                {
+                    var credentialId = serviceDetails.OTPExternatID ?? serviceDetails.L3ExternalId.Value;
+
+                    otp = spidProvider.OTPs.FirstOrDefault(t => t.CredentialID.Equals(credentialId));
+                    l3 = spidProvider.L3s.FirstOrDefault(t => t.CredentialID.Equals(credentialId));
+
+                    if (
+                        (otp != null && (otp.Status.Equals(AidpCredentialStates.REVOCATA) || otp.Status.Equals(AidpCredentialStates.CANCELLATA)))
+                        ||
+                        (l3 != null && (l3.Status.Equals(AidpCredentialStates.REVOCATA) || l3.Status.Equals(AidpCredentialStates.CANCELLATA)))
+                        )
+                    {
+
+                        result.StatusLock = true;
+                        result.StatusLockDescription = otp != null ? otp.Status.ToString() : l3.Status.ToString();
+                    }
+                }
+                else
+                {   //if no OTPExternatID and no L3ExternalId is a identity
+                    var pdi = spidProvider.Identity;
+
+                    // Non ho il dettaglio di provisioning: l'identita non è ancora stata attivata
+                    if (pdi == null)
+                    {
+                        result.StatusLock = true;
+                        result.StatusLockDescription = AidpIdentityStates.ALLOCATA.ToString();
+                    }
+                    else
+                    {
+                        if (!pdi.Status.Equals(AidpIdentityStates.ATTIVA) && !pdi.Status.Equals(AidpIdentityStates.SOSPESA))
+                        {
+                            result.StatusLock = true;
+                            result.StatusLockDescription = pdi.Status.ToString();
+                        }
+
+                    }
+                }
+            }
+
+            //Get all item to be processed related to serviceID (root services and child)
+            var ois = _technoReadOnly.GetSpidServiceToProcess(serviceId);
+
+            if ((ois != null) && (ois.Any()))
+            {
+                //Check for identity order to be processed
+                var identityArticles = LoadListFomConfig("Spid.IdentityArticleId");
+                if (ois.Any(x => identityArticles.Contains(x.IDArticolo_Items.Value)))
+                {
+                    result.IdentityOrderToProcessExist = true;
+                    result.IdentityLockingOrder = ois.First(x => identityArticles.Contains(x.IDArticolo_Items.Value)).IDOrdine.ToString();
+                }
+
+                if (articleId.HasValue)
+                {   //If article is passed, it must check if one is present in list
+                    //Check same article order item to be processed
+                    if (ois.Any(x => x.IDArticolo_Items == articleId))
+                    {
+                        result.ArticleOrderToProcessExist = true;
+                        result.ArticleLockingOrder = ois.First(x => x.IDArticolo_Items == articleId).IDOrdine.ToString();
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// For a list of services passed as input, check if they can be renewed or if some locking codition exists
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        public SpidServiceAutoRenewItem<ServizioAddebitoAutomatico> CheckRenewService(SpidServiceAutoRenewItem<ServizioAddebitoAutomatico> item, RenewLockingCondition condition)
+        {
+
+            if (condition != null)
+            {
+                var srvIDMsg = string.Format("Service {0} cannot be renewed. ", item.IDService);
+
+                if (condition.IdentityOrderToProcessExist)
+                {
+                    if ((item.HasOrderRenew) && (item.ExistingRenewalOrderId.ToString() == condition.IdentityLockingOrder))
+                    { /* Locking order is renew order: do not lock order so that payment can be re-processed */ }
+                    else
+                    {
+                        item.CanRenew = false;
+                        item.CanRenewLockingMessage = String.Concat(srvIDMsg, "An order for identity is waiting to be processed. Locking order: ", condition.IdentityLockingOrder);
+                    }
+                }
+
+                if (condition.ArticleOrderToProcessExist)
+                {
+                    if ((item.HasOrderRenew) && (item.ExistingRenewalOrderId.ToString() == condition.ArticleLockingOrder))
+                    { /* Locking order is renew order: do not lock order so that payment can be re-processed */ }
+                    else
+                    {
+                        item.CanRenew = false;
+                        item.CanRenewLockingMessage = String.Concat(srvIDMsg, "An order for the article is waiting to be processed. Locking order: ", condition.ArticleLockingOrder);
+                    }
+                }
+
+                if (condition.StatusLock)
+                {
+                    item.CanRenew = false;
+                    item.CanRenewLockingMessage = String.Concat(srvIDMsg, "Service status does not allow renew. Service status: ", condition.StatusLockDescription);
+                }
+
+                if (condition.ExpireDateLock)
+                {
+                    item.CanRenew = false;
+                    item.CanRenewLockingMessage = String.Format("{0} Service is not expired. Order expiring date: {1:dd/MM/yyyy}", srvIDMsg, condition.ExpireDateLockValue.GetValueOrDefault());
+                }
+            }
+            else
+            {
+                item.CanRenew = false;
+                item.CanRenewLockingMessage = String.Format("Error calling GetRenewServicesCheck for ServiceID: {0}.", item.IDService);
+            }
+
+            return item;
+
+        }
+
+        #region Procedure_Interne SPEDIZIONI OTP
+
+        /// <summary>
+        /// Retrieve all Services SPID that not has been shipped
+        /// </summary>
+        /// <returns>List<SPIDOrderNotDelivered></returns>
+        public List<SPIDOrderNotDelivered> GetSpidOrderNotDelivered()
+        {
+            return _technoService.GetSpidOrderNotDelivered();
+        }
+
+        /// <summary>
+        /// Retrieve all Services SPID informations
+        /// </summary>
+        /// <param name="input">SpidShipmentFilterPIRequest</param>
+        /// <returns>SpidShipmentFilterPIResponse</returns>
+        public List<SpidShipmentOrderDetails> GetRequestedSpidShipment(SpidShipmentFilterPIRequest input)
+        {
+            // check input is not null
+            if (input == null)
+                throw new ArgumentNullException(nameof(input));
+
+            try
+            {
+
+                IEnumerable<SpidShipmentOrderDetails> list = _technoService.GetListOfSpidShipmentDetails().AsEnumerable<SpidShipmentOrderDetails>();
+
+                // if not null
+                if (list == null)
+                    throw new Exception("GetRequestedShipShipment - Error on retrieving list");
+
+                #region Filter
+                // Filter list like request
+                if (input.IDShip.HasValue && input.IDShip.Value > 0)
+                    list = list.Where(a => a.IDSpedizione.Equals(input.IDShip.Value));
+
+                if (input.IDShipOrder.HasValue && input.IDShipOrder.Value > 0)
+                    list = list.Where(b => b.IDSpedizioneOrdine.Equals(input.IDShipOrder.Value));
+
+                if (input.IDOrder.HasValue && input.IDOrder.Value > 0)
+                    list = list.Where(c => c.IDOrdine.Equals(input.IDOrder.Value));
+
+                if (input.IDState.HasValue && input.IDState.Value > 0)
+                    list = list.Where(e => e.IDStatoSpedizione.Equals(input.IDState.Value));
+
+                if (input.Canceled.HasValue)
+                    list = list.Where(f => f.Annullato.Equals(input.Canceled.Value));
+
+                if (!string.IsNullOrEmpty(input.IDMultiOrder))
+                    list = list.Where(d => d.IdMultiOrdine.Equals(input.IDMultiOrder));
+
+                if (!string.IsNullOrEmpty(input.Tracking))
+                    list = list.Where(g => g.NumeroSpedizione.Equals(input.Tracking));
+
+                if (input.DateInserimentoStart.HasValue)
+                    list = list.Where(h => h.DataInserimento >= input.DateInserimentoStart.Value);
+
+                if (input.DateInserimentoFinish.HasValue)
+                    list = list.Where(i => i.DataInserimento <= input.DateInserimentoFinish.Value);
+
+                if (input.DateOrdineStart.HasValue)
+                    list = list.Where(l => l.DataOrdine >= input.DateOrdineStart.Value);
+
+                if (input.DateOrdineFinish.HasValue)
+                    list = list.Where(m => m.DataOrdine <= input.DateOrdineFinish.Value);
+                #endregion Filter
+
+                // Mapping list
+                return list.ToList();
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occured on GetRequestedShipShipment - Message : " + ex.Message);
+            }
+        }
+
+        #endregion Procedure_Interne SPEDIZIONI OTP
+
+        public bool DeleteSpidServices(int SpidServiceID, out int errorCode, out string errorMessage)
+        {
+            return _deliveryModel.DeleteSpidService(SpidServiceID, out errorCode, out errorMessage);
+        }
+
+        public GetSpidServiceDetailResult GetSpidServiceDetail(int serviceId)
+        {
+            return _deliveryReadModel.GetSpidServiceDetail(serviceId);
+        }
+
+        public string GetSpidIdentityIdFromServiceId(int serviceId)
+        {
+            return _deliveryReadModel.GetSpidIdentityIdFromServiceId(serviceId);
+        }
+
+        public IEnumerable<GetSpidServiceResult> GetSpidChildServices(int parentServiceID, bool includeDeleted = false)
+        {
+            return _deliveryReadModel.GetSpidChildServices(parentServiceID, includeDeleted);
+        }
+
+        public bool ChangeIdentificationType(int serviceId, string newIdentificationTypeCode, out int errorCode, out string errorMessage)
+        {
+            return _deliveryModel.TryUpdateSpidIdentityIdentificationType(serviceId, newIdentificationTypeCode, out errorCode, out errorMessage);
+        }
+
+        public List<int> GetUnpaidOrderForServiceIDs(List<int> services)
+        {
+            List<int> unpaidOrderToDelete = new List<int>();
+
+            //Check for payed orders
+            var orders = _technoReadOnly.GetSpidOrdersByServiceIDList(services, false);
+
+            if ((orders != null) && (orders.Any()))
+            {
+                foreach (var o in orders)
+                {
+                    if (o.IDPagamento == null)
+                    {
+                        if (!unpaidOrderToDelete.Contains(o.IDOrdine))
+                        {
+                            unpaidOrderToDelete.Add(o.IDOrdine);
+                        }
+                    }
+                    else
+                    {
+                        List<Business.ReadModel.SpidOrder> query = orders.Where(order => order.IDOrdine == o.IDOrdine).ToList<Business.ReadModel.SpidOrder>();
+                        decimal costoOrdine = 0;
+                        foreach (var i in query)
+                        {
+
+                            costoOrdine += i.Costo.Value;
+                        }
+
+                        if (costoOrdine == 0)
+                        {
+                            if (!unpaidOrderToDelete.Contains(o.IDOrdine))
+                            {
+                                unpaidOrderToDelete.Add(o.IDOrdine);
+                            }
+                        }
+
+                    }
+                }
+            }
+
+            return unpaidOrderToDelete;
+        }
+
+        public void UpdateSpidService(UpdateSpidService spidService)
+        {
+            _deliveryModel.UpdateSpidService(spidService.ServiceId, spidService.CredentialId, spidService.LevelType, spidService.ActivationDateUtc, spidService.ExpirationDateUtc, spidService.Status);
+        }
+
+        public List<SpidServiceData> GetSpidServiceFromCustomerId(int? idCustomer)
+        {
+            return _technoReadOnly.GetSpidService(idCustomer);
+        }
+        public IEnumerable<GetSpidIdentityServiceResult> GetSpidServiceAndSubaccountFromCustomerId(int idCustomer)
+        {
+            return _deliveryReadModel.GetSpidIdentityServicesForCustomer(idCustomer);
+
+        }
+
+        public void BeginDeliveryModelTran()
+        {
+            if (!transactionDeliveryOpen)
+            {
+                _deliveryModel.BeginTransaction();
+                transactionDeliveryOpen = true;
+            }
+        }
+
+        public void CommitDeliveryModelTran()
+        {
+            if (transactionDeliveryOpen)
+            {
+                _deliveryModel.CommitTransaction();
+                transactionDeliveryOpen = false;
+            }
+        }
+
+        public void RollBackDeliveryModelTran()
+        {
+            if (transactionDeliveryOpen)
+            {
+                _deliveryModel.RollbackTransaction();
+                transactionDeliveryOpen = false;
+            }
+        }
+
+        public List<UpdateSpidServiceDataRequest> CreateRequestToUpdate(UpdateSpidDataRequest request)
+        {
+            var credentials = new List<UpdateSpidServiceDataRequest>();
+
+            int customerId = GetCustomerIdFromSpidCoreExternalId(request.ExternalId);
+            // aggiunta con spid professionale e minori upselling
+            int serviceId = GetServiceIdFromSpidCoreExternalId(request.ExternalId);
+
+
+            //Recupera i dettagli sui servizi associati alla richiesta
+            var services = _deliveryReadModel.GetSpidServicesByCustomer(customerId, true).Where(x=>x.ServiceID.Equals(serviceId) || x.ParentServiceID.Equals(serviceId)).ToList();
+            
+            if (!services.Any())
+                throw new ArgumentException(string.Format("ERROR: Couldn't find any SPID services linked to CustomerId [{0}]", customerId));
+
+            //Recupera il servizio SPID dell'identità per leggerne l'id e lo stato corrente
+            var identityService = services.SingleOrDefault(srv => srv.ParentServiceID == null && srv.SpidID.Equals(request.IdentityId));
+            if (identityService == null)
+                throw new ArgumentException(string.Format("ERROR: Couldn't find a valid SPID service with IdentityId [{0}]", request.IdentityId));
+
+            ServiceStatus newState = _businessMapper.ToArubaDeliveryIdentityStateID(_businessMapper.ToSpidIdentityStates(_providerMapper.ToExcentricaIdentityState(request.StatusEnum)));
+
+            credentials.Add(new UpdateSpidServiceDataRequest()
+            {
+                LevelType = (int)AidpLevelType.SPID1,
+                ServiceId = identityService.ServiceID,
+                CredentialId = request.IdentityId, // AIDP
+                NewExpirationDateUtc = request.ExpirationDateUtc,
+                NewStatusId = (int)newState
+            });
+
+            //Aggiunge all'input del workflow le richieste di update per eventuali credenziali
+            if (request.Credentials != null)
+            {
+                credentials.AddRange(request.Credentials.Select(cred =>
+                {
+                    //Recupera il servizio SPID della credenziale per leggerne l'id e lo stato corrente
+                    var credentialService = services.SingleOrDefault(srv => srv.OTPExternatID.Equals(cred.CredentialId) || srv.L3ExternalId.Equals(cred.CredentialId));
+
+                    if (credentialService == null)
+                        throw new ArgumentException(string.Format("ERROR: Couldn't find a valid SPID service with CredentialId [{0}]", cred.CredentialId));
+
+                    //Verifica che il livello della credenziale sia uno di quelli consentiti
+                    AidpLevelType credentialLevel;
+                    try
+                    {
+                        credentialLevel = _businessMapper.ToSpidLevelType(_providerMapper.ToExcentricaLevelType(cred.CredentialLevelEnum));
+
+                    }
+                    catch (Exception)
+                    {
+                        throw new ArgumentException(string.Format("ERROR: Couldn't parse CredentialLevelEnum [CRED LEVEL={0}; CRED ID={1}]", cred.CredentialLevelEnum, cred.CredentialId));
+                    }
+
+                    //Verifica che il livello della credenziale corrisponda a quello del credential id specificato
+                    var l2CredentialFound = credentialLevel.Equals(AidpLevelType.SPID2) && credentialService.OTPServiceTypeId != null;
+                    var l3CredentialFound = credentialLevel.Equals(AidpLevelType.SPID3) && credentialService.L3ServiceTypeId != null;
+                    if (!l2CredentialFound && !l3CredentialFound)
+                        throw new ArgumentException(string.Format("ERROR: Couldn't find a credential with given level and id [CRED LEVEL={0}; CRED ID={1}]", cred.CredentialLevelEnum, cred.CredentialId));
+
+                    //Verifica che il tipo della credenziale sia uno di quelli consentiti
+                    SpidCredentialType credentialType;
+                    try
+                    {
+                        credentialType = _businessMapper.ToSpidCredentialType(_providerMapper.ToExentricaCredentialType(cred.CredentialTypeEnum));
+                    }
+                    catch
+                    {
+                        throw new ArgumentException(string.Format("ERROR: Couldn't parse CredentialTypeEnum [CRED TYPE={0}; CRED ID={1}]", cred.CredentialTypeEnum, cred.CredentialId));
+                    }
+
+                    //Verifica che il tipo della credenziale corrisponda a quello del credential id specificato
+                    var mobileCredentialFound = credentialType.Equals(SpidCredentialType.OTP_MOBILE_NEW) && credentialService.OTPServiceTypeId == (int)SpidOtpType.SPID_OTP_MOBILE;
+
+                    var displayCredentialFound = credentialType.Equals(SpidCredentialType.OTP_DISPLAY) &&
+                        (credentialService.OTPServiceTypeId == (int)SpidOtpType.SPID_OTP_DISPLAY ||
+                         credentialService.OTPServiceTypeId == (int)SpidOtpType.SPID_OTP_USB ||
+                         credentialService.OTPServiceTypeId == (int)SpidOtpType.SPID_OTP_DISPLAY_CARD);
+
+                    var l3TypeCredentialFound = credentialType.Equals(SpidCredentialType.SPID3_GENERIC) &&
+                        credentialService.L3ServiceTypeId == (int)SpidL3Type.SPID_L3_ASSOCIATION;
+
+                    if (!mobileCredentialFound && !displayCredentialFound && !l3TypeCredentialFound)
+                        throw new ArgumentException(string.Format("ERROR: Couldn't find a credential with given type and id [CRED TYPE={0}; CRED ID={1}]", cred.CredentialTypeEnum, cred.CredentialId));
+
+                    newState = ToArubaDeliveryCredentialStateID(
+                       _businessMapper.ToServiceState(credentialService.ServiceStatusID),
+                       credentialType,
+                       _businessMapper.ToSpidCredentialStates(_providerMapper.ToExcentricaCredentialState(cred.CredentialStatusEnum)));
+
+                    return new UpdateSpidServiceDataRequest()
+                    {
+                        LevelType = (int)credentialLevel,
+                        ServiceId = credentialService.ServiceID,
+                        CredentialId = cred.CredentialId.ToStringEx(null),
+                        NewExpirationDateUtc = cred.CredentialExpirationDateUtc,
+                        NewStatusId = (int)newState
+                    };
+                }));
+            }
+
+            return credentials;
+        }
+
+        public SpidDevisuType GetSpidIdentificationTypeFromParentServiceID(int serviceId)
+        {
+            var response = _deliveryReadModel.GetSpidIdentityService(serviceId, true);
+
+            if (response == null)
+                throw new Exception("no services founded");
+
+            return GetSpidDevisuType(response.SpidIdentificationTypeId);
+        }
+
+        public string GetIdentificationLabel(AidpRecognitionType identification)
+        {
+            return _businessMapper.GetIdentificationLabel(identification);
+        }
+
+        public AidpRecognitionType GetIdentificationType(int idIdentification)
+        {
+            return _businessMapper.GetIdentificationType(idIdentification);
+        }
+
+        public AidpRecognitionType GetIdentificationType(string identification)
+        {
+            return _businessMapper.GetIdentificationType(identification);
+        }
+
+
+        public SpidDevisuType GetSpidDevisuType(int idIdentification)
+        {
+            return _businessMapper.GetSpidDevisuType(idIdentification);
+        }
+
+        public IEnumerable<Business.ReadModel.TECHNORAIL.ESecurity.Order.OrderToPay> GetEsecurityOrdersToPay(int technorailArticle, DateTime fromDate)
+        {
+            List<Business.ReadModel.TECHNORAIL.ESecurity.Order.OrderToPay> response = null;
+
+            var result = _technoCommReadOnly.GetEsecurityOrdersToPay(technorailArticle, fromDate);
+
+            if (result != null)
+            {
+                response = result.ToList().Select(item =>
+                   new Business.ReadModel.TECHNORAIL.ESecurity.Order.OrderToPay
+                   {
+                       IdOrdine = string.IsNullOrWhiteSpace(item.Ordine) ? null : item.Ordine.Trim(),
+                       Convenzione = string.IsNullOrWhiteSpace(item.Convenzione) ? null : item.Convenzione.Trim(),
+                       Totale = item.Totale
+                   }
+                ).ToList();
+            }
+            return response;
+        }
+
+        public DeliveryServiceOrder GetDeliveryServiceOrder(int orderId)
+        {
+            return _technoCommReadOnly.GetDeliveryServiceOrder(orderId);
+        }
+
+        public DeliveryServiceOrder GetOrdersByMultiOrderId(string idMultiOrder)
+        {
+            return _technoCommReadOnly.GetOrdersByMultiOrderId(idMultiOrder);
+        }
+
+        public void BeginTechnoModelTran()
+        {
+            if (!transactionTechnoOpen)
+            {
+                _technoService.BeginTransaction();
+                transactionTechnoOpen = true;
+            }
+        }
+
+        public void CommitTechnoModelTran()
+        {
+            if (transactionTechnoOpen)
+            {
+                _technoService.CommitTransaction();
+                transactionTechnoOpen = false;
+            }
+        }
+
+        public void RollBackTechnoModelTran()
+        {
+            if (transactionTechnoOpen)
+            {
+                _technoService.RollbackTransaction();
+                transactionTechnoOpen = false;
+            }
+        }
+
+        public void BeginPaymentModelTran()
+        {
+            if (!transactionPaymentOpen)
+            {
+                _paymentInterface.BeginTransaction();
+                transactionPaymentOpen = true;
+            }
+        }
+
+        public void CommitPaymentModelTran()
+        {
+            if (transactionPaymentOpen)
+            {
+                _paymentInterface.CommitTransaction();
+                transactionPaymentOpen = false;
+            }
+        }
+
+        public void RollBackPaymentModelTran()
+        {
+            if (transactionPaymentOpen)
+            {
+                _paymentInterface.RollbackTransaction();
+                transactionPaymentOpen = false;
+            }
+        }
+
+        public int SetArubaPayment(ArubaPayment input)
+        {
+            if (input == null)
+                throw new ArgumentNullException(nameof(input));
+
+            var resultPayment = _paymentInterface.SetArubaPayment(input);
+
+            if (resultPayment == null)
+                throw new Exception("Result payment is null");
+
+            if (resultPayment.ReturnValue < 0)
+                throw new Exception($"Error ReturnValue : {resultPayment.ReturnValue} - Error : {resultPayment.DescErrore}");
+
+            return resultPayment.ReturnValue;
+        }
+
+        public void SetOrdersBilled(IEnumerable<int> ordersToSetPaymentID, int paymentID)
+        {
+            if (paymentID <= 0)
+                throw new ArgumentException("paymentID");
+
+            if (ordersToSetPaymentID == null || !ordersToSetPaymentID.Any())
+                throw new ArgumentNullException("ordersToSetPaymentID");
+
+            try
+            {
+                foreach (var orderId in ordersToSetPaymentID)
+                {
+                    _paymentInterface.SetOrderBilled(new OrderBilled()
+                    {
+                        OrderId = orderId,
+                        PaymentId = paymentID
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Errore durante la 'SetOrderBilled' - Error : {ex} ");
+            }
+        }
+
+        public ExistOrderNotPayedResult ExistOrderNotPayed(IEnumerable<int> orderIdList)
+        {
+            bool result = true;
+            List<string> errorMessages = new List<string>();
+
+            foreach (var orderId in orderIdList.Select(j => j.ToString()).ToList())
+            {
+                try
+                {
+                    result = result && _paymentInterface.CheckOrderIsNotPayed(orderId, null);
+                }
+                catch (Exception ex)
+                {
+                    errorMessages.Add($"Error orderId {orderId}: {ex}");
+                    result = false;
+                }
+            }
+
+            var ret = new ExistOrderNotPayedResult(success: !errorMessages.Any(), existOrderNotPayed: result, errorMessages: errorMessages);
+            return ret;
+        }
+
+        public IEnumerable<ConventionData> GetConventionData(string conventionCode, DateTime? validInDate)
+        {
+            return _commReadModel.GetConventionData(conventionCode, validInDate);
+        }
+
+        public bool IsImportedConvention(string conventionCode)
+        {
+            if (!string.IsNullOrEmpty(conventionCode))
+            {
+                DateTime today = DateTime.Now;
+                var conventions = GetConventionData(conventionCode, today);
+
+                if (conventions != null && conventions.Any())
+                {
+                    var conv = conventions.OrderByDescending(h => h.ExpiresOnUtc).FirstOrDefault(t => t.ExpiresOnUtc > today);
+                    if (conv != null)
+                        return conv.ConventionTypeID.Equals(CommConventionType.Import);
+                }
+            }
+            return false;
+        }
+
+        public bool IsConversionConvention(string conventionCode)
+        {
+            if (!string.IsNullOrEmpty(conventionCode))
+            {
+                DateTime today = DateTime.Now;
+                var conventions = GetConventionData(conventionCode, today);
+
+                if (conventions != null && conventions.Any())
+                {
+                    var conv = conventions.OrderByDescending(h => h.ExpiresOnUtc).FirstOrDefault(t => t.ExpiresOnUtc > today);
+                    if (conv != null)
+                        return conv.ConventionTypeID.Equals(CommConventionType.Conversion);
+                }
+            }
+            return false;
+        }
+
+        public IEnumerable<Business.ReadModel.COMM.ConventionPayerType> GetConventionPayerTypes(int conventionPayerTypeID)
+        {
+            List<Business.ReadModel.COMM.ConventionPayerType> result = null;
+
+            var response = _commReadModel.GetConventionPayerTypes(conventionPayerTypeID);
+
+            if (response != null)
+            {
+                result = new List<Business.ReadModel.COMM.ConventionPayerType>();
+
+                response.ForEach(item =>
+                {
+                    result.Add(new Business.ReadModel.COMM.ConventionPayerType()
+                    {
+                        ConventionPayerTypeID = item.ConventionPayerTypeID,
+                        Name = item.Name
+                    });
+                });
+            }
+
+            return result;
+        }
+
+<<<<<<< .working
+        //TODOLS spostare tutti i chiamanti su nuovo metodo
+        /// <summary>
+        /// Obsoleto usare metodo GetSpidServiceDetails(int idCustomer,int serviceId)
+        /// </summary>
+        /// <param name="idCustomer"></param>
+        /// <returns></returns>
+        [Obsolete]
+        public GetSpidIdentityServiceResult GetSpidServiceDetails(int idCustomer)
+||||||| .merge-left.r728794
+        public GetSpidIdentityServiceResult GetSpidServiceDetails(int idCustomer)
+=======
+        
+
+        public GetSpidIdentityServiceResult GetSpidServiceDetails(int idCustomer,bool onlyPersonal=false)
+>>>>>>> .merge-right.r728795
+        {
+            GetSpidIdentityServiceResult response = null;
+
+            var spidBase = _deliveryReadModel.GetSpidIdentityServicesForCustomer(idCustomer);
+            var otp = GetSpidOtpServiceDetails(idCustomer);
+            var l3 = GetSpidL3ServiceDetails(idCustomer);
+
+
+            if (spidBase != null)
+            {
+                //TODOLS workaround per spid minori e underage fase 1, in fase 2 eliminare e sistemare
+                if (onlyPersonal)
+                {
+                    spidBase = spidBase.Where(x =>
+                    x.SpidIdentityTypeCode.Equals(SpidIdentityType.SPID_IDENTITY_INDIVIDUAL.ToString(), StringComparison.InvariantCultureIgnoreCase)
+                    || x.SpidIdentityTypeCode.Equals(SpidIdentityType.SPID_IDENTITY_LEGAL.ToString(), StringComparison.InvariantCultureIgnoreCase)
+                    );
+
+                }
+
+                var servicesIds = spidBase.Select(x => x.ServiceID).ToArray();
+
+                if (otp != null)
+                    otp = otp.Where(x => servicesIds.Contains(x.ServiceID));
+                if (l3 != null)
+                    l3 = l3.Where(x => servicesIds.Contains(x.ServiceID));
+
+            }
+            
+
+          
+            
+
+
+            if (spidBase != null && spidBase.Any() && spidBase.FirstOrDefault() != null)
+            {
+
+
+                var otpServices = new List<GetSpidOtpServiceResult>();
+                if (otp != null && otp.Any())
+                {
+                    otp.ToList().ForEach(i =>
+                    {
+                        otpServices.Add(i);
+                    });
+                }
+
+                var l3Services = new List<GetSpidL3ServiceResult>();
+                if (l3 != null && l3.Any())
+                {
+                    l3.ToList().ForEach(o =>
+                    {
+                        l3Services.Add(o);
+                    });
+                }
+                
+                response = spidBase.FirstOrDefault();
+                response.OtpServices = otpServices;
+                response.L3Services = l3Services;
+            }
+
+            return response;
+        }
+
+<<<<<<< .working
+        public GetSpidIdentityServiceResult GetSpidServiceDetails(int idCustomer,int serviceId)
+        {
+            GetSpidIdentityServiceResult response = null;
+
+            var spidBase = _deliveryReadModel.GetSpidIdentityServicesForCustomer(idCustomer).Where(x=>x.ServiceID==serviceId);
+            var otp = GetSpidOtpServiceDetails(idCustomer).Where(x => x.ServiceID == serviceId);
+            var l3 = GetSpidL3ServiceDetails(idCustomer).Where(x => x.ServiceID == serviceId);
+
+            if (spidBase != null && spidBase.Any() && spidBase.FirstOrDefault() != null)
+            {
+                var otpServices = new List<GetSpidOtpServiceResult>();
+                if (otp != null && otp.Any())
+                {
+                    otp.ToList().ForEach(i =>
+                    {
+                        otpServices.Add(i);
+                    });
+                }
+
+                var l3Services = new List<GetSpidL3ServiceResult>();
+                if (l3 != null && l3.Any())
+                {
+                    l3.ToList().ForEach(o =>
+                    {
+                        l3Services.Add(o);
+                    });
+                }
+
+                response = spidBase.FirstOrDefault();
+                response.OtpServices = otpServices;
+                response.L3Services = l3Services;
+            }
+
+            return response;
+        }
+
+||||||| .merge-left.r728794
+=======
+       
+
+>>>>>>> .merge-right.r728795
+        public IEnumerable<GetSpidOtpServiceResult> GetSpidOtpServiceDetails(int idCustomer)
+        {
+            return _deliveryReadModel.GetSpidOtpServicesForCustomer(idCustomer);
+        }
+
+        public IEnumerable<GetSpidL3ServiceResult> GetSpidL3ServiceDetails(int idCustomer)
+        {
+            return _deliveryReadModel.GetSpidL3ServicesForCustomer(idCustomer);
+        }
+
+        public ServiceStatus ToArubaDeliveryIdentityStateID(AidpIdentityStates state)
+        {
+            return _businessMapper.ToArubaDeliveryIdentityStateID(state);
+        }
+
+        public ServiceStatus ToServiceState(int state)
+        {
+            return _businessMapper.ToServiceState(state);
+        }
+
+        public GetSpidCustomerDataByIdentityIdResult GetSpidCustomerDataByIdentityId(string identityID)
+        {
+            if (string.IsNullOrWhiteSpace(identityID))
+                throw new ArgumentNullException(nameof(identityID));
+
+            //Getting userData from SpidIdentityID
+            return _deliveryReadModel.GetSpidCustomerDataByIdentityId(identityID);
+        }
+
+        public IEnumerable<GetSpidIdentityServiceResult> GetSpidIdentityServiceByIdentityId(string identityID,bool includeDeleted=false)
+        {
+            if (string.IsNullOrWhiteSpace(identityID))
+                throw new ArgumentNullException(nameof(identityID));
+
+            //Getting userData from SpidIdentityID
+            return _deliveryReadModel.GetListSpidIdentityServicesByIdentityService(identityID,includeDeleted);
+        }
+
+        public string GetSpidAdminPanelLink(string buildTokenLink, string adminPanelLink)
+        {
+            if (string.IsNullOrWhiteSpace(buildTokenLink) && string.IsNullOrWhiteSpace(adminPanelLink))
+                throw new ArgumentException("Invalid input");
+
+            return new ServiceReferences.ServiceManager().GetSpidAdminPanelLink(buildTokenLink, adminPanelLink);
+        }
+
+        public SpidImportCheckResponse GetConditionsImport(PostImportSpidServiceRequest request)
+        {
+            // check inputs
+            if (request == null)
+                throw new ArgumentNullException("PostImportSpidServiceRequest");
+
+            if (string.IsNullOrWhiteSpace(request.ConventionCode))
+                throw new Exception("ConventionCode is null");
+            else if (!IsImportedConvention(request.ConventionCode))
+                throw new Exception(string.Format("ConventionCode {0} is not accepted for this purpose", request.ConventionCode));
+
+            if (request.OptServices == null || request.OptServices.Count().Equals(0))
+                throw new Exception("OptServices is null or empty");
+
+            if (request.CustomerData == null)
+                throw new Exception("Missing CustomerData");
+
+            //Using VatNumber                    
+            string vatTrimmed = request.CustomerData.VATNumber.RemoveWhitespacesSmart()
+                , CFTrimmed = request.CustomerData.FiscalCode.RemoveWhitespacesSmart()
+                , countryCode = request.CustomerData.CoutryCode.RemoveWhitespacesSmart().ToUpper();
+
+            Business.ReadModel.Enums.SubjectLegalType custType = GetSubjectLegalTypeID(new SubjectLegalTypeRequest(
+                    countryCode,
+                    request.CustomerData.FirstName,
+                    request.CustomerData.LastName,
+                    request.CustomerData.BusinessName,
+                    CFTrimmed,
+                    vatTrimmed
+                    ));
+
+            // not recognized
+            if (custType.Equals(Business.ReadModel.Enums.SubjectLegalType.Other)
+                || custType.Equals(Business.ReadModel.Enums.SubjectLegalType.Unknown)
+                )
+                throw new Exception("Customer not recognized.");
+
+            if (!request.CustomerData.CustomerType.Equals((int)custType))
+                throw new Exception(string.Format("Customertype not recognized - Input : {0} Calc {1}", request.CustomerData.CustomerType, (int)custType));
+
+            Business.ReadModel.Anagrafica anagraphic = null;
+
+            if (!string.IsNullOrWhiteSpace(request.CustomerData.FirstName)
+               && (custType.Equals(Business.ReadModel.Enums.SubjectLegalType.Individual)
+                || custType.Equals(Business.ReadModel.Enums.SubjectLegalType.IndividualBusiness)
+                || custType.Equals(Business.ReadModel.Enums.SubjectLegalType.Freelance))
+               && !Utils.FiscalValidator.IsFormalFiscalCodeValid(CFTrimmed, IT_STATE_CODE)
+            )
+                throw new Exception(string.Format("Invalid FiscalCode: '{0}'", request.CustomerData.FiscalCode));
+
+            // if length is 13, then the first 2 chars is = "IT"
+            string vatWithoutITNation = null;
+
+            if (!string.IsNullOrWhiteSpace(vatTrimmed))
+                vatWithoutITNation = vatTrimmed.Replace(IT_STATE_CODE, string.Empty);
+
+            if (custType.Equals(Business.ReadModel.Enums.SubjectLegalType.Company_Business)
+                && (   string.IsNullOrWhiteSpace(request.CustomerData.BusinessName)
+                    || string.IsNullOrWhiteSpace(vatWithoutITNation) 
+                    || !vatWithoutITNation.Length.Equals(11)
+                    )
+                )
+                throw new Exception(string.Format("Invalid VatCode: {0}", request.CustomerData.VATNumber));
+
+
+            // Using FiscalCode
+            if (ExistsFiscalCode(CFTrimmed) || ExistsVatNumber(vatTrimmed, countryCode))
+                anagraphic = GetAnagraphic(CFTrimmed, vatTrimmed);
+
+            bool newLoginRequired = false;
+            string aidpFounded = string.Empty;
+            string loginFounded = string.Empty;
+
+            if (anagraphic == null)
+                newLoginRequired = true;
+            else
+            {
+                if (!string.IsNullOrWhiteSpace(anagraphic.CodiceFiscale.RemoveWhitespacesSmart())
+                 && !string.IsNullOrWhiteSpace(CFTrimmed)
+                 && !anagraphic.CodiceFiscale.RemoveWhitespacesSmart().Equals(CFTrimmed))
+                    throw new Exception("FiscalCode passed is different from current data.");
+
+                if (anagraphic != null)
+                { 
+                    List<string> logins = GetLoginsByAnagraphicID(anagraphic.IDAnagrafica);
+                    if (logins.Any())
+                    {
+                        loginFounded = logins.LastOrDefault();
+                        if (logins.Count() > 1)
+                            newLoginRequired = true;
+                    }
+                }
+
+                // Get SPID from CustomerID
+                GetSpidIdentityServiceResult serviceData = GetSpidServiceDetails(anagraphic.IDAnagrafica);
+
+                if (serviceData != null
+                    // only service with AIDP
+                    && !string.IsNullOrWhiteSpace(serviceData.SpidIdentityId)
+                    // only service active or suspended
+                    && (serviceData.ServiceStatusID.Equals((int)ServiceStatus.Active)
+                        || serviceData.ServiceStatusID.Equals((int)ServiceStatus.Suspended)
+                       )
+                    )
+                    aidpFounded = serviceData.SpidIdentityId;
+            }
+
+            bool requirePayments =
+                   // is for legal 
+                   custType.Equals(Business.ReadModel.Enums.SubjectLegalType.Company_Business)
+                // has L3
+                || (request.L3Services != null && request.L3Services.Any())
+                // has more then otp mobile
+                || (request.OptServices != null && request.OptServices.Any(o => !o.OTPType.Equals(SpidOtpType.SPID_OTP_MOBILE))
+                // has more then otp mobile
+                || (request.IdentityService != null && request.IdentityService.IdentityTypeCode.Equals(SpidIdentityType.SPID_IDENTITY_LEGAL))
+                );
+
+            return new SpidImportCheckResponse(
+                !string.IsNullOrWhiteSpace(loginFounded),
+                !string.IsNullOrWhiteSpace(aidpFounded),
+                newLoginRequired,
+                requirePayments,
+                aidpFounded,
+                loginFounded
+                );
+        }
+
+        public string GetGdprServiceCodeFromIdentityType(Business.ReadModel.Enums.SubjectLegalType type)
+        {
+            return _businessMapper.GetGdprServiceCode(type);
+        }
+
+        public bool IsImportedConventionForGenerateRenewOrder(string conventionCode)
+        {
+            return IsImportedConvention(conventionCode) && conventionCode.Equals(_config.ImportRenewConventionCode);
+        }
+
+        public List<int> GetServicesByMultiOrderID(string MultiOrderID)
+        {
+            List<int> result = new List<int>();
+
+            var response = _technoReadOnly.USP_SPID_GetServicesByMultiOrderID(MultiOrderID);
+
+            foreach (var item in response)
+            {
+                if (item.HasValue)
+                    result.Add(item.Value);
+            }
+
+            return result;
+        }
+
+        public void FinalizeServiceIdentity(int serviceId, string identityId, string encryptedIdentityId, DateTime? activateOnUtc, int durationYears, int state)
+        {
+            int errorCode;
+            string errorMessage;
+            if (!_deliveryModel.TryUpdateRootSpidServiceProvisioningDataExt(
+                            serviceId,
+                            identityId,
+                            encryptedIdentityId,
+                            state,
+                            activateOnUtc,
+                            durationYears,
+                            out errorCode, out errorMessage))
+                throw new Exception(string.Format("ErrorCode: {0} ErrorMessage: {1}", errorCode, errorMessage));
+
+        }
+
+        public SpidStatesForPAT GetIdentityPATState(AidpIdentityStates state)
+        {
+            return _businessMapper.GetIdentityPATState(state);
+        }
+
+        public SpidStatesForPAT GetCredentialPATState(AidpCredentialStates state)
+        {
+            return _businessMapper.GetCredentialPATState(state);
+        }
+
+        public void FinalizeServiceOTP(int serviceId, int deviceId, DateTime activationDate, int state)
+        {
+            int errorCode;
+            string errorMessage;
+            if (!_deliveryModel.TryUpdateSpidOtpServiceProvisioningDataExt(
+                serviceId,
+                deviceId,
+                activationDate,
+                state, //(int)ServiceStatus.Active,
+                out errorCode,
+                out errorMessage))
+                throw new Exception(string.Format("ErrorCode: {0} ErrorMessage: {1}", errorCode, errorMessage));
+
+        }
+
+        public void UpdateRootSpidService(int serviceId,string identityId, string encryptedIdentityId)
+        {
+            int errorCode;
+            string errorMessage;
+            if (!_deliveryModel.TryUpdateRootSpidServiceIdentytyId(
+                serviceId,
+                identityId,
+                encryptedIdentityId,
+                out errorCode,
+                out errorMessage))
+                throw new Exception(string.Format("ErrorCode: {0} ErrorMessage: {1}", errorCode, errorMessage));
+        }
+
+        public void FinalizeServiceL3(int serviceID, int deviceId, int state)
+        {
+            int errorCode;
+            string errorMessage;
+
+            if (!_deliveryModel.TryUpdateSpidL3ServiceProvisioningData(
+                serviceID,
+                deviceId,
+                state, //(int)ServiceStatus.Active,
+                out errorCode,
+                out errorMessage))
+                throw new Exception(string.Format("ErrorCode: {0} ErrorMessage: {1}", errorCode, errorMessage));
+
+        }
+
+        public SpidOtpType ToSpidOtpType(int id)
+        {
+            return _businessMapper.ToSpidOtpType(id);
+        }
+
+        public SpidL3Type ToSpidL3Type(int id)
+        {
+            return _businessMapper.ToSpidL3Type(id);
+        }
+
+        public Business.DTO.PhoneNumber GetPhoneNumber(string number)
+        {
+            return _businessMapper.GetPhoneNumber(number);
+        }
+
+//public List<GetSpidInfoByFiscalCodeResult> GetSpidInfoByFiscalCode(string fiscalCode)
+//        {
+//            if (string.IsNullOrEmpty(fiscalCode) || !Utils.FiscalValidator.IsFormalFiscalCodeValid(fiscalCode, "IT"))
+//                throw new ArgumentException("Il codice fiscale inserito non è valido");
+        
+//            var result = new List<GetSpidInfoByFiscalCodeResult>();
+
+
+//            string exentricaApiDomain = ConfigurationManager.AppSettings["Spid.ExentricaApiDomain"] ?? "";
+//            string exentricaApiUserName = ConfigurationManager.AppSettings["Spid.ExentricaApiUserName"] ?? "";
+//            string exentricaApiPassword = ConfigurationManager.AppSettings["Spid.ExentricaApiPassword"] ?? "";
+
+
+//            using (var provider = new ExentricaSpidProvider(_providerMapper,
+//            _businessMapper,
+//            exentricaApiDomain,
+//            exentricaApiUserName,
+//            exentricaApiPassword))
+//            {
+//                var identityStateAccepted = new ServiceReferences.ExentricaSignUpService.tipoStatoIdentitaEnum[] {
+//                    ServiceReferences.ExentricaSignUpService.tipoStatoIdentitaEnum.ATTIVA,
+//                    ServiceReferences.ExentricaSignUpService.tipoStatoIdentitaEnum.SOSPESA
+//                    };
+
+//                var serviceInfoPersonal = provider.GetSpidServiceByFiscalCode(
+//                    fiscalCode, ServiceReferences.ExentricaSignUpService.tipoIdentitaEnum.PERSONA_FISICA,
+//                    identityStateAccepted);
+
+//                if (serviceInfoPersonal.status == "OK" && serviceInfoPersonal.listaUtenti.Length > 0)
+//                {
+//                    // In possesso di spid personale
+
+//                    var resultPersonal = new GetSpidInfoByFiscalCodeResult();
+//                    var resultCredentialMinLevel = 3;
+//                    resultPersonal.IdentityType = "personal";
+//                    resultPersonal.FiscalCode = fiscalCode;
+                       
+//                    // un utente può avere diverse identità spid
+//                    foreach (var utente in serviceInfoPersonal.listaUtenti)
+//                    {
+//                        resultPersonal.idspid = utente.idSpid + ";";
+//                        resultPersonal.IdentityIsActive = utente.tipiStatiIdentita.codiceEnumSpecified
+//                            && utente.tipiStatiIdentita.codiceEnum.Equals(ServiceReferences.ExentricaSignUpService.tipoStatoIdentitaEnum.ATTIVA);
+
+//                        // credenziali
+//                        var resultCredPersonal = provider.GetIdentityCredentialsRaw(utente.idSpid);
+                            
+//                        if (resultCredPersonal.status == "OK" && resultCredPersonal.listaLivelli.Length > 0)
+//                        {
+
+//                            var credEnum = resultCredPersonal.listaLivelli.SelectMany(x => x.listaCredenziali)
+//                                .Where(x=>x.tipoStatoCredenziale.codice.Equals("ATT",StringComparison.OrdinalIgnoreCase))
+//                                .ToList();
+                                
+//                            if (credEnum.Any(x=>x.tipoLivelloSpid.codice.Equals("SPID3", StringComparison.OrdinalIgnoreCase)))
+//                                resultPersonal.CredentialLevel = Math.Min(resultCredentialMinLevel, 3);
+//                            else if (credEnum.Any(x => x.tipoLivelloSpid.codice.Equals("SPID2", StringComparison.OrdinalIgnoreCase)))
+//                                resultPersonal.CredentialLevel = Math.Min(resultCredentialMinLevel, 2);
+//                            else
+//                                resultPersonal.CredentialLevel = Math.Min(resultCredentialMinLevel, 1);
+//                        }
+//                        else
+//                        {
+//                            resultPersonal.CredentialLevel = 0;
+//                        }
+
+//                    }
+
+
+//                    result.Add(resultPersonal);
+//                }
+//                else
+//                {
+//                    if(serviceInfoPersonal.status != "OK")
+//                    {
+//                        throw new Exception(string.Format("GetSpidServiceByFiscalCode identity personal (AIDP signupclient) failed: {0} fiscal code: {1}", serviceInfoPersonal.message, fiscalCode));
+//                    }
+
+//                    // provo a vedere spid business
+//                    var serviceInfoBusiness = provider.GetSpidServiceByFiscalCode(
+//                        fiscalCode, 
+//                        ServiceReferences.ExentricaSignUpService.tipoIdentitaEnum.PERSONA_GIURIDICA,
+//                        identityStateAccepted
+//                        );
+//                    if (serviceInfoBusiness.status == "OK" && serviceInfoBusiness.listaUtenti.Length > 0)
+//                    {
+//                        // In possesso di speed business
+
+//                        var resultBusiness = new GetSpidInfoByFiscalCodeResult();
+//                        var resultCredentialMinLevel = 3;
+//                        resultBusiness.IdentityType = "business";
+//                        resultBusiness.FiscalCode = fiscalCode;
+                            
+//                        // un utente può avere diverse identità spid
+//                        foreach (var utente in serviceInfoBusiness.listaUtenti)
+//                        {
+//                            resultBusiness.idspid = utente.idSpid + ";";
+//                            resultBusiness.IdentityIsActive = utente.tipiStatiIdentita.codiceEnumSpecified
+//                            && utente.tipiStatiIdentita.codiceEnum.Equals(ServiceReferences.ExentricaSignUpService.tipoStatoIdentitaEnum.ATTIVA);
+
+//                            // credenziali
+//                            var resultCredBusiness = provider.GetIdentityCredentialsRaw(utente.idSpid);
+                                
+//                            if (resultCredBusiness.status == "OK" && resultCredBusiness.listaLivelli.Length > 0)
+//                            {
+//                                var credEnum = resultCredBusiness.listaLivelli.SelectMany(x => x.listaCredenziali)
+//                                .Where(x => x.tipoStatoCredenziale.codice.Equals("ATT", StringComparison.OrdinalIgnoreCase))
+//                                .ToList();
+
+//                                if (credEnum.Any(x => x.tipoLivelloSpid.codice.Equals("SPID3", StringComparison.OrdinalIgnoreCase)))
+//                                    resultBusiness.CredentialLevel =Math.Min(resultCredentialMinLevel, 3);
+//                                else if (credEnum.Any(x => x.tipoLivelloSpid.codice.Equals("SPID2", StringComparison.OrdinalIgnoreCase)))
+//                                    resultBusiness.CredentialLevel = Math.Min(resultCredentialMinLevel, 2);
+//                                else
+//                                    resultBusiness.CredentialLevel = Math.Min(resultCredentialMinLevel, 1);
+//                            }
+//                            else
+//                            {
+//                                resultBusiness.CredentialLevel = 0;
+//                            }
+
+//                        }
+
+//                        result.Add(resultBusiness);
+//                    }
+//                    else if (serviceInfoPersonal.status != "OK")
+//                    {
+//                        throw new Exception(string.Format("GetSpidServiceByFiscalCode identity business (AIDP signupclient) failed: {0} fiscal code: {1}", serviceInfoPersonal.message, fiscalCode));
+//                    }
+                        
+//                }
+//                // ...
+//                //TODOLS in futuro mappare il nuovo spid professional                   
+//            }
+
+//            return result;
+
+//        }
+
+        private const string SpidCoreExternalIdPrefix = "ARUBASPA-";
+
+        public string FormatSpidCoreExternalId(AidpCustomerType aidpCustomerType, int customerId, int serviceId)
+        {
+            if (String.IsNullOrWhiteSpace(customerId.ToString()))
+            {
+                throw new ArgumentException("Value cannot be null or empty.", "customerId");
+            }
+
+            if (String.IsNullOrWhiteSpace(serviceId.ToString()))
+            {
+                throw new ArgumentException("Value cannot be null or empty.", "serviceId");
+            }
+
+<<<<<<< .working
+            // con spid minori e professionale upselling si è deciso di uniformare l'externalid per tutte le tipologie
+            return $"{customerId}-{serviceId}";
+||||||| .merge-left.r728794
+            switch (aidpCustomerType)
+            {
+                case AidpCustomerType.Individual: 
+                    return $"{customerId}";
+                case AidpCustomerType.LegalEntity:
+                    return $"{customerId}";
+                case AidpCustomerType.Professional:
+                    return $"{SpidCoreExternalIdPrefix}{serviceId}";
+            }
+=======
+            switch (aidpCustomerType)
+            {
+                case AidpCustomerType.Individual: 
+                    return $"{customerId}";
+                case AidpCustomerType.LegalEntity:
+                    return $"{customerId}";
+                case AidpCustomerType.Professional:
+                    return $"{SpidCoreExternalIdPrefix}{serviceId}";
+                case AidpCustomerType.Underage:
+                    return $"{SpidCoreExternalIdPrefix}{serviceId}";
+            }
+>>>>>>> .merge-right.r728795
+
+            //switch (aidpCustomerType)
+            //{
+            //    case AidpCustomerType.Individual: 
+            //        return $"{customerId}";
+            //    case AidpCustomerType.LegalEntity:
+            //        return $"{customerId}";
+            //    case AidpCustomerType.Professional:
+            //        return $"{SpidCoreExternalIdPrefix}{serviceId}";
+            //    case AidpCustomerType.Underage:
+            //        return $"{SpidCoreExternalIdPrefix}{serviceId}";
+            //}
+
+            throw new Exception($"Unable to create a valid external id. AidpCustomerType: {aidpCustomerType}. CustomerId: {customerId}. ServiceId: {serviceId}.");
+        }
+
+        public int GetCustomerIdFromSpidCoreExternalId(string spidCoreExternalId)
+        {
+            int customerId;
+
+            if (!spidCoreExternalId.Contains("-")) // dopo modifiche spidBE valutare eliminazione del metodo legacy
+            {
+                // Metodo legacy, con spid minori e professionale upselling externalid è per tutti gli spid customerId-serviceId
+               return GetCustomerIdFromSpidCoreExternalIdOld(spidCoreExternalId);
+            }
+
+            var externalIdParts = spidCoreExternalId.Split('-');
+            if(externalIdParts.Length<2)
+                throw new Exception($"Unable to retrieve customer id from external id {spidCoreExternalId}  externalId string format shuold be [customerId]-[serviceId].");
+
+
+            if (!Int32.TryParse(externalIdParts[0], out customerId))
+            {
+                throw new Exception($"Unable to retrieve customer id from external id {spidCoreExternalId}.");
+            }
+
+            return customerId;
+
+        }
+
+        public int GetServiceIdFromSpidCoreExternalId(string spidCoreExternalId)
+        {
+            int serviceId;
+
+            var externalIdParts = spidCoreExternalId.Split('-');
+            if (externalIdParts.Length < 2)
+                throw new Exception($"Unable to retrieve serviceId from externalId {spidCoreExternalId}  externalId string format shuold be [customerId]-[serviceId].");
+
+
+            if (!Int32.TryParse(externalIdParts[1], out serviceId))
+            {
+                throw new Exception($"Unable to retrieve serviceId from externalId {spidCoreExternalId}.");
+            }
+            return serviceId;
+
+        }
+
+
+        /// <summary>
+        /// Metodo legacy, sanati externalid in spidBE, i nuovi externalId sono del tipo customerId-serviceId
+        /// </summary>
+        /// <param name="spidCoreExternalId"></param>
+        /// <returns></returns>
+        [Obsolete]
+        int GetCustomerIdFromSpidCoreExternalIdOld(string spidCoreExternalId)
+        {
+            int customerId;
+
+            if (spidCoreExternalId.IndexOf(SpidCoreExternalIdPrefix) > 0)
+            {
+                int spidServiceId;
+                if (!Int32.TryParse(spidCoreExternalId.Substring(SpidCoreExternalIdPrefix.Length - 1), out spidServiceId))
+                {
+                    throw new Exception($"Unable to retrieve service id from external id {spidCoreExternalId}.");
+                }
+
+                var spidService = _deliveryReadModel.GetSpidServiceDetail(spidServiceId);
+                if (spidService == null)
+                {
+                    throw new Exception($"Unable to retrieve service from external id {spidCoreExternalId}.");
+                }
+
+                customerId = spidService.CustomerID;
+            }
+            else
+            {
+                int spidCustomerId;
+                if (!Int32.TryParse(spidCoreExternalId, out spidCustomerId))
+                {
+                    throw new Exception($"Unable to retrieve customer id from external id {spidCoreExternalId}.");
+                }
+
+                customerId = spidCustomerId;
+            }
+
+            return customerId;
+        }
+<<<<<<< .working
+
+        public List<SpidSubAccountResult> GetSpidSubAccountByServiceId(int serviceId)
+        {
+            return _deliveryReadModel.GetSpidSubAccount(serviceId);
+        }
+
+||||||| .merge-left.r728794
+=======
+    
+        
+        public List<SpidSubAccountResult> GetSpidSubAccountByServiceId(int serviceId)
+        {
+            return _deliveryReadModel.GetSpidSubAccount(serviceId);
+        }
+
+>>>>>>> .merge-right.r728795
+    }
+}

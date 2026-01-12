@@ -1,0 +1,21 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N'ReverseDnsHostFormats')
+BEGIN
+
+    CREATE TABLE ReverseDnsHostFormats
+    (
+        HostFormatId INT IDENTITY(1,1) NOT NULL,
+        HostFormat NVARCHAR(255),
+        IsDefault BIT NOT NULL DEFAULT(0)
+    CONSTRAINT PK_ReverseDnsHostFormats PRIMARY KEY CLUSTERED (HostFormatId ASC)
+    )
+
+END

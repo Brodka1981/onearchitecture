@@ -1,0 +1,178 @@
+USE [ArubaMessageBroker]
+go
+
+set XACT_ABORT on
+begin tran
+go
+
+if exists (select 1 from sys.procedures where name = 'USP_MessageQueue_SaveAttemp')
+	drop proc USP_MessageQueue_SaveAttemp
+go
+
+create proc [dbo].[USP_MessageQueue_SaveAttemp] (
+	@MessageID int ) as
+
+insert into MessageQueueAttemp
+	(MessageID,
+	Attemp,
+	WorkflowClassAssembly,
+	WorkflowClassName,
+	WorkflowParameters,
+	IsAsync,
+	IsProcessed,
+	IsSuccess,
+	IsRunning,
+	IsToRetry,
+	NextAttempDelaySec,
+	CurrentStep,
+	TotalSteps,
+	CurrentAttemp,
+	MaxAttemps,
+	CanReverse,
+	CanRetry,
+	IsReversing,
+	HasError,
+	Error,
+	HasReverseError,
+	ReverseError,
+	IsReversed,
+	InsertDate,
+	UpdateDate,
+	StartDate,
+	EndDate,
+	ClientIP,
+	AppName,
+	Login,
+	CompanyID,
+	SessionID,
+	RequestID,
+	ReferenceID,
+	ReferenceValue,
+	Controller,
+	Action,
+	Version,
+	QueueConfigName,
+	Result,
+	MessageBrokerRequest,
+	ParentMessageID,
+	SysError,
+	InitialMsgProvider,
+	MsgProvider,
+	ServerIP,
+	ConsoleID,
+	CallerIP)
+select	MessageID,
+	CurrentAttemp,
+	WorkflowClassAssembly,
+	WorkflowClassName,
+	WorkflowParameters,
+	IsAsync,
+	IsProcessed,
+	IsSuccess,
+	IsRunning,
+	IsToRetry,
+	NextAttempDelaySec,
+	CurrentStep,
+	TotalSteps,
+	CurrentAttemp,
+	MaxAttemps,
+	CanReverse,
+	CanRetry,
+	IsReversing,
+	HasError,
+	Error,
+	HasReverseError,
+	ReverseError,
+	IsReversed,
+	InsertDate,
+	UpdateDate,
+	StartDate,
+	EndDate,
+	ClientIP,
+	AppName,
+	Login,
+	CompanyID,
+	SessionID,
+	RequestID,
+	ReferenceID,
+	ReferenceValue,
+	Controller,
+	Action,
+	Version,
+	QueueConfigName,
+	Result,
+	MessageBrokerRequest,
+	ParentMessageID,
+	SysError,
+	InitialMsgProvider,
+	MsgProvider,
+	ServerIP,
+	ConsoleID,
+	CallerIP
+from	MessageQueue with(nolock)
+where	MessageID = @MessageID
+and not exists (select 1 from MessageQueueAttemp where MessageID = MessageQueue.MessageID and CurrentAttemp = MessageQueue.CurrentAttemp)
+
+insert into MessageQueueDetailAttemp
+	(MessageID,
+	Attemp,
+	Step,
+	OperationClassName,
+	OperationParameters,
+	IsProcessed,
+	IsSuccess,
+	IsRunning,
+	IsToRetry,
+	NextAttempDelaySec,
+	CurrentAttemp,
+	MaxAttemps,
+	CanReverse,
+	CanRetry,
+	IsReversing,
+	HasError,
+	Error,
+	HasReverseError,
+	ReverseError,
+	IsReversed,
+	InsertDate,
+	UpdateDate,
+	StartDate,
+	EndDate,
+	Result,
+	ObjectState)
+select	MessageQueueDetail.MessageID,
+	MessageQueue.CurrentAttemp,
+	MessageQueueDetail.Step,
+	MessageQueueDetail.OperationClassName,
+	MessageQueueDetail.OperationParameters,
+	MessageQueueDetail.IsProcessed,
+	MessageQueueDetail.IsSuccess,
+	MessageQueueDetail.IsRunning,
+	MessageQueueDetail.IsToRetry,
+	MessageQueueDetail.NextAttempDelaySec,
+	MessageQueueDetail.CurrentAttemp,
+	MessageQueueDetail.MaxAttemps,
+	MessageQueueDetail.CanReverse,
+	MessageQueueDetail.CanRetry,
+	MessageQueueDetail.IsReversing,
+	MessageQueueDetail.HasError,
+	MessageQueueDetail.Error,
+	MessageQueueDetail.HasReverseError,
+	MessageQueueDetail.ReverseError,
+	MessageQueueDetail.IsReversed,
+	MessageQueueDetail.InsertDate,
+	MessageQueueDetail.UpdateDate,
+	MessageQueueDetail.StartDate,
+	MessageQueueDetail.EndDate,
+	MessageQueueDetail.Result,
+	MessageQueueDetail.ObjectState
+from	MessageQueueDetail with(nolock)
+	inner join MessageQueue with(nolock)
+		on MessageQueue.MessageID = MessageQueueDetail.MessageID
+where	MessageQueueDetail.MessageID = @MessageID
+and not exists (select 1 from MessageQueueDetailAttemp where MessageID = MessageQueueDetail.MessageID and Attemp = MessageQueue.CurrentAttemp and Step = MessageQueueDetail.Step)
+
+go
+
+commit
+go

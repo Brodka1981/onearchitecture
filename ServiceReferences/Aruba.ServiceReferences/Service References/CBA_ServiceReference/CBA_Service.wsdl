@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="https://wcfcba.aruba.it/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="CBA_Service" targetNamespace="https://wcfcba.aruba.it/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="WSHttpBinding_ICBA_Service_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+            <sp:IncludeTimestamp />
+          </wsp:Policy>
+        </sp:TransportBinding>
+        <sp:SignedSupportingTokens xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:UsernameToken sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient">
+              <wsp:Policy>
+                <sp:WssUsernameToken10 />
+              </wsp:Policy>
+            </sp:UsernameToken>
+          </wsp:Policy>
+        </sp:SignedSupportingTokens>
+        <sp:Wss11 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy />
+        </sp:Wss11>
+        <sp:Trust10 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:MustSupportIssuedTokens />
+            <sp:RequireClientEntropy />
+            <sp:RequireServerEntropy />
+          </wsp:Policy>
+        </sp:Trust10>
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://wcfcba.aruba.it/Imports">
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd0" namespace="https://wcfcba.aruba.it/" />
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.Fabrick.Contracts.Models.Requests" />
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.Fabrick.Contracts.Enums" />
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" />
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Response" />
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Fabrick.Response" />
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.Fabrick.Contracts.Models.Responses" />
+      <xsd:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.CBA.Request" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ICBA_Service_CreateAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateAccount" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CreateAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CheckAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAccount" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CheckAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetDevices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDevices" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetDevices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDevicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DeleteDevice_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDevice" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DeleteDevice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDeviceResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CreateDevice_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateDevice" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CreateDevice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateDeviceResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchAccountByDevice_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchAccountByDevice" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchAccountByDevice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchAccountByDeviceResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_Refund_InputMessage">
+    <wsdl:part name="parameters" element="tns:Refund" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_Refund_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RefundResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_MergeCert_InputMessage">
+    <wsdl:part name="parameters" element="tns:MergeCert" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_MergeCert_OutputMessage">
+    <wsdl:part name="parameters" element="tns:MergeCertResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DisableAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableAccount" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DisableAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SetQueueCBAAutopay_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetQueueCBAAutopay" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SetQueueCBAAutopay_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetQueueCBAAutopayResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DelQueueCBAAutopayByOrderID_InputMessage">
+    <wsdl:part name="parameters" element="tns:DelQueueCBAAutopayByOrderID" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DelQueueCBAAutopayByOrderID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DelQueueCBAAutopayByOrderIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DelQueueCBAAutopayByDeviceID_InputMessage">
+    <wsdl:part name="parameters" element="tns:DelQueueCBAAutopayByDeviceID" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DelQueueCBAAutopayByDeviceID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DelQueueCBAAutopayByDeviceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_ModQueueCBAAutopayByOrderID_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModQueueCBAAutopayByOrderID" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_ModQueueCBAAutopayByOrderID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModQueueCBAAutopayByOrderIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_ModQueueCBAAutopayByDeviceID_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModQueueCBAAutopayByDeviceID" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_ModQueueCBAAutopayByDeviceID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModQueueCBAAutopayByDeviceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_Pay_InputMessage">
+    <wsdl:part name="parameters" element="tns:Pay" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_Pay_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_AuthorizeAutomaticPayments_InputMessage">
+    <wsdl:part name="parameters" element="tns:AuthorizeAutomaticPayments" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_AuthorizeAutomaticPayments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AuthorizeAutomaticPaymentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DecryptBancaSella_InputMessage">
+    <wsdl:part name="parameters" element="tns:DecryptBancaSella" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DecryptBancaSella_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DecryptBancaSellaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_HostedCheckoutCreate_InputMessage">
+    <wsdl:part name="parameters" element="tns:HostedCheckoutCreate" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_HostedCheckoutCreate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HostedCheckoutCreateResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_HostedCheckoutGet_InputMessage">
+    <wsdl:part name="parameters" element="tns:HostedCheckoutGet" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_HostedCheckoutGet_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HostedCheckoutGetResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_HostedCheckoutProductsGet_InputMessage">
+    <wsdl:part name="parameters" element="tns:HostedCheckoutProductsGet" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_HostedCheckoutProductsGet_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HostedCheckoutProductsGetResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CompleteTransaction_BancaSella_InputMessage">
+    <wsdl:part name="parameters" element="tns:CompleteTransaction_BancaSella" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CompleteTransaction_BancaSella_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CompleteTransaction_BancaSellaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CompleteTransaction_PayPal_InputMessage">
+    <wsdl:part name="parameters" element="tns:CompleteTransaction_PayPal" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CompleteTransaction_PayPal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CompleteTransaction_PayPalResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetTransactionInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTransactionInfo" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetTransactionInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTransactionInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetDeviceInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeviceInfo" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetDeviceInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeviceInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetTransactionStateByOrderId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTransactionStateByOrderId" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetTransactionStateByOrderId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTransactionStateByOrderIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchTransaction_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchTransaction" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchTransaction_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchTransactionByDevices_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchTransactionByDevices" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchTransactionByDevices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchTransactionByDevicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchCreditCard_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchCreditCard" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchCreditCard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchCreditCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchCreditCardGroup_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchCreditCardGroup" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchCreditCardGroup_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchCreditCardGroupResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchExpiringDevices_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchExpiringDevices" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchExpiringDevices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchExpiringDevicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchPayPalAgreement_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchPayPalAgreement" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_SearchPayPalAgreement_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchPayPalAgreementResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetMethods_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMethods" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetMethods_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMethodsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GestpayProviderDownload_InputMessage">
+    <wsdl:part name="parameters" element="tns:GestpayProviderDownload" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GestpayProviderDownload_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GestpayProviderDownloadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GestpayProviderDownloadDispute_InputMessage">
+    <wsdl:part name="parameters" element="tns:GestpayProviderDownloadDispute" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GestpayProviderDownloadDispute_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GestpayProviderDownloadDisputeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_KeepAlive_InputMessage">
+    <wsdl:part name="parameters" element="tns:KeepAlive" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_KeepAlive_OutputMessage">
+    <wsdl:part name="parameters" element="tns:KeepAliveResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DisableBackgroundProcess_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableBackgroundProcess" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DisableBackgroundProcess_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableBackgroundProcessResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_EnableBackgroundProcess_InputMessage">
+    <wsdl:part name="parameters" element="tns:EnableBackgroundProcess" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_EnableBackgroundProcess_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EnableBackgroundProcessResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DownloadReportPayPal_InputMessage">
+    <wsdl:part name="parameters" element="tns:DownloadReportPayPal" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_DownloadReportPayPal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DownloadReportPayPalResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CreateMandate_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateMandate" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CreateMandate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateMandateResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetMandateTransactions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMandateTransactions" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetMandateTransactions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMandateTransactionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetCreateMandateErrorLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreateMandateErrorLogs" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetCreateMandateErrorLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreateMandateErrorLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetAccountTransactions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountTransactions" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetAccountTransactions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountTransactionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CancelPaymentOrder_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancelPaymentOrder" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CancelPaymentOrder_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancelPaymentOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetAccountFabricTransactions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountFabricTransactions" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetAccountFabricTransactions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountFabricTransactionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetPSD2AlertByLogin_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPSD2AlertByLogin" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_GetPSD2AlertByLogin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPSD2AlertByLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_UpdateHolderAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateHolderAccount" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_UpdateHolderAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateHolderAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CloneDeviceByAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:CloneDeviceByAccount" />
+  </wsdl:message>
+  <wsdl:message name="ICBA_Service_CloneDeviceByAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CloneDeviceByAccountResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ICBA_Service">
+    <wsdl:operation name="CreateAccount">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CreateAccount" message="tns:ICBA_Service_CreateAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CreateAccountResponse" message="tns:ICBA_Service_CreateAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAccount">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CheckAccount" message="tns:ICBA_Service_CheckAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CheckAccountResponse" message="tns:ICBA_Service_CheckAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDevices">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetDevices" message="tns:ICBA_Service_GetDevices_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetDevicesResponse" message="tns:ICBA_Service_GetDevices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDevice">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DeleteDevice" message="tns:ICBA_Service_DeleteDevice_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DeleteDeviceResponse" message="tns:ICBA_Service_DeleteDevice_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateDevice">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CreateDevice" message="tns:ICBA_Service_CreateDevice_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CreateDeviceResponse" message="tns:ICBA_Service_CreateDevice_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchAccountByDevice">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchAccountByDevice" message="tns:ICBA_Service_SearchAccountByDevice_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchAccountByDeviceResponse" message="tns:ICBA_Service_SearchAccountByDevice_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Refund">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/Refund" message="tns:ICBA_Service_Refund_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/RefundResponse" message="tns:ICBA_Service_Refund_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="MergeCert">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/MergeCert" message="tns:ICBA_Service_MergeCert_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/MergeCertResponse" message="tns:ICBA_Service_MergeCert_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableAccount">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DisableAccount" message="tns:ICBA_Service_DisableAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DisableAccountResponse" message="tns:ICBA_Service_DisableAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetQueueCBAAutopay">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SetQueueCBAAutopay" message="tns:ICBA_Service_SetQueueCBAAutopay_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SetQueueCBAAutopayResponse" message="tns:ICBA_Service_SetQueueCBAAutopay_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DelQueueCBAAutopayByOrderID">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DelQueueCBAAutopayByOrderID" message="tns:ICBA_Service_DelQueueCBAAutopayByOrderID_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DelQueueCBAAutopayByOrderIDResponse" message="tns:ICBA_Service_DelQueueCBAAutopayByOrderID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DelQueueCBAAutopayByDeviceID">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DelQueueCBAAutopayByDeviceID" message="tns:ICBA_Service_DelQueueCBAAutopayByDeviceID_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DelQueueCBAAutopayByDeviceIDResponse" message="tns:ICBA_Service_DelQueueCBAAutopayByDeviceID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModQueueCBAAutopayByOrderID">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/ModQueueCBAAutopayByOrderID" message="tns:ICBA_Service_ModQueueCBAAutopayByOrderID_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/ModQueueCBAAutopayByOrderIDResponse" message="tns:ICBA_Service_ModQueueCBAAutopayByOrderID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModQueueCBAAutopayByDeviceID">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/ModQueueCBAAutopayByDeviceID" message="tns:ICBA_Service_ModQueueCBAAutopayByDeviceID_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/ModQueueCBAAutopayByDeviceIDResponse" message="tns:ICBA_Service_ModQueueCBAAutopayByDeviceID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Pay">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/Pay" message="tns:ICBA_Service_Pay_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/PayResponse" message="tns:ICBA_Service_Pay_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthorizeAutomaticPayments">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/AuthorizeAutomaticPayments" message="tns:ICBA_Service_AuthorizeAutomaticPayments_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/AuthorizeAutomaticPaymentsResponse" message="tns:ICBA_Service_AuthorizeAutomaticPayments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DecryptBancaSella">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DecryptBancaSella" message="tns:ICBA_Service_DecryptBancaSella_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DecryptBancaSellaResponse" message="tns:ICBA_Service_DecryptBancaSella_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HostedCheckoutCreate">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/HostedCheckoutCreate" message="tns:ICBA_Service_HostedCheckoutCreate_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/HostedCheckoutCreateResponse" message="tns:ICBA_Service_HostedCheckoutCreate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HostedCheckoutGet">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/HostedCheckoutGet" message="tns:ICBA_Service_HostedCheckoutGet_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/HostedCheckoutGetResponse" message="tns:ICBA_Service_HostedCheckoutGet_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HostedCheckoutProductsGet">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/HostedCheckoutProductsGet" message="tns:ICBA_Service_HostedCheckoutProductsGet_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/HostedCheckoutProductsGetResponse" message="tns:ICBA_Service_HostedCheckoutProductsGet_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CompleteTransaction_BancaSella">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CompleteTransaction_BancaSella" message="tns:ICBA_Service_CompleteTransaction_BancaSella_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CompleteTransaction_BancaSellaResponse" message="tns:ICBA_Service_CompleteTransaction_BancaSella_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CompleteTransaction_PayPal">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CompleteTransaction_PayPal" message="tns:ICBA_Service_CompleteTransaction_PayPal_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CompleteTransaction_PayPalResponse" message="tns:ICBA_Service_CompleteTransaction_PayPal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionInfo">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetTransactionInfo" message="tns:ICBA_Service_GetTransactionInfo_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetTransactionInfoResponse" message="tns:ICBA_Service_GetTransactionInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceInfo">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetDeviceInfo" message="tns:ICBA_Service_GetDeviceInfo_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetDeviceInfoResponse" message="tns:ICBA_Service_GetDeviceInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionStateByOrderId">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetTransactionStateByOrderId" message="tns:ICBA_Service_GetTransactionStateByOrderId_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetTransactionStateByOrderIdResponse" message="tns:ICBA_Service_GetTransactionStateByOrderId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchTransaction">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchTransaction" message="tns:ICBA_Service_SearchTransaction_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchTransactionResponse" message="tns:ICBA_Service_SearchTransaction_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchTransactionByDevices">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchTransactionByDevices" message="tns:ICBA_Service_SearchTransactionByDevices_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchTransactionByDevicesResponse" message="tns:ICBA_Service_SearchTransactionByDevices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchCreditCard">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchCreditCard" message="tns:ICBA_Service_SearchCreditCard_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchCreditCardResponse" message="tns:ICBA_Service_SearchCreditCard_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchCreditCardGroup">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchCreditCardGroup" message="tns:ICBA_Service_SearchCreditCardGroup_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchCreditCardGroupResponse" message="tns:ICBA_Service_SearchCreditCardGroup_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchExpiringDevices">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchExpiringDevices" message="tns:ICBA_Service_SearchExpiringDevices_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchExpiringDevicesResponse" message="tns:ICBA_Service_SearchExpiringDevices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchPayPalAgreement">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchPayPalAgreement" message="tns:ICBA_Service_SearchPayPalAgreement_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/SearchPayPalAgreementResponse" message="tns:ICBA_Service_SearchPayPalAgreement_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMethods">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetMethods" message="tns:ICBA_Service_GetMethods_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetMethodsResponse" message="tns:ICBA_Service_GetMethods_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GestpayProviderDownload">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GestpayProviderDownload" message="tns:ICBA_Service_GestpayProviderDownload_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GestpayProviderDownloadResponse" message="tns:ICBA_Service_GestpayProviderDownload_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GestpayProviderDownloadDispute">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GestpayProviderDownloadDispute" message="tns:ICBA_Service_GestpayProviderDownloadDispute_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GestpayProviderDownloadDisputeResponse" message="tns:ICBA_Service_GestpayProviderDownloadDispute_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="KeepAlive">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/KeepAlive" message="tns:ICBA_Service_KeepAlive_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/KeepAliveResponse" message="tns:ICBA_Service_KeepAlive_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableBackgroundProcess">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DisableBackgroundProcess" message="tns:ICBA_Service_DisableBackgroundProcess_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DisableBackgroundProcessResponse" message="tns:ICBA_Service_DisableBackgroundProcess_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EnableBackgroundProcess">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/EnableBackgroundProcess" message="tns:ICBA_Service_EnableBackgroundProcess_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/EnableBackgroundProcessResponse" message="tns:ICBA_Service_EnableBackgroundProcess_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadReportPayPal">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DownloadReportPayPal" message="tns:ICBA_Service_DownloadReportPayPal_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/DownloadReportPayPalResponse" message="tns:ICBA_Service_DownloadReportPayPal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateMandate">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CreateMandate" message="tns:ICBA_Service_CreateMandate_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CreateMandateResponse" message="tns:ICBA_Service_CreateMandate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMandateTransactions">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetMandateTransactions" message="tns:ICBA_Service_GetMandateTransactions_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetMandateTransactionsResponse" message="tns:ICBA_Service_GetMandateTransactions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCreateMandateErrorLogs">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetCreateMandateErrorLogs" message="tns:ICBA_Service_GetCreateMandateErrorLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetCreateMandateErrorLogsResponse" message="tns:ICBA_Service_GetCreateMandateErrorLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountTransactions">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetAccountTransactions" message="tns:ICBA_Service_GetAccountTransactions_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetAccountTransactionsResponse" message="tns:ICBA_Service_GetAccountTransactions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelPaymentOrder">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CancelPaymentOrder" message="tns:ICBA_Service_CancelPaymentOrder_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CancelPaymentOrderResponse" message="tns:ICBA_Service_CancelPaymentOrder_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountFabricTransactions">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetAccountFabricTransactions" message="tns:ICBA_Service_GetAccountFabricTransactions_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetAccountFabricTransactionsResponse" message="tns:ICBA_Service_GetAccountFabricTransactions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPSD2AlertByLogin">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetPSD2AlertByLogin" message="tns:ICBA_Service_GetPSD2AlertByLogin_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/GetPSD2AlertByLoginResponse" message="tns:ICBA_Service_GetPSD2AlertByLogin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHolderAccount">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/UpdateHolderAccount" message="tns:ICBA_Service_UpdateHolderAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/UpdateHolderAccountResponse" message="tns:ICBA_Service_UpdateHolderAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CloneDeviceByAccount">
+      <wsdl:input wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CloneDeviceByAccount" message="tns:ICBA_Service_CloneDeviceByAccount_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcba.aruba.it/ICBA_Service/CloneDeviceByAccountResponse" message="tns:ICBA_Service_CloneDeviceByAccount_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WSHttpBinding_ICBA_Service" type="tns:ICBA_Service">
+    <wsp:PolicyReference URI="#WSHttpBinding_ICBA_Service_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CreateAccount">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/CreateAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAccount">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/CheckAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDevices">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetDevices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDevice">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/DeleteDevice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDevice">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/CreateDevice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchAccountByDevice">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/SearchAccountByDevice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Refund">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/Refund" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MergeCert">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/MergeCert" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisableAccount">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/DisableAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetQueueCBAAutopay">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/SetQueueCBAAutopay" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelQueueCBAAutopayByOrderID">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/DelQueueCBAAutopayByOrderID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelQueueCBAAutopayByDeviceID">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/DelQueueCBAAutopayByDeviceID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModQueueCBAAutopayByOrderID">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/ModQueueCBAAutopayByOrderID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModQueueCBAAutopayByDeviceID">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/ModQueueCBAAutopayByDeviceID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Pay">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/Pay" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuthorizeAutomaticPayments">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/AuthorizeAutomaticPayments" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecryptBancaSella">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/DecryptBancaSella" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HostedCheckoutCreate">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/HostedCheckoutCreate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HostedCheckoutGet">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/HostedCheckoutGet" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HostedCheckoutProductsGet">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/HostedCheckoutProductsGet" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompleteTransaction_BancaSella">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/CompleteTransaction_BancaSella" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompleteTransaction_PayPal">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/CompleteTransaction_PayPal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionInfo">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetTransactionInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceInfo">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetDeviceInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionStateByOrderId">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetTransactionStateByOrderId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchTransaction">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/SearchTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchTransactionByDevices">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/SearchTransactionByDevices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchCreditCard">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/SearchCreditCard" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchCreditCardGroup">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/SearchCreditCardGroup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchExpiringDevices">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/SearchExpiringDevices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchPayPalAgreement">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/SearchPayPalAgreement" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMethods">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetMethods" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GestpayProviderDownload">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GestpayProviderDownload" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GestpayProviderDownloadDispute">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GestpayProviderDownloadDispute" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="KeepAlive">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/KeepAlive" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DisableBackgroundProcess">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/DisableBackgroundProcess" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EnableBackgroundProcess">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/EnableBackgroundProcess" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadReportPayPal">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/DownloadReportPayPal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateMandate">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/CreateMandate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMandateTransactions">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetMandateTransactions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCreateMandateErrorLogs">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetCreateMandateErrorLogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountTransactions">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetAccountTransactions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelPaymentOrder">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/CancelPaymentOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountFabricTransactions">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetAccountFabricTransactions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPSD2AlertByLogin">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/GetPSD2AlertByLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHolderAccount">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/UpdateHolderAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloneDeviceByAccount">
+      <soap12:operation soapAction="https://wcfcba.aruba.it/ICBA_Service/CloneDeviceByAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CBA_Service">
+    <wsdl:port name="WSHttpBinding_ICBA_Service" binding="tns:WSHttpBinding_ICBA_Service">
+      <soap12:address location="https://wcfcba.aruba.it/CBA_Service.svc/wsHttp" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>https://wcfcba.aruba.it/CBA_Service.svc/wsHttp</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

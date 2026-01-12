@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:complexType name="GetPreConfiguredPackagesRequestEntity">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="HypervisorType" type="q1:HypervisorTypes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetPreConfiguredPackagesRequestEntity" nillable="true" type="tns:GetPreConfiguredPackagesRequestEntity" />
+  <xs:complexType name="ArrayOfCloudPackage">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudPackage" nillable="true" type="tns:CloudPackage" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudPackage" nillable="true" type="tns:ArrayOfCloudPackage" />
+  <xs:complexType name="CloudPackage">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BandWidthQuantity" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="BillingType" type="q2:BillingTypes" />
+      <xs:element minOccurs="0" name="CpuQuantity" type="xs:int" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Descriptions" nillable="true" type="q3:ArrayOfLocalizedText" />
+      <xs:element minOccurs="0" name="Hdd0Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="PackageID" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="RAMQuantity" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudPackage" nillable="true" type="tns:CloudPackage" />
+</xs:schema>

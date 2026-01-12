@@ -1,0 +1,906 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/common" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/common" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/common">
+      <s:element name="CheckActiveConvention">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:ConventionCheckBaseRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ConventionCheckBaseRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceTypeId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ConventionCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdTipoVendita" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckActiveConventionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckActiveConventionResult" type="tns:WebServiceResultOfConventionCheckResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfConventionCheckResponse">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ConventionCheckResponse" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FullString" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ConventionCheckResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckUserEnabledToConvention">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:ConventionCheckUserRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ConventionCheckUserRequest">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ConventionCheckBaseRequest">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="UserData" type="tns:ConventionUserData" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ConventionUserData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FiscalCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckUserEnabledToConventionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckUserEnabledToConventionResult" type="tns:WebServiceResultOfConventionCheckResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckConventionHasResources">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:ConventionCheckResourceRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ConventionCheckResourceRequest">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:ConventionCheckBaseRequest">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ProductRequest" type="tns:ConventionProductRequest" />
+              <s:element minOccurs="1" maxOccurs="1" name="DataCompetenza" type="s:dateTime" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ConventionProductRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdArticolo" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DurataMesi" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdTipoVendita" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckConventionHasResourcesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckConventionHasResourcesResult" type="tns:WebServiceResultOfConventionCheckResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetConventionsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="conventionCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetConventionsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetConventionsListResult" type="tns:WebServiceResultOfListOfConventionServiceResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfConventionServiceResponse">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfConventionServiceResponse" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfConventionServiceResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ConventionServiceResponse" nillable="true" type="tns:ConventionServiceResponse" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ConventionServiceResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceId" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ConventionTypeId" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ConventionMode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Error" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AllowedUsers" type="tns:ArrayOfInt" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfInt">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="int" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetVatRate">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetVatRateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetVatRateResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetVatRateFromOrderId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="orderId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetVatRateFromOrderIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetVatRateFromOrderIdResult" type="tns:WebServiceResultOfDouble" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfDouble">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:double" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetOpenSrsExtensionsPrices">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetOpenSrsExtensionsPricesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetOpenSrsExtensionsPricesResult" type="tns:WebServiceResultOfListOfOpenSRSDomainPrice" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfOpenSRSDomainPrice">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfOpenSRSDomainPrice" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfOpenSRSDomainPrice">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="OpenSRSDomainPrice" nillable="true" type="tns:OpenSRSDomainPrice" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="OpenSRSDomainPrice">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FirstLevelDomainName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArticolo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SellPrice" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="OrginPurchasePrice" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="ConvertedPurchasePrice" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="SellCurrency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PurchaseCurrency" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ConversionRatio" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreateRinnovoVeloceUtilizzo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="datiRinnovoVeloce" type="tns:RinnovoVeloceUtilizzoCreateRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RinnovoVeloceUtilizzoCreateRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdServizio" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTabServizio" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataCreazioneLinkRinnovoVeloce" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataUtilizzoLinkRinnovoVeloce" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreateRinnovoVeloceUtilizzoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateRinnovoVeloceUtilizzoResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateRinnovoVeloceUtilizzo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="datiRinnovoVeloce" type="tns:RinnovoVeloceUtilizzoUpdateRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RinnovoVeloceUtilizzoUpdateRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdOrdineRinnovoVeloce" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdRinnovoVeloceUtilizzo" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateRinnovoVeloceUtilizzoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateRinnovoVeloceUtilizzoResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetJwtToken">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="payload" type="tns:ArrayOfJwtPayloadElement" />
+            <s:element minOccurs="1" maxOccurs="1" name="jwtType" type="tns:JwtType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfJwtPayloadElement">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="JwtPayloadElement" type="tns:JwtPayloadElement" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="JwtPayloadElement">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Key" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="JwtType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Default" />
+          <s:enumeration value="RinnoviVeloci" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetJwtTokenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetJwtTokenResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="ReadJwtToken">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="jwtType" type="tns:JwtType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ReadJwtTokenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ReadJwtTokenResult" type="tns:WebServiceResultOfJwtTokenInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfJwtTokenInfo">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:JwtTokenInfo" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="JwtTokenInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Payload" type="tns:ArrayOfJwtPayloadElement" />
+          <s:element minOccurs="1" maxOccurs="1" name="NotBefore" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Expires" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="WebServiceResultOfListOfConventionServiceResponse" nillable="true" type="tns:WebServiceResultOfListOfConventionServiceResponse" />
+      <s:element name="WebServiceResultOfInt32" nillable="true" type="tns:WebServiceResultOfInt32" />
+      <s:element name="WebServiceResultOfDouble" nillable="true" type="tns:WebServiceResultOfDouble" />
+      <s:element name="WebServiceResultOfListOfOpenSRSDomainPrice" nillable="true" type="tns:WebServiceResultOfListOfOpenSRSDomainPrice" />
+      <s:element name="WebServiceResultOfJwtTokenInfo" nillable="true" type="tns:WebServiceResultOfJwtTokenInfo" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="CheckActiveConventionSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckActiveConvention" />
+  </wsdl:message>
+  <wsdl:message name="CheckActiveConventionSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckActiveConventionResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckUserEnabledToConventionSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckUserEnabledToConvention" />
+  </wsdl:message>
+  <wsdl:message name="CheckUserEnabledToConventionSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckUserEnabledToConventionResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckConventionHasResourcesSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckConventionHasResources" />
+  </wsdl:message>
+  <wsdl:message name="CheckConventionHasResourcesSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckConventionHasResourcesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetConventionsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetConventionsList" />
+  </wsdl:message>
+  <wsdl:message name="GetConventionsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetConventionsListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetVatRate" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetVatRateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateFromOrderIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetVatRateFromOrderId" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateFromOrderIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetVatRateFromOrderIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetOpenSrsExtensionsPricesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetOpenSrsExtensionsPrices" />
+  </wsdl:message>
+  <wsdl:message name="GetOpenSrsExtensionsPricesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetOpenSrsExtensionsPricesResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateRinnovoVeloceUtilizzoSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateRinnovoVeloceUtilizzo" />
+  </wsdl:message>
+  <wsdl:message name="CreateRinnovoVeloceUtilizzoSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateRinnovoVeloceUtilizzoResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRinnovoVeloceUtilizzoSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateRinnovoVeloceUtilizzo" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRinnovoVeloceUtilizzoSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateRinnovoVeloceUtilizzoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetJwtTokenSoapIn">
+    <wsdl:part name="parameters" element="tns:GetJwtToken" />
+  </wsdl:message>
+  <wsdl:message name="GetJwtTokenSoapOut">
+    <wsdl:part name="parameters" element="tns:GetJwtTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="ReadJwtTokenSoapIn">
+    <wsdl:part name="parameters" element="tns:ReadJwtToken" />
+  </wsdl:message>
+  <wsdl:message name="ReadJwtTokenSoapOut">
+    <wsdl:part name="parameters" element="tns:ReadJwtTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetConventionsListHttpGetIn">
+    <wsdl:part name="conventionCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetConventionsListHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfConventionServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateHttpGetIn" />
+  <wsdl:message name="GetVatRateHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateFromOrderIdHttpGetIn">
+    <wsdl:part name="orderId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateFromOrderIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDouble" />
+  </wsdl:message>
+  <wsdl:message name="GetOpenSrsExtensionsPricesHttpGetIn" />
+  <wsdl:message name="GetOpenSrsExtensionsPricesHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfOpenSRSDomainPrice" />
+  </wsdl:message>
+  <wsdl:message name="ReadJwtTokenHttpGetIn">
+    <wsdl:part name="token" type="s:string" />
+    <wsdl:part name="jwtType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ReadJwtTokenHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfJwtTokenInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetConventionsListHttpPostIn">
+    <wsdl:part name="conventionCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetConventionsListHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfConventionServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateHttpPostIn" />
+  <wsdl:message name="GetVatRateHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateFromOrderIdHttpPostIn">
+    <wsdl:part name="orderId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetVatRateFromOrderIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDouble" />
+  </wsdl:message>
+  <wsdl:message name="GetOpenSrsExtensionsPricesHttpPostIn" />
+  <wsdl:message name="GetOpenSrsExtensionsPricesHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfOpenSRSDomainPrice" />
+  </wsdl:message>
+  <wsdl:message name="ReadJwtTokenHttpPostIn">
+    <wsdl:part name="token" type="s:string" />
+    <wsdl:part name="jwtType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ReadJwtTokenHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfJwtTokenInfo" />
+  </wsdl:message>
+  <wsdl:portType name="CommonSoap">
+    <wsdl:operation name="CheckActiveConvention">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check if a convention is active</wsdl:documentation>
+      <wsdl:input message="tns:CheckActiveConventionSoapIn" />
+      <wsdl:output message="tns:CheckActiveConventionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserEnabledToConvention">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check whether a user is enabled to use a convention</wsdl:documentation>
+      <wsdl:input message="tns:CheckUserEnabledToConventionSoapIn" />
+      <wsdl:output message="tns:CheckUserEnabledToConventionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckConventionHasResources">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check whether a convention is active and has any resource left</wsdl:documentation>
+      <wsdl:input message="tns:CheckConventionHasResourcesSoapIn" />
+      <wsdl:output message="tns:CheckConventionHasResourcesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConventionsList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get List of all services conventions by convention code</wsdl:documentation>
+      <wsdl:input message="tns:GetConventionsListSoapIn" />
+      <wsdl:output message="tns:GetConventionsListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Italian VAT rate currently 22</wsdl:documentation>
+      <wsdl:input message="tns:GetVatRateSoapIn" />
+      <wsdl:output message="tns:GetVatRateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRateFromOrderId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns VAR rate specified on Order table</wsdl:documentation>
+      <wsdl:input message="tns:GetVatRateFromOrderIdSoapIn" />
+      <wsdl:output message="tns:GetVatRateFromOrderIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOpenSrsExtensionsPrices">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get prices for OpenSrs provider's extensions.</wsdl:documentation>
+      <wsdl:input message="tns:GetOpenSrsExtensionsPricesSoapIn" />
+      <wsdl:output message="tns:GetOpenSrsExtensionsPricesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateRinnovoVeloceUtilizzo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Salva dati utilizzo dei link di rinnovo veloce</wsdl:documentation>
+      <wsdl:input message="tns:CreateRinnovoVeloceUtilizzoSoapIn" />
+      <wsdl:output message="tns:CreateRinnovoVeloceUtilizzoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRinnovoVeloceUtilizzo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Salva dati utilizzo dei link di rinnovo veloce</wsdl:documentation>
+      <wsdl:input message="tns:UpdateRinnovoVeloceUtilizzoSoapIn" />
+      <wsdl:output message="tns:UpdateRinnovoVeloceUtilizzoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJwtToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">JWT Token Generation.</wsdl:documentation>
+      <wsdl:input message="tns:GetJwtTokenSoapIn" />
+      <wsdl:output message="tns:GetJwtTokenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReadJwtToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">JWT Validation and Decrypt to JwtPayloadElement array (array key, value)</wsdl:documentation>
+      <wsdl:input message="tns:ReadJwtTokenSoapIn" />
+      <wsdl:output message="tns:ReadJwtTokenSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="CommonHttpGet">
+    <wsdl:operation name="GetConventionsList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get List of all services conventions by convention code</wsdl:documentation>
+      <wsdl:input message="tns:GetConventionsListHttpGetIn" />
+      <wsdl:output message="tns:GetConventionsListHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Italian VAT rate currently 22</wsdl:documentation>
+      <wsdl:input message="tns:GetVatRateHttpGetIn" />
+      <wsdl:output message="tns:GetVatRateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRateFromOrderId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns VAR rate specified on Order table</wsdl:documentation>
+      <wsdl:input message="tns:GetVatRateFromOrderIdHttpGetIn" />
+      <wsdl:output message="tns:GetVatRateFromOrderIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOpenSrsExtensionsPrices">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get prices for OpenSrs provider's extensions.</wsdl:documentation>
+      <wsdl:input message="tns:GetOpenSrsExtensionsPricesHttpGetIn" />
+      <wsdl:output message="tns:GetOpenSrsExtensionsPricesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReadJwtToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">JWT Validation and Decrypt to JwtPayloadElement array (array key, value)</wsdl:documentation>
+      <wsdl:input message="tns:ReadJwtTokenHttpGetIn" />
+      <wsdl:output message="tns:ReadJwtTokenHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="CommonHttpPost">
+    <wsdl:operation name="GetConventionsList">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get List of all services conventions by convention code</wsdl:documentation>
+      <wsdl:input message="tns:GetConventionsListHttpPostIn" />
+      <wsdl:output message="tns:GetConventionsListHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Italian VAT rate currently 22</wsdl:documentation>
+      <wsdl:input message="tns:GetVatRateHttpPostIn" />
+      <wsdl:output message="tns:GetVatRateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRateFromOrderId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns VAR rate specified on Order table</wsdl:documentation>
+      <wsdl:input message="tns:GetVatRateFromOrderIdHttpPostIn" />
+      <wsdl:output message="tns:GetVatRateFromOrderIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOpenSrsExtensionsPrices">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get prices for OpenSrs provider's extensions.</wsdl:documentation>
+      <wsdl:input message="tns:GetOpenSrsExtensionsPricesHttpPostIn" />
+      <wsdl:output message="tns:GetOpenSrsExtensionsPricesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReadJwtToken">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">JWT Validation and Decrypt to JwtPayloadElement array (array key, value)</wsdl:documentation>
+      <wsdl:input message="tns:ReadJwtTokenHttpPostIn" />
+      <wsdl:output message="tns:ReadJwtTokenHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CommonSoap" type="tns:CommonSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CheckActiveConvention">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/CheckActiveConvention" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserEnabledToConvention">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/CheckUserEnabledToConvention" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckConventionHasResources">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/CheckConventionHasResources" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConventionsList">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/GetConventionsList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRate">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/GetVatRate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRateFromOrderId">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/GetVatRateFromOrderId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOpenSrsExtensionsPrices">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/GetOpenSrsExtensionsPrices" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateRinnovoVeloceUtilizzo">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/CreateRinnovoVeloceUtilizzo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRinnovoVeloceUtilizzo">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/UpdateRinnovoVeloceUtilizzo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJwtToken">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/GetJwtToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadJwtToken">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/common/ReadJwtToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CommonSoap12" type="tns:CommonSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CheckActiveConvention">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/CheckActiveConvention" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserEnabledToConvention">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/CheckUserEnabledToConvention" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckConventionHasResources">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/CheckConventionHasResources" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConventionsList">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/GetConventionsList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRate">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/GetVatRate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRateFromOrderId">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/GetVatRateFromOrderId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOpenSrsExtensionsPrices">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/GetOpenSrsExtensionsPrices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateRinnovoVeloceUtilizzo">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/CreateRinnovoVeloceUtilizzo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRinnovoVeloceUtilizzo">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/UpdateRinnovoVeloceUtilizzo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJwtToken">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/GetJwtToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadJwtToken">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/common/ReadJwtToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CommonHttpGet" type="tns:CommonHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetConventionsList">
+      <http:operation location="/GetConventionsList" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRate">
+      <http:operation location="/GetVatRate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRateFromOrderId">
+      <http:operation location="/GetVatRateFromOrderId" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOpenSrsExtensionsPrices">
+      <http:operation location="/GetOpenSrsExtensionsPrices" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadJwtToken">
+      <http:operation location="/ReadJwtToken" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CommonHttpPost" type="tns:CommonHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetConventionsList">
+      <http:operation location="/GetConventionsList" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRate">
+      <http:operation location="/GetVatRate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVatRateFromOrderId">
+      <http:operation location="/GetVatRateFromOrderId" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOpenSrsExtensionsPrices">
+      <http:operation location="/GetOpenSrsExtensionsPrices" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadJwtToken">
+      <http:operation location="/ReadJwtToken" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Common">
+    <wsdl:port name="CommonSoap" binding="tns:CommonSoap">
+      <soap:address location="http://private.ws.aruba.it/aruba/Commons/Common.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CommonSoap12" binding="tns:CommonSoap12">
+      <soap12:address location="http://private.ws.aruba.it/aruba/Commons/Common.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CommonHttpGet" binding="tns:CommonHttpGet">
+      <http:address location="http://private.ws.aruba.it/aruba/Commons/Common.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CommonHttpPost" binding="tns:CommonHttpPost">
+      <http:address location="http://private.ws.aruba.it/aruba/Commons/Common.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

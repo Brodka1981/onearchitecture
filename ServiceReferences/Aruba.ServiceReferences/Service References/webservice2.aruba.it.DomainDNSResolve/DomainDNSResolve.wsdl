@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetDomainFtpAddress">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="wwwIpAddress" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="hostingType" type="tns:HostingType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="HostingType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Windows" />
+          <s:enumeration value="Linux" />
+          <s:enumeration value="LinuxWindows" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetDomainFtpAddressResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainFtpAddressResult" type="tns:ArrayOfDictionaryEntry" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfDictionaryEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DictionaryEntry" type="tns:DictionaryEntry" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DictionaryEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Key" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainHostedDNS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomedominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainHostedDNSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainHostedDNSResult" type="tns:ArrayOfDictionaryEntry" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainBackupDNS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomedominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DnsBackupEntry">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TechnorailDomainID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExternalDomainID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Host" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DNSType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="InsertDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EditDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DomainArticleID" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDnsBackupEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DnsBackupEntry" nillable="true" type="tns:DnsBackupEntry" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainBackupDNSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainBackupDNSResult" type="tns:ArrayOfDnsBackupEntry" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainDNSRecords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="hostName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Record">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Host" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Val" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Type" type="tns:RecordType" />
+          <s:element minOccurs="1" maxOccurs="1" name="RecordId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DomainId" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="RecordType">
+        <s:restriction base="s:string">
+          <s:enumeration value="NOTVALID" />
+          <s:enumeration value="C" />
+          <s:enumeration value="A" />
+          <s:enumeration value="M" />
+          <s:enumeration value="N" />
+          <s:enumeration value="T" />
+          <s:enumeration value="H" />
+          <s:enumeration value="X" />
+          <s:enumeration value="D" />
+          <s:enumeration value="I" />
+          <s:enumeration value="S" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfRecord">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Record" nillable="true" type="tns:Record" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainDNSRecordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainDNSRecordsResult" type="tns:ArrayOfRecord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsArubaIp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ipAddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsArubaIpResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsArubaIpResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsArubaHostedDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsArubaHostedDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsArubaHostedDomainResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainPrivateFtpAddress">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="wwwIpAddress" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="hostingType" type="tns:HostingType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainPrivateFtpAddressResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainPrivateFtpAddressResult" type="tns:ArrayOfDictionaryEntry" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHostedDomainIpAddress">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHostedDomainIpAddressResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHostedDomainIpAddressResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetDomainFtpAddressSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainFtpAddress" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFtpAddressSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainFtpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainHostedDNSSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainHostedDNS" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainHostedDNSSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainHostedDNSResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainBackupDNSSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainBackupDNS" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainBackupDNSSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainBackupDNSResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainDNSRecordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainDNSRecords" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainDNSRecordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainDNSRecordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsArubaIpSoapIn">
+    <wsdl:part name="parameters" element="tns:IsArubaIp" />
+  </wsdl:message>
+  <wsdl:message name="IsArubaIpSoapOut">
+    <wsdl:part name="parameters" element="tns:IsArubaIpResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsArubaHostedDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:IsArubaHostedDomain" />
+  </wsdl:message>
+  <wsdl:message name="IsArubaHostedDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:IsArubaHostedDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainPrivateFtpAddressSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainPrivateFtpAddress" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainPrivateFtpAddressSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainPrivateFtpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHostedDomainIpAddressSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHostedDomainIpAddress" />
+  </wsdl:message>
+  <wsdl:message name="GetHostedDomainIpAddressSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHostedDomainIpAddressResponse" />
+  </wsdl:message>
+  <wsdl:portType name="DomainDNSResolveSoap">
+    <wsdl:operation name="GetDomainFtpAddress">
+      <wsdl:input message="tns:GetDomainFtpAddressSoapIn" />
+      <wsdl:output message="tns:GetDomainFtpAddressSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainHostedDNS">
+      <wsdl:input message="tns:GetDomainHostedDNSSoapIn" />
+      <wsdl:output message="tns:GetDomainHostedDNSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainBackupDNS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce tutti i record di backup DNS presenti per un dato dominio. Il dominio deve essere di secondo livello (nome.estensione)</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainBackupDNSSoapIn" />
+      <wsdl:output message="tns:GetDomainBackupDNSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainDNSRecords">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce tutti i risultati presenti sui records del DNS</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainDNSRecordsSoapIn" />
+      <wsdl:output message="tns:GetDomainDNSRecordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsArubaIp">
+      <wsdl:input message="tns:IsArubaIpSoapIn" />
+      <wsdl:output message="tns:IsArubaIpSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsArubaHostedDomain">
+      <wsdl:input message="tns:IsArubaHostedDomainSoapIn" />
+      <wsdl:output message="tns:IsArubaHostedDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainPrivateFtpAddress">
+      <wsdl:input message="tns:GetDomainPrivateFtpAddressSoapIn" />
+      <wsdl:output message="tns:GetDomainPrivateFtpAddressSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHostedDomainIpAddress">
+      <wsdl:input message="tns:GetHostedDomainIpAddressSoapIn" />
+      <wsdl:output message="tns:GetHostedDomainIpAddressSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DomainDNSResolveSoap" type="tns:DomainDNSResolveSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainFtpAddress">
+      <soap:operation soapAction="http://tempuri.org/GetDomainFtpAddress" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainHostedDNS">
+      <soap:operation soapAction="http://tempuri.org/GetDomainHostedDNS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainBackupDNS">
+      <soap:operation soapAction="http://tempuri.org/GetDomainBackupDNS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainDNSRecords">
+      <soap:operation soapAction="http://tempuri.org/GetDomainDNSRecords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsArubaIp">
+      <soap:operation soapAction="http://tempuri.org/IsArubaIp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsArubaHostedDomain">
+      <soap:operation soapAction="http://tempuri.org/IsArubaHostedDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainPrivateFtpAddress">
+      <soap:operation soapAction="http://tempuri.org/GetDomainPrivateFtpAddress" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHostedDomainIpAddress">
+      <soap:operation soapAction="http://tempuri.org/GetHostedDomainIpAddress" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DomainDNSResolveSoap12" type="tns:DomainDNSResolveSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainFtpAddress">
+      <soap12:operation soapAction="http://tempuri.org/GetDomainFtpAddress" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainHostedDNS">
+      <soap12:operation soapAction="http://tempuri.org/GetDomainHostedDNS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainBackupDNS">
+      <soap12:operation soapAction="http://tempuri.org/GetDomainBackupDNS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainDNSRecords">
+      <soap12:operation soapAction="http://tempuri.org/GetDomainDNSRecords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsArubaIp">
+      <soap12:operation soapAction="http://tempuri.org/IsArubaIp" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsArubaHostedDomain">
+      <soap12:operation soapAction="http://tempuri.org/IsArubaHostedDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainPrivateFtpAddress">
+      <soap12:operation soapAction="http://tempuri.org/GetDomainPrivateFtpAddress" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHostedDomainIpAddress">
+      <soap12:operation soapAction="http://tempuri.org/GetHostedDomainIpAddress" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DomainDNSResolve">
+    <wsdl:port name="DomainDNSResolveSoap" binding="tns:DomainDNSResolveSoap">
+      <soap:address location="http://webservice2.aruba.it/aruba2webservices/NET/DomainDNSResolve.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DomainDNSResolveSoap12" binding="tns:DomainDNSResolveSoap12">
+      <soap12:address location="http://webservice2.aruba.it/aruba2webservices/NET/DomainDNSResolve.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

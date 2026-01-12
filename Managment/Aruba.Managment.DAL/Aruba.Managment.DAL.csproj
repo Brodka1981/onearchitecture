@@ -1,0 +1,1863 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2DFFB2DE-6CEA-4F11-BB35-073D4B53EF82}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Managment.DAL</RootNamespace>
+    <AssemblyName>Aruba.Managment.DAL</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Contexts\ArubaCommSys.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaCommSys.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaCommSys.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaCommSys.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaCommSys.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\CustomerGetFiberServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\CustomerGetFiberService_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\FiberServiceEmptyInterventionGetPendingOrdersCreation_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\FiberServiceEmptyInterventionGetPins_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GDPREntities.cs" />
+    <Compile Include="Contexts\ArubaConfig.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaConfig.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaConfig.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaConfig.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaConfig.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaConfig.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaConnectivityAddresses.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaConnectivityAddresses.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaConnectivityAddresses.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaConnectivityAddresses.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaConnectivityAddresses.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaConnectivityAddressesEntities.cs" />
+    <Compile Include="Contexts\ArubaDelivery.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaDelivery.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaDelivery.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaDelivery.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaDelivery.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaDeliveryEntities.cs" />
+    <Compile Include="Contexts\ArubaConfigEntities.cs" />
+    <Compile Include="Contexts\ArubaCommSysEntities.cs" />
+    <Compile Include="Contexts\ArubaMessageBroker.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaMessageBroker.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaMessageBroker.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaMessageBroker.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaMessageBroker.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaMessageBroker.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaNotification.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaNotification.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaNotification.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaNotification.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaNotification.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaMessageBrokerEntities.cs" />
+    <Compile Include="Contexts\ArubaRegistry.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaRegistry.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaRegistry.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaRegistry.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaRegistry.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaVoucherEntities.cs" />
+    <Compile Include="Contexts\ArubaRegistryEntities.cs" />
+    <Compile Include="Contexts\ArubaNotificationEntities.cs" />
+    <Compile Include="Contexts\ArubaVoucher.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaVoucher.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaVoucher.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaVoucher.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaVoucher.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\CheckAllStoredProcedures_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Count_VoucherUseItems_GroupBy_Article_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\CustomerGetServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\DNS_GetReverseDnsQueueByIp_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\DNS_GetReverseDnsQueues_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GDPR.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GDPR.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GDPR.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GDPR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GDPR.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GDPR.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetActiveAdditionalNotifications_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetActiveDiscounts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAdditionalProducts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetADSLCompleteAddressByBuildingId_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetADSLCompleteAddressByEGONAddressId_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllCatalogProducts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllCatalogRules_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllMyDatacenterBaseConfigurations_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllPriceListDiscounts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllPriceListElements_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllProductCategories_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllProductFeatures_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllProductProvisioningTypes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllProducts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllProductTechnorailCorrelationMappings_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllProductTechnorailSingleMappings_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAllProductVariants_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAndLockFiberServiceCvlan_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAndLockServiceOrdersToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAndLockServiceOrderToProcessByServiceID_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAndLockServiceOrderToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAuthUserRoles_Result.cs">
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAvailableOffice365Domains_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetAvailablePaymentTypes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBaseConfigurationProductsByMainArticleIDs_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBaseConfigurationProducts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBaseConfigurations_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBlackListItemByID_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBlackListItemHistory_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBlackListItems_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBlackListPhoneNumberInfo_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBrandDetails_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBrandsCode_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetBrands_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCacheManager_Result.cs">
+      <DependentUpon>ArubaConfig.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCatalogProducts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCatalogRules_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCategoriesTreeOfProduct_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCategoriesTree_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCities_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCityByCode_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCityByName_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCompanies_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCompanyPaymentConditions_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCompanyPaymentTypes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetConservationServicesDocFlyImportUserByUserName_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetContractElementsDetail_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetContractElements_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetContractOrders_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetContractsOLD_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetContract_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetConventionCompanies_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetConventionCompanyInvoiceData_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetConventionData_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetConventionPayerTypes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetConventionPriceList_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetConventionProductPrice_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCountries_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCoverageTypes_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCurrencies_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerContractCount_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerContractElements_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerContracts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDetail_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocumentById_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocumentByLoginId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocumentByPdaId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocumentByServiceId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocumentFiles_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocumentLogs_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocumentsControlReport_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocumentsForConservations_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocuments_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomerDocumentValidityInfo_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetCustomers_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetDateCurrentContractFiberService_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetExpiredNotInstalledSslDomainsToRevoke_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetExpiredSpidServicesFromDate_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetExpiredSslDomainsToRevoke_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetExpiringContracts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetExpiringSslCertificateServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetExpiringSubConservationImport_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberAddressAvailibility_FW_FTTCVULA_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberAddressAvailibility_FW_FTTHGPON_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberAddressAvailibility_FW_FTTHVULATI_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberAddressAvailibility_FW_FTTS_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberAddressAvailibility_OF_FTTH_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberCartSavedOfferConfiguration_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberCompleteAddress_FW_FTTCVULA_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberCompleteAddress_FW_FTTHGPON_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberCompleteAddress_FW_FTTHVULATI_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberCompleteAddress_FW_FTTS_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberCompleteAddress_OF_FTTH_Result.cs">
+      <DependentUpon>ArubaConnectivityAddresses.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberDocumentExpired_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceActivationBillingTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceActivationInProgressRemindersToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceActivationProblemTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceAdditionalServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceAdditionalServiceTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceAntiFraudServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceAppliedDiscounts_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceAppliedExtraCosts_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceAppointmentSurveys_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceBillingRates_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceComplianceCommunicationDetails_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceComplianceCommunications_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceConnectionTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceCostSummaryReportDataCollections_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceCostSummaryReportInvoiceFiles_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceCostSummaryReportInvoiceFileTemplateFixedItems_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceCostSummaryReportInvoiceFileTemplateSourceTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceCostSummaryReportInvoiceFileTemplates_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceCostSummaryReportInvoiceFileTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceCostSummaryReports_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceCostSummaryReport_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceCvlanAvailabilityStats_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceDiscountTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceDiscountVoucherCampaigns_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceDocumentUploadRemindersToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceEInvoicingOrderQueueItemsToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceExtraCostTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceFastwebBulkFilesToArchive_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceFastwebBulkFilesToDelete_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceFastwebBulkOrdersToExport_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceFastwebBulkProvisioning_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceFastwebBulkRequestFilesToUpload_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceFastwebBulkResponseFilesToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceFirstOrderPaymentRemindersToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceIdentityDocumentSelfVerification_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceIdentityDocument_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceIds_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceInActivation_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceIpAddresses_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceIpProvisioningState_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceKitPops_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceKitsProvisioning_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceKits_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceMetricDates_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceMetrics_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceMigrations_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceMigration_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceMiseRequestExpirationRemindersToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceMiseVoucherInfo_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceNoticeProcessingData_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceOpenFiberVoucherCandidates_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceOperationPayloads_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceOperations_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceOperation_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceOwnership_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceParentalControlDnsServers_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceParentalControlSettingHistory_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceParentalControlSettingProcessingData_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceParentalControlSettingsToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceParentalControlSetting_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicePendingAcsProvisionings_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicePendingDismissions_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicePendingMetrics_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicePendingMiseFinalizations_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicePendingPostDeliveryChecks_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicePendingProvisioningFinalizations_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicePendingRadiusProvisionings_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicePendingRouterDeliveries_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicePendingRouterReturns_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceProfiles_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceReferralReferrer_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceReferrals_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceRenewJobs_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceRevertedSddOrders_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceRevertedSddToSuspend_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceRouterReturnById_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceRouterReturns_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceRouterTask_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceRouterTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicesNetCore_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicesToAnonymize_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceStopGoPendingRadiusProvisionings_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceReminders_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServicesToAutoRenew_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceStopGo_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceSvlansProvisioning_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceSvlans_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceTechnicalInfo_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceToExtendContract_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceTypeChangeLog_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceUnpaidOrdersThresholdCandidates_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceVoiceProfiles_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceVoiceModules_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceVoicesProvisioning_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceVoices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceVoice_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceVouchersUsageSummary_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceVoucherUnprocessed_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberService_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberXboxGamePassVoucherProcessingPendingJobs_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberXboxGamePassVoucherProcessingState_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberXboxGamePassVouchersToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberXboxGamePassVouchers_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetIdentitySubAccountsFromParentServiceId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberYoloCyberSecurityService_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberYoloHomeAssistanceService_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberYoloPendingProvisionings_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberYoloProvisioningJob_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberYoloProvisioningRequestPendingResult_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberYoloProvisioningRequestsPendingNotification_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberYoloProvisioningRequestsToSend_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetIncompletCustomerDocuments_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365ForQuadratura_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPSAFileChecksum_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPSAItemsNotRevoked_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPSAItems_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPSAItem_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPSAToken_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetRegions_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductByTechnorailArticleId_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetReverseDnsHostFormats_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceOrdersToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidChildAccounts_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidSubAccount_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetStopGoContabilizzati_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetStopGoHistory_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceRenewalStopAndGo_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\InsertFiberServiceStopGo_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceSvlansToImport_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceWorkOrders_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceWorkOrder_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetInactiveCustomerDocuments_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetIncompatibleProducts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetItemByID_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetLegalContractsByContractCodes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetLegalContractsForOperations_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetLegalContractsForProducts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetLegalContractSignaturesByIdLogin_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetLegalContractSignatures_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetLicenseTypesByUserId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetLoggedCustomerInfo_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetMandatoryContractsFromOperation_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetMandatoryContractsFromProduct_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetNotificationEventByDeliveryID_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetNotificationParameters_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetNotificationsEventParameters_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetNotificationsEvent_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetNotifications_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetNotificationTemplateAttachments_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetNotificationTemplate_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365CountryCultures_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365DnsConfigurationReminder_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365ServiceByIdUser_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365ServiceByServiceIDs_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365ServiceByServiceID_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365ServiceByServiceStatusIDsByExpiresOnUtc_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365ServiceDetails_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365ServicesByUsernameMicrosoft_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOffice365Services_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOperationAuthorizationsByRoleName_Result.cs">
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOperationAuthorizations_Result.cs">
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOperationsAndRoles_Result.cs">
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOrderElementProvisioningParametersByContractID_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOrderElementsByOrderID_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOrderElementsForContractElementsCorrelation_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOrderElementsNumberByOrderID_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOrderElementsProvisioningPar_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOrderIdentity_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetOrders_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPasswordResetRequestByToken_Result.cs">
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPaymentFiles_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPaymentFileTypes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPaymentOrderDetails_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPaymentOrderReminds_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPaymentOrders_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPayments_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPayment_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPeriodTypes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPreferences_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPriceListBy_BrandCode_Name_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPriceListElementsByProduct_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPriceListElementsBy_PriceListCode_ProductCode_PricingType_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPriceListElements_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPriceListForCustomer_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPriceLists_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPriceList_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPriceModifierRulesByBrandCode_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPriceModifierRules_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetPricingTypes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductActivationTechnorailMappingArticleIDs_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductBrandOrderIndex_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductByCode_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductCategoriesChildren_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductCategories_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductCategoryBrandOrderIndex_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductFamilyCategories_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductFeatures_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductFromTechnorailArticleId_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductInternalProvisioningParametersByContractID_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductProvisioningTypesByProductID_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductsOfCompany_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductsWithRules_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProducts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingArticleIDsInCorrelation_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingArticleIDsInDedicatedServer_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingArticleIDsInManagedServer_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingArticleIDsInWebMatrix_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingArticleIDs_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingArticleVariant_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingElementTypesByIds_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingElementTypes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingProductIDsInCorrelation_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingProductIDsInDedicatedServer_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingProductIDsInManagedServer_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingProductIDsInWebMatrix_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingProductIDs_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProductTechnorailMappingServiceClassProductID_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetProvinces_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetRoleByName_Result.cs">
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceByID_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceContractDetailsAdmin_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceContractElement_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceContractNotes_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceContractsAdmin_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceConventionProducts_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceExpiryNotificationConfiguration_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceOrderProcessingInfo_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceProvisioningStatus_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServicesByExpirationDate_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServicesExpireInDate_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetServiceUserReferentHistory_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSignalledPayments_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidChildServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidCustomerDataByIdentityId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidDetailsForCustomer_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidIdentityService_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidL3Service_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidOtpService_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidServiceDetail_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSpidServiceForCustomer_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateGeneratedOnDomain_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateInstallationBulk_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateInstallErrors_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateInstallServicesHistory_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateInstallServicesReport_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateInstallServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateRenewBulk_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateServicesHistory_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateServicesIssues_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateServicesReport_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateServicesWithItemSearch_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateToBeRevoke_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslCertificateToBeUninstall_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslReportInstalledByProduct_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSslReportInstalled_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSsoDestinationParameters_Result.cs">
+      <DependentUpon>ArubaConfig.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSsoDestination_Result.cs">
+      <DependentUpon>ArubaConfig.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSubConservationServiceByServiceStatusIDsByExpiresOnUtc_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSubConservationServiceForCustomer_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSubConservationServiceStatus_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSubConservationService_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetSubConservationStatusByServiceIDs_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetUserByUserId_Result.cs">
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetUserByUsername_Result.cs">
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetUserContext_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ImportOffersGetCategoriesForMappings_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ImportOffersGetCategories_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\LoadUserNameRequestParameter_Result.cs">
+      <DependentUpon>ArubaRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\MigrationKitGetEligibleFiberServices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\MigrationKitGetLinesByServiceId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\MigrationKitGetLinesByStatus_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\MigrationKitGetLine_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\MigrationKitGetMigrationLines_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\MigrationKitGetMigrationLists_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\MigrationKitGetMigrationList_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Office365AuthorizationLinks.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Office365InternalCerberoTenants.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\OneArch_GetLastOffice365AuthorizationLinksByServiceId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\OneArch_GetOffice365AuthorizationLinksByGuid_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\OneArch_GetOffice365InternalCerberoTenants_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetCheckCriteriaParameters_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetCheckCriteriaParameterValues_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetCheckCriterias_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetCheckCriteriaValues_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetEntryBoundsStyles_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetEntryTypes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetExclusionsByTemplateEntryId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetInvoiceExecutionsScheduled_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetInvoiceExecutions_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetInvoiceExecution_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetInvoiceItemDetails_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetInvoiceItems_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetInvoices_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetInvoice_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetMatchCriteriaByTemplateEntryId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetMatchCriterias_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetMatchCriteria_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetReconciliationExclusions_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTemplateByEntryId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTemplateByMatchCriteriaId_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTemplateEntryCheckCriteriaParameters_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTemplateEntryCheckCriteriaParameterValues_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTemplateEntryCheckCriterias_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTemplateEntry_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTemplates_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTemplate_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTypeByProvider_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetEntries_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetEntry_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetTemplateEntries_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceGetType_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\PassiveInvoiceTryGetItemsMatch_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\SearchNotificationsEvent_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Search_Vouchers_Paged_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Search_VoucherUses_Paged_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_ResourceByCid_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherArticleNotAllowed_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherArticleRule_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherCampaignByDescription_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherCampaigns_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherCampaign_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherCompanyRule_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherHistory_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherHistory_Version_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherLoginRule_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherLoginUseCount_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherMetadataRule_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherNotification_By_Username_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherNotification_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherProductFamilyRule_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherPurchaseTypeRule_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherSalesAreaRule_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherUseCount_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherUseItems_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherUsesByItemCode_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherUses_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherUse_By_OrderCode_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_VoucherValidityRangeRule_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_Voucher_By_Code_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Select_Voucher_By_ID_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\SslCertificateServices.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_BLK_GetBlackListItemsToSync_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_CLOUD_GetState_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetConsensiDati_Result.cs">
+      <DependentUpon>GDPR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetConsensiInformativaAutoAffini_Result.cs">
+      <DependentUpon>GDPR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetCustomerAreaServiceIdListByIdLogin_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetInformative_Result.cs">
+      <DependentUpon>GDPR.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetInternalPaymentNotifications_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetOffice365ActiveStats_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetOffice365ProcessingInfoByServiceID_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetOffice365ServicesByOrderIdToProcess_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetProductCodeByIdVarianteArticolo_Result.cs">
+      <DependentUpon>ArubaCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetServiceExpiryHistoryDetail_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetServiceExpiryNotificationRecipients_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetService_Notes_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetSslCertificateToBeCheckedInstallation_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_GetVouchersByAnagrafica_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Office365RefreshTokens_Get_Valid_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Pick_Next_InternalPaymentNotifications_Result.cs">
+      <DependentUpon>ArubaNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Search_PromotionalVouchers_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Select_TemplateProductFamilyRule_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Select_Template_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Select_VoucherTemplates_Result.cs">
+      <DependentUpon>ArubaVoucher.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetAvailableLanguageDetails_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetAvailableLanguages_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetChannelDetails_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetChannelRecipientDetails_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetChannelRecipients_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetChannels_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetConfigurationDetails_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetConfigurations_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetNotificationsSent_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetWindowDetails_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_ServiceExpiry_GetWindows_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_SPID_GetIdentificationTypeStatistics_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\GetFiberServiceToSendEndContractCommunications_Result.cs">
+      <DependentUpon>ArubaDelivery.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FullDAL\ArubaCommSysFullDAL.cs" />
+    <Compile Include="FullDAL\ArubaConfigFullDAL.cs" />
+    <Compile Include="FullDAL\GDPRFullDAL.cs" />
+    <Compile Include="FullDAL\ArubaConnectivityAddressesFullDAL.cs" />
+    <Compile Include="FullDAL\ArubaVoucherFullDAL.cs" />
+    <Compile Include="FullDAL\ArubaDeliveryFullDAL.cs" />
+    <Compile Include="FullDAL\ArubaNotificationFullDAL.cs" />
+    <Compile Include="FullDAL\ArubaRegistryFullDAL.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReadDAL\GDPRReadDAL.cs" />
+    <Compile Include="ReadDAL\ArubaConnectivityAddressesReadDAL.cs" />
+    <Compile Include="ReadDAL\ArubaVoucherReadDAL.cs" />
+    <Compile Include="ReadDAL\ArubaMessageBrokerReadDAL.cs" />
+    <Compile Include="ReadDAL\ArubaCommSysReadDAL.cs" />
+    <Compile Include="ReadDAL\ArubaConfigReadDAL.cs" />
+    <Compile Include="ReadDAL\ArubaDeliveryReadDAL.cs" />
+    <Compile Include="ReadDAL\ArubaNotificationReadDAL.cs" />
+    <Compile Include="ReadDAL\ArubaRegistryReadDAL.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <EntityDeploy Include="Contexts\ArubaCommSys.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaCommSys.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\ArubaCommSys.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaCommSys.edmx</DependentUpon>
+      <LastGenOutput>ArubaCommSys.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Contexts\ArubaCommSys.edmx.diagram">
+      <DependentUpon>ArubaCommSys.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaCommSys.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaCommSys.edmx</DependentUpon>
+      <LastGenOutput>ArubaCommSys.cs</LastGenOutput>
+    </None>
+    <EntityDeploy Include="Contexts\ArubaConfig.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaConfig.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\ArubaConfig.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaConfig.edmx</DependentUpon>
+      <LastGenOutput>ArubaConfig.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Contexts\ArubaConfig.edmx.diagram">
+      <DependentUpon>ArubaConfig.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaConfig.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaConfig.edmx</DependentUpon>
+      <LastGenOutput>ArubaConfig.cs</LastGenOutput>
+    </None>
+    <EntityDeploy Include="Contexts\ArubaDelivery.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaDelivery.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Contexts\ArubaConnectivityAddresses.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaConnectivityAddresses.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\ArubaConnectivityAddresses.edmx.diagram">
+      <DependentUpon>ArubaConnectivityAddresses.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaDelivery.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaDelivery.edmx</DependentUpon>
+      <LastGenOutput>ArubaDelivery.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Contexts\ArubaDelivery.edmx.diagram">
+      <DependentUpon>ArubaDelivery.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaDelivery.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaDelivery.edmx</DependentUpon>
+      <LastGenOutput>ArubaDelivery.cs</LastGenOutput>
+    </None>
+    <EntityDeploy Include="Contexts\ArubaNotification.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaNotification.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Contexts\ArubaMessageBroker.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaMessageBroker.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\ArubaMessageBroker.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaMessageBroker.edmx</DependentUpon>
+      <LastGenOutput>ArubaMessageBroker.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Contexts\ArubaMessageBroker.edmx.diagram">
+      <DependentUpon>ArubaMessageBroker.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaMessageBroker.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaMessageBroker.edmx</DependentUpon>
+      <LastGenOutput>ArubaMessageBroker.cs</LastGenOutput>
+    </None>
+    <None Include="Contexts\ArubaNotification.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaNotification.edmx</DependentUpon>
+      <LastGenOutput>ArubaNotification.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Contexts\ArubaNotification.edmx.diagram">
+      <DependentUpon>ArubaNotification.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaNotification.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaNotification.edmx</DependentUpon>
+      <LastGenOutput>ArubaNotification.cs</LastGenOutput>
+    </None>
+    <EntityDeploy Include="Contexts\ArubaRegistry.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaRegistry.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\ArubaRegistry.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaRegistry.edmx</DependentUpon>
+      <LastGenOutput>ArubaRegistry.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Contexts\ArubaRegistry.edmx.diagram">
+      <DependentUpon>ArubaRegistry.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaRegistry.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaRegistry.edmx</DependentUpon>
+      <LastGenOutput>ArubaRegistry.cs</LastGenOutput>
+    </None>
+    <EntityDeploy Include="Contexts\ArubaVoucher.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaVoucher.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\ArubaVoucher.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaVoucher.edmx</DependentUpon>
+      <LastGenOutput>ArubaVoucher.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Contexts\ArubaVoucher.edmx.diagram">
+      <DependentUpon>ArubaVoucher.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaVoucher.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaVoucher.edmx</DependentUpon>
+      <LastGenOutput>ArubaVoucher.cs</LastGenOutput>
+    </None>
+    <EntityDeploy Include="Contexts\GDPR.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>GDPR.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\GDPR.edmx.diagram">
+      <DependentUpon>GDPR.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Aruba.Technorail.DAL\Aruba.Technorail.DAL.csproj">
+      <Project>{87AC1031-F870-4A64-9692-2EF99FED27EC}</Project>
+      <Name>Aruba.Technorail.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Common\Aruba.DAL.Common\Aruba.DAL.Common.csproj">
+      <Project>{b6e39e06-9f6b-4b5a-bed0-c1165b5b98ae}</Project>
+      <Name>Aruba.DAL.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2C4C261C-98E3-4E8C-86C0-CB66D6B65C57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Contexts\ArubaConnectivityAddresses.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaConnectivityAddresses.edmx</DependentUpon>
+      <LastGenOutput>ArubaConnectivityAddresses.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaConnectivityAddresses.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaConnectivityAddresses.edmx</DependentUpon>
+      <LastGenOutput>ArubaConnectivityAddresses.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\GDPR.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>GDPR.edmx</DependentUpon>
+      <LastGenOutput>GDPR.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\GDPR.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>GDPR.edmx</DependentUpon>
+      <LastGenOutput>GDPR.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Questo progetto fa riferimento a uno o più pacchetti NuGet che non sono presenti sul computer in uso. Abilitare il ripristino dei pacchetti NuGet per scaricarli. Per ulteriori informazioni, visitare http://go.microsoft.com/fwlink/?LinkID=322105. Il file mancante è {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,32 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+
+USE [ArubaVoucher]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE type = 'P' AND name = 'Select_VoucherUseCount')
+	DROP PROCEDURE dbo.Select_VoucherUseCount
+GO
+
+CREATE PROCEDURE [dbo].[Select_VoucherUseCount]   
+	@VoucherID int
+AS 
+  BEGIN
+	
+   
+   SELECT  ID, CurrentNumberOfUses
+   FROM dbo.VoucherUseCount 
+   WHERE VoucherID = @VoucherID   
+  
+  
+   
+  END
+GO
+
+COMMIT

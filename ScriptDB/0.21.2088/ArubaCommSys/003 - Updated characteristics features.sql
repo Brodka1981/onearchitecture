@@ -1,0 +1,7 @@
+USE [ArubaCommSys]
+GO
+
+
+UPDATE COMM_ProductFeatures
+SET [Value] = 'FIBER_PRO;VOICE_PRO'
+WHERE ProductFeatureCode = 'FIBER_CHARACTERISTICS' AND ProductID IN (SELECT ProductID FROM COMM_Products WHERE ProductCode IN ('FIBER_2024_PRO', 'FIBER_FTTC_2024_PRO'))

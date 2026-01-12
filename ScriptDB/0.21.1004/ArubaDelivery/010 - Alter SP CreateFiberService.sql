@@ -1,0 +1,140 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF EXISTS (SELECT 1 FROM sys.objects WHERE [type] = 'P' AND [name] = 'CreateFiberService')
+    DROP PROCEDURE [dbo].[CreateFiberService]
+GO
+
+CREATE PROCEDURE [dbo].[CreateFiberService]
+(
+    @CompanyId INT,
+    @ProvisioningTypeId INT,
+    @ClassOfServiceId INT,
+    @OrderId INT,
+    @CustomerId INT,
+    @LoginId  INT,
+    @Login  VARCHAR(50),
+    @CreatedOnUtc DATETIME,
+    @FiberServiceTypeCode NVARCHAR(50),
+    @ConnectivityStatusId INT,
+    @InternalStatusId INT,
+    @Duration INT,
+    @ContactFirstName NVARCHAR(150),
+    @ContactLastName NVARCHAR(150),
+    @ContactPhoneNumber VARCHAR(50),
+    @ContactPhoneCountryCode VARCHAR(4),
+    @ActivationBuildingId VARCHAR(150),
+    @ActivationCity VARCHAR(50),
+    @ActivationAddress VARCHAR(150),
+    @ActivationAddressNumber VARCHAR(20),
+	@ActivationZipCode VARCHAR(5),
+	@ActivationProvinceCode VARCHAR(5),
+    @ActivationAppointmentDate DATETIME,
+    @FiberServiceActivationAppointmentStatusId INT,
+	@POP VARCHAR(50),
+	@RouterTypeCode NVARCHAR(50),
+	@SupportTypeCode NVARCHAR(50),
+    @ActivationBillingTypeCode NVARCHAR(50),
+	@FiberServiceActivationTypeId INT,
+	@PriceListCode VARCHAR(50) = NULL,
+    @ServiceId INT OUTPUT
+)
+AS
+BEGIN
+
+    DECLARE @FiberServiceTypeId INT = (SELECT Id FROM FiberServiceTypes WHERE Code = @FiberServiceTypeCode)
+
+	DECLARE @RouterTypeId INT = (SELECT FiberServiceRouterTypeId FROM FiberServiceRouterTypes WHERE Code = @RouterTypeCode)
+	DECLARE @SupportTypeId INT = (SELECT FiberServiceSupportTypeId FROM FiberServiceSupportTypes WHERE Code = @SupportTypeCode)
+	DECLARE @ActivationBillingTypeId INT = (SELECT FiberServiceActivationBillingTypeId FROM FiberServiceActivationBillingTypes WHERE Code = @ActivationBillingTypeCode)
+
+    INSERT INTO Services (
+        ParentServiceID,
+        CompanyID,
+        CustomerID,
+        ProvisioningTypeID,
+        ClassOfServiceID,
+        Quantity,
+        ServiceStatusID,
+        OrderID,
+        LoginID,
+        [Login],
+        CreatedOnUtc
+	)
+    VALUES (
+        NULL,
+        @CompanyID,
+        @CustomerId,
+        @ProvisioningTypeId,
+        @ClassOfServiceId,
+        1,
+        @InternalStatusId,
+        @OrderId,
+        @LoginId,
+        @Login,
+        @CreatedOnUtc
+	)
+
+    SET @ServiceId = SCOPE_IDENTITY()
+
+    INSERT INTO FiberServices (
+        ServiceId,
+        FiberServiceType,
+        ConnectivityServiceStatusId,
+        Duration,
+        ContactFirstName,
+        ContactLastName,
+        ContactPhoneNumber,
+        ContactPhoneCountryCode,
+        ActivationBuildingId,
+        ActivationCity,
+        ActivationAddress,
+        ActivationAddressNumber,
+		ActivationZipCode,
+		ActivationProvinceCode,
+        ActivationAppointmentDate,
+        FiberServiceActivationAppointmentStatusId,
+		POP,
+		IsProvisioningLockSet,
+		ProvisioningLockId,
+		ProvisioningLockExpiresOnUtc,
+		RouterTypeId,
+		SupportTypeId,
+        ActivationBillingTypeId,
+		FiberServiceActivationTypeId,
+		PriceListCode
+    )
+    VALUES (
+        @ServiceId,
+        @FiberServiceTypeId,
+        @ConnectivityStatusId,
+        @Duration,
+        @ContactFirstName,
+        @ContactLastName,
+        @ContactPhoneNumber,
+        @ContactPhoneCountryCode,
+        @ActivationBuildingId,
+        @ActivationCity,
+        @ActivationAddress,
+        @ActivationAddressNumber,
+		@ActivationZipCode,
+		@ActivationProvinceCode,
+        @ActivationAppointmentDate,
+        @FiberServiceActivationAppointmentStatusId,
+		@POP,
+		0,
+		0,
+		NULL,
+		@RouterTypeId,
+		@SupportTypeId,
+        @ActivationBillingTypeId,
+		@FiberServiceActivationTypeId,
+		@PriceListCode
+    )
+
+END

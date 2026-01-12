@@ -1,0 +1,13 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+SET QUOTED_IDENTIFIER ON
+SET ANSI_PADDING ON
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID(N'dbo.FiberServiceWorkOrders') AND name = N'OrderCodeWHS')
+BEGIN
+	ALTER TABLE FiberServiceWorkOrders ADD OrderCodeWHS VARCHAR(18) NULL;
+END
+GO

@@ -1,0 +1,488 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaRegistryModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="AddOperation" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ServiceName" Type="varchar" Mode="In" />
+          <Parameter Name="OperationName" Type="varchar" Mode="In" />
+          <Parameter Name="PermissionID1" Type="int" Mode="In" />
+          <Parameter Name="PermissionID2" Type="int" Mode="In" />
+          <Parameter Name="PermissionID3" Type="int" Mode="In" />
+          <Parameter Name="PermissionID4" Type="int" Mode="In" />
+          <Parameter Name="PermissionID5" Type="int" Mode="In" />
+        </Function>
+        <Function Name="AddRolePermission" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="PermissionDescription" Type="varchar" Mode="In" />
+          <Parameter Name="RoleID1" Type="int" Mode="In" />
+          <Parameter Name="RoleID2" Type="int" Mode="In" />
+          <Parameter Name="RoleID3" Type="int" Mode="In" />
+          <Parameter Name="RoleID4" Type="int" Mode="In" />
+          <Parameter Name="RoleID5" Type="int" Mode="In" />
+        </Function>
+        <Function Name="AddUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserName" Type="varchar" Mode="In" />
+          <Parameter Name="SubjectId" Type="int" Mode="In" />
+          <Parameter Name="StatusId" Type="int" Mode="In" />
+          <Parameter Name="CompanyId" Type="int" Mode="In" />
+          <Parameter Name="CreatedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="CreatedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ModifyOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+          <Parameter Name="UserDefined" Type="bit" Mode="In" />
+          <Parameter Name="UserId" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="AddUserRole" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserName" Type="varchar" Mode="In" />
+          <Parameter Name="RoleName" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="DeletePasswordResetToken" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RequestToken" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="DeleteUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="DeleteUserRole" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserName" Type="varchar" Mode="In" />
+          <Parameter Name="RoleName" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GeneratePasswordResetRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RequestToken" Type="varchar" Mode="In" />
+          <Parameter Name="UserID" Type="int" Mode="In" />
+          <Parameter Name="CreatedBy" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GenerateUsernameRemindRequest" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RequestToken" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="SearchType" Type="nchar" Mode="In" />
+          <Parameter Name="SearchValue" Type="nchar" Mode="In" />
+          <Parameter Name="CreatedBy" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetAuthUserRoleIds" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetAuthUserRoles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetOperationAuthorizations" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetOperationAuthorizationsByRoleName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RoleDescription" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetOperationsAndRoles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="GetPasswordResetRequestByToken" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RequestToken" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetRoleByName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RoleDescription" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetUserByUserId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetUserByUsername" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Username" Type="varchar" Mode="In" />
+          <Parameter Name="CompanyID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetUserName" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StartChar" Type="char" Mode="In" />
+          <Parameter Name="CompanyId" Type="int" Mode="In" />
+          <Parameter Name="UserName" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="InsertUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StatusId" Type="int" Mode="In" />
+          <Parameter Name="CreatedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+          <Parameter Name="CompanyId" Type="int" Mode="In" />
+          <Parameter Name="UserName" Type="nvarchar" Mode="In" />
+          <Parameter Name="RoleId" Type="int" Mode="In" />
+          <Parameter Name="SubjectId" Type="int" Mode="In" />
+          <Parameter Name="UserId" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="IsOperationAuthorized" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ServiceName" Type="varchar" Mode="In" />
+          <Parameter Name="OperationName" Type="varchar" Mode="In" />
+          <Parameter Name="RoleID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="IsUserExisting" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Username" Type="nvarchar" Mode="In" />
+          <Parameter Name="CompanyID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="LoadUserNameRequestParameter" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RequestToken" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Operator_IsUserDefined" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Username" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="SetPasswordResetRequestAsProcessed" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RequestToken" Type="varchar" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="SetUserAsDeleted" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SetUserAsImporting" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SetUsernameRemindAsProcessed" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RequestToken" Type="varchar" Mode="In" />
+          <Parameter Name="ModifiedBy" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="UpdateUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+          <Parameter Name="SubjectId" Type="int" Mode="In" />
+          <Parameter Name="StatusId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="ValidatePasswordResetToken" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RequestToken" Type="varchar" Mode="In" />
+          <Parameter Name="TokenValidityHours" Type="int" Mode="In" />
+          <Parameter Name="IsValid" Type="bit" Mode="InOut" />
+        </Function>
+        <Function Name="ValidateUsernameRemindToken" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="RequestToken" Type="varchar" Mode="In" />
+          <Parameter Name="TokenValidityHours" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="ArubaRegistryModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaRegistryModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaRegistryEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="AddOperation">
+            <Parameter Name="ServiceName" Mode="In" Type="String" />
+            <Parameter Name="OperationName" Mode="In" Type="String" />
+            <Parameter Name="PermissionID1" Mode="In" Type="Int32" />
+            <Parameter Name="PermissionID2" Mode="In" Type="Int32" />
+            <Parameter Name="PermissionID3" Mode="In" Type="Int32" />
+            <Parameter Name="PermissionID4" Mode="In" Type="Int32" />
+            <Parameter Name="PermissionID5" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="AddRolePermission">
+            <Parameter Name="PermissionDescription" Mode="In" Type="String" />
+            <Parameter Name="RoleID1" Mode="In" Type="Int32" />
+            <Parameter Name="RoleID2" Mode="In" Type="Int32" />
+            <Parameter Name="RoleID3" Mode="In" Type="Int32" />
+            <Parameter Name="RoleID4" Mode="In" Type="Int32" />
+            <Parameter Name="RoleID5" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="DeletePasswordResetToken">
+          <Parameter Name="RequestToken" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="DeleteUser">
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GeneratePasswordResetRequest">
+            <Parameter Name="RequestToken" Mode="In" Type="String" />
+            <Parameter Name="UserID" Mode="In" Type="Int32" />
+            <Parameter Name="CreatedBy" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GenerateUsernameRemindRequest">
+            <Parameter Name="RequestToken" Mode="In" Type="Guid" />
+            <Parameter Name="SearchType" Mode="In" Type="String" />
+            <Parameter Name="SearchValue" Mode="In" Type="String" />
+            <Parameter Name="CreatedBy" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetAuthUserRoleIds" ReturnType="Collection(Int32)">
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetAuthUserRoles" ReturnType="Collection(ArubaRegistryModel.GetAuthUserRoles_Result)">
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetOperationAuthorizations" ReturnType="Collection(ArubaRegistryModel.GetOperationAuthorizations_Result)">
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetOperationAuthorizationsByRoleName" ReturnType="Collection(ArubaRegistryModel.GetOperationAuthorizationsByRoleName_Result)">
+          <Parameter Name="RoleDescription" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetPasswordResetRequestByToken" ReturnType="Collection(ArubaRegistryModel.GetPasswordResetRequestByToken_Result)">
+          <Parameter Name="RequestToken" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetRoleByName" ReturnType="Collection(ArubaRegistryModel.GetRoleByName_Result)">
+          <Parameter Name="RoleDescription" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetUserByUserId" ReturnType="Collection(ArubaRegistryModel.GetUserByUserId_Result)">
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetUserByUsername" ReturnType="Collection(ArubaRegistryModel.GetUserByUsername_Result)">
+            <Parameter Name="Username" Mode="In" Type="String" />
+            <Parameter Name="CompanyID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetUserName" ReturnType="Collection(String)">
+            <Parameter Name="StartChar" Mode="In" Type="String" />
+            <Parameter Name="CompanyId" Mode="In" Type="Int32" />
+            <Parameter Name="UserName" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="InsertUser">
+            <Parameter Name="StatusId" Mode="In" Type="Int32" />
+            <Parameter Name="CreatedBy" Mode="In" Type="String" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+            <Parameter Name="CompanyId" Mode="In" Type="Int32" />
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="RoleId" Mode="In" Type="Int32" />
+            <Parameter Name="SubjectId" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="IsOperationAuthorized" ReturnType="Collection(Boolean)">
+            <Parameter Name="ServiceName" Mode="In" Type="String" />
+            <Parameter Name="OperationName" Mode="In" Type="String" />
+            <Parameter Name="RoleID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="IsUserExisting" ReturnType="Collection(Boolean)">
+            <Parameter Name="Username" Mode="In" Type="String" />
+            <Parameter Name="CompanyID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="LoadUserNameRequestParameter" ReturnType="Collection(ArubaRegistryModel.LoadUserNameRequestParameter_Result)">
+          <Parameter Name="RequestToken" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SetPasswordResetRequestAsProcessed">
+            <Parameter Name="RequestToken" Mode="In" Type="String" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SetUserAsDeleted">
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SetUserAsImporting">
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SetUsernameRemindAsProcessed">
+            <Parameter Name="RequestToken" Mode="In" Type="String" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="UpdateUser">
+            <Parameter Name="UserId" Mode="In" Type="Int32" />
+            <Parameter Name="SubjectId" Mode="In" Type="Int32" />
+            <Parameter Name="StatusId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="ValidatePasswordResetToken">
+            <Parameter Name="RequestToken" Mode="In" Type="String" />
+            <Parameter Name="TokenValidityHours" Mode="In" Type="Int32" />
+            <Parameter Name="IsValid" Mode="InOut" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="ValidateUsernameRemindToken" ReturnType="Collection(Boolean)">
+            <Parameter Name="RequestToken" Mode="In" Type="String" />
+            <Parameter Name="TokenValidityHours" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="AddUser">
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="SubjectId" Mode="In" Type="Int32" />
+            <Parameter Name="StatusId" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyId" Mode="In" Type="Int32" />
+            <Parameter Name="CreatedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="CreatedBy" Mode="In" Type="String" />
+            <Parameter Name="ModifyOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="ModifiedBy" Mode="In" Type="String" />
+            <Parameter Name="UserDefined" Mode="In" Type="Boolean" />
+            <Parameter Name="UserId" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="AddUserRole">
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="RoleName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="DeleteUserRole">
+            <Parameter Name="UserName" Mode="In" Type="String" />
+            <Parameter Name="RoleName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetOperationsAndRoles" ReturnType="Collection(ArubaRegistryModel.GetOperationsAndRoles_Result)" />
+          <FunctionImport Name="Operator_IsUserDefined" ReturnType="Collection(Boolean)">
+            <Parameter Name="Username" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="GetAuthUserRoles_Result">
+          <Property Type="Int32" Name="UserRoleID" Nullable="false" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="64" />
+          <Property Type="Int32" Name="RoleID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="64" />
+          <Property Type="Int32" Name="UserId" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetOperationAuthorizations_Result">
+          <Property Type="String" Name="OperationName" Nullable="false" MaxLength="64" />
+          <Property Type="String" Name="ServiceName" Nullable="false" MaxLength="64" />
+          <Property Type="Boolean" Name="IsAllowed" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetOperationAuthorizationsByRoleName_Result">
+          <Property Type="String" Name="OperationName" Nullable="false" MaxLength="64" />
+          <Property Type="String" Name="ServiceName" Nullable="false" MaxLength="64" />
+          <Property Type="Boolean" Name="IsAllowed" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetPasswordResetRequestByToken_Result">
+          <Property Type="Int32" Name="PasswordResetRequestID" Nullable="false" />
+          <Property Type="String" Name="RequestToken" Nullable="false" MaxLength="64" />
+          <Property Type="Int32" Name="UserID" Nullable="false" />
+          <Property Type="Boolean" Name="IsProcessed" Nullable="false" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="false" MaxLength="64" />
+          <Property Type="DateTime" Name="ModifyOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="true" MaxLength="64" />
+        </ComplexType>
+        <ComplexType Name="GetRoleByName_Result">
+          <Property Type="Int32" Name="RoleID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="64" />
+        </ComplexType>
+        <ComplexType Name="GetUserByUserId_Result">
+          <Property Type="Int32" Name="UserId" Nullable="false" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="CompanyId" Nullable="false" />
+          <Property Type="Int32" Name="StatusId" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="GetUserByUsername_Result">
+          <Property Type="Int32" Name="UserId" Nullable="false" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="CompanyId" Nullable="false" />
+          <Property Type="Int32" Name="StatusId" Nullable="false" />
+          <Property Type="Int32" Name="SubjectId" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="LoadUserNameRequestParameter_Result">
+          <Property Type="String" Name="SearchType" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="SearchValue" Nullable="false" MaxLength="255" />
+        </ComplexType>
+        <ComplexType Name="GetOperationsAndRoles_Result">
+          <Property Type="Int32" Name="OperationID" Nullable="false" />
+          <Property Type="String" Name="ServiceName" Nullable="false" MaxLength="64" />
+          <Property Type="String" Name="OperationName" Nullable="false" MaxLength="64" />
+          <Property Type="Int32" Name="RoleID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="64" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaRegistryModelStoreContainer" CdmEntityContainer="ArubaRegistryEntities" >
+          <FunctionImportMapping FunctionImportName="AddOperation" FunctionName="ArubaRegistryModel.Store.AddOperation" />
+          <FunctionImportMapping FunctionImportName="AddRolePermission" FunctionName="ArubaRegistryModel.Store.AddRolePermission" />
+          <FunctionImportMapping FunctionImportName="DeletePasswordResetToken" FunctionName="ArubaRegistryModel.Store.DeletePasswordResetToken" />
+          <FunctionImportMapping FunctionImportName="DeleteUser" FunctionName="ArubaRegistryModel.Store.DeleteUser" />
+          <FunctionImportMapping FunctionImportName="GeneratePasswordResetRequest" FunctionName="ArubaRegistryModel.Store.GeneratePasswordResetRequest" />
+          <FunctionImportMapping FunctionImportName="GenerateUsernameRemindRequest" FunctionName="ArubaRegistryModel.Store.GenerateUsernameRemindRequest" />
+          <FunctionImportMapping FunctionImportName="GetAuthUserRoleIds" FunctionName="ArubaRegistryModel.Store.GetAuthUserRoleIds" />
+          <FunctionImportMapping FunctionImportName="GetAuthUserRoles" FunctionName="ArubaRegistryModel.Store.GetAuthUserRoles">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaRegistryModel.GetAuthUserRoles_Result">
+                <ScalarProperty Name="UserRoleID" ColumnName="UserRoleID" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetOperationAuthorizations" FunctionName="ArubaRegistryModel.Store.GetOperationAuthorizations">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaRegistryModel.GetOperationAuthorizations_Result">
+                <ScalarProperty Name="OperationName" ColumnName="OperationName" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+                <ScalarProperty Name="IsAllowed" ColumnName="IsAllowed" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetOperationAuthorizationsByRoleName" FunctionName="ArubaRegistryModel.Store.GetOperationAuthorizationsByRoleName">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaRegistryModel.GetOperationAuthorizationsByRoleName_Result">
+                <ScalarProperty Name="OperationName" ColumnName="OperationName" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+                <ScalarProperty Name="IsAllowed" ColumnName="IsAllowed" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetPasswordResetRequestByToken" FunctionName="ArubaRegistryModel.Store.GetPasswordResetRequestByToken">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaRegistryModel.GetPasswordResetRequestByToken_Result">
+                <ScalarProperty Name="PasswordResetRequestID" ColumnName="PasswordResetRequestID" />
+                <ScalarProperty Name="RequestToken" ColumnName="RequestToken" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="IsProcessed" ColumnName="IsProcessed" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifyOnUtc" ColumnName="ModifyOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetRoleByName" FunctionName="ArubaRegistryModel.Store.GetRoleByName">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaRegistryModel.GetRoleByName_Result">
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetUserByUserId" FunctionName="ArubaRegistryModel.Store.GetUserByUserId">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaRegistryModel.GetUserByUserId_Result">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetUserByUsername" FunctionName="ArubaRegistryModel.Store.GetUserByUsername">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaRegistryModel.GetUserByUsername_Result">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="SubjectId" ColumnName="SubjectId" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetUserName" FunctionName="ArubaRegistryModel.Store.GetUserName" />
+          <FunctionImportMapping FunctionImportName="InsertUser" FunctionName="ArubaRegistryModel.Store.InsertUser" />
+          <FunctionImportMapping FunctionImportName="IsOperationAuthorized" FunctionName="ArubaRegistryModel.Store.IsOperationAuthorized" />
+          <FunctionImportMapping FunctionImportName="IsUserExisting" FunctionName="ArubaRegistryModel.Store.IsUserExisting" />
+          <FunctionImportMapping FunctionImportName="LoadUserNameRequestParameter" FunctionName="ArubaRegistryModel.Store.LoadUserNameRequestParameter">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaRegistryModel.LoadUserNameRequestParameter_Result">
+                <ScalarProperty Name="SearchType" ColumnName="SearchType" />
+                <ScalarProperty Name="SearchValue" ColumnName="SearchValue" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SetPasswordResetRequestAsProcessed" FunctionName="ArubaRegistryModel.Store.SetPasswordResetRequestAsProcessed" />
+          <FunctionImportMapping FunctionImportName="SetUserAsDeleted" FunctionName="ArubaRegistryModel.Store.SetUserAsDeleted" />
+          <FunctionImportMapping FunctionImportName="SetUserAsImporting" FunctionName="ArubaRegistryModel.Store.SetUserAsImporting" />
+          <FunctionImportMapping FunctionImportName="SetUsernameRemindAsProcessed" FunctionName="ArubaRegistryModel.Store.SetUsernameRemindAsProcessed" />
+          <FunctionImportMapping FunctionImportName="UpdateUser" FunctionName="ArubaRegistryModel.Store.UpdateUser" />
+          <FunctionImportMapping FunctionImportName="ValidatePasswordResetToken" FunctionName="ArubaRegistryModel.Store.ValidatePasswordResetToken" />
+          <FunctionImportMapping FunctionImportName="ValidateUsernameRemindToken" FunctionName="ArubaRegistryModel.Store.ValidateUsernameRemindToken" />
+          <FunctionImportMapping FunctionImportName="AddUser" FunctionName="ArubaRegistryModel.Store.AddUser" />
+          <FunctionImportMapping FunctionImportName="AddUserRole" FunctionName="ArubaRegistryModel.Store.AddUserRole" />
+          <FunctionImportMapping FunctionImportName="DeleteUserRole" FunctionName="ArubaRegistryModel.Store.DeleteUserRole" />
+          <FunctionImportMapping FunctionImportName="GetOperationsAndRoles" FunctionName="ArubaRegistryModel.Store.GetOperationsAndRoles">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaRegistryModel.GetOperationsAndRoles_Result">
+                <ScalarProperty Name="OperationID" ColumnName="OperationID" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+                <ScalarProperty Name="OperationName" ColumnName="OperationName" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Operator_IsUserDefined" FunctionName="ArubaRegistryModel.Store.Operator_IsUserDefined" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,68 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+  
+USE [ArubaNotificationV2]
+GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE type = 'P' AND name = 'USP_Notifications_DeleteNotificationTemplate')
+	DROP PROCEDURE [dbo].[USP_Notifications_DeleteNotificationTemplate]
+GO
+
+CREATE PROCEDURE [dbo].[USP_Notifications_DeleteNotificationTemplate]
+	@NotificationID INT,
+	@LanguageID INT,
+	@ChannelID INT,
+	@UserName NVARCHAR(50),
+	@CheckScope BIT = 0
+AS
+BEGIN
+	
+	IF NOT EXISTS(SELECT * FROM NotificationTemplates WHERE [NotificationID] = @NotificationID AND [LanguageID] = @LanguageID AND [ChannelID] = @ChannelID)
+	BEGIN
+		RAISERROR('VLD_NOTIFICATION_NON_EXISTING_NOTIFICATION_TEMPLATE|Notification Template does not exist.', 16, 1);
+		RETURN;
+	END
+
+	IF(@CheckScope = 1)
+	BEGIN
+		DECLARE @ServiceTypeID INT
+		SELECT @ServiceTypeID = ServiceTypeID FROM [Notifications] WHERE [NotificationID] = @NotificationID
+		DECLARE @RC INT
+		EXEC @RC = [dbo].[USP_Notifications_CheckUserScope] @UserName, @ServiceTypeID;
+		IF(@RC=0) RETURN;
+	END
+
+
+	BEGIN TRANSACTION
+
+	BEGIN TRY
+		
+		DELETE [UsedParameters] WHERE [NotificationID] = @NotificationID AND [LanguageID] = @LanguageID AND [ChannelID] = @ChannelID
+		DELETE [UsedResources] WHERE [NotificationID] = @NotificationID AND [LanguageID] = @LanguageID AND [ChannelID] = @ChannelID
+
+		DELETE [NotificationTemplateAttachments]
+		WHERE [NotificationID] = @NotificationID AND [LanguageId] = @LanguageID AND [ChannelID] = @ChannelID
+
+		DELETE [NotificationTemplates]
+		WHERE [NotificationID] = @NotificationID AND [LanguageID] = @LanguageID AND [ChannelID] = @ChannelID
+
+
+		COMMIT TRANSACTION
+
+	END TRY
+	BEGIN CATCH
+
+		ROLLBACK TRANSACTION
+
+		DECLARE @ErrorMessage NVARCHAR(4000), @ErrorSeverity INT, @ErrorState INT;
+		SELECT @ErrorMessage = ERROR_MESSAGE(), @ErrorSeverity = ERROR_SEVERITY(), @ErrorState = ERROR_STATE();
+		RAISERROR (@ErrorMessage, @ErrorSeverity, @ErrorState);
+
+	END CATCH
+
+END
+GO
+
+COMMIT TRAN
+GO

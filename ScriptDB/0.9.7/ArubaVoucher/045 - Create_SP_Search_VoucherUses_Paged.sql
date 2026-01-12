@@ -1,0 +1,130 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+
+USE [ArubaVoucher]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE type = 'P' AND name = 'Search_VoucherUses_Paged')
+	DROP PROCEDURE dbo.Search_VoucherUses_Paged
+GO
+
+CREATE PROCEDURE [dbo].Search_VoucherUses_Paged  
+	@VoucherID int, 
+	@VoucherCode varchar(100),
+	@CompanyCode varchar(100),
+	@ProductFamilyCode varchar(100),
+	@ArticleCode varchar(100),
+	@PurchaseTypeCode varchar(100),
+	
+	@UsedFromUtc datetime,
+	@UsedToUtc datetime,
+	@Username varchar(100),
+	@SalesAreaCode varchar(100),
+	@OrderCode varchar(100),
+	
+	@CurrentPage int,
+	@PageSize int,	
+	@TotRec INT = NULL OUTPUT
+AS 
+  BEGIN	
+   
+	SELECT @TotRec=COUNT(*)
+	  FROM [dbo].Voucher as V
+	  inner join [dbo].VoucherUse as VU On V.ID = VU.VoucherID
+	    
+	  WHERE (@VoucherCode is null or V.Code=@VoucherCode)
+	  AND (@ProductFamilyCode is null or 
+		(V.AllowOnlyProductFamilyRules = 0 
+			AND NOT EXISTS( Select 1 from VoucherProductFamilyRule VR 
+						Where VR.CompanyCode = @CompanyCode AND VR.ProductFamilyCode = @ProductFamilyCode AND VR.Allow = 0) 
+		) OR
+		(V.AllowOnlyProductFamilyRules = 1 
+			AND EXISTS( Select 1 from VoucherProductFamilyRule VR 
+				Where VR.CompanyCode = @CompanyCode AND VR.ProductFamilyCode = @ProductFamilyCode AND VR.Allow = 1)
+		)
+	       )
+	  AND (@ArticleCode is null or 
+		(V.AllowOnlyArticleRules = 0 
+			AND NOT EXISTS( Select 1 from VoucherArticleRule VA 
+						Where VA.CompanyCode = @CompanyCode AND VA.ArticleCode = @ArticleCode AND VA.Allow = 0) 
+		) OR
+		(V.AllowOnlyArticleRules = 1 
+			AND EXISTS( Select 1 from VoucherArticleRule VA 
+				Where VA.CompanyCode = @CompanyCode AND VA.ArticleCode = @ArticleCode AND VA.Allow = 1)
+		)
+	       )
+	  AND (@PurchaseTypeCode is null or 
+		(V.AllowOnlyPurchaseTypeRules = 0 
+			AND NOT EXISTS( Select 1 from VoucherPurchaseTypeRule VP 
+						Where VP.PurchaseTypeCode = @PurchaseTypeCode AND VP.Allow = 0) 
+		) OR
+		(V.AllowOnlyPurchaseTypeRules = 1 
+			AND EXISTS( Select 1 from VoucherPurchaseTypeRule VP
+				Where VP.PurchaseTypeCode = @PurchaseTypeCode AND VP.Allow = 1)
+		)
+	       )
+	  AND (@UsedFromUtc is null or @UsedFromUtc <= VU.UsedOnUtc)
+	  AND (@UsedToUtc is null or @UsedToUtc >= VU.UsedOnUtc) 
+	  AND (@Username is null or VU.Username=@Username)  
+	  AND (@SalesAreaCode is null or VU.SalesAreaCode=@SalesAreaCode)
+	  AND (@OrderCode is null or VU.OrderCode=@OrderCode)  
+	  AND (@VoucherID is null or V.ID=@VoucherID)
+	       
+	SELECT * FROM (     
+		SELECT V.ID as VoucherID, V.Code as VoucherCode, VU.CompanyCode,VU.ID, VU.Username, VU.OrderCode, VU. UsedOnUtc, VU.SalesAreaCode, VU.DiscountAmount
+		,ROW_NUMBER() OVER ( ORDER BY VU.ID) AS RowNum
+		  FROM [dbo].Voucher as V
+		  inner join [dbo].VoucherUse as VU On V.ID = VU.VoucherID
+		    
+		  WHERE (@VoucherCode is null or V.Code=@VoucherCode)
+		  AND (@ProductFamilyCode is null or 
+			(V.AllowOnlyProductFamilyRules = 0 
+				AND NOT EXISTS( Select 1 from VoucherProductFamilyRule VR 
+							Where VR.CompanyCode = @CompanyCode AND VR.ProductFamilyCode = @ProductFamilyCode AND VR.Allow = 0) 
+			) OR
+			(V.AllowOnlyProductFamilyRules = 1 
+				AND EXISTS( Select 1 from VoucherProductFamilyRule VR 
+					Where VR.CompanyCode = @CompanyCode AND VR.ProductFamilyCode = @ProductFamilyCode AND VR.Allow = 1)
+			)
+		       )
+		  AND (@ArticleCode is null or 
+			(V.AllowOnlyArticleRules = 0 
+				AND NOT EXISTS( Select 1 from VoucherArticleRule VA 
+							Where VA.CompanyCode = @CompanyCode AND VA.ArticleCode = @ArticleCode AND VA.Allow = 0) 
+			) OR
+			(V.AllowOnlyArticleRules = 1 
+				AND EXISTS( Select 1 from VoucherArticleRule VA 
+					Where VA.CompanyCode = @CompanyCode AND VA.ArticleCode = @ArticleCode AND VA.Allow = 1)
+			)
+		       )
+		  AND (@PurchaseTypeCode is null or 
+			(V.AllowOnlyPurchaseTypeRules = 0 
+				AND NOT EXISTS( Select 1 from VoucherPurchaseTypeRule VP 
+							Where VP.PurchaseTypeCode = @PurchaseTypeCode AND VP.Allow = 0) 
+			) OR
+			(V.AllowOnlyPurchaseTypeRules = 1 
+				AND EXISTS( Select 1 from VoucherPurchaseTypeRule VP
+					Where VP.PurchaseTypeCode = @PurchaseTypeCode AND VP.Allow = 1)
+			)
+		       )
+		  AND (@UsedFromUtc is null or @UsedFromUtc <= VU.UsedOnUtc)
+		  AND (@UsedToUtc is null or @UsedToUtc >= VU.UsedOnUtc) 
+		  AND (@Username is null or VU.Username=@Username)  
+		  AND (@SalesAreaCode is null or VU.SalesAreaCode=@SalesAreaCode)
+		  AND (@OrderCode is null or VU.OrderCode=@OrderCode)
+		  AND (@VoucherID is null or V.ID=@VoucherID)
+		)as A
+		WHERE
+		(@CurrentPage is null or (RowNum>=((@CurrentPage)*@PageSize)+1))
+		AND (@CurrentPage is null or (RowNum<=((@CurrentPage+1)*@PageSize)))
+	       
+  END
+GO
+
+COMMIT

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="DocumentiOfferteCommerciali" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="CustomBinding_IDocumentiOfferteCommerciali_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <msb:BinaryEncoding xmlns:msb="http://schemas.microsoft.com/ws/06/2004/mspolicy/netbinary1" />
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://caronte.aruba.it/WcfOceanoTechnorail/DocumentiOfferteCommerciali.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://caronte.aruba.it/WcfOceanoTechnorail/DocumentiOfferteCommerciali.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://caronte.aruba.it/WcfOceanoTechnorail/DocumentiOfferteCommerciali.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/BusinessOceano.Dto.OfferteCommerciali" />
+      <xsd:import schemaLocation="http://caronte.aruba.it/WcfOceanoTechnorail/DocumentiOfferteCommerciali.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/WcfOceanoTechnorail.DTO" />
+      <xsd:import schemaLocation="http://caronte.aruba.it/WcfOceanoTechnorail/DocumentiOfferteCommerciali.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/BusinessOceano.Anagrafica" />
+      <xsd:import schemaLocation="http://caronte.aruba.it/WcfOceanoTechnorail/DocumentiOfferteCommerciali.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/BusinessOceano.Dto" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IDocumentiOfferteCommerciali_InserimentoOrdine_InputMessage">
+    <wsdl:part name="parameters" element="tns:InserimentoOrdine" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentiOfferteCommerciali_InserimentoOrdine_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InserimentoOrdineResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentiOfferteCommerciali_InserimentoAnagrafica_InputMessage">
+    <wsdl:part name="parameters" element="tns:InserimentoAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentiOfferteCommerciali_InserimentoAnagrafica_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InserimentoAnagraficaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentiOfferteCommerciali_ScritturaFattura_InputMessage">
+    <wsdl:part name="parameters" element="tns:ScritturaFattura" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentiOfferteCommerciali_ScritturaFattura_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ScritturaFatturaResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IDocumentiOfferteCommerciali">
+    <wsdl:operation name="InserimentoOrdine">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDocumentiOfferteCommerciali/InserimentoOrdine" message="tns:IDocumentiOfferteCommerciali_InserimentoOrdine_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDocumentiOfferteCommerciali/InserimentoOrdineResponse" message="tns:IDocumentiOfferteCommerciali_InserimentoOrdine_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InserimentoAnagrafica">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDocumentiOfferteCommerciali/InserimentoAnagrafica" message="tns:IDocumentiOfferteCommerciali_InserimentoAnagrafica_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDocumentiOfferteCommerciali/InserimentoAnagraficaResponse" message="tns:IDocumentiOfferteCommerciali_InserimentoAnagrafica_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ScritturaFattura">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDocumentiOfferteCommerciali/ScritturaFattura" message="tns:IDocumentiOfferteCommerciali_ScritturaFattura_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDocumentiOfferteCommerciali/ScritturaFatturaResponse" message="tns:IDocumentiOfferteCommerciali_ScritturaFattura_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CustomBinding_IDocumentiOfferteCommerciali" type="tns:IDocumentiOfferteCommerciali">
+    <wsp:PolicyReference URI="#CustomBinding_IDocumentiOfferteCommerciali_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="InserimentoOrdine">
+      <soap12:operation soapAction="http://tempuri.org/IDocumentiOfferteCommerciali/InserimentoOrdine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InserimentoAnagrafica">
+      <soap12:operation soapAction="http://tempuri.org/IDocumentiOfferteCommerciali/InserimentoAnagrafica" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ScritturaFattura">
+      <soap12:operation soapAction="http://tempuri.org/IDocumentiOfferteCommerciali/ScritturaFattura" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DocumentiOfferteCommerciali">
+    <wsdl:port name="CustomBinding_IDocumentiOfferteCommerciali" binding="tns:CustomBinding_IDocumentiOfferteCommerciali">
+      <soap12:address location="http://caronte.aruba.it/WcfOceanoTechnorail/DocumentiOfferteCommerciali.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>http://caronte.aruba.it/WcfOceanoTechnorail/DocumentiOfferteCommerciali.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/CerberoEntity.EntitiesResponse" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/CerberoEntity.EntitiesResponse" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" />
+  <xs:complexType name="CreateServiceResponse">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" minOccurs="0" name="Passwords" nillable="true" type="q1:ArrayOfServiceHashedPassword" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreateServiceResponse" nillable="true" type="tns:CreateServiceResponse" />
+  <xs:complexType name="AddServicePasswordResponse">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="AddServicePasswordResponse" nillable="true" type="tns:AddServicePasswordResponse" />
+  <xs:complexType name="ConvertToHashedResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="hashedValue" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ConvertToHashedResponse" nillable="true" type="tns:ConvertToHashedResponse" />
+  <xs:complexType name="CheckHashResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="hashedValue" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CheckHashResponse" nillable="true" type="tns:CheckHashResponse" />
+  <xs:complexType name="ChangeServicePasswordResponse">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="ChangeServicePasswordResponse" nillable="true" type="tns:ChangeServicePasswordResponse" />
+  <xs:complexType name="GetSecretQuestionsResponse">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" minOccurs="0" name="SecretQuestions" nillable="true" type="q2:ArrayOfSecretQuestion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetSecretQuestionsResponse" nillable="true" type="tns:GetSecretQuestionsResponse" />
+  <xs:complexType name="GetUserSecretQuestionResponse">
+    <xs:sequence>
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" minOccurs="0" name="SecretQuestion" nillable="true" type="q3:SecretQuestion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUserSecretQuestionResponse" nillable="true" type="tns:GetUserSecretQuestionResponse" />
+  <xs:complexType name="GenerateUserPinResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ExpiryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Pin" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GenerateUserPinResponse" nillable="true" type="tns:GenerateUserPinResponse" />
+  <xs:complexType name="CheckUserPinResponse">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="CheckUserPinResponse" nillable="true" type="tns:CheckUserPinResponse" />
+  <xs:complexType name="DestroyUserPinResponse">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="DestroyUserPinResponse" nillable="true" type="tns:DestroyUserPinResponse" />
+  <xs:complexType name="SetChangePasswordSuggestedResponse">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="SetChangePasswordSuggestedResponse" nillable="true" type="tns:SetChangePasswordSuggestedResponse" />
+  <xs:complexType name="DestroyServicePinResponse">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="DestroyServicePinResponse" nillable="true" type="tns:DestroyServicePinResponse" />
+</xs:schema>

@@ -1,0 +1,904 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="IsBundleByIDOrdine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsBundleByIDOrdineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IsBundleByIDOrdineResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfBoolean">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FullString" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckIsBundleHostingByIDOrdine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckIsBundleHostingByIDOrdineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckIsBundleHostingByIDOrdineResult" type="tns:WebServiceResultOfCheckBundle" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfCheckBundle">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:CheckBundle" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="CheckBundle">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IsBundle" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdOrdinePadre" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckIsActiveBundleHostingByIDOrdine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckIsActiveBundleHostingByIDOrdineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckIsActiveBundleHostingByIDOrdineResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EvadiOrdineBundle">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="DataAttivazione" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DataScadenza" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EvadiOrdineBundleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EvadiOrdineBundleResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DispatchBundleOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:DispatchBundleOrderRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DispatchBundleOrderRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ParentBundleOrderId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ActivationDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationDate" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="DispatchBundleOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DispatchBundleOrderResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllBundleOrdersByIDOrdine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllBundleOrdersByIDOrdineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllBundleOrdersByIDOrdineResult" type="tns:WebServiceResultOfListOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfInt" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfInt">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="int" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAllBundleOrdersByIDOrdine_Asp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllBundleOrdersByIDOrdine_AspResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllBundleOrdersByIDOrdine_AspResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetIDOrdinePadreBundleByIDOrdine">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDOrdine" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIDOrdinePadreBundleByIDOrdineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetIDOrdinePadreBundleByIDOrdineResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetBundleArticles">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetBundleArticlesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetBundleArticlesResult" type="tns:WebServiceResultOfListOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetBundleArticles_Asp">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetBundleArticles_AspResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetBundleArticles_AspResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WebServiceResultOfBoolean" nillable="true" type="tns:WebServiceResultOfBoolean" />
+      <s:element name="WebServiceResultOfCheckBundle" nillable="true" type="tns:WebServiceResultOfCheckBundle" />
+      <s:element name="WebServiceResult" nillable="true" type="tns:WebServiceResult" />
+      <s:element name="WebServiceResultOfListOfInt32" nillable="true" type="tns:WebServiceResultOfListOfInt32" />
+      <s:element name="WebServiceResultOfString" nillable="true" type="tns:WebServiceResultOfString" />
+      <s:element name="WebServiceResultOfInt32" nillable="true" type="tns:WebServiceResultOfInt32" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="IsBundleByIDOrdineSoapIn">
+    <wsdl:part name="parameters" element="tns:IsBundleByIDOrdine" />
+  </wsdl:message>
+  <wsdl:message name="IsBundleByIDOrdineSoapOut">
+    <wsdl:part name="parameters" element="tns:IsBundleByIDOrdineResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsBundleHostingByIDOrdineSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckIsBundleHostingByIDOrdine" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsBundleHostingByIDOrdineSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckIsBundleHostingByIDOrdineResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsActiveBundleHostingByIDOrdineSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckIsActiveBundleHostingByIDOrdine" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsActiveBundleHostingByIDOrdineSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckIsActiveBundleHostingByIDOrdineResponse" />
+  </wsdl:message>
+  <wsdl:message name="EvadiOrdineBundleSoapIn">
+    <wsdl:part name="parameters" element="tns:EvadiOrdineBundle" />
+  </wsdl:message>
+  <wsdl:message name="EvadiOrdineBundleSoapOut">
+    <wsdl:part name="parameters" element="tns:EvadiOrdineBundleResponse" />
+  </wsdl:message>
+  <wsdl:message name="DispatchBundleOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:DispatchBundleOrder" />
+  </wsdl:message>
+  <wsdl:message name="DispatchBundleOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:DispatchBundleOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdineSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllBundleOrdersByIDOrdine" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdineSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllBundleOrdersByIDOrdineResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdine_AspSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllBundleOrdersByIDOrdine_Asp" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdine_AspSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllBundleOrdersByIDOrdine_AspResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetIDOrdinePadreBundleByIDOrdineSoapIn">
+    <wsdl:part name="parameters" element="tns:GetIDOrdinePadreBundleByIDOrdine" />
+  </wsdl:message>
+  <wsdl:message name="GetIDOrdinePadreBundleByIDOrdineSoapOut">
+    <wsdl:part name="parameters" element="tns:GetIDOrdinePadreBundleByIDOrdineResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetBundleArticlesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetBundleArticles" />
+  </wsdl:message>
+  <wsdl:message name="GetBundleArticlesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetBundleArticlesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetBundleArticles_AspSoapIn">
+    <wsdl:part name="parameters" element="tns:GetBundleArticles_Asp" />
+  </wsdl:message>
+  <wsdl:message name="GetBundleArticles_AspSoapOut">
+    <wsdl:part name="parameters" element="tns:GetBundleArticles_AspResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsBundleByIDOrdineHttpGetIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsBundleByIDOrdineHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsBundleHostingByIDOrdineHttpGetIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsBundleHostingByIDOrdineHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfCheckBundle" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsActiveBundleHostingByIDOrdineHttpGetIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsActiveBundleHostingByIDOrdineHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="EvadiOrdineBundleHttpGetIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+    <wsdl:part name="DataAttivazione" type="s:string" />
+    <wsdl:part name="DataScadenza" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EvadiOrdineBundleHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdineHttpGetIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdineHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdine_AspHttpGetIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdine_AspHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="GetIDOrdinePadreBundleByIDOrdineHttpGetIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIDOrdinePadreBundleByIDOrdineHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetBundleArticlesHttpGetIn" />
+  <wsdl:message name="GetBundleArticlesHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetBundleArticles_AspHttpGetIn" />
+  <wsdl:message name="GetBundleArticles_AspHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="IsBundleByIDOrdineHttpPostIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="IsBundleByIDOrdineHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsBundleHostingByIDOrdineHttpPostIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsBundleHostingByIDOrdineHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfCheckBundle" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsActiveBundleHostingByIDOrdineHttpPostIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckIsActiveBundleHostingByIDOrdineHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="EvadiOrdineBundleHttpPostIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+    <wsdl:part name="DataAttivazione" type="s:string" />
+    <wsdl:part name="DataScadenza" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EvadiOrdineBundleHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResult" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdineHttpPostIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdineHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdine_AspHttpPostIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBundleOrdersByIDOrdine_AspHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="GetIDOrdinePadreBundleByIDOrdineHttpPostIn">
+    <wsdl:part name="IDOrdine" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIDOrdinePadreBundleByIDOrdineHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetBundleArticlesHttpPostIn" />
+  <wsdl:message name="GetBundleArticlesHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfInt32" />
+  </wsdl:message>
+  <wsdl:message name="GetBundleArticles_AspHttpPostIn" />
+  <wsdl:message name="GetBundleArticles_AspHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:portType name="BundleHostingSoap">
+    <wsdl:operation name="IsBundleByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">OBSOLETE, migrate to CheckIsBundleHostingByIDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:IsBundleByIDOrdineSoapIn" />
+      <wsdl:output message="tns:IsBundleByIDOrdineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsBundleHostingByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se l'ordine appartiene ad un bundle. Se appartiene a un bundle ritorna l'idordine padre</wsdl:documentation>
+      <wsdl:input message="tns:CheckIsBundleHostingByIDOrdineSoapIn" />
+      <wsdl:output message="tns:CheckIsBundleHostingByIDOrdineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsActiveBundleHostingByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se l'ordine appartiene ad un bundle attivo</wsdl:documentation>
+      <wsdl:input message="tns:CheckIsActiveBundleHostingByIDOrdineSoapIn" />
+      <wsdl:output message="tns:CheckIsActiveBundleHostingByIDOrdineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EvadiOrdineBundle">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete, Evade l'ordine che identifica il servizio bundle</wsdl:documentation>
+      <wsdl:input message="tns:EvadiOrdineBundleSoapIn" />
+      <wsdl:output message="tns:EvadiOrdineBundleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DispatchBundleOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Evade l'ordine che identifica il servizio bundle</wsdl:documentation>
+      <wsdl:input message="tns:DispatchBundleOrderSoapIn" />
+      <wsdl:output message="tns:DispatchBundleOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli ordini facenti parte del servizio bundle dell'ordine passato</wsdl:documentation>
+      <wsdl:input message="tns:GetAllBundleOrdersByIDOrdineSoapIn" />
+      <wsdl:output message="tns:GetAllBundleOrdersByIDOrdineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine_Asp">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli ordini facenti parte del servizio bundle dell'ordine passato e li restituiesce sotto forma di stringa formattata</wsdl:documentation>
+      <wsdl:input message="tns:GetAllBundleOrdersByIDOrdine_AspSoapIn" />
+      <wsdl:output message="tns:GetAllBundleOrdersByIDOrdine_AspSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIDOrdinePadreBundleByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">OBSOLETE, migrate to CheckIsBundleHostingByIDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:GetIDOrdinePadreBundleByIDOrdineSoapIn" />
+      <wsdl:output message="tns:GetIDOrdinePadreBundleByIDOrdineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli articoli dei bundle</wsdl:documentation>
+      <wsdl:input message="tns:GetBundleArticlesSoapIn" />
+      <wsdl:output message="tns:GetBundleArticlesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles_Asp">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli articoli dei bundle e li restituiesce sotto forma di stringa formattata</wsdl:documentation>
+      <wsdl:input message="tns:GetBundleArticles_AspSoapIn" />
+      <wsdl:output message="tns:GetBundleArticles_AspSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="BundleHostingHttpGet">
+    <wsdl:operation name="IsBundleByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">OBSOLETE, migrate to CheckIsBundleHostingByIDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:IsBundleByIDOrdineHttpGetIn" />
+      <wsdl:output message="tns:IsBundleByIDOrdineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsBundleHostingByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se l'ordine appartiene ad un bundle. Se appartiene a un bundle ritorna l'idordine padre</wsdl:documentation>
+      <wsdl:input message="tns:CheckIsBundleHostingByIDOrdineHttpGetIn" />
+      <wsdl:output message="tns:CheckIsBundleHostingByIDOrdineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsActiveBundleHostingByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se l'ordine appartiene ad un bundle attivo</wsdl:documentation>
+      <wsdl:input message="tns:CheckIsActiveBundleHostingByIDOrdineHttpGetIn" />
+      <wsdl:output message="tns:CheckIsActiveBundleHostingByIDOrdineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EvadiOrdineBundle">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete, Evade l'ordine che identifica il servizio bundle</wsdl:documentation>
+      <wsdl:input message="tns:EvadiOrdineBundleHttpGetIn" />
+      <wsdl:output message="tns:EvadiOrdineBundleHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli ordini facenti parte del servizio bundle dell'ordine passato</wsdl:documentation>
+      <wsdl:input message="tns:GetAllBundleOrdersByIDOrdineHttpGetIn" />
+      <wsdl:output message="tns:GetAllBundleOrdersByIDOrdineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine_Asp">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli ordini facenti parte del servizio bundle dell'ordine passato e li restituiesce sotto forma di stringa formattata</wsdl:documentation>
+      <wsdl:input message="tns:GetAllBundleOrdersByIDOrdine_AspHttpGetIn" />
+      <wsdl:output message="tns:GetAllBundleOrdersByIDOrdine_AspHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIDOrdinePadreBundleByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">OBSOLETE, migrate to CheckIsBundleHostingByIDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:GetIDOrdinePadreBundleByIDOrdineHttpGetIn" />
+      <wsdl:output message="tns:GetIDOrdinePadreBundleByIDOrdineHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli articoli dei bundle</wsdl:documentation>
+      <wsdl:input message="tns:GetBundleArticlesHttpGetIn" />
+      <wsdl:output message="tns:GetBundleArticlesHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles_Asp">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli articoli dei bundle e li restituiesce sotto forma di stringa formattata</wsdl:documentation>
+      <wsdl:input message="tns:GetBundleArticles_AspHttpGetIn" />
+      <wsdl:output message="tns:GetBundleArticles_AspHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="BundleHostingHttpPost">
+    <wsdl:operation name="IsBundleByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">OBSOLETE, migrate to CheckIsBundleHostingByIDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:IsBundleByIDOrdineHttpPostIn" />
+      <wsdl:output message="tns:IsBundleByIDOrdineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsBundleHostingByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se l'ordine appartiene ad un bundle. Se appartiene a un bundle ritorna l'idordine padre</wsdl:documentation>
+      <wsdl:input message="tns:CheckIsBundleHostingByIDOrdineHttpPostIn" />
+      <wsdl:output message="tns:CheckIsBundleHostingByIDOrdineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsActiveBundleHostingByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Verifica se l'ordine appartiene ad un bundle attivo</wsdl:documentation>
+      <wsdl:input message="tns:CheckIsActiveBundleHostingByIDOrdineHttpPostIn" />
+      <wsdl:output message="tns:CheckIsActiveBundleHostingByIDOrdineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EvadiOrdineBundle">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obsolete, Evade l'ordine che identifica il servizio bundle</wsdl:documentation>
+      <wsdl:input message="tns:EvadiOrdineBundleHttpPostIn" />
+      <wsdl:output message="tns:EvadiOrdineBundleHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli ordini facenti parte del servizio bundle dell'ordine passato</wsdl:documentation>
+      <wsdl:input message="tns:GetAllBundleOrdersByIDOrdineHttpPostIn" />
+      <wsdl:output message="tns:GetAllBundleOrdersByIDOrdineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine_Asp">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli ordini facenti parte del servizio bundle dell'ordine passato e li restituiesce sotto forma di stringa formattata</wsdl:documentation>
+      <wsdl:input message="tns:GetAllBundleOrdersByIDOrdine_AspHttpPostIn" />
+      <wsdl:output message="tns:GetAllBundleOrdersByIDOrdine_AspHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIDOrdinePadreBundleByIDOrdine">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">OBSOLETE, migrate to CheckIsBundleHostingByIDOrdine</wsdl:documentation>
+      <wsdl:input message="tns:GetIDOrdinePadreBundleByIDOrdineHttpPostIn" />
+      <wsdl:output message="tns:GetIDOrdinePadreBundleByIDOrdineHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli articoli dei bundle</wsdl:documentation>
+      <wsdl:input message="tns:GetBundleArticlesHttpPostIn" />
+      <wsdl:output message="tns:GetBundleArticlesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles_Asp">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti gli articoli dei bundle e li restituiesce sotto forma di stringa formattata</wsdl:documentation>
+      <wsdl:input message="tns:GetBundleArticles_AspHttpPostIn" />
+      <wsdl:output message="tns:GetBundleArticles_AspHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BundleHostingSoap" type="tns:BundleHostingSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="IsBundleByIDOrdine">
+      <soap:operation soapAction="http://tempuri.org/IsBundleByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsBundleHostingByIDOrdine">
+      <soap:operation soapAction="http://tempuri.org/CheckIsBundleHostingByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsActiveBundleHostingByIDOrdine">
+      <soap:operation soapAction="http://tempuri.org/CheckIsActiveBundleHostingByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EvadiOrdineBundle">
+      <soap:operation soapAction="http://tempuri.org/EvadiOrdineBundle" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DispatchBundleOrder">
+      <soap:operation soapAction="http://tempuri.org/DispatchBundleOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine">
+      <soap:operation soapAction="http://tempuri.org/GetAllBundleOrdersByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine_Asp">
+      <soap:operation soapAction="http://tempuri.org/GetAllBundleOrdersByIDOrdine_Asp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIDOrdinePadreBundleByIDOrdine">
+      <soap:operation soapAction="http://tempuri.org/GetIDOrdinePadreBundleByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles">
+      <soap:operation soapAction="http://tempuri.org/GetBundleArticles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles_Asp">
+      <soap:operation soapAction="http://tempuri.org/GetBundleArticles_Asp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="BundleHostingSoap12" type="tns:BundleHostingSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="IsBundleByIDOrdine">
+      <soap12:operation soapAction="http://tempuri.org/IsBundleByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsBundleHostingByIDOrdine">
+      <soap12:operation soapAction="http://tempuri.org/CheckIsBundleHostingByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsActiveBundleHostingByIDOrdine">
+      <soap12:operation soapAction="http://tempuri.org/CheckIsActiveBundleHostingByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EvadiOrdineBundle">
+      <soap12:operation soapAction="http://tempuri.org/EvadiOrdineBundle" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DispatchBundleOrder">
+      <soap12:operation soapAction="http://tempuri.org/DispatchBundleOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine">
+      <soap12:operation soapAction="http://tempuri.org/GetAllBundleOrdersByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine_Asp">
+      <soap12:operation soapAction="http://tempuri.org/GetAllBundleOrdersByIDOrdine_Asp" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIDOrdinePadreBundleByIDOrdine">
+      <soap12:operation soapAction="http://tempuri.org/GetIDOrdinePadreBundleByIDOrdine" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles">
+      <soap12:operation soapAction="http://tempuri.org/GetBundleArticles" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles_Asp">
+      <soap12:operation soapAction="http://tempuri.org/GetBundleArticles_Asp" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="BundleHostingHttpGet" type="tns:BundleHostingHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="IsBundleByIDOrdine">
+      <http:operation location="/IsBundleByIDOrdine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsBundleHostingByIDOrdine">
+      <http:operation location="/CheckIsBundleHostingByIDOrdine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsActiveBundleHostingByIDOrdine">
+      <http:operation location="/CheckIsActiveBundleHostingByIDOrdine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EvadiOrdineBundle">
+      <http:operation location="/EvadiOrdineBundle" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine">
+      <http:operation location="/GetAllBundleOrdersByIDOrdine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine_Asp">
+      <http:operation location="/GetAllBundleOrdersByIDOrdine_Asp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIDOrdinePadreBundleByIDOrdine">
+      <http:operation location="/GetIDOrdinePadreBundleByIDOrdine" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles">
+      <http:operation location="/GetBundleArticles" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles_Asp">
+      <http:operation location="/GetBundleArticles_Asp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="BundleHostingHttpPost" type="tns:BundleHostingHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="IsBundleByIDOrdine">
+      <http:operation location="/IsBundleByIDOrdine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsBundleHostingByIDOrdine">
+      <http:operation location="/CheckIsBundleHostingByIDOrdine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIsActiveBundleHostingByIDOrdine">
+      <http:operation location="/CheckIsActiveBundleHostingByIDOrdine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EvadiOrdineBundle">
+      <http:operation location="/EvadiOrdineBundle" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine">
+      <http:operation location="/GetAllBundleOrdersByIDOrdine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBundleOrdersByIDOrdine_Asp">
+      <http:operation location="/GetAllBundleOrdersByIDOrdine_Asp" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIDOrdinePadreBundleByIDOrdine">
+      <http:operation location="/GetIDOrdinePadreBundleByIDOrdine" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles">
+      <http:operation location="/GetBundleArticles" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBundleArticles_Asp">
+      <http:operation location="/GetBundleArticles_Asp" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="BundleHosting">
+    <wsdl:port name="BundleHostingSoap" binding="tns:BundleHostingSoap">
+      <soap:address location="https://private.ws.aruba.it/aruba/domains/bundlehosting/bundlehosting.asmx" />
+    </wsdl:port>
+    <wsdl:port name="BundleHostingSoap12" binding="tns:BundleHostingSoap12">
+      <soap12:address location="https://private.ws.aruba.it/aruba/domains/bundlehosting/bundlehosting.asmx" />
+    </wsdl:port>
+    <wsdl:port name="BundleHostingHttpGet" binding="tns:BundleHostingHttpGet">
+      <http:address location="https://private.ws.aruba.it/aruba/domains/bundlehosting/bundlehosting.asmx" />
+    </wsdl:port>
+    <wsdl:port name="BundleHostingHttpPost" binding="tns:BundleHostingHttpPost">
+      <http:address location="https://private.ws.aruba.it/aruba/domains/bundlehosting/bundlehosting.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

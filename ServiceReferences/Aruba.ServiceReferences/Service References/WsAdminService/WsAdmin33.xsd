@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfCPUEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CPUEntity" nillable="true" type="tns:CPUEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCPUEntity" nillable="true" type="tns:ArrayOfCPUEntity" />
+  <xs:complexType name="CPUEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CPUType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CPUTypeID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CPUEntity" nillable="true" type="tns:CPUEntity" />
+  <xs:complexType name="ResourceBaseEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NewQuantity" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ResourceBaseEntity" nillable="true" type="tns:ResourceBaseEntity" />
+  <xs:complexType name="ArrayOfDiskEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DiskEntity" nillable="true" type="tns:DiskEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDiskEntity" nillable="true" type="tns:ArrayOfDiskEntity" />
+  <xs:complexType name="DiskEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="DiskProductInfo" nillable="true" type="tns:DiskProduct" />
+          <xs:element minOccurs="0" name="DiskType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DiskTypeID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DiskEntity" nillable="true" type="tns:DiskEntity" />
+  <xs:complexType name="DiskProduct">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BaseProduct">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="DiskType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DiskTypeID" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DiskProduct" nillable="true" type="tns:DiskProduct" />
+  <xs:complexType name="BaseProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="MaxBound" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="MinCreateBound" type="xs:int" />
+      <xs:element minOccurs="0" name="MinUpgradeBound" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BaseProduct" nillable="true" type="tns:BaseProduct" />
+  <xs:complexType name="IPEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="IPEntity" nillable="true" type="tns:IPEntity" />
+  <xs:complexType name="RAMEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RAMEntity" nillable="true" type="tns:RAMEntity" />
+  <xs:complexType name="VLanEntity">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResourceBaseEntity">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="VLanEntity" nillable="true" type="tns:VLanEntity" />
+</xs:schema>

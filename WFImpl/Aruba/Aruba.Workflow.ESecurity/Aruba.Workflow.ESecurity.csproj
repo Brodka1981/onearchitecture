@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D668990C-F459-4B39-86B4-F5323AAE3C76}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Workflow.ESecurity</RootNamespace>
+    <AssemblyName>Aruba.Workflow.ESecurity</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Conventions\Config\CommaDelimitedListConverter.cs" />
+    <Compile Include="Conventions\Config\PrysmianConventionCheckerConfig.cs" />
+    <Compile Include="Conventions\Config\PrysmianConventionConfigurationHandler.cs" />
+    <Compile Include="Conventions\Config\PrysmianConventionConfigurationSection.cs" />
+    <Compile Include="Conventions\ConventionCheckerFactory.cs" />
+    <Compile Include="Conventions\ConventionCheckerPrysmian.cs" />
+    <Compile Include="Conventions\ConventionCheckerUnmanaged.cs" />
+    <Compile Include="Conventions\ConventionManager.cs" />
+    <Compile Include="Conventions\IConventionChecker.cs" />
+    <Compile Include="Conventions\IConventionCheckerFactory.cs" />
+    <Compile Include="Conventions\IConventionManager.cs" />
+    <Compile Include="Conventions\IConventionProvider.cs" />
+    <Compile Include="Conventions\IUserConventionChecker.cs" />
+    <Compile Include="Conventions\UserConventionCheckerSpidPrysmian.cs" />
+    <Compile Include="Conventions\UserConventionCheckerUnmanaged.cs" />
+    <Compile Include="DocFly\OPDisableSubConservationServicesDocFlyImport.cs" />
+    <Compile Include="DocFly\OPDocFlyLogin.cs" />
+    <Compile Include="DocFly\OPDocFlySaveImportSubConservationService.cs" />
+    <Compile Include="DocFly\OPGetMigrationStatus.cs" />
+    <Compile Include="DocFly\WFDisableSubConservationServicesDocFlyImport.cs" />
+    <Compile Include="DocFly\WFDocFlyLogin.cs" />
+    <Compile Include="DocFly\WFDocFlySaveImportSubConservationService.cs" />
+    <Compile Include="DocFly\WFGetMigrationStatus.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Common.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Requests\BaseUserArchivesRequest.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Responses\BaseUserArchivesData.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Responses\BaseUsersUpdateData.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Responses\LoginResponse.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Requests\BaseUserCreateRequest.cs" />
+    <Compile Include="ExternalProviders\DocFly3\DocFly3Mapper.cs" />
+    <Compile Include="ExternalProviders\DocFly3\DocFly3Session.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Requests\BaseServiceContractdataRequest.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Requests\BaseServiceArchivesRequest.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Requests\BaseUserDetailsRequest.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Requests\BaseUserStatusChangeRequest.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Requests\BaseUsersUpdateRequest.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Responses\BaseServiceArchivesData.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Responses\BaseServiceContractdataData.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Responses\BaseUserDetailsData.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Responses\BaseUserStatusChangeResponse.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Responses\DocFly3Response.cs" />
+    <Compile Include="ExternalProviders\DocFly3\Entities\Responses\BaseUserCreateData.cs" />
+    <Compile Include="ExternalProviders\DocFly\ApiEntities\GenericResponse.cs" />
+    <Compile Include="ExternalProviders\DocFly\ApiEntities\MigrationStatusResponse.cs" />
+    <Compile Include="ExternalProviders\DocFly\ApiEntities\QuotaResponse.cs" />
+    <Compile Include="ExternalProviders\DocFly\ApiEntities\SetQuotaResponse.cs" />
+    <Compile Include="ExternalProviders\DocFly\DocFlySession.cs" />
+    <Compile Include="ExternalProviders\DocFly\DocFlyInternalErrorResponse.cs" />
+    <Compile Include="ExternalProviders\DocFly\DocFlyInternalErrorResponse2.cs" />
+    <Compile Include="ExternalProviders\DocFly\DocFlyProvisioningService.cs" />
+    <Compile Include="DocFly\OPGetQuota.cs" />
+    <Compile Include="DocFly\WFGetQuota.cs" />
+    <Compile Include="ExternalProviders\IDocFlySession.cs" />
+    <Compile Include="Helpers\ServiceHelper.cs" />
+    <Compile Include="Helpers\Utilities.cs" />
+    <Compile Include="Helpers\VoucherUtilities.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ExternalProviders\DocFly\CreateUserRequest.cs" />
+    <Compile Include="ExternalProviders\DocFly\CreateUserResponse.cs" />
+    <Compile Include="ExternalProviders\DocFly\LogInResponse.cs" />
+    <Compile Include="ExternalProviders\DocFly\WebServiceUtils.cs" />
+    <Compile Include="ServiceOrdersToProcessEnumerator.cs" />
+    <Compile Include="ServiceOrderToProcessTuple.cs" />
+    <Compile Include="SpidServicesToRevokeEnumerator.cs" />
+    <Compile Include="Spid\OPAutoRenewSpidOrder.cs" />
+    <Compile Include="Spid\OPAutoRenewSpidOrder_classes.cs" />
+    <Compile Include="Spid\OPGetUnpaidOrders.cs" />
+    <Compile Include="Spid\OPSendCancelOrderMail.cs" />
+    <Compile Include="Spid\OPCancelUnpaidSpidOrder.cs" />
+    <Compile Include="Spid\OPChangeSPIDIdentificationType.cs" />
+    <Compile Include="Spid\OPCheckAndConvert.cs" />
+    <Compile Include="Spid\OPDeleteDeliverySpidService.cs" />
+    <Compile Include="Spid\OPDeleteSpidService.cs" />
+    <Compile Include="Spid\OpGetExpiredSpidServices.cs" />
+    <Compile Include="Spid\OPGetSpidOrders.cs" />
+    <Compile Include="Spid\OPGetUnpaidOrdersFromDeletedServices.cs" />
+    <Compile Include="Spid\OPRevokeSpidServices.cs" />
+    <Compile Include="Spid\OPValidators\OPCheckAndConvertValidator.cs" />
+    <Compile Include="Spid\OPValidators\GetSpidOrdersParameterValidator.cs" />
+    <Compile Include="Spid\OPValidators\OPRevokeSpidServicesValidator.cs" />
+    <Compile Include="Spid\SpidImport\OPCheckData.cs" />
+    <Compile Include="Spid\SpidImport\OPCustomer.cs" />
+    <Compile Include="Spid\SpidImport\OPGetSpidSubAccounts.cs" />
+    <Compile Include="Spid\SpidImport\OPUpdateData.cs" />
+    <Compile Include="Spid\SpidImport\WFImportSpidServicesValidator.cs" />
+    <Compile Include="Spid\WFConversionSpidServices.cs" />
+    <Compile Include="Spid\WFRevokeExpiredSpidService.cs" />
+    <Compile Include="Spid\WFValidators\WFProcessSpidOrdersValidator.cs" />
+    <Compile Include="Spid\WFValidators\WFRevokeExpiredSpidServiceValidator.cs" />
+    <Compile Include="Spid\WFValidators\WFConversionSpidServicesValidator.cs" />
+    <Compile Include="Spid\WFValidators\WFUpdateSpidServiceDataValidator.cs" />
+    <Compile Include="SubConservation\Operations\OPGetProductRenewSalesOffersRepriced.cs" />
+    <Compile Include="SubConservation\Operations\OPGetServiceToNotifyReprice.cs" />
+    <Compile Include="SubConservation\Operations\OPSendNotifyReprice.cs" />
+    <Compile Include="SubConservation\Validator\WFAutoRenewRepricingReminder.cs" />
+    <Compile Include="SubConservation\WFAutoRenewRepricingReminder.cs" />
+    <Compile Include="WFOrder\OPSetPaymentOnFreeOrders.cs" />
+    <Compile Include="WFOrder\OPGetOrdersToPay.cs" />
+    <Compile Include="WFOrder\OPSetPaymentOnOrdersInConvention.cs" />
+    <Compile Include="Spid\OPGetLastSpidDataFromProvider.cs" />
+    <Compile Include="Spid\OPCreateRequestForUpdateSpidData.cs" />
+    <Compile Include="Spid\OPUpdateSpidShipmentPI.cs" />
+    <Compile Include="Spid\OPInsertSpidShipmentServicesPI.cs" />
+    <Compile Include="Spid\OPSpidAutoRenewRemainderGet.cs" />
+    <Compile Include="Spid\OPValidators\OPChangeSPIDIdentificationTypeValidator.cs" />
+    <Compile Include="Spid\OPValidators\OPCreateRequestForUpdateSpidDataValidator.cs" />
+    <Compile Include="Spid\OPValidators\OPDeleteSpidServiceValidator.cs" />
+    <Compile Include="Spid\OPValidators\OPGetSpidDataFromSourcesValidator.cs" />
+    <Compile Include="Spid\OPValidators\OPUpdateSpidServiceValidator.cs" />
+    <Compile Include="Spid\OPGetSpidAutoRenewOrders.cs" />
+    <Compile Include="Spid\OPPostDeliveredSpidOtpServices.cs" />
+    <Compile Include="Spid\OPUpdateSpidServiceData.cs" />
+    <Compile Include="Spid\SpidImport\OPOrder.cs" />
+    <Compile Include="Spid\OPSpidAutoRenewRemainderSend.cs" />
+    <Compile Include="Spid\WFDeleteSpidService.cs" />
+    <Compile Include="Spid\WFImportSpidServices.cs" />
+    <Compile Include="WFOrder\OPGetOrdersToPayValidator.cs" />
+    <Compile Include="WFOrder\OPSetPaymentOnFreeOrdersValidator.cs" />
+    <Compile Include="WFOrder\OPSetPaymentOnOrdersInConventionValidator.cs" />
+    <Compile Include="WFOrder\WFSetPaymentOnOrders.cs" />
+    <Compile Include="Spid\WFUpdateSpidServiceFromProvider.cs" />
+    <Compile Include="Spid\WFUpdateSpidShipmentPI.cs" />
+    <Compile Include="Spid\WFInsertSpidShipmentPI.cs" />
+    <Compile Include="Spid\WFPostChangeSpidIdentificationType.cs" />
+    <Compile Include="Spid\WFPostDeliveredSpidOtpServices.cs" />
+    <Compile Include="Spid\WFSpidAutoRenew.cs" />
+    <Compile Include="Spid\WFSpidAutoRenewRemainder.cs" />
+    <Compile Include="Spid\WFUpdateSpidServiceData.cs" />
+    <Compile Include="Spid\WFValidators\WFDeleteSpidServiceValidator.cs" />
+    <Compile Include="Spid\WFValidators\WFSpidAutoRenewRemainderValidator.cs" />
+    <Compile Include="Spid\WFValidators\WFSpidAutoRenewValidator.cs" />
+    <Compile Include="Spid\WFValidators\WFUpdateSpidServiceFromProviderValidator.cs" />
+    <Compile Include="SubConservation\OPRenewSubConservationOrder_classes.cs" />
+    <Compile Include="SubConservation\OPCheckResults.cs" />
+    <Compile Include="DocFly\OPCreateSubConservationServicesDocFlyImport.cs" />
+    <Compile Include="SubConservation\OPDeleteSubConservationExpiredServices.cs" />
+    <Compile Include="SubConservation\OPDocFlyImportRenewRemainder.cs" />
+    <Compile Include="SubConservation\OPGetSubConservationAutoRenew.cs" />
+    <Compile Include="SubConservation\OPNotifyServiceDeleted.cs" />
+    <Compile Include="SubConservation\OPNotifySuspension.cs" />
+    <Compile Include="SubConservation\OPRenewSubConservationOrder.cs" />
+    <Compile Include="SubConservation\OPUpdateSubConservationServiceStatus.cs" />
+    <Compile Include="SubConservation\OPSuspendSubConservationExpiredServices.cs" />
+    <Compile Include="DocFly\WFCreateSubConservationServicesDocFlyImport.cs" />
+    <Compile Include="SubConservation\WFDeleteSubConservationExpiredServices.cs" />
+    <Compile Include="SubConservation\WFDocFlyImportRenewRemainder.cs" />
+    <Compile Include="SubConservation\WFSubConservationAutoRenew.cs" />
+    <Compile Include="SubConservation\WFUpdateSubConservationServiceStatus.cs" />
+    <Compile Include="SubConservation\WFSuspendSubConservationExpiredServices.cs" />
+    <Compile Include="WFOrder\CancelUnpaidOrderValidator.cs" />
+    <Compile Include="WFOrder\OPGetInfoAzienda.cs" />
+    <Compile Include="WFOrder\OPRetrieveExpiringServices.cs" />
+    <Compile Include="WFOrder\OPRetrieveUnpaidOrders.cs" />
+    <Compile Include="WFOrder\OPCancelUnpaidOrder.cs" />
+    <Compile Include="WFOrder\OPProcessSpidOrders.cs" />
+    <Compile Include="WFOrder\OPProcessSubConservationOrders.cs" />
+    <Compile Include="WFOrder\OPRetrieveOrderToPay.cs" />
+    <Compile Include="WFOrder\OPSaveOrderSubConservationRenewUpgrade.cs" />
+    <Compile Include="WFOrder\OPSendReminder.cs" />
+    <Compile Include="WFOrder\OpSendRenewRemainder.cs" />
+    <Compile Include="WFOrder\OPUpdateDocFlyCustomerData.cs" />
+    <Compile Include="WFOrder\SendRemainder\ISendRemainder.cs" />
+    <Compile Include="WFOrder\SendRemainder\SubConservationRenewRemainder.cs" />
+    <Compile Include="WFOrder\WFCancelUnpaidOrdersScheduled.cs" />
+    <Compile Include="WFOrder\WFCancelUnpaidOrder.cs" />
+    <Compile Include="WFOrder\WFGetInfoAzienda.cs" />
+    <Compile Include="WFOrder\WFPaymentReminder.cs" />
+    <Compile Include="IEnumerableExtensions.cs" />
+    <Compile Include="WFOrder\OPFinalizeOrder.cs" />
+    <Compile Include="WFOrder\OPSaveOrderSpid.cs" />
+    <Compile Include="WFOrder\OPSaveOrderSubConservation.cs" />
+    <Compile Include="WFOrder\CatalogOrderHelper.cs" />
+    <Compile Include="WFOrder\OrderProcessingQueueItem.cs" />
+    <Compile Include="WFOrder\WFProcessSpidOrders.cs" />
+    <Compile Include="WFOrder\WFProcessSubConservationOrders.cs" />
+    <Compile Include="WFOrder\WFSaveOrderESecurity.cs" />
+    <Compile Include="WFOrder\WFServiceRenewRemainder.cs" />
+    <Compile Include="WFOrder\WFUpdateDocFlyCustomerData.cs" />
+    <Compile Include="WFOrder\WorkflowPaymentOrdersValidator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Aruba.Technorail.DAL\Aruba.Technorail.DAL.csproj">
+      <Project>{87ac1031-f870-4a64-9692-2ef99fed27ec}</Project>
+      <Name>Aruba.Technorail.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Business.Entities.Mapping\Aruba.Business.Entities.Mapping.csproj">
+      <Project>{019e35f3-a153-44e3-a38a-0a22ac1c8e85}</Project>
+      <Name>Aruba.Business.Entities.Mapping</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Common.Extensions\Aruba.Common.Extensions.csproj">
+      <Project>{F754F9A8-8264-4480-B7A9-8C5D1FF275FF}</Project>
+      <Name>Aruba.Common.Extensions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35d52aef-8844-42f3-9403-b4009c5d31e8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2c4c261c-98e3-4e8c-86c0-cb66d6b65c57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.ReadModel\Aruba.Business.ReadModel.csproj">
+      <Project>{67aae350-0f6b-4731-b91d-177c9a3c523e}</Project>
+      <Name>Aruba.Business.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{aa608eec-3e50-4120-a995-92a67d3bd31f}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Common\Aruba.Interfaces.Common.csproj">
+      <Project>{5330d4da-3ef0-4811-a15b-1d38b88e2c30}</Project>
+      <Name>Aruba.Interfaces.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Esecurity\Aruba.Interfaces.Esecurity.csproj">
+      <Project>{b80b4a72-4e55-46c1-a740-765959cd5625}</Project>
+      <Name>Aruba.Interfaces.Esecurity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Model\Aruba.Interfaces.Model.csproj">
+      <Project>{d2b5669d-a496-4656-8877-2efcf66f0ed0}</Project>
+      <Name>Aruba.Interfaces.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Notifications.Model\Aruba.Interfaces.Notifications.Model.csproj">
+      <Project>{966177A5-0F69-4224-9E1E-A9794C5C37A9}</Project>
+      <Name>Aruba.Interfaces.Notifications.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.ReadModel\Aruba.Interfaces.ReadModel.csproj">
+      <Project>{11863d4b-7476-4c60-8bb1-70c86953a3a3}</Project>
+      <Name>Aruba.Interfaces.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Managment\Aruba.Managment.DAL\Aruba.Managment.DAL.csproj">
+      <Project>{2DFFB2DE-6CEA-4F11-BB35-073D4B53EF82}</Project>
+      <Name>Aruba.Managment.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Client\Aruba.MessageBrokerSystem.Client.csproj">
+      <Project>{91bf0ac1-6b0e-4299-8bd5-58d5e600a204}</Project>
+      <Name>Aruba.MessageBrokerSystem.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{a857dc0d-8d0f-434a-856d-c7aee2ecbe39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\ServiceReferences\Aruba.ServiceReferences\Aruba.ServiceReferences.csproj">
+      <Project>{c308ab2b-2453-43df-bc6f-e1f3a17cd6d2}</Project>
+      <Name>Aruba.ServiceReferences</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.WebApi.Client\Aruba.WebApi.Client.csproj">
+      <Project>{49e4b7b8-66fe-4689-aa49-90d1eb22892f}</Project>
+      <Name>Aruba.WebApi.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.Workflow.WebApi.Entities\Aruba.Workflow.WebApi.Entities.csproj">
+      <Project>{43204437-df7a-4f89-a851-8b9ed3edca00}</Project>
+      <Name>Aruba.Workflow.WebApi.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Workflow\Aruba.Workflow\Aruba.Workflow.csproj">
+      <Project>{D99E3488-925A-4C98-B5B1-4A27B24EFAE2}</Project>
+      <Name>Aruba.Workflow</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Aruba.Workflow.ArubaWF\Aruba.Workflow.ArubaWF.csproj">
+      <Project>{4EE29C02-9AC7-4F32-92E1-A24BF795B36A}</Project>
+      <Name>Aruba.Workflow.ArubaWF</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Aruba.Workflow.ESecurity.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Spid\SpidChangeOwnerAndType\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

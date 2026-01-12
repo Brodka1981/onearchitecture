@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="https://api.private.computing.cloud.it/WsAdminMaster" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WsAdminMaster" targetNamespace="https://api.private.computing.cloud.it/WsAdminMaster" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="HttpsEndpoint_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+            <sp:IncludeTimestamp />
+          </wsp:Policy>
+        </sp:TransportBinding>
+        <sp:SignedSupportingTokens xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:UsernameToken sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient">
+              <wsp:Policy>
+                <sp:WssUsernameToken10 />
+              </wsp:Policy>
+            </sp:UsernameToken>
+          </wsp:Policy>
+        </sp:SignedSupportingTokens>
+        <sp:Wss11 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy />
+        </sp:Wss11>
+        <sp:Trust10 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:MustSupportIssuedTokens />
+            <sp:RequireClientEntropy />
+            <sp:RequireServerEntropy />
+          </wsp:Policy>
+        </sp:Trust10>
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://api.private.computing.cloud.it/WsAdminMaster/Imports">
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd0" namespace="https://api.private.computing.cloud.it/WsAdminMaster" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsCommon.Business.Entities" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd8" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Requests" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Responses" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Filters" />
+      <xsd:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IWsAdminMaster_GetArubaUsersWithChangedStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetArubaUsersWithChangedStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetArubaUsersWithChangedStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetArubaUsersWithChangedStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetUsersContactsByDate_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersContactsByDate" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetUsersContactsByDate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersContactsByDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetBalanceResult_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBalanceResult" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetBalanceResult_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBalanceResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetLatestCredit_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLatestCredit" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetLatestCredit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLatestCreditResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_ChangePasswordPrivate_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePasswordPrivate" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_ChangePasswordPrivate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePasswordPrivateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetChangedServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangedServices" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetChangedServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangedServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_AddNoteToLockedDbaasInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddNoteToLockedDbaasInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_AddNoteToLockedDbaasInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddNoteToLockedDbaasInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_UnlockDbaasInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnlockDbaasInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_UnlockDbaasInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnlockDbaasInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_SetEnqueueLockDbaasInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLockDbaasInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_SetEnqueueLockDbaasInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLockDbaasInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_SetEnqueueActivateDbaasInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueActivateDbaasInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_SetEnqueueActivateDbaasInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueActivateDbaasInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_UpdateUserType_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserType" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_UpdateUserType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetAssistanceOnDemandPrice_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceOnDemandPrice" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetAssistanceOnDemandPrice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssistanceOnDemandPriceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_DebitAssistanceOnDemand_InputMessage">
+    <wsdl:part name="parameters" element="tns:DebitAssistanceOnDemand" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_DebitAssistanceOnDemand_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DebitAssistanceOnDemandResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetCommercialUserSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCommercialUserSettings" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetCommercialUserSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCommercialUserSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_SetCommercialUserSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetCommercialUserSettings" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_SetCommercialUserSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetCommercialUserSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetServerDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServerDetails" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetServerDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServerDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetCommercialProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCommercialProducts" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetCommercialProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCommercialProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetUsersForPriceList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersForPriceList" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetUsersForPriceList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersForPriceListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetUsersByProductId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByProductId" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetUsersByProductId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersByProductIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_InsertSystemNews_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSystemNews" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_InsertSystemNews_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSystemNewsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_InsertPlatformNewsAndPush_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPlatformNewsAndPush" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_InsertPlatformNewsAndPush_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPlatformNewsAndPushResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetFilters_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFilters" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetFilters_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFiltersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetCustomersForServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomersForServices" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetCustomersForServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomersForServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_ValidateUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateUser" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_ValidateUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServices" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_ChangeServiceOwnership_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeServiceOwnership" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_ChangeServiceOwnership_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeServiceOwnershipResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_ChangeUserCompany_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeUserCompany" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_ChangeUserCompany_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeUserCompanyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetEndlessUsers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEndlessUsers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_GetEndlessUsers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEndlessUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_SetEndlessUsers_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEndlessUsers" />
+  </wsdl:message>
+  <wsdl:message name="IWsAdminMaster_SetEndlessUsers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEndlessUsersResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IWsAdminMaster">
+    <wsdl:operation name="GetArubaUsersWithChangedStatus">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetArubaUsersWithChangedStatus" message="tns:IWsAdminMaster_GetArubaUsersWithChangedStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetArubaUsersWithChangedStatusResponse" message="tns:IWsAdminMaster_GetArubaUsersWithChangedStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersContactsByDate">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetUsersContactsByDate" message="tns:IWsAdminMaster_GetUsersContactsByDate_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetUsersContactsByDateResponse" message="tns:IWsAdminMaster_GetUsersContactsByDate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBalanceResult">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetBalanceResult" message="tns:IWsAdminMaster_GetBalanceResult_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetBalanceResultResponse" message="tns:IWsAdminMaster_GetBalanceResult_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestCredit">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetLatestCredit" message="tns:IWsAdminMaster_GetLatestCredit_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetLatestCreditResponse" message="tns:IWsAdminMaster_GetLatestCredit_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangePasswordPrivate">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ChangePasswordPrivate" message="tns:IWsAdminMaster_ChangePasswordPrivate_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ChangePasswordPrivateResponse" message="tns:IWsAdminMaster_ChangePasswordPrivate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChangedServices">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetChangedServices" message="tns:IWsAdminMaster_GetChangedServices_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetChangedServicesResponse" message="tns:IWsAdminMaster_GetChangedServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddNoteToLockedDbaasInstance">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/AddNoteToLockedDbaasInstance" message="tns:IWsAdminMaster_AddNoteToLockedDbaasInstance_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/AddNoteToLockedDbaasInstanceResponse" message="tns:IWsAdminMaster_AddNoteToLockedDbaasInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnlockDbaasInstance">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/UnlockDbaasInstance" message="tns:IWsAdminMaster_UnlockDbaasInstance_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/UnlockDbaasInstanceResponse" message="tns:IWsAdminMaster_UnlockDbaasInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueLockDbaasInstance">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetEnqueueLockDbaasInstance" message="tns:IWsAdminMaster_SetEnqueueLockDbaasInstance_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetEnqueueLockDbaasInstanceResponse" message="tns:IWsAdminMaster_SetEnqueueLockDbaasInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueActivateDbaasInstance">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetEnqueueActivateDbaasInstance" message="tns:IWsAdminMaster_SetEnqueueActivateDbaasInstance_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetEnqueueActivateDbaasInstanceResponse" message="tns:IWsAdminMaster_SetEnqueueActivateDbaasInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserType">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/UpdateUserType" message="tns:IWsAdminMaster_UpdateUserType_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/UpdateUserTypeResponse" message="tns:IWsAdminMaster_UpdateUserType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAssistanceOnDemandPrice">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetAssistanceOnDemandPrice" message="tns:IWsAdminMaster_GetAssistanceOnDemandPrice_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetAssistanceOnDemandPriceResponse" message="tns:IWsAdminMaster_GetAssistanceOnDemandPrice_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DebitAssistanceOnDemand">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/DebitAssistanceOnDemand" message="tns:IWsAdminMaster_DebitAssistanceOnDemand_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/DebitAssistanceOnDemandResponse" message="tns:IWsAdminMaster_DebitAssistanceOnDemand_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommercialUserSettings">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetCommercialUserSettings" message="tns:IWsAdminMaster_GetCommercialUserSettings_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetCommercialUserSettingsResponse" message="tns:IWsAdminMaster_GetCommercialUserSettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCommercialUserSettings">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetCommercialUserSettings" message="tns:IWsAdminMaster_SetCommercialUserSettings_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetCommercialUserSettingsResponse" message="tns:IWsAdminMaster_SetCommercialUserSettings_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDetails">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetServerDetails" message="tns:IWsAdminMaster_GetServerDetails_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetServerDetailsResponse" message="tns:IWsAdminMaster_GetServerDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommercialProducts">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetCommercialProducts" message="tns:IWsAdminMaster_GetCommercialProducts_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetCommercialProductsResponse" message="tns:IWsAdminMaster_GetCommercialProducts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersForPriceList">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetUsersForPriceList" message="tns:IWsAdminMaster_GetUsersForPriceList_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetUsersForPriceListResponse" message="tns:IWsAdminMaster_GetUsersForPriceList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersByProductId">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetUsersByProductId" message="tns:IWsAdminMaster_GetUsersByProductId_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetUsersByProductIdResponse" message="tns:IWsAdminMaster_GetUsersByProductId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertSystemNews">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/InsertSystemNews" message="tns:IWsAdminMaster_InsertSystemNews_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/InsertSystemNewsResponse" message="tns:IWsAdminMaster_InsertSystemNews_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPlatformNewsAndPush">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/InsertPlatformNewsAndPush" message="tns:IWsAdminMaster_InsertPlatformNewsAndPush_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/InsertPlatformNewsAndPushResponse" message="tns:IWsAdminMaster_InsertPlatformNewsAndPush_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFilters">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetFilters" message="tns:IWsAdminMaster_GetFilters_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetFiltersResponse" message="tns:IWsAdminMaster_GetFilters_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomersForServices">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetCustomersForServices" message="tns:IWsAdminMaster_GetCustomersForServices_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetCustomersForServicesResponse" message="tns:IWsAdminMaster_GetCustomersForServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateUser">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ValidateUser" message="tns:IWsAdminMaster_ValidateUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ValidateUserResponse" message="tns:IWsAdminMaster_ValidateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServices">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetServices" message="tns:IWsAdminMaster_GetServices_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetServicesResponse" message="tns:IWsAdminMaster_GetServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceOwnership">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ChangeServiceOwnership" message="tns:IWsAdminMaster_ChangeServiceOwnership_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ChangeServiceOwnershipResponse" message="tns:IWsAdminMaster_ChangeServiceOwnership_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeUserCompany">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ChangeUserCompany" message="tns:IWsAdminMaster_ChangeUserCompany_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ChangeUserCompanyResponse" message="tns:IWsAdminMaster_ChangeUserCompany_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEndlessUsers">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetEndlessUsers" message="tns:IWsAdminMaster_GetEndlessUsers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetEndlessUsersResponse" message="tns:IWsAdminMaster_GetEndlessUsers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEndlessUsers">
+      <wsdl:input wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetEndlessUsers" message="tns:IWsAdminMaster_SetEndlessUsers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetEndlessUsersResponse" message="tns:IWsAdminMaster_SetEndlessUsers_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="HttpsEndpoint" type="tns:IWsAdminMaster">
+    <wsp:PolicyReference URI="#HttpsEndpoint_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetArubaUsersWithChangedStatus">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetArubaUsersWithChangedStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersContactsByDate">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetUsersContactsByDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBalanceResult">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetBalanceResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestCredit">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetLatestCredit" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePasswordPrivate">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ChangePasswordPrivate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetChangedServices">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetChangedServices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddNoteToLockedDbaasInstance">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/AddNoteToLockedDbaasInstance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnlockDbaasInstance">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/UnlockDbaasInstance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueLockDbaasInstance">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetEnqueueLockDbaasInstance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueActivateDbaasInstance">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetEnqueueActivateDbaasInstance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserType">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/UpdateUserType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAssistanceOnDemandPrice">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetAssistanceOnDemandPrice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitAssistanceOnDemand">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/DebitAssistanceOnDemand" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommercialUserSettings">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetCommercialUserSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCommercialUserSettings">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetCommercialUserSettings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDetails">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetServerDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommercialProducts">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetCommercialProducts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersForPriceList">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetUsersForPriceList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersByProductId">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetUsersByProductId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertSystemNews">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/InsertSystemNews" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertPlatformNewsAndPush">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/InsertPlatformNewsAndPush" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFilters">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetFilters" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomersForServices">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetCustomersForServices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateUser">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ValidateUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServices">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetServices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeServiceOwnership">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ChangeServiceOwnership" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeUserCompany">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/ChangeUserCompany" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEndlessUsers">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/GetEndlessUsers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetEndlessUsers">
+      <soap12:operation soapAction="https://api.private.computing.cloud.it/WsAdminMaster/IWsAdminMaster/SetEndlessUsers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WsAdminMaster">
+    <wsdl:port name="HttpsEndpoint" binding="tns:HttpsEndpoint">
+      <soap12:address location="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="https://wcfcerberosecserver.aruba.it" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WSCerberoSEC" targetNamespace="https://wcfcerberosecserver.aruba.it" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="WSHttpBinding_IWSCerberoSec_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="true" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+          </wsp:Policy>
+        </sp:TransportBinding>
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://wcfcerberosecserver.aruba.it/Imports">
+      <xsd:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd0" namespace="https://wcfcerberosecserver.aruba.it" />
+      <xsd:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" />
+      <xsd:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" />
+      <xsd:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/CerberoEntity.EntitiesRequest" />
+      <xsd:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.Entities" />
+      <xsd:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesResponse" />
+      <xsd:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/CerberoEntity.EntitiesResponse" />
+      <xsd:import schemaLocation="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc?xsd=xsd8" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IWSCerberoSec_GetUserPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserPasswordAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPasswordAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserPasswordAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPasswordArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserPasswordPartial_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPasswordPartial" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserPasswordPartial_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPasswordPartialResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserPasswordPartialAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPasswordPartialAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserPasswordPartialAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPasswordPartialArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUsersPasswordChangedAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersPasswordChangedAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUsersPasswordChangedAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersPasswordChangedArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUsersPasswordChanged_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersPasswordChanged" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUsersPasswordChanged_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersPasswordChangedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServicePasswordAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicePasswordAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServicePasswordAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicePasswordArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServicePassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicePassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServicePassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServicePartialPasswordAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicePartialPasswordAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServicePartialPasswordAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicePartialPasswordArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServicePartialPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicePartialPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServicePartialPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicePartialPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServiceHashedPasswordAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceHashedPasswordAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServiceHashedPasswordAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceHashedPasswordArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServiceHashedPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceHashedPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServiceHashedPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceHashedPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_ModifyServicePasswordAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModifyServicePasswordAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_ModifyServicePasswordAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModifyServicePasswordArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_ModifyServicePassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModifyServicePassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_ModifyServicePassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModifyServicePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserHashedPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserHashedPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserHashedPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserHashedPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserHashedPasswordAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserHashedPasswordAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserHashedPasswordAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserHashedPasswordArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_SetUserEnableStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUserEnableStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_SetUserEnableStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUserEnableStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_SetUserEnableStatusAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetUserEnableStatusAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_SetUserEnableStatusAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetUserEnableStatusArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_SetServiceEnableStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetServiceEnableStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_SetServiceEnableStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetServiceEnableStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_SetServiceEnableStatusAruba_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetServiceEnableStatusAruba" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_SetServiceEnableStatusAruba_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetServiceEnableStatusArubaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_CreateChildUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateChildUser" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_CreateChildUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateChildUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_DeleteUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUser" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_DeleteUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserInfo" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetUserInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_AddServiceSHAPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddServiceSHAPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_AddServiceSHAPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddServiceSHAPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_CheckServiceLoginSHA_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckServiceLoginSHA" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_CheckServiceLoginSHA_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckServiceLoginSHAResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_DeleteService_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteService" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_DeleteService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServiceSHAPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceSHAPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWSCerberoSec_GetServiceSHAPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceSHAPasswordResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IWSCerberoSec">
+    <wsdl:operation name="GetUserPassword">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPassword" message="tns:IWSCerberoSec_GetUserPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordResponse" message="tns:IWSCerberoSec_GetUserPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserPasswordAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordAruba" message="tns:IWSCerberoSec_GetUserPasswordAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordArubaResponse" message="tns:IWSCerberoSec_GetUserPasswordAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserPasswordPartial">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordPartial" message="tns:IWSCerberoSec_GetUserPasswordPartial_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordPartialResponse" message="tns:IWSCerberoSec_GetUserPasswordPartial_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserPasswordPartialAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordPartialAruba" message="tns:IWSCerberoSec_GetUserPasswordPartialAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordPartialArubaResponse" message="tns:IWSCerberoSec_GetUserPasswordPartialAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersPasswordChangedAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUsersPasswordChangedAruba" message="tns:IWSCerberoSec_GetUsersPasswordChangedAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUsersPasswordChangedArubaResponse" message="tns:IWSCerberoSec_GetUsersPasswordChangedAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersPasswordChanged">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUsersPasswordChanged" message="tns:IWSCerberoSec_GetUsersPasswordChanged_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUsersPasswordChangedResponse" message="tns:IWSCerberoSec_GetUsersPasswordChanged_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServicePasswordAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePasswordAruba" message="tns:IWSCerberoSec_GetServicePasswordAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePasswordArubaResponse" message="tns:IWSCerberoSec_GetServicePasswordAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServicePassword">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePassword" message="tns:IWSCerberoSec_GetServicePassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePasswordResponse" message="tns:IWSCerberoSec_GetServicePassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServicePartialPasswordAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePartialPasswordAruba" message="tns:IWSCerberoSec_GetServicePartialPasswordAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePartialPasswordArubaResponse" message="tns:IWSCerberoSec_GetServicePartialPasswordAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServicePartialPassword">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePartialPassword" message="tns:IWSCerberoSec_GetServicePartialPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePartialPasswordResponse" message="tns:IWSCerberoSec_GetServicePartialPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceHashedPasswordAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServiceHashedPasswordAruba" message="tns:IWSCerberoSec_GetServiceHashedPasswordAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServiceHashedPasswordArubaResponse" message="tns:IWSCerberoSec_GetServiceHashedPasswordAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceHashedPassword">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServiceHashedPassword" message="tns:IWSCerberoSec_GetServiceHashedPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServiceHashedPasswordResponse" message="tns:IWSCerberoSec_GetServiceHashedPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModifyServicePasswordAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/ModifyServicePasswordAruba" message="tns:IWSCerberoSec_ModifyServicePasswordAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/ModifyServicePasswordArubaResponse" message="tns:IWSCerberoSec_ModifyServicePasswordAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModifyServicePassword">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/ModifyServicePassword" message="tns:IWSCerberoSec_ModifyServicePassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/ModifyServicePasswordResponse" message="tns:IWSCerberoSec_ModifyServicePassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserHashedPassword">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserHashedPassword" message="tns:IWSCerberoSec_GetUserHashedPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserHashedPasswordResponse" message="tns:IWSCerberoSec_GetUserHashedPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserHashedPasswordAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserHashedPasswordAruba" message="tns:IWSCerberoSec_GetUserHashedPasswordAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserHashedPasswordArubaResponse" message="tns:IWSCerberoSec_GetUserHashedPasswordAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUserEnableStatus">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetUserEnableStatus" message="tns:IWSCerberoSec_SetUserEnableStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetUserEnableStatusResponse" message="tns:IWSCerberoSec_SetUserEnableStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetUserEnableStatusAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetUserEnableStatusAruba" message="tns:IWSCerberoSec_SetUserEnableStatusAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetUserEnableStatusArubaResponse" message="tns:IWSCerberoSec_SetUserEnableStatusAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceEnableStatus">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetServiceEnableStatus" message="tns:IWSCerberoSec_SetServiceEnableStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetServiceEnableStatusResponse" message="tns:IWSCerberoSec_SetServiceEnableStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceEnableStatusAruba">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetServiceEnableStatusAruba" message="tns:IWSCerberoSec_SetServiceEnableStatusAruba_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetServiceEnableStatusArubaResponse" message="tns:IWSCerberoSec_SetServiceEnableStatusAruba_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateChildUser">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/CreateChildUser" message="tns:IWSCerberoSec_CreateChildUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/CreateChildUserResponse" message="tns:IWSCerberoSec_CreateChildUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/DeleteUser" message="tns:IWSCerberoSec_DeleteUser_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/DeleteUserResponse" message="tns:IWSCerberoSec_DeleteUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfo">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserInfo" message="tns:IWSCerberoSec_GetUserInfo_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserInfoResponse" message="tns:IWSCerberoSec_GetUserInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetLogs" message="tns:IWSCerberoSec_GetLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetLogsResponse" message="tns:IWSCerberoSec_GetLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddServiceSHAPassword">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/AddServiceSHAPassword" message="tns:IWSCerberoSec_AddServiceSHAPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/AddServiceSHAPasswordResponse" message="tns:IWSCerberoSec_AddServiceSHAPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckServiceLoginSHA">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/CheckServiceLoginSHA" message="tns:IWSCerberoSec_CheckServiceLoginSHA_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/CheckServiceLoginSHAResponse" message="tns:IWSCerberoSec_CheckServiceLoginSHA_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteService">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/DeleteService" message="tns:IWSCerberoSec_DeleteService_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/DeleteServiceResponse" message="tns:IWSCerberoSec_DeleteService_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceSHAPassword">
+      <wsdl:input wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServiceSHAPassword" message="tns:IWSCerberoSec_GetServiceSHAPassword_InputMessage" />
+      <wsdl:output wsaw:Action="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServiceSHAPasswordResponse" message="tns:IWSCerberoSec_GetServiceSHAPassword_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WSHttpBinding_IWSCerberoSec" type="tns:IWSCerberoSec">
+    <wsp:PolicyReference URI="#WSHttpBinding_IWSCerberoSec_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetUserPassword">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserPasswordAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserPasswordPartial">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordPartial" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserPasswordPartialAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserPasswordPartialAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersPasswordChangedAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUsersPasswordChangedAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsersPasswordChanged">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUsersPasswordChanged" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicePasswordAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePasswordAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicePassword">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicePartialPasswordAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePartialPasswordAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicePartialPassword">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServicePartialPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceHashedPasswordAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServiceHashedPasswordAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceHashedPassword">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServiceHashedPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyServicePasswordAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/ModifyServicePasswordAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyServicePassword">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/ModifyServicePassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserHashedPassword">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserHashedPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserHashedPasswordAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserHashedPasswordAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetUserEnableStatus">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetUserEnableStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetUserEnableStatusAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetUserEnableStatusAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceEnableStatus">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetServiceEnableStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetServiceEnableStatusAruba">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/SetServiceEnableStatusAruba" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateChildUser">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/CreateChildUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/DeleteUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfo">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetUserInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetLogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddServiceSHAPassword">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/AddServiceSHAPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckServiceLoginSHA">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/CheckServiceLoginSHA" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteService">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/DeleteService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceSHAPassword">
+      <soap12:operation soapAction="https://wcfcerberosecserver.aruba.it/IWSCerberoSec/GetServiceSHAPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WSCerberoSEC">
+    <wsdl:port name="WSHttpBinding_IWSCerberoSec" binding="tns:WSHttpBinding_IWSCerberoSec">
+      <soap12:address location="https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>https://wcfcerberosecserver.aruba.it/WSCerberoSec.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

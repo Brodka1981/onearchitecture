@@ -1,0 +1,19 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+SET QUOTED_IDENTIFIER ON
+SET ANSI_PADDING ON
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID(N'[dbo].[ReverseDnsQueues]') AND Name = N'CreatedOnUtc')
+BEGIN
+	ALTER TABLE [dbo].[ReverseDnsQueues] ADD [CreatedOnUtc] DATETIME;
+END
+GO
+
+COMMIT
+GO

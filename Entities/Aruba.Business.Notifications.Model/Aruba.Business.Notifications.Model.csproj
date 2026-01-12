@@ -1,0 +1,291 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A2303979-4942-41FF-A935-13A6ACBF976A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Business.Notifications.Model</RootNamespace>
+    <AssemblyName>Aruba.Business.Notifications.Model</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\Constants.cs" />
+    <Compile Include="DeliveryProvider\ArubaSMSProviderConfig.cs" />
+    <Compile Include="DeliveryProvider\DeliveryProviderConfig.cs" />
+    <Compile Include="DeliveryProvider\Enums.cs" />
+    <Compile Include="DeliveryProvider\FCMProviderConfig.cs" />
+    <Compile Include="DeliveryProvider\HMSProviderConfig.cs" />
+    <Compile Include="DeliveryProvider\HMSServiceAccountKeyDetails.cs" />
+    <Compile Include="DeliveryProvider\IDeliveryProviderConfig.cs" />
+    <Compile Include="DeliveryProvider\PushProviderConfig.cs" />
+    <Compile Include="DeliveryProvider\PushProviderConfigBase.cs" />
+    <Compile Include="DeliveryProvider\PushProviderConfigValidationResult.cs" />
+    <Compile Include="DeliveryProvider\SmtpProviderConfig.cs" />
+    <Compile Include="DTO\MasterTemplates\DeleteMasterTemplate.cs" />
+    <Compile Include="DTO\MasterTemplates\PostMasterTemplate.cs" />
+    <Compile Include="DTO\MasterTemplates\PutMasterTemplate.cs" />
+    <Compile Include="DTO\NotificationConfigs\DeleteDeliveryProviderInternal.cs" />
+    <Compile Include="DTO\NotificationConfigs\PutDeliveryProvider.cs" />
+    <Compile Include="DTO\NotificationConfigs\PostDeliveryProvider.cs" />
+    <Compile Include="DTO\Notifications\AdditionalInfo.cs" />
+    <Compile Include="DTO\Notifications\DeleteResourceInternal.cs" />
+    <Compile Include="DTO\Notifications\OPSendNotification.cs" />
+    <Compile Include="DTO\Notifications\OPSendNotificationBase.cs" />
+    <Compile Include="DTO\Notifications\OPSendNotificationTemplate.cs" />
+    <Compile Include="DTO\Notifications\PutNotificationQueue.cs" />
+    <Compile Include="DTO\Notifications\Recipient.cs" />
+    <Compile Include="DTO\Notifications\SaveNotificationTemplateItem.cs" />
+    <Compile Include="DTO\Notifications\SaveNotificationTemplateItemInternal.cs" />
+    <Compile Include="DTO\Notifications\SaveNotificationTemplates.cs" />
+    <Compile Include="DTO\Notifications\SendNotificationTemplate.cs" />
+    <Compile Include="DTO\Notifications\SendNotificationTemplateDraft.cs" />
+    <Compile Include="DTO\File\WFCleanTempAttachmentsInternal.cs" />
+    <Compile Include="DTO\Notifications\UsedParameter.cs" />
+    <Compile Include="DTO\Releases\CheckForNewReleases.cs" />
+    <Compile Include="DTO\Releases\DeleteReleaseNotification.cs" />
+    <Compile Include="DTO\Releases\DeleteRelease.cs" />
+    <Compile Include="DTO\Releases\PostReleaseNotification.cs" />
+    <Compile Include="DTO\Releases\PutRelease.cs" />
+    <Compile Include="DTO\Releases\PostRelease.cs" />
+    <Compile Include="DTO\ServiceTypes\ServiceTypeProviderSender.cs" />
+    <Compile Include="DTO\Snippets\DeleteSnippet.cs" />
+    <Compile Include="DTO\Snippets\PostSnippet.cs" />
+    <Compile Include="DTO\Snippets\PutSnippet.cs" />
+    <Compile Include="DTO\UserDevices\DisconnectDevice.cs" />
+    <Compile Include="DTO\UserDevices\DisconnectUserDevice.cs" />
+    <Compile Include="DTO\UserDevices\RenewDeviceID.cs" />
+    <Compile Include="DTO\UserDevices\SaveUserDevice.cs" />
+    <Compile Include="DTO\UserDevices\UnsubscribeFromTopic.cs" />
+    <Compile Include="DTO\UserDevices\SubscribeToTopic.cs" />
+    <Compile Include="Enums\CertificationTypes.cs" />
+    <Compile Include="Enums\ReleaseStatuses.cs" />
+    <Compile Include="Enums\SentAttachmentTypes.cs" />
+    <Compile Include="ReadModel\File\WFCleanTempAttachmentsResult.cs" />
+    <Compile Include="ReadModel\MasterTemplates\MasterTemplate.cs" />
+    <Compile Include="ReadModel\MasterTemplates\MasterTemplateBase.cs" />
+    <Compile Include="ReadModel\MasterTemplates\MasterTemplateDetails.cs" />
+    <Compile Include="ReadModel\MasterTemplates\MasterTemplateReference.cs" />
+    <Compile Include="ReadModel\MasterTemplates\MasterTemplateReferenceType.cs" />
+    <Compile Include="ReadModel\MasterTemplates\MasterTemplateVersion.cs" />
+    <Compile Include="ReadModel\MasterTemplates\MasterTemplateVersionDetails.cs" />
+    <Compile Include="ReadModel\MasterTemplates\WFDeleteMasterTemplateResult.cs" />
+    <Compile Include="ReadModel\MasterTemplates\WFPostMasterTemplateResult.cs" />
+    <Compile Include="ReadModel\MasterTemplates\WFPutMasterTemplateResult.cs" />
+    <Compile Include="ReadModel\MessageBroker\SchedulerExecution.cs" />
+    <Compile Include="ReadModel\Notifications\Category.cs" />
+    <Compile Include="ReadModel\Notifications\DeliveryDataToBeQueued.cs" />
+    <Compile Include="ReadModel\Notifications\PostNotificationResult.cs" />
+    <Compile Include="ReadModel\Notifications\PostResourceResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPutNotificationQueueResult.cs" />
+    <Compile Include="ReadModel\Queues\Queue.cs" />
+    <Compile Include="ReadModel\Notifications\RejectedDraftInfo.cs" />
+    <Compile Include="DTO\Notifications\RejectNotificationTemplateDraftInternal.cs" />
+    <Compile Include="DTO\Notifications\RejectNotificationTemplateDraft.cs" />
+    <Compile Include="DTO\Notifications\ApproveNotificationTemplateDraftInternal.cs" />
+    <Compile Include="DTO\Notifications\ApproveNotificationTemplateDraft.cs" />
+    <Compile Include="DTO\Notifications\DeleteNotificationTemplate.cs" />
+    <Compile Include="DTO\Notifications\DeleteNotificationTemplateDraftInternal.cs" />
+    <Compile Include="DTO\Notifications\DeleteNotificationTemplateInternal.cs" />
+    <Compile Include="DTO\Notifications\DeleteNotificationInternal.cs" />
+    <Compile Include="DTO\Notifications\DeleteNotificationTypeInternal.cs" />
+    <Compile Include="DTO\Notifications\NotificationSender.cs" />
+    <Compile Include="DTO\Notifications\Parameter.cs" />
+    <Compile Include="DTO\Notifications\PostGetResourcesByName.cs" />
+    <Compile Include="DTO\Notifications\PostNotificationInternal.cs" />
+    <Compile Include="DTO\Notifications\PostNotification.cs" />
+    <Compile Include="DTO\Notifications\PutNotificationTemplateDraftInternal.cs" />
+    <Compile Include="DTO\Notifications\PutNotificationTemplateDraft.cs" />
+    <Compile Include="DTO\Notifications\PostNotificationTemplateDraft.cs" />
+    <Compile Include="DTO\Notifications\PostNotificationTemplateDraftInternal.cs" />
+    <Compile Include="DTO\Notifications\PostNotificationTemplateInternal.cs" />
+    <Compile Include="DTO\Notifications\PutNotificationInternal.cs" />
+    <Compile Include="DTO\Notifications\PutNotificationTemplateInternal.cs" />
+    <Compile Include="DTO\Notifications\PutNotificationTemplate.cs" />
+    <Compile Include="DTO\Notifications\PutResource.cs" />
+    <Compile Include="DTO\Notifications\PostResource.cs" />
+    <Compile Include="DTO\Notifications\PutNotificationType.cs" />
+    <Compile Include="DTO\Notifications\PostNotificationType.cs" />
+    <Compile Include="DTO\Notifications\PutNotification.cs" />
+    <Compile Include="DTO\Notifications\PostNotificationTemplate.cs" />
+    <Compile Include="DTO\Notifications\SendingNotificationDeliveryDataInternal.cs" />
+    <Compile Include="DTO\Notifications\SendNotification.cs" />
+    <Compile Include="DTO\Notifications\SendNotificationInternal.cs" />
+    <Compile Include="DTO\Notifications\SendNotificationParameter.cs" />
+    <Compile Include="DTO\Notifications\SendNotificationParametersCollection.cs" />
+    <Compile Include="DTO\Notifications\WFScheduledApproveNotificationTemplateDraftsInternal.cs" />
+    <Compile Include="DTO\ServiceTypes\DeleteServiceTypeInternal.cs" />
+    <Compile Include="DTO\ServiceTypes\DeleteServiceTypeUserInternal.cs" />
+    <Compile Include="DTO\ServiceTypes\PostServiceType.cs" />
+    <Compile Include="DTO\ServiceTypes\PutScopedServiceType.cs" />
+    <Compile Include="DTO\ServiceTypes\PutServiceType.cs" />
+    <Compile Include="DTO\ServiceTypes\PutServiceTypeInternal.cs" />
+    <Compile Include="DTO\ServiceTypes\ServiceTypeProvider.cs" />
+    <Compile Include="DTO\ServiceTypes\PostServiceTypeUser.cs" />
+    <Compile Include="DTO\Sync\CopyDeliveryDataToMongoDBParameters.cs" />
+    <Compile Include="DTO\Sync\TakeDeliveryDataSnapshotParameters.cs" />
+    <Compile Include="Enums\ParameterTypes.cs" />
+    <Compile Include="ReadModel\Lookup\Language.cs" />
+    <Compile Include="ReadModel\NotificationConfigs\DeliveryProvider.cs" />
+    <Compile Include="ReadModel\NotificationConfigs\DeliveryProviderBase.cs" />
+    <Compile Include="ReadModel\NotificationConfigs\DeliveryProviderDetails.cs" />
+    <Compile Include="ReadModel\NotificationConfigs\DeliveryProviderType.cs" />
+    <Compile Include="ReadModel\NotificationConfigs\WFDeleteDeliveryProviderResult.cs" />
+    <Compile Include="ReadModel\NotificationConfigs\WFPostDeliveryProviderResult.cs" />
+    <Compile Include="ReadModel\NotificationConfigs\WFPutDeliveryProviderResult.cs" />
+    <Compile Include="ReadModel\Notifications\AttachableFile.cs" />
+    <Compile Include="ReadModel\Notifications\DeleteUsedResourcesResult.cs" />
+    <Compile Include="ReadModel\Notifications\DeliveryData.cs" />
+    <Compile Include="ReadModel\Notifications\DraftStatus.cs" />
+    <Compile Include="ReadModel\Notifications\GetSendNotificationParameter.cs" />
+    <Compile Include="ReadModel\Notifications\Notification.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationEvent.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationEventParameter.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationInfo.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationParameter.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationSender.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationTemplate.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationTemplateBase.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationTemplateDraftBase.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationTemplateDraft.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationTemplateVersionBase.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationTemplateVersion.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationType.cs" />
+    <Compile Include="ReadModel\Notifications\NotificationTypeBase.cs" />
+    <Compile Include="ReadModel\Notifications\Parameter.cs" />
+    <Compile Include="ReadModel\Notifications\ParameterType.cs" />
+    <Compile Include="ReadModel\Notifications\ResourceDetails.cs" />
+    <Compile Include="ReadModel\Notifications\Resource.cs" />
+    <Compile Include="ReadModel\Notifications\ResourceReference.cs" />
+    <Compile Include="ReadModel\Notifications\ResourceReferenceType.cs" />
+    <Compile Include="ReadModel\Notifications\SendingDeliveryData.cs" />
+    <Compile Include="ReadModel\Notifications\SendingProviderInfo.cs" />
+    <Compile Include="ReadModel\Notifications\DeleteUsedParametersResult.cs" />
+    <Compile Include="ReadModel\Notifications\SentAttachment.cs" />
+    <Compile Include="ReadModel\Notifications\TempAttachment.cs" />
+    <Compile Include="ReadModel\Notifications\UpdateUsedResourcesResult.cs" />
+    <Compile Include="ReadModel\Notifications\UpdateUsedParametersResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFDeleteResourceResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFRejectNotificationTemplateDraftResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFApproveNotificationTemplateDraftResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFDeleteNotificationTemplateResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFDeleteNotificationResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFDeleteNotificationTypeResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFDeleteNotificationTemplateDraftResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPutNotificationTemplateDraftResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPostNotificationTemplateDraftResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPutResourceResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPostResourceResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPutNotificationTemplateInternalResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPostNotificationTemplateInternalResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPutNotificationInternalResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPostNotificationInternalResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPostNotificationTypeResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFPutNotificationTypeResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFSaveNotificationTemplatesResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFScheduledApproveNotificationTemplateDraftsResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFReenqueDeliveryDataResult.cs" />
+    <Compile Include="ReadModel\Notifications\WFSendNotificationResult.cs" />
+    <Compile Include="ReadModel\Queues\QueueBase.cs" />
+    <Compile Include="ReadModel\Queues\QueueDetails.cs" />
+    <Compile Include="ReadModel\Queues\QueueInfo.cs" />
+    <Compile Include="ReadModel\Queues\QueueNotifications.cs" />
+    <Compile Include="ReadModel\Releases\ActiveRelease.cs" />
+    <Compile Include="ReadModel\Releases\Release.cs" />
+    <Compile Include="ReadModel\Releases\ReleaseDetails.cs" />
+    <Compile Include="ReadModel\Releases\ReleaseNotification.cs" />
+    <Compile Include="ReadModel\Releases\ReleaseNotificationDetails.cs" />
+    <Compile Include="ReadModel\Releases\UpdatedRelease.cs" />
+    <Compile Include="ReadModel\Releases\WFCheckForNewReleasesResult.cs" />
+    <Compile Include="ReadModel\Releases\WFDeleteReleaseNotificationResult.cs" />
+    <Compile Include="ReadModel\Releases\WFDeleteReleaseResult.cs" />
+    <Compile Include="ReadModel\Releases\WFPostReleaseNotificationResult.cs" />
+    <Compile Include="ReadModel\Releases\WFPutReleaseResult.cs" />
+    <Compile Include="ReadModel\Releases\WFPostReleaseResult.cs" />
+    <Compile Include="ReadModel\ServiceTypes\ServiceType.cs" />
+    <Compile Include="ReadModel\ServiceTypes\ServiceTypeBase.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReadModel\ServiceTypes\ServiceTypeDetails.cs" />
+    <Compile Include="ReadModel\ServiceTypes\ServiceTypeProvider.cs" />
+    <Compile Include="ReadModel\ServiceTypes\ServiceTypeProviderSenders.cs" />
+    <Compile Include="ReadModel\ServiceTypes\ServiceTypeUser.cs" />
+    <Compile Include="ReadModel\ServiceTypes\WFDeleteServiceTypeUserResult.cs" />
+    <Compile Include="ReadModel\ServiceTypes\WFDeleteServiceTypeResult.cs" />
+    <Compile Include="ReadModel\ServiceTypes\WFPostServiceTypeUserResult.cs" />
+    <Compile Include="ReadModel\ServiceTypes\WFPostServiceTypeResult.cs" />
+    <Compile Include="ReadModel\ServiceTypes\WFPutServiceTypeResult.cs" />
+    <Compile Include="ReadModel\Snippets\SnippetReferenceType.cs" />
+    <Compile Include="ReadModel\Snippets\Snippet.cs" />
+    <Compile Include="ReadModel\Snippets\SnippetDetails.cs" />
+    <Compile Include="ReadModel\Snippets\SnippetReference.cs" />
+    <Compile Include="ReadModel\Snippets\SnippetSummary.cs" />
+    <Compile Include="ReadModel\Snippets\SnippetVersion.cs" />
+    <Compile Include="ReadModel\Snippets\SnippetVersionDetails.cs" />
+    <Compile Include="ReadModel\Snippets\WFPutSnippetResult.cs" />
+    <Compile Include="ReadModel\Snippets\WFDeleteSnippetResult.cs" />
+    <Compile Include="ReadModel\Snippets\WFPostSnippetResult.cs" />
+    <Compile Include="ReadModel\Sync\CopyDataToMongoDBResult.cs" />
+    <Compile Include="ReadModel\Sync\DeliveryDataDetails.cs" />
+    <Compile Include="ReadModel\Sync\DeliveryDataSummary.cs" />
+    <Compile Include="ReadModel\Sync\DataSyncOperation.cs" />
+    <Compile Include="ReadModel\Sync\NotificationEventsSnapshotResult.cs" />
+    <Compile Include="ReadModel\Sync\PeekNotificationEventFromSnapshot.cs" />
+    <Compile Include="ReadModel\Sync\TakeNotificationEventsSnapshotResult.cs" />
+    <Compile Include="ReadModel\UserDevices\DisconnectUserDeviceResult.cs" />
+    <Compile Include="ReadModel\UserDevices\WFDisconnectDeviceResult.cs" />
+    <Compile Include="ReadModel\UserDevices\WFRenewDeviceIDResult.cs" />
+    <Compile Include="ReadModel\UserDevices\WFSaveUserDeviceResult.cs" />
+    <Compile Include="ReadModel\UserDevices\WFUnsubscribeFromTopicResult.cs" />
+    <Compile Include="ReadModel\UserDevices\WFSubscribeToTopicResult.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35d52aef-8844-42f3-9403-b4009c5d31e8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

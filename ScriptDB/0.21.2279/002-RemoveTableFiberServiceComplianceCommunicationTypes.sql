@@ -1,0 +1,17 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'FiberServiceComplianceCommunicationTypes')
+BEGIN
+	DROP TABLE FiberServiceComplianceCommunicationTypes;
+END
+
+
+
+

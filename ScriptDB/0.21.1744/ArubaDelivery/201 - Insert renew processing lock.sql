@@ -1,0 +1,10 @@
+USE [ArubaDelivery]
+GO
+
+
+IF NOT EXISTS (SELECT 1 FROM FiberServiceProcessingLocks WHERE LockId = 'XBOXGAMEPASS_PROVISIONING')
+BEGIN
+
+	INSERT INTO FiberServiceProcessingLocks (LockId) VALUES ('XBOXGAMEPASS_PROVISIONING')
+
+END

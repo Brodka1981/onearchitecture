@@ -1,0 +1,621 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaCloudFrModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Ordini">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UtenteID" Type="int" Nullable="false" />
+          <Property Name="Stato" Type="int" Nullable="false" />
+          <Property Name="isPrimoOrdine" Type="bit" Nullable="false" />
+          <Property Name="importo" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="percIva" Type="decimal" Precision="5" Scale="2" Nullable="false" />
+          <Property Name="iva" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="totale" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="UtenteCreazione" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UtenteModifica" Type="varchar" MaxLength="20" />
+          <Property Name="DataCreazione" Type="datetime" Nullable="false" />
+          <Property Name="DataModifica" Type="datetime" />
+          <Property Name="VoucherID" Type="int" />
+          <Property Name="ValutaID" Type="int" Nullable="false" />
+          <Property Name="isVerified" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OrdiniStato">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="descrizione" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Pagamenti">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="OperatoreID" Type="int" />
+          <Property Name="OrdineID" Type="int" />
+          <Property Name="Importo" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="TipoPagamento" Type="int" Nullable="false" />
+          <Property Name="RifPagamento" Type="varchar" MaxLength="50" />
+          <Property Name="DataPagamento" Type="datetime" Nullable="false" />
+          <Property Name="UtenteCreazione" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UtenteModifica" Type="varchar" MaxLength="20" />
+          <Property Name="DataCreazione" Type="datetime" Nullable="false" />
+          <Property Name="DataModifica" Type="datetime" />
+          <Property Name="ValutaID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PagamentiTipoPagamento">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="descrizione" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="utente">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="stato" Type="int" Nullable="false" />
+          <Property Name="isAzienda" Type="bit" Nullable="false" />
+          <Property Name="nome" Type="nvarchar" MaxLength="100" />
+          <Property Name="cognome" Type="nvarchar" MaxLength="100" />
+          <Property Name="ragioneSociale" Type="nvarchar" MaxLength="255" />
+          <Property Name="altraFormaGiuridica" Type="nvarchar" MaxLength="255" />
+          <Property Name="indirizzo" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="comune" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="cap" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="paeseId" Type="int" />
+          <Property Name="email" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="telefono" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="fax" Type="varchar" MaxLength="50" />
+          <Property Name="utente" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="password" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="dataNascita" Type="date" />
+          <Property Name="capNascita" Type="nvarchar" MaxLength="10" />
+          <Property Name="comuneNascita" Type="nvarchar" MaxLength="100" />
+          <Property Name="paeseNascitaId" Type="int" />
+          <Property Name="TipoFormaGiuridica" Type="int" />
+          <Property Name="sirenSiret" Type="varchar" MaxLength="50" />
+          <Property Name="refasso" Type="varchar" MaxLength="30" />
+          <Property Name="numTVA" Type="varchar" MaxLength="13" />
+          <Property Name="UtenteCreazione" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UtenteModifica" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="DataCreazione" Type="datetime" Nullable="false" />
+          <Property Name="DataModifica" Type="datetime" Nullable="false" />
+          <Property Name="UsernameReg" Type="varchar" MaxLength="100" />
+          <Property Name="UseridReg" Type="int" />
+          <Property Name="ValutaID" Type="int" />
+          <Property Name="LinguaID" Type="int" Nullable="false" />
+          <Property Name="AziendaID" Type="int" Nullable="false" />
+          <Property Name="isReseller" Type="bit" Nullable="false" />
+          <Property Name="CompanyidReg" Type="int" />
+          <Property Name="isFraudster" Type="bit" Nullable="false" />
+          <Property Name="isVatExempt" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="utenteStato">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="descrizione" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Voucher">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="codice" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="importo" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="numeroUtilizzo" Type="int" Nullable="false" />
+          <Property Name="isForPrimoOrdine" Type="bit" Nullable="false" />
+          <Property Name="isForRicarica" Type="bit" Nullable="false" />
+          <Property Name="dataCreazione" Type="date" Nullable="false" />
+          <Property Name="dataInizioValidita" Type="date" Nullable="false" />
+          <Property Name="dataScadenza" Type="date" />
+          <Property Name="dataUltimoUtilizzo" Type="date" />
+          <Property Name="ValutaID" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Ordini_OrdiniStato">
+          <End Role="OrdiniStato" Type="Self.OrdiniStato" Multiplicity="1" />
+          <End Role="Ordini" Type="Self.Ordini" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrdiniStato">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ordini">
+              <PropertyRef Name="Stato" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ordini_utente">
+          <End Role="utente" Type="Self.utente" Multiplicity="1" />
+          <End Role="Ordini" Type="Self.Ordini" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="utente">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ordini">
+              <PropertyRef Name="UtenteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ordini_Voucher">
+          <End Role="Voucher" Type="Self.Voucher" Multiplicity="0..1" />
+          <End Role="Ordini" Type="Self.Ordini" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Voucher">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ordini">
+              <PropertyRef Name="VoucherID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Pagamenti_Ordini">
+          <End Role="Ordini" Type="Self.Ordini" Multiplicity="0..1" />
+          <End Role="Pagamenti" Type="Self.Pagamenti" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ordini">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Pagamenti">
+              <PropertyRef Name="OrdineID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Pagamenti_PagamentiTipoPagamento">
+          <End Role="PagamentiTipoPagamento" Type="Self.PagamentiTipoPagamento" Multiplicity="1" />
+          <End Role="Pagamenti" Type="Self.Pagamenti" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PagamentiTipoPagamento">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Pagamenti">
+              <PropertyRef Name="TipoPagamento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_utente_utenteStato">
+          <End Role="utenteStato" Type="Self.utenteStato" Multiplicity="1" />
+          <End Role="utente" Type="Self.utente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="utenteStato">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="utente">
+              <PropertyRef Name="stato" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ArubaCloudFrModelStoreContainer">
+          <EntitySet Name="Ordini" EntityType="Self.Ordini" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrdiniStato" EntityType="Self.OrdiniStato" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Pagamenti" EntityType="Self.Pagamenti" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PagamentiTipoPagamento" EntityType="Self.PagamentiTipoPagamento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="utente" EntityType="Self.utente" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="utenteStato" EntityType="Self.utenteStato" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Voucher" EntityType="Self.Voucher" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Ordini_OrdiniStato" Association="Self.FK_Ordini_OrdiniStato">
+            <End Role="OrdiniStato" EntitySet="OrdiniStato" />
+            <End Role="Ordini" EntitySet="Ordini" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ordini_utente" Association="Self.FK_Ordini_utente">
+            <End Role="utente" EntitySet="utente" />
+            <End Role="Ordini" EntitySet="Ordini" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ordini_Voucher" Association="Self.FK_Ordini_Voucher">
+            <End Role="Voucher" EntitySet="Voucher" />
+            <End Role="Ordini" EntitySet="Ordini" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Pagamenti_Ordini" Association="Self.FK_Pagamenti_Ordini">
+            <End Role="Ordini" EntitySet="Ordini" />
+            <End Role="Pagamenti" EntitySet="Pagamenti" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Pagamenti_PagamentiTipoPagamento" Association="Self.FK_Pagamenti_PagamentiTipoPagamento">
+            <End Role="PagamentiTipoPagamento" EntitySet="PagamentiTipoPagamento" />
+            <End Role="Pagamenti" EntitySet="Pagamenti" />
+          </AssociationSet>
+          <AssociationSet Name="FK_utente_utenteStato" Association="Self.FK_utente_utenteStato">
+            <End Role="utenteStato" EntitySet="utenteStato" />
+            <End Role="utente" EntitySet="utente" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaCloudFrModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaCloudFrEntities" annotation:LazyLoadingEnabled="true" >
+          <EntitySet Name="Ordini" EntityType="ArubaCloudFrModel.Ordini" />
+          <EntitySet Name="OrdiniStato" EntityType="ArubaCloudFrModel.OrdiniStato" />
+          <EntitySet Name="Pagamenti" EntityType="ArubaCloudFrModel.Pagamenti" />
+          <EntitySet Name="PagamentiTipoPagamento" EntityType="ArubaCloudFrModel.PagamentiTipoPagamento" />
+          <EntitySet Name="utente" EntityType="ArubaCloudFrModel.utente" />
+          <EntitySet Name="utenteStato" EntityType="ArubaCloudFrModel.utenteStato" />
+          <EntitySet Name="Voucher" EntityType="ArubaCloudFrModel.Voucher" />
+          <AssociationSet Name="FK_Ordini_OrdiniStato" Association="ArubaCloudFrModel.FK_Ordini_OrdiniStato">
+            <End Role="OrdiniStato" EntitySet="OrdiniStato" />
+            <End Role="Ordini" EntitySet="Ordini" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ordini_utente" Association="ArubaCloudFrModel.FK_Ordini_utente">
+            <End Role="utente" EntitySet="utente" />
+            <End Role="Ordini" EntitySet="Ordini" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Ordini_Voucher" Association="ArubaCloudFrModel.FK_Ordini_Voucher">
+            <End Role="Voucher" EntitySet="Voucher" />
+            <End Role="Ordini" EntitySet="Ordini" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Pagamenti_Ordini" Association="ArubaCloudFrModel.FK_Pagamenti_Ordini">
+            <End Role="Ordini" EntitySet="Ordini" />
+            <End Role="Pagamenti" EntitySet="Pagamenti" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Pagamenti_PagamentiTipoPagamento" Association="ArubaCloudFrModel.FK_Pagamenti_PagamentiTipoPagamento">
+            <End Role="PagamentiTipoPagamento" EntitySet="PagamentiTipoPagamento" />
+            <End Role="Pagamenti" EntitySet="Pagamenti" />
+          </AssociationSet>
+          <AssociationSet Name="FK_utente_utenteStato" Association="ArubaCloudFrModel.FK_utente_utenteStato">
+            <End Role="utenteStato" EntitySet="utenteStato" />
+            <End Role="utente" EntitySet="utente" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Ordini">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UtenteID" Type="Int32" Nullable="false" />
+          <Property Name="Stato" Type="Int32" Nullable="false" />
+          <Property Name="isPrimoOrdine" Type="Boolean" Nullable="false" />
+          <Property Name="importo" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="percIva" Type="Decimal" Nullable="false" Precision="5" Scale="2" />
+          <Property Name="iva" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="totale" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="UtenteCreazione" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UtenteModifica" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DataCreazione" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DataModifica" Type="DateTime" Precision="3" />
+          <Property Name="VoucherID" Type="Int32" />
+          <Property Name="ValutaID" Type="Int32" Nullable="false" />
+          <Property Name="isVerified" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="OrdiniStato" Relationship="ArubaCloudFrModel.FK_Ordini_OrdiniStato" FromRole="Ordini" ToRole="OrdiniStato" />
+          <NavigationProperty Name="utente" Relationship="ArubaCloudFrModel.FK_Ordini_utente" FromRole="Ordini" ToRole="utente" />
+          <NavigationProperty Name="Voucher" Relationship="ArubaCloudFrModel.FK_Ordini_Voucher" FromRole="Ordini" ToRole="Voucher" />
+          <NavigationProperty Name="Pagamenti" Relationship="ArubaCloudFrModel.FK_Pagamenti_Ordini" FromRole="Ordini" ToRole="Pagamenti" />
+        </EntityType>
+        <EntityType Name="OrdiniStato">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="descrizione" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Ordini" Relationship="ArubaCloudFrModel.FK_Ordini_OrdiniStato" FromRole="OrdiniStato" ToRole="Ordini" />
+        </EntityType>
+        <EntityType Name="Pagamenti">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="OperatoreID" Type="Int32" />
+          <Property Name="OrdineID" Type="Int32" />
+          <Property Name="Importo" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="TipoPagamento" Type="Int32" Nullable="false" />
+          <Property Name="RifPagamento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DataPagamento" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UtenteCreazione" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UtenteModifica" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DataCreazione" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DataModifica" Type="DateTime" Precision="3" />
+          <Property Name="ValutaID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Ordini" Relationship="ArubaCloudFrModel.FK_Pagamenti_Ordini" FromRole="Pagamenti" ToRole="Ordini" />
+          <NavigationProperty Name="PagamentiTipoPagamento" Relationship="ArubaCloudFrModel.FK_Pagamenti_PagamentiTipoPagamento" FromRole="Pagamenti" ToRole="PagamentiTipoPagamento" />
+        </EntityType>
+        <EntityType Name="PagamentiTipoPagamento">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="descrizione" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Pagamenti" Relationship="ArubaCloudFrModel.FK_Pagamenti_PagamentiTipoPagamento" FromRole="PagamentiTipoPagamento" ToRole="Pagamenti" />
+        </EntityType>
+        <EntityType Name="utente">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="stato" Type="Int32" Nullable="false" />
+          <Property Name="isAzienda" Type="Boolean" Nullable="false" />
+          <Property Name="nome" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="cognome" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ragioneSociale" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="altraFormaGiuridica" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="indirizzo" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="comune" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="cap" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="paeseId" Type="Int32" />
+          <Property Name="email" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="telefono" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="fax" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="utente1" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="password" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="dataNascita" Type="DateTime" Precision="0" />
+          <Property Name="capNascita" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="comuneNascita" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="paeseNascitaId" Type="Int32" />
+          <Property Name="TipoFormaGiuridica" Type="Int32" />
+          <Property Name="sirenSiret" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="refasso" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="numTVA" Type="String" MaxLength="13" FixedLength="false" Unicode="false" />
+          <Property Name="UtenteCreazione" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UtenteModifica" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DataCreazione" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DataModifica" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsernameReg" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UseridReg" Type="Int32" />
+          <Property Name="ValutaID" Type="Int32" />
+          <Property Name="LinguaID" Type="Int32" Nullable="false" />
+          <Property Name="AziendaID" Type="Int32" Nullable="false" />
+          <Property Name="isReseller" Type="Boolean" Nullable="false" />
+          <Property Name="CompanyidReg" Type="Int32" />
+          <Property Name="isFraudster" Type="Boolean" Nullable="false" />
+          <Property Name="isVatExempt" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Ordini" Relationship="ArubaCloudFrModel.FK_Ordini_utente" FromRole="utente" ToRole="Ordini" />
+          <NavigationProperty Name="utenteStato" Relationship="ArubaCloudFrModel.FK_utente_utenteStato" FromRole="utente" ToRole="utenteStato" />
+        </EntityType>
+        <EntityType Name="utenteStato">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="descrizione" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="utente" Relationship="ArubaCloudFrModel.FK_utente_utenteStato" FromRole="utenteStato" ToRole="utente" />
+        </EntityType>
+        <EntityType Name="Voucher">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="codice" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="importo" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="numeroUtilizzo" Type="Int32" Nullable="false" />
+          <Property Name="isForPrimoOrdine" Type="Boolean" Nullable="false" />
+          <Property Name="isForRicarica" Type="Boolean" Nullable="false" />
+          <Property Name="dataCreazione" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="dataInizioValidita" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="dataScadenza" Type="DateTime" Precision="0" />
+          <Property Name="dataUltimoUtilizzo" Type="DateTime" Precision="0" />
+          <Property Name="ValutaID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Ordini" Relationship="ArubaCloudFrModel.FK_Ordini_Voucher" FromRole="Voucher" ToRole="Ordini" />
+        </EntityType>
+        <Association Name="FK_Ordini_OrdiniStato">
+          <End Type="ArubaCloudFrModel.OrdiniStato" Role="OrdiniStato" Multiplicity="1" />
+          <End Type="ArubaCloudFrModel.Ordini" Role="Ordini" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrdiniStato">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ordini">
+              <PropertyRef Name="Stato" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ordini_utente">
+          <End Type="ArubaCloudFrModel.utente" Role="utente" Multiplicity="1" />
+          <End Type="ArubaCloudFrModel.Ordini" Role="Ordini" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="utente">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ordini">
+              <PropertyRef Name="UtenteID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Ordini_Voucher">
+          <End Type="ArubaCloudFrModel.Voucher" Role="Voucher" Multiplicity="0..1" />
+          <End Type="ArubaCloudFrModel.Ordini" Role="Ordini" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Voucher">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Ordini">
+              <PropertyRef Name="VoucherID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Pagamenti_Ordini">
+          <End Type="ArubaCloudFrModel.Ordini" Role="Ordini" Multiplicity="0..1" />
+          <End Type="ArubaCloudFrModel.Pagamenti" Role="Pagamenti" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ordini">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Pagamenti">
+              <PropertyRef Name="OrdineID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Pagamenti_PagamentiTipoPagamento">
+          <End Type="ArubaCloudFrModel.PagamentiTipoPagamento" Role="PagamentiTipoPagamento" Multiplicity="1" />
+          <End Type="ArubaCloudFrModel.Pagamenti" Role="Pagamenti" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PagamentiTipoPagamento">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Pagamenti">
+              <PropertyRef Name="TipoPagamento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_utente_utenteStato">
+          <End Type="ArubaCloudFrModel.utenteStato" Role="utenteStato" Multiplicity="1" />
+          <End Type="ArubaCloudFrModel.utente" Role="utente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="utenteStato">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="utente">
+              <PropertyRef Name="stato" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaCloudFrModelStoreContainer" CdmEntityContainer="ArubaCloudFrEntities" >
+          <EntitySetMapping Name="Ordini">
+            <EntityTypeMapping TypeName="ArubaCloudFrModel.Ordini">
+              <MappingFragment StoreEntitySet="Ordini">
+                <ScalarProperty Name="isVerified" ColumnName="isVerified" />
+                <ScalarProperty Name="ValutaID" ColumnName="ValutaID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="DataModifica" ColumnName="DataModifica" />
+                <ScalarProperty Name="DataCreazione" ColumnName="DataCreazione" />
+                <ScalarProperty Name="UtenteModifica" ColumnName="UtenteModifica" />
+                <ScalarProperty Name="UtenteCreazione" ColumnName="UtenteCreazione" />
+                <ScalarProperty Name="totale" ColumnName="totale" />
+                <ScalarProperty Name="iva" ColumnName="iva" />
+                <ScalarProperty Name="percIva" ColumnName="percIva" />
+                <ScalarProperty Name="importo" ColumnName="importo" />
+                <ScalarProperty Name="isPrimoOrdine" ColumnName="isPrimoOrdine" />
+                <ScalarProperty Name="Stato" ColumnName="Stato" />
+                <ScalarProperty Name="UtenteID" ColumnName="UtenteID" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrdiniStato">
+            <EntityTypeMapping TypeName="ArubaCloudFrModel.OrdiniStato">
+              <MappingFragment StoreEntitySet="OrdiniStato">
+                <ScalarProperty Name="descrizione" ColumnName="descrizione" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Pagamenti">
+            <EntityTypeMapping TypeName="ArubaCloudFrModel.Pagamenti">
+              <MappingFragment StoreEntitySet="Pagamenti">
+                <ScalarProperty Name="ValutaID" ColumnName="ValutaID" />
+                <ScalarProperty Name="DataModifica" ColumnName="DataModifica" />
+                <ScalarProperty Name="DataCreazione" ColumnName="DataCreazione" />
+                <ScalarProperty Name="UtenteModifica" ColumnName="UtenteModifica" />
+                <ScalarProperty Name="UtenteCreazione" ColumnName="UtenteCreazione" />
+                <ScalarProperty Name="DataPagamento" ColumnName="DataPagamento" />
+                <ScalarProperty Name="RifPagamento" ColumnName="RifPagamento" />
+                <ScalarProperty Name="TipoPagamento" ColumnName="TipoPagamento" />
+                <ScalarProperty Name="Importo" ColumnName="Importo" />
+                <ScalarProperty Name="OrdineID" ColumnName="OrdineID" />
+                <ScalarProperty Name="OperatoreID" ColumnName="OperatoreID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PagamentiTipoPagamento">
+            <EntityTypeMapping TypeName="ArubaCloudFrModel.PagamentiTipoPagamento">
+              <MappingFragment StoreEntitySet="PagamentiTipoPagamento">
+                <ScalarProperty Name="descrizione" ColumnName="descrizione" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="utente">
+            <EntityTypeMapping TypeName="ArubaCloudFrModel.utente">
+              <MappingFragment StoreEntitySet="utente">
+                <ScalarProperty Name="isVatExempt" ColumnName="isVatExempt" />
+                <ScalarProperty Name="isFraudster" ColumnName="isFraudster" />
+                <ScalarProperty Name="CompanyidReg" ColumnName="CompanyidReg" />
+                <ScalarProperty Name="isReseller" ColumnName="isReseller" />
+                <ScalarProperty Name="AziendaID" ColumnName="AziendaID" />
+                <ScalarProperty Name="LinguaID" ColumnName="LinguaID" />
+                <ScalarProperty Name="ValutaID" ColumnName="ValutaID" />
+                <ScalarProperty Name="UseridReg" ColumnName="UseridReg" />
+                <ScalarProperty Name="UsernameReg" ColumnName="UsernameReg" />
+                <ScalarProperty Name="DataModifica" ColumnName="DataModifica" />
+                <ScalarProperty Name="DataCreazione" ColumnName="DataCreazione" />
+                <ScalarProperty Name="UtenteModifica" ColumnName="UtenteModifica" />
+                <ScalarProperty Name="UtenteCreazione" ColumnName="UtenteCreazione" />
+                <ScalarProperty Name="numTVA" ColumnName="numTVA" />
+                <ScalarProperty Name="refasso" ColumnName="refasso" />
+                <ScalarProperty Name="sirenSiret" ColumnName="sirenSiret" />
+                <ScalarProperty Name="TipoFormaGiuridica" ColumnName="TipoFormaGiuridica" />
+                <ScalarProperty Name="paeseNascitaId" ColumnName="paeseNascitaId" />
+                <ScalarProperty Name="comuneNascita" ColumnName="comuneNascita" />
+                <ScalarProperty Name="capNascita" ColumnName="capNascita" />
+                <ScalarProperty Name="dataNascita" ColumnName="dataNascita" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="utente1" ColumnName="utente" />
+                <ScalarProperty Name="fax" ColumnName="fax" />
+                <ScalarProperty Name="telefono" ColumnName="telefono" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="paeseId" ColumnName="paeseId" />
+                <ScalarProperty Name="cap" ColumnName="cap" />
+                <ScalarProperty Name="comune" ColumnName="comune" />
+                <ScalarProperty Name="indirizzo" ColumnName="indirizzo" />
+                <ScalarProperty Name="altraFormaGiuridica" ColumnName="altraFormaGiuridica" />
+                <ScalarProperty Name="ragioneSociale" ColumnName="ragioneSociale" />
+                <ScalarProperty Name="cognome" ColumnName="cognome" />
+                <ScalarProperty Name="nome" ColumnName="nome" />
+                <ScalarProperty Name="isAzienda" ColumnName="isAzienda" />
+                <ScalarProperty Name="stato" ColumnName="stato" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="utenteStato">
+            <EntityTypeMapping TypeName="ArubaCloudFrModel.utenteStato">
+              <MappingFragment StoreEntitySet="utenteStato">
+                <ScalarProperty Name="descrizione" ColumnName="descrizione" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Voucher">
+            <EntityTypeMapping TypeName="ArubaCloudFrModel.Voucher">
+              <MappingFragment StoreEntitySet="Voucher">
+                <ScalarProperty Name="ValutaID" ColumnName="ValutaID" />
+                <ScalarProperty Name="dataUltimoUtilizzo" ColumnName="dataUltimoUtilizzo" />
+                <ScalarProperty Name="dataScadenza" ColumnName="dataScadenza" />
+                <ScalarProperty Name="dataInizioValidita" ColumnName="dataInizioValidita" />
+                <ScalarProperty Name="dataCreazione" ColumnName="dataCreazione" />
+                <ScalarProperty Name="isForRicarica" ColumnName="isForRicarica" />
+                <ScalarProperty Name="isForPrimoOrdine" ColumnName="isForPrimoOrdine" />
+                <ScalarProperty Name="numeroUtilizzo" ColumnName="numeroUtilizzo" />
+                <ScalarProperty Name="importo" ColumnName="importo" />
+                <ScalarProperty Name="codice" ColumnName="codice" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Nessuno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

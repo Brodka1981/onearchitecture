@@ -1,0 +1,385 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D6B2269C-BB39-49FE-B63D-8FF73B1BA529}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Workflow.Cloud</RootNamespace>
+    <AssemblyName>Aruba.Workflow.Cloud</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\CloudConfig.cs" />
+    <Compile Include="Common\CloudHelper.cs" />
+    <Compile Include="Common\CloudStateManager.cs" />
+    <Compile Include="Common\Credentials.cs" />
+    <Compile Include="Common\FPSWebApiCaller.cs" />
+    <Compile Include="Common\SetOrderDetailsHelper.cs" />
+    <Compile Include="Fatturazione\OPSetBloccoFatturazione.cs" />
+    <Compile Include="Fatturazione\WFSetBloccoFatturazione.cs" />
+    <Compile Include="Interfaces\ICustomerProvider.cs" />
+    <Compile Include="Migration\WFAddCloudUser\OPAddCloudUser.cs" />
+    <Compile Include="Migration\WFAddCloudUser\WFAddCloudUser.cs" />
+    <Compile Include="Migration\WFAddCloudServices\OPAddCloudServices.cs" />
+    <Compile Include="Migration\WFAddCloudServices\WFAddCloudServices.cs" />
+    <Compile Include="Migration\WFChangeCloudOwnership\OPChangeCloudOwnership.cs" />
+    <Compile Include="Migration\WFChangeCloudOwnership\WFChangeCloudOwnership.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="WFAbuseCloud\OPAbuseCloseSupportRequest.cs" />
+    <Compile Include="WFAbuseCloud\OPAbuseCloudMonthlyReports.cs" />
+    <Compile Include="WFAbuseCloud\OPAbuseSuspendCloudUser.cs" />
+    <Compile Include="WFAbuseCloud\OPAddAbuseCloudIP.cs" />
+    <Compile Include="WFAbuseCloud\OPAddAbuseCloudNote.cs" />
+    <Compile Include="WFAbuseCloud\OPDelAbuseCloud.cs" />
+    <Compile Include="WFAbuseCloud\OPDelAbuseCloudIP.cs" />
+    <Compile Include="WFAbuseCloud\OPDelAbuseCloudNote.cs" />
+    <Compile Include="WFAbuseCloud\OPInsertAbuseCloud.cs" />
+    <Compile Include="WFAbuseCloud\OPAbuseCloudPostSupportRequest.cs" />
+    <Compile Include="WFAbuseCloud\OPAbuseCloudPostAskmeComment.cs" />
+    <Compile Include="WFAbuseCloud\OPSetAbuseBlockVM.cs" />
+    <Compile Include="WFAbuseCloud\OPSetCloseGracefully.cs" />
+    <Compile Include="WFAbuseCloud\OPSetCloseNegative.cs" />
+    <Compile Include="WFAbuseCloud\OPUpdateAbuseCloud.cs" />
+    <Compile Include="WFAbuseCloud\OPUpdateAbuseCloudIP.cs" />
+    <Compile Include="WFAbuseCloud\OPUpdateAbuseCloudNota.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseBlockVM.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseCloseSupportRequest.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseCloseSupportRequestAsync.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseCloudMonthlyReports.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseCloudMonthlyReportsAsync.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseCloudPostAskmeCommentAsync.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseCloudPostSupportRequestAsync.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseSuspendUser.cs" />
+    <Compile Include="WFAbuseCloud\WFAddAbuseCloudIP.cs" />
+    <Compile Include="WFAbuseCloud\WFAddAbuseCloudNote.cs" />
+    <Compile Include="WFAbuseCloud\WFDelAbuseCloud.cs" />
+    <Compile Include="WFAbuseCloud\WFDelAbuseCloudIP.cs" />
+    <Compile Include="WFAbuseCloud\WFDelAbuseCloudNote.cs" />
+    <Compile Include="WFAbuseCloud\WFInsertAbuseCloud.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseCloudPostSupportRequest.cs" />
+    <Compile Include="WFAbuseCloud\WFAbuseCloudPostAskmeComment.cs" />
+    <Compile Include="WFAbuseCloud\WFSetCloseGracefully.cs" />
+    <Compile Include="WFAbuseCloud\WFSetCloseNegative.cs" />
+    <Compile Include="WFAbuseCloud\WFUpdateAbuseCloud.cs" />
+    <Compile Include="WFAbuseCloud\WFUpdateAbuseCloudIP.cs" />
+    <Compile Include="WFAbuseCloud\WFUpdateAbuseCloudNota.cs" />
+    <Compile Include="WFAutoRecharge\MakeCloudAutoRecharge\OPPayCloudAutoRecharge.cs" />
+    <Compile Include="WFAutoRecharge\MakeCloudAutoRecharge\OPPrepareCloudAutoRecharge.cs" />
+    <Compile Include="WFAutoRecharge\SetCloudAutoRecharge\OPSendMailForSetCloudAutoRecharge.cs" />
+    <Compile Include="WFAutoRecharge\SetCloudAutoRecharge\OPSetCloudAutoRecharge.cs" />
+    <Compile Include="WFAutoRecharge\MakeCloudAutoRecharge\WFMakeCloudAutoRecharge.cs" />
+    <Compile Include="WFAutoRecharge\SetCloudAutoRecharge\WFSendMailForOPSendMailForSetCloudAutoRecharge.cs" />
+    <Compile Include="WFAutoRecharge\SetCloudAutoRecharge\WFSetCloudAutoRecharge.cs" />
+    <Compile Include="WFBlackListFps\BlackListUpdaterCloudAbuse.cs" />
+    <Compile Include="WFBlackListFps\BlackListUpdaterCloudInt.cs" />
+    <Compile Include="WFBlackListFps\BlackListUpdaterLoginCloud.cs" />
+    <Compile Include="WFBlackListFps\BlackListUpdaterBase.cs" />
+    <Compile Include="WFBlackListFps\OPBlackListCommSysFps.cs" />
+    <Compile Include="WFBlackListFps\OPBlackListFpsAbuse.cs" />
+    <Compile Include="WFBlackListFps\OPBlackListFps.cs" />
+    <Compile Include="WFBlackListFps\WFBlackListFps.cs" />
+    <Compile Include="WFBlackListFps\WFBlackListFpsValidator.cs" />
+    <Compile Include="WFCambioListino\OPSendNotificationCambioListino.cs" />
+    <Compile Include="WFCambioListino\WFCambioListino.cs" />
+    <Compile Include="WFCloudPleskAutomation\OPCloudPleskAutomationController.cs" />
+    <Compile Include="WFCloudPleskAutomation\OPCloudPleskAutomationEnqueuer.cs" />
+    <Compile Include="WFCloudPleskAutomation\PleskAPI\Entities.cs" />
+    <Compile Include="WFCloudPleskAutomation\PleskAPI\PleskLicenseManager.cs" />
+    <Compile Include="WFCloudPleskAutomation\WFCloudPleskAutomationController.cs" />
+    <Compile Include="WFCloudPleskAutomation\WFCloudPleskAutomationEnqueuer.cs" />
+    <Compile Include="WFCMPFolders\OPCMPFoldersUpdate.cs" />
+    <Compile Include="WFCMPFolders\OPCMPFolders.cs" />
+    <Compile Include="WFCMPFolders\WFCMPFoldersUpdate.cs" />
+    <Compile Include="WFCMPFolders\WFCMPFolders.cs" />
+    <Compile Include="WFCompaniesCloud\OPInsertCompanySettings.cs" />
+    <Compile Include="WFCompaniesCloud\InsertCompanySettingsValidator.cs" />
+    <Compile Include="WFCompaniesCloud\UpdateCompanySettingsValidator.cs" />
+    <Compile Include="WFCompaniesCloud\OPUpdateCompanySettings.cs" />
+    <Compile Include="WFCompaniesCloud\WFInsertCompanySettings.cs" />
+    <Compile Include="WFCompaniesCloud\WFUpdateCompanySettings.cs" />
+    <Compile Include="WFEndlessUser\OPSetEndlessUser.cs" />
+    <Compile Include="WFEndlessUser\WFSetEndlessUser.cs" />
+    <Compile Include="WFFlexibleContract\OPActivateFlexibleContracts.cs" />
+    <Compile Include="WFFlexibleContract\OPCheckCommitments.cs" />
+    <Compile Include="WFFlexibleContract\OPSysIntCallback.cs" />
+    <Compile Include="WFFlexibleContract\OPUpdateFlexibleContract.cs" />
+    <Compile Include="WFFlexibleContract\OPUpdateFlexibleContractStatus.cs" />
+    <Compile Include="WFFlexibleContract\OPSaveFlexibleContract.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\InsertUpdate_StepBase.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP01_Cancellation_FlexibleContractCancellation.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP01_DurationExtension_FlexibleContractDurationExtension.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP01_TakeOver_FlexibleContractTakeOver.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP02_TakeOver_FlexibleContractTakeOver.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP06_InsertUpdate_SaveUserContacts.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP05_InsertUpdate_SendMailToDeliveryManager.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP04_InsertUpdate_CreateFlexibleContract.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP03_InsertUpdate_ActivateCloudUser.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP02_InsertUpdate_CloudUserCreation.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\OP01_InsertUpdate_Bootstrapping.cs" />
+    <Compile Include="WFFlexibleContract\SetFlexibleContractOperations\SysIntCallbackHelper.cs" />
+    <Compile Include="WFFlexibleContract\WFActivateFlexibleContracts.cs" />
+    <Compile Include="WFFlexibleContract\WFCheckCommitments.cs" />
+    <Compile Include="WFFlexibleContract\WFSetFlexibleContract_TakeOver.cs" />
+    <Compile Include="WFFlexibleContract\WFSetFlexibleContract_Cancellation.cs" />
+    <Compile Include="WFFlexibleContract\WFSetFlexibleContract_DurationExtension.cs" />
+    <Compile Include="WFFlexibleContract\WFSetFlexibleContract_InsertUpdate.cs" />
+    <Compile Include="WFFlexibleContract\WFSysIntCallback.cs" />
+    <Compile Include="WFFlexibleContract\WFUpdateFlexibleContract.cs" />
+    <Compile Include="WFFlexibleContract\WFUpdateFlexibleContractStatus.cs" />
+    <Compile Include="WFFlexibleContract\WFSaveFlexibleContract.cs" />
+    <Compile Include="WfCoupon\OpGenerateAndSendCoupon.cs" />
+    <Compile Include="WfCoupon\WfGenerateAndSendCoupon.cs" />
+    <Compile Include="WFCredit\OPMakeAutoRecharge.cs" />
+    <Compile Include="WFCredit\OPSendCreditNotification.cs" />
+    <Compile Include="WFCredit\WFCloudAutoRecharge.cs" />
+    <Compile Include="WFCredit\WFCloudCreditNotification.cs" />
+    <Compile Include="WFCredit\WFCloudCreditNotificationValidator.cs" />
+    <Compile Include="WFCustomerCloud\DeactivateCloudService\DeactivateCloudServiceValidator.cs" />
+    <Compile Include="WFInactiveUserManagement\InactiveUsersManager.cs" />
+    <Compile Include="WFInactiveUserManagement\OPUserSuspended.cs" />
+    <Compile Include="WFInactiveUserManagement\OPFirstAccessUser.cs" />
+    <Compile Include="WFInactiveUserManagement\OPUserInactivity.cs" />
+    <Compile Include="WFInactiveUserManagement\OPExtraCredit.cs" />
+    <Compile Include="WFInactiveUserManagement\OPUsersWithoutAutorecharge.cs" />
+    <Compile Include="WFInactiveUserManagement\WFInactiveUserManagement.cs" />
+    <Compile Include="WFLowCreditNotifications\OPLowCreditNotifications.cs" />
+    <Compile Include="WFLowCreditNotifications\WFLowCreditNotifications.cs" />
+    <Compile Include="WFOrder\OpReactivateSuspendedOrdersCloud.cs" />
+    <Compile Include="WFOrder\OPSuspendedOrdersCloudReport.cs" />
+    <Compile Include="WFExpireDeviceNotification\OPCloudExpireDeviceNotification.cs" />
+    <Compile Include="WFExpireDeviceNotification\WFCloudExpireDeviceNotification.cs" />
+    <Compile Include="WFOrder\WfReactivateSuspendedOrdersCloud.cs" />
+    <Compile Include="WFOrder\WfSuspendedOrdersCloudReport.cs" />
+    <Compile Include="WFProcessOverdraftOrders\OPProcessOverdraftOrders.cs" />
+    <Compile Include="WFProcessOverdraftOrders\WFProcessOverdraftOrders.cs" />
+    <Compile Include="WFResumeOverdraftOrders\OPResumeOverdraftOrders.cs" />
+    <Compile Include="WFResumeOverdraftOrders\WFResumeOverdraftOrders.cs" />
+    <Compile Include="WFSchedaProduct\OPDeleteSchedaProduct.cs" />
+    <Compile Include="WFSchedaProduct\OPInsertSchedaProduct.cs" />
+    <Compile Include="WFSchedaProduct\OPUpdateSchedaProduct.cs" />
+    <Compile Include="WFSchedaProduct\WFDeleteSchedaProduct.cs" />
+    <Compile Include="WFSchedaProduct\WFInsertSchedaProduct.cs" />
+    <Compile Include="WFSchedaProduct\WFUpdateSchedaProduct.cs" />
+    <Compile Include="WFSetOrderDetails\OPSetOrderDetails.cs" />
+    <Compile Include="WFSetOrderDetails\WFSetOrderDetails.cs" />
+    <Compile Include="WFUpdatePleskTuxCareQueue\OPUpdatePleskTuxCareQueue.cs" />
+    <Compile Include="WFUpdatePleskTuxCareQueue\WFUpdatePleskTuxCareQueue.cs" />
+    <Compile Include="WFUtils\WFCloudSafeDebit.cs" />
+    <Compile Include="WFCustomerCloud\DeactivateCloudService\OPDeactivateCloudService.cs" />
+    <Compile Include="WFCustomerCloud\DeactivateCloudService\WFDeactivateCloudService.cs" />
+    <Compile Include="WFOrder\CloudOrderDetailValidator.cs" />
+    <Compile Include="WFCustomerCloud\CloudTresholdLimitAmountValidator.cs" />
+    <Compile Include="WFCustomerCloud\CreateFriendCodeValidator.cs" />
+    <Compile Include="WFCustomerCloud\OPChangePassword.cs" />
+    <Compile Include="WFCustomerCloud\OPResetPassword.cs" />
+    <Compile Include="WFCustomerCloud\OPCreateFriendCode.cs" />
+    <Compile Include="WFCustomerCloud\OPSetSharedFriendCode.cs" />
+    <Compile Include="WFCustomerCloud\OPSetUserPassword.cs" />
+    <Compile Include="WFCustomerCloud\OPToggleSmsTresholdAlert.cs" />
+    <Compile Include="WFUtils\OPCloudSafeDebit.cs" />
+    <Compile Include="WFOrder\OPRephraseOrderCloud.cs" />
+    <Compile Include="WFOrder\OPRephraseOrdersCloud.cs" />
+    <Compile Include="WFOrder\OPUpdateCloudOrderDetail.cs" />
+    <Compile Include="WFCustomerCloud\OPUpdateCloudTresholdLimitAmount.cs" />
+    <Compile Include="WFCustomerCloud\OPUpdateUserContacts.cs" />
+    <Compile Include="WFCustomerCloud\ChangePasswordValidator.cs" />
+    <Compile Include="WFCustomerCloud\ResetPasswordValidator.cs" />
+    <Compile Include="WFCustomerCloud\SetUserPasswordValidator.cs" />
+    <Compile Include="WFCustomerCloud\ToggleSmsTresholdAlertValidator.cs" />
+    <Compile Include="WFCustomerCloud\UpdateUserContactsValidator.cs" />
+    <Compile Include="WFCustomerCloud\WFChangePassword.cs" />
+    <Compile Include="WFCustomerCloud\WFResetPassword.cs" />
+    <Compile Include="WFCustomerCloud\WFCreateFriendCode.cs" />
+    <Compile Include="WFCustomerCloud\WFSetSharedFriendCode.cs" />
+    <Compile Include="WFCustomerCloud\WFSetUserPassword.cs" />
+    <Compile Include="WFCustomerCloud\WFToggleSmsTresholdAlert.cs" />
+    <Compile Include="WFOrder\RephraseOrderEngine.cs" />
+    <Compile Include="WFOrder\WFRephraseOrderCloud.cs" />
+    <Compile Include="WFOrder\WFRephraseOrdersCloud.cs" />
+    <Compile Include="WFOrder\WFUpdateCloudOrderItemDetail.cs" />
+    <Compile Include="WFCustomerCloud\WFUpdateCloudTresholdLimitAmount.cs" />
+    <Compile Include="WFCustomerCloud\WFUpdateUserContacts.cs" />
+    <Compile Include="WFOrder\OPActivateOrdersCloud.cs" />
+    <Compile Include="WFOrder\OPSaveOrderCloud.cs" />
+    <Compile Include="WFOrder\OPSendMailForOrderCloud.cs" />
+    <Compile Include="WFOrder\VIES\OPGetCloudVatNotValid.cs" />
+    <Compile Include="WFOrder\VIES\OPSendEmailForCloudViesReport.cs" />
+    <Compile Include="WFOrder\VIES\WFSendCloudViesReport.cs" />
+    <Compile Include="WFOrder\WFActivateOrdersCloud.cs" />
+    <Compile Include="WFOrder\WFSaveOrderCloud.cs" />
+    <Compile Include="WFOrder\WFSendMailForOrderCloud.cs" />
+    <Compile Include="WFUtils\GetCloudInfo\BaseCustomerProvider.cs" />
+    <Compile Include="WFUtils\GetCloudInfo\GetCustomerRequest.cs" />
+    <Compile Include="WFUtils\OPGetCloudInfo.cs" />
+    <Compile Include="WFUtils\GetCloudInfo\ServiceCustomerProvider.cs" />
+    <Compile Include="WFUtils\GetCloudInfo\ServiceCustomerProviderResponse.cs" />
+    <Compile Include="WFUtils\GetCloudInfo\TechnorailCustomerProvider.cs" />
+    <Compile Include="WFUtils\WFGetCloudInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Aruba.Infrastructure.DAL\Aruba.Infrastructure.DAL.csproj">
+      <Project>{64EABCFB-5806-4632-A4CC-27A569D3626A}</Project>
+      <Name>Aruba.Infrastructure.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Aruba.Interfaces.PAT\Aruba.Interfaces.PAT.csproj">
+      <Project>{5CDA9B93-0A02-44EE-BE57-B0F7B5684739}</Project>
+      <Name>Aruba.Interfaces.PAT</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Aruba.Technorail.DAL\Aruba.Technorail.DAL.csproj">
+      <Project>{87AC1031-F870-4A64-9692-2EF99FED27EC}</Project>
+      <Name>Aruba.Technorail.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.DAL.Common\Aruba.DAL.Common.csproj">
+      <Project>{B6E39E06-9F6B-4B5A-BED0-C1165B5B98AE}</Project>
+      <Name>Aruba.DAL.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35D52AEF-8844-42F3-9403-B4009C5D31E8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.DTO\Aruba.Business.DTO.csproj">
+      <Project>{2c4c261c-98e3-4e8c-86c0-cb66d6b65c57}</Project>
+      <Name>Aruba.Business.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.Business.ReadModel\Aruba.Business.ReadModel.csproj">
+      <Project>{67aae350-0f6b-4731-b91d-177c9a3c523e}</Project>
+      <Name>Aruba.Business.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{aa608eec-3e50-4120-a995-92a67d3bd31f}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Askme\Aruba.Interfaces.Askme.csproj">
+      <Project>{5D4C1BFF-5A9F-46D8-BC19-D45C7CA79D20}</Project>
+      <Name>Aruba.Interfaces.Askme</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Cloud\Aruba.Interfaces.Cloud.csproj">
+      <Project>{89848306-5fa9-4d6d-8b78-cb63199a3da1}</Project>
+      <Name>Aruba.Interfaces.Cloud</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Common\Aruba.Interfaces.Common.csproj">
+      <Project>{5330D4DA-3EF0-4811-A15B-1D38B88E2C30}</Project>
+      <Name>Aruba.Interfaces.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Helpers\Aruba.Interfaces.Helpers.csproj">
+      <Project>{F9AD483F-5B46-4707-B9A5-3DC935DBF429}</Project>
+      <Name>Aruba.Interfaces.Helpers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.Model\Aruba.Interfaces.Model.csproj">
+      <Project>{d2b5669d-a496-4656-8877-2efcf66f0ed0}</Project>
+      <Name>Aruba.Interfaces.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Interfaces\Aruba.Interfaces.ReadModel\Aruba.Interfaces.ReadModel.csproj">
+      <Project>{11863d4b-7476-4c60-8bb1-70c86953a3a3}</Project>
+      <Name>Aruba.Interfaces.ReadModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Managment\Aruba.Managment.DAL\Aruba.Managment.DAL.csproj">
+      <Project>{2dffb2de-6cea-4f11-bb35-073d4b53ef82}</Project>
+      <Name>Aruba.Managment.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{a857dc0d-8d0f-434a-856d-c7aee2ecbe39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\ServiceReferences\Aruba.ServiceReferences\Aruba.ServiceReferences.csproj">
+      <Project>{C308AB2B-2453-43DF-BC6F-E1F3A17CD6D2}</Project>
+      <Name>Aruba.ServiceReferences</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.WebApi.Client\Aruba.WebApi.Client.csproj">
+      <Project>{49e4b7b8-66fe-4689-aa49-90d1eb22892f}</Project>
+      <Name>Aruba.WebApi.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebApi\Aruba.Workflow.WebApi.Entities\Aruba.Workflow.WebApi.Entities.csproj">
+      <Project>{43204437-DF7A-4F89-A851-8B9ED3EDCA00}</Project>
+      <Name>Aruba.Workflow.WebApi.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Workflow\Aruba.Workflow\Aruba.Workflow.csproj">
+      <Project>{d99e3488-925a-4c98-b5b1-4a27b24efae2}</Project>
+      <Name>Aruba.Workflow</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Aruba.Workflow.ArubaWF\Aruba.Workflow.ArubaWF.csproj">
+      <Project>{4ee29c02-9ac7-4f32-92e1-a24bf795b36a}</Project>
+      <Name>Aruba.Workflow.ArubaWF</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="Aruba.Workflow.Cloud.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <EmbeddedResource Include="Resources\AbusiAskMeBegin.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,44 @@
+USE [ArubaCommSys]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+DECLARE @ContractCode VARCHAR(32) = 'CONN_FIBRA_SUMMARY' 
+DECLARE @Text NVARCHAR(MAX) = '<a href="{0}" target="_blank">Sintesi del contratto</a>'
+DECLARE @DownloadUrl NVARCHAR(128) = 'https://mediacdn.aruba.it/MediaCDNRepository/files/9a/9a1286dc-2943-4f27-91a1-7952777899d6.pdf'
+DECLARE @Version INT = 1
+DECLARE @Language VARCHAR(2) = 'it'
+
+DECLARE @CompanyId INT = (SELECT SubjectId FROM CUST_Subjects WHERE SubjectCode = 'ARUBA')
+DECLARE @ContractId INT = (SELECT ContractID FROM LEGL_Contracts WHERE ContractCode = @ContractCode)
+DECLARE @ContractContentId INT = (SELECT ContractContentId FROM LEGL_ContractContents WHERE ContractID = @ContractId AND [Version] = @Version AND [Language] = @Language)
+
+IF @ContractId IS NULL
+BEGIN
+
+      INSERT INTO LEGL_Contracts(ContractCode, CompanyID, [Disabled])
+      VALUES (@ContractCode, @CompanyId, 0)
+
+	SET @ContractId = SCOPE_IDENTITY()
+
+END
+
+IF @ContractContentId IS NULL
+BEGIN
+
+      INSERT INTO LEGL_ContractContents(ContractID, [Version], [Language], [Text], DownloadUrl)
+      VALUES (@ContractId, @Version, @Language, @Text, @DownloadUrl)
+
+END
+ELSE
+BEGIN
+
+      UPDATE LEGL_ContractContents
+      SET [Text] = @Text, DownloadUrl = @DownloadUrl
+      WHERE ContractContentID = @ContractContentId
+
+END

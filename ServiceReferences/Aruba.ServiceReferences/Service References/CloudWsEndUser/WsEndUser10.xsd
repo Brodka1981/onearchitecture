@@ -1,0 +1,2570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="https://api.computing.cloud.it/WsEndUser" elementFormDefault="qualified" targetNamespace="https://api.computing.cloud.it/WsEndUser" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities.PrivateCloud" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/WcfPerformance.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd18" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Operations" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" />
+  <xs:element name="GetLoadBalancerLoads">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q1:LoadBalancerLoadRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoadBalancerLoadsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetLoadBalancerLoadsResult" nillable="true" type="q2:WsResultOfLoadBalancerLoads" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoadBalancerRuleStatistics">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q3:LoadBalancerRuleStatisticsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoadBalancerRuleStatisticsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetLoadBalancerRuleStatisticsResult" nillable="true" type="q4:WsResultOfLoadBalancerRuleStatistics" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerPowerOff">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="loadBalancerID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerPowerOffResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueLoadBalancerPowerOffResult" nillable="true" type="q5:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoadBalancerNotifications">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q6:LoadBalancerNotificationsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoadBalancerNotificationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetLoadBalancerNotificationsResult" nillable="true" type="q7:WsResultOfLoadBalancerNotifications" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerStart">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="loadBalancerID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerStartResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueLoadBalancerStartResult" nillable="true" type="q8:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAddLoadBalancerContacts">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q9:AddLoadBalancerContactsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAddLoadBalancerContactsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetAddLoadBalancerContactsResult" nillable="true" type="q10:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveLoadBalancerContacts">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q11:RemoveLoadBalancerContactsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveLoadBalancerContactsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetRemoveLoadBalancerContactsResult" nillable="true" type="q12:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerAddInstances">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q13:LoadBalancerInstancesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerAddInstancesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueLoadBalancerAddInstancesResult" nillable="true" type="q14:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerRemoveInstances">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q15:LoadBalancerInstancesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerRemoveInstancesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueLoadBalancerRemoveInstancesResult" nillable="true" type="q16:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetModifyLoadBalancer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q17:ModifyLoadBalancerRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetModifyLoadBalancerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetModifyLoadBalancerResult" nillable="true" type="q18:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAddLoadBalancerRule">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q19:AddLoadBalancerRuleRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAddLoadBalancerRuleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetAddLoadBalancerRuleResult" nillable="true" type="q20:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveLoadBalancerRule">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q21:RemoveLoadBalancerRuleRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveLoadBalancerRuleResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetRemoveLoadBalancerRuleResult" nillable="true" type="q22:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueReinitializeLoadBalancer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q23:SetEnqueueReinitializeLoadBalancerRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueReinitializeLoadBalancerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueReinitializeLoadBalancerResult" nillable="true" type="q24:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPreConfiguredPackages">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" minOccurs="0" name="request" nillable="true" type="q25:GetPreConfiguredPackagesRequestEntity" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPreConfiguredPackagesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPreConfiguredPackagesResult" nillable="true" type="q26:WsResultOfArrayOfCloudPackage" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAdditionalIPServices">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" minOccurs="0" name="request" nillable="true" type="q27:GetPreConfiguredPackagesRequestEntity" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAdditionalIPServicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetAdditionalIPServicesResult" nillable="true" type="q28:WsResultOfArrayOfNetworkResourceProducts" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueReinitializeServer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" minOccurs="0" name="request" nillable="true" type="q29:ReinitializeServerRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueReinitializeServerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueReinitializeServerResult" nillable="true" type="q30:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllCloudIpAddresses">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllCloudIpAddressesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetAllCloudIpAddressesResult" nillable="true" type="q31:WsResultOfArrayOfCloudIpAddress" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueSetReverseDns">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ip" nillable="true" type="xs:string" />
+        <xs:element xmlns:q32="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="hosts" nillable="true" type="q32:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueSetReverseDnsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueSetReverseDnsResult" nillable="true" type="q33:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueResetReverseDns">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q34="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ips" nillable="true" type="q34:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueResetReverseDnsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueResetReverseDnsResult" nillable="true" type="q35:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetReverseDns">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q36="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ips" nillable="true" type="q36:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetReverseDnsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetReverseDnsResult" nillable="true" type="q37:WsResultOfArrayOfReverseDns" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsLuckySmartAvailable">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsLuckySmartAvailableResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="IsLuckySmartAvailableResult" nillable="true" type="q38:WsResultOfboolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLastSoldOutSettingItemList">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLastSoldOutSettingItemListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetLastSoldOutSettingItemListResult" nillable="true" type="q39:WsResultOfArrayOfSoldOutSettingItem" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHybridLinks">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="request" nillable="true" type="q40:GetHybridLinksRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHybridLinksResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetHybridLinksResult" nillable="true" type="q41:WsResultOfPagedListOfHybridLink" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHybridLinksPricingTypes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="request" nillable="true" type="q42:GetHybridLinksPricingTypesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHybridLinksPricingTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetHybridLinksPricingTypesResult" nillable="true" type="q43:WsResultOfHybridLinksPricingTypeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueCreateHybridLink">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="request" nillable="true" type="q44:SetEnqueueCreateHybridLinkRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueCreateHybridLinkResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueCreateHybridLinkResult" nillable="true" type="q45:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueDeleteHybridLink">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="request" nillable="true" type="q46:SetEnqueueDeleteHybridLinkRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueDeleteHybridLinkResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueDeleteHybridLinkResult" nillable="true" type="q47:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedPrivateCloudsBase">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q48:GetPurchasedPrivateCloudsBaseRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedPrivateCloudsBaseResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPurchasedPrivateCloudsBaseResult" nillable="true" type="q49:WsResultOfPagedListOfPurchasedPrivateCloudsBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCountries">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCountriesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetCountriesResult" nillable="true" type="q50:WsResultOfArrayOfCountry" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSharedStoragePricingTypes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="type" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="includeUnavailable" nillable="true" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSharedStoragePricingTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetSharedStoragePricingTypesResult" nillable="true" type="q51:WsResultOfArrayOfSharedStorageResourcesProduct" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSharedStorageDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="sharedStorageID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSharedStorageDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetSharedStorageDetailsResult" nillable="true" type="q52:WsResultOfSharedStorageDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RenameHybridLink">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="request" nillable="true" type="q53:RenameHybridLinkRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RenameHybridLinkResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="RenameHybridLinkResult" nillable="true" type="q54:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PlannedChangePrivateCloudWindowsLicenseDeletion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="request" nillable="true" type="q55:PlannedChangePrivateCloudWindowsLicenseDeletionRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PlannedChangePrivateCloudWindowsLicenseDeletionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="PlannedChangePrivateCloudWindowsLicenseDeletionResult" nillable="true" type="q56:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PlannedChangePrivateCloudLicenseDeletion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q57:PlannedChangePrivateCloudLicenseDeletionRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PlannedChangePrivateCloudLicenseDeletionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q58="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="PlannedChangePrivateCloudLicenseDeletionResult" nillable="true" type="q58:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangePrivateCloudPassword">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q59="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q59:ChangePrivateCloudPasswordRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangePrivateCloudPasswordResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q60="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="ChangePrivateCloudPasswordResult" nillable="true" type="q60:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeZertoPassword">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q61="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q61:ChangeZertoPasswordRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeZertoPasswordResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q62="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="ChangeZertoPasswordResult" nillable="true" type="q62:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualMachinePricingTypes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q63="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q63:GetVirtualMachinePricingTypesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualMachinePricingTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q64="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVirtualMachinePricingTypesResult" nillable="true" type="q64:WsResultOfArrayOfVirtualMachinePricingType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueModifyVirtualMachinePackage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q65="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q65:SetEnqueueModifyVirtualMachinePackageRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueModifyVirtualMachinePackageResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q66="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueModifyVirtualMachinePackageResult" nillable="true" type="q66:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ServerPlannedChangeDeletion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q67="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q67:PlannedChangeDeletionRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ServerPlannedChangeDeletionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q68="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="ServerPlannedChangeDeletionResult" nillable="true" type="q68:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorTemplatesPriority">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorTemplatesPriorityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q69="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetHypervisorTemplatesPriorityResult" nillable="true" type="q69:WsResultOfHypervisorTemplatesPriority" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorTemplates">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q70="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q70:GetHypervisorTemplatesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorTemplatesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q71="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetHypervisorTemplatesResult" nillable="true" type="q71:WsResultOfPagedListOfHypervisorTemplate" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorTemplateDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="templateID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorTemplateDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q72="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetHypervisorTemplateDetailsResult" nillable="true" type="q72:WsResultOfHypervisorTemplateDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudPricingTypes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q73="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities.PrivateCloud" minOccurs="0" name="request" nillable="true" type="q73:GetPrivateCloudPricingTypesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudPricingTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPrivateCloudPricingTypesResult" nillable="true" type="q74:WsResultOfArrayOfPrivateCloudPricingType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudResources">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q75="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities.PrivateCloud" minOccurs="0" name="request" nillable="true" type="q75:GetPrivateCloudResourcesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudResourcesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q76="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPrivateCloudResourcesResult" nillable="true" type="q76:WsResultOfPagedListOfPrivateCloudResources" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudCustomProducts">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q77="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities.PrivateCloud" minOccurs="0" name="request" nillable="true" type="q77:GetPrivateCloudResourcesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudCustomProductsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q78="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPrivateCloudCustomProductsResult" nillable="true" type="q78:WsResultOfPagedListOfCloudCustomProduct" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPublicVLanForUser">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPublicVLanForUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPublicVLanForUserResult" nillable="true" type="q79:WsResultOfPublicVLanForUserResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ManageIP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q80:ManageIPRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ManageIPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q81="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="ManageIPResult" nillable="true" type="q81:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudNamingBlacklists">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudNamingBlacklistsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPrivateCloudNamingBlacklistsResult" nillable="true" type="q82:WsResultOfPrivateCloudNamingBlacklistsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelDeleteVirtualMachine">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelDeleteVirtualMachineResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="CancelDeleteVirtualMachineResult" nillable="true" type="q83:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateVPCUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q84="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q84:CreateVPCUserRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateVPCUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q85="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="CreateVPCUserResult" nillable="true" type="q85:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVPCUsers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q86="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q86:GetVPCUsersRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVPCUsersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q87="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVPCUsersResult" nillable="true" type="q87:WsResultOfPagedListOfGetVPCUsersResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RequestVPCUserOtpToken">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q88="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q88:RequestVPCUserOtpTokenRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RequestVPCUserOtpTokenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q89="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="RequestVPCUserOtpTokenResult" nillable="true" type="q89:WsResultOfRequestVPCUserOtpTokenResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetVPCOtpStatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q90="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q90:SetVPCOtpStatusRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetVPCOtpStatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q91="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetVPCOtpStatusResult" nillable="true" type="q91:WsResultOfSetVPCOtpStatusResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResetVPCUserPassword">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q92="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q92:ResetVPCUserPasswordRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ResetVPCUserPasswordResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q93="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="ResetVPCUserPasswordResult" nillable="true" type="q93:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteVPCUser">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q94="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q94:DeleteVPCUserRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeleteVPCUserResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q95="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="DeleteVPCUserResult" nillable="true" type="q95:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyVPCUserOtp">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q96="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q96:VerifyVPCUserOtpRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyVPCUserOtpResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q97="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="VerifyVPCUserOtpResult" nillable="true" type="q97:WsResultOfVerifyVPCUserOtpResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SyncVPCUserOtpToken">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q98="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q98:SyncVPCUserOtpTokenRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SyncVPCUserOtpTokenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q99="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SyncVPCUserOtpTokenResult" nillable="true" type="q99:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RemoveOldIpFromVPS">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q100="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q100:RemoveOldIpFromVPSRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RemoveOldIpFromVPSResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q101="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="RemoveOldIpFromVPSResult" nillable="true" type="q101:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserAuthenticationToken">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q102="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="userAuthenticationTokenRequest" nillable="true" type="q102:GetUserAuthenticationTokenRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserAuthenticationTokenResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q103="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetUserAuthenticationTokenResult" nillable="true" type="q103:WsResultOfUserToken" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCompanyByUrl">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="url" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCompanyByUrlResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q104="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetCompanyByUrlResult" nillable="true" type="q104:WsResultOfCompanySettings" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorTypes">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q105="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetHypervisorTypesResult" nillable="true" type="q105:WsResultOfArrayOfHypervisor" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisors">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q106="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetHypervisorsResult" nillable="true" type="q106:WsResultOfArrayOfHypervisor" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetApplianceTypes">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetApplianceTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q107="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetApplianceTypesResult" nillable="true" type="q107:WsResultOfArrayOfApplianceType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllTags">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q108="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="resType" type="q108:ResourceTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllTagsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q109="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetAllTagsResult" nillable="true" type="q109:WsResultOfArrayOfCloudTag" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q110="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="hypervisorType" type="q110:HypervisorTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHypervisorDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q111="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetHypervisorDetailsResult" nillable="true" type="q111:WsResultOfHypervisor" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualDatacenter">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualDatacenterResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVirtualDatacenterResult" nillable="true" type="q112:WsResultOfVirtualDatacenter" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualDatacenterCost">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualDatacenterCostResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVirtualDatacenterCostResult" nillable="true" type="q113:WsResultOfVirtualDatacenterCost" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="statusId" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q114="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetServersResult" nillable="true" type="q114:WsResultOfArrayOfServer" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServersList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q115="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q115:GetServersListRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServersListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q116="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetServersListResult" nillable="true" type="q116:WsResultOfArrayOfServerDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPagedServersList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q117="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q117:GetPagedServersListRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPagedServersListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q118="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPagedServersListResult" nillable="true" type="q118:WsResultOfPagedListOfServerBase" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServerDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServerDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q119="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetServerDetailsResult" nillable="true" type="q119:WsResultOfServerDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCredit">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCreditResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q120="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetCreditResult" nillable="true" type="q120:WsResultOfCredit" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPriceList">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPriceListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q121="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPriceListResult" nillable="true" type="q121:WsResultOfArrayOfPriceList" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedVLans">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedVLansResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q122="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPurchasedVLansResult" nillable="true" type="q122:WsResultOfArrayOfVLan" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedIpAddresses">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedIpAddressesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q123="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPurchasedIpAddressesResult" nillable="true" type="q123:WsResultOfArrayOfIPAddress" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetOpenStackFlavors">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q124="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="request" nillable="true" type="q124:GetOpenStackFlavorsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetOpenStackFlavorsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q125="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetOpenStackFlavorsResult" nillable="true" type="q125:WsResultOfArrayOfOpenStackFlavor" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetJobs">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetJobsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q126="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetJobsResult" nillable="true" type="q126:WsResultOfArrayOfJob" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLogs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" nillable="true" type="xs:int" />
+        <xs:element minOccurs="0" name="from" nillable="true" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="to" nillable="true" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLogsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q127="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetLogsResult" nillable="true" type="q127:WsResultOfArrayOfLog" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetOperationsLog">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q128="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" minOccurs="0" name="operationsLogRequest" nillable="true" type="q128:GetOperationsLogRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetOperationsLogResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q129="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetOperationsLogResult" nillable="true" type="q129:WsResultOfArrayOfPlatformOperationLog" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDatacenterConfigurations">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDatacenterConfigurationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q130="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetDatacenterConfigurationsResult" nillable="true" type="q130:WsResultOfArrayOfDatacenterConfig" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomVirtualDisks">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q131="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="hypervisorType" type="q131:HypervisorTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomVirtualDisksResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q132="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetCustomVirtualDisksResult" nillable="true" type="q132:WsResultOfArrayOfCustomVirtualDisk" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetIsos">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetIsosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q133="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetIsosResult" nillable="true" type="q133:WsResultOfArrayOfIsoDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserInfo">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserInfoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q134="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetUserInfoResult" nillable="true" type="q134:WsResultOfUserInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedFTP">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedFTPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q135="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPurchasedFTPResult" nillable="true" type="q135:WsResultOfFTP" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNews">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="language" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNewsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q136="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetNewsResult" nillable="true" type="q136:WsResultOfArrayOfNews" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetScheduledOperations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q137="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q137:GetScheduledOperationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetScheduledOperationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q138="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetScheduledOperationsResult" nillable="true" type="q138:WsResultOfArrayOfScheduledOperation" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServerSchedulesLogs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q139="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q139:GetServerSchedulesLogsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServerSchedulesLogsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q140="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetServerSchedulesLogsResult" nillable="true" type="q140:WsResultOfArrayOfScheduleLog" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSchedulerDataTypes">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSchedulerDataTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q141="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetSchedulerDataTypesResult" nillable="true" type="q141:WsResultOfSchedulerDataTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTemplateDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="templateID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTemplateDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q142="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetTemplateDetailsResult" nillable="true" type="q142:WsResultOfTemplateDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTemplateCategories">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTemplateCategoriesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q143="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetTemplateCategoriesResult" nillable="true" type="q143:WsResultOfTemplateCategories" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTemplateLicenses">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q144="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" minOccurs="0" name="req" nillable="true" type="q144:GetTemplateLicensesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTemplateLicensesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q145="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetTemplateLicensesResult" nillable="true" type="q145:WsResultOfPagedListOfTemplateLicenseInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailablePersonalTemplates">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailablePersonalTemplatesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q146="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetAvailablePersonalTemplatesResult" nillable="true" type="q146:WsResultOfArrayOfPersonalTemplate" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSystemStatusHistory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q147="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="systemStatusHistoryRequest" nillable="true" type="q147:SystemStatusHistoryRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSystemStatusHistoryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q148="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetSystemStatusHistoryResult" nillable="true" type="q148:WsResultOfSystemStatusHistory" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSharedStorages">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q149="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="pagination" nillable="true" type="q149:Pagination" />
+        <xs:element xmlns:q150="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="sorting" nillable="true" type="q150:Sorting" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSharedStoragesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q151="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetSharedStoragesResult" nillable="true" type="q151:WsResultOfPagedListOfSharedStorage" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAdditionalServices">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q152="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" minOccurs="0" name="operationRequest" nillable="true" type="q152:GetAdditionalServicesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAdditionalServicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q153="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetAdditionalServicesResult" nillable="true" type="q153:WsResultOfArrayOfAdditionalServiceDescriptor" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedAdditionalServices">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q154="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" minOccurs="0" name="operationRequest" nillable="true" type="q154:GetPurchasedAdditionalServicesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedAdditionalServicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q155="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPurchasedAdditionalServicesResult" nillable="true" type="q155:WsResultOfArrayOfPurchasedAdditionalService" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRemoteAccessUrl">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q156="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q156:GetRemoteAccessUrlRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRemoteAccessUrlResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q157="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetRemoteAccessUrlResult" nillable="true" type="q157:WsResultOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRemoteAccessUrlEx">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q158="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q158:GetRemoteAccessUrlRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRemoteAccessUrlExResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q159="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetRemoteAccessUrlExResult" nillable="true" type="q159:WsResultOfRemoteAccessDto" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRemoteAccessUrlAsyncResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="requestID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRemoteAccessUrlAsyncResponseResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q160="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetRemoteAccessUrlAsyncResponseResult" nillable="true" type="q160:WsResultOfRemoteAccessAsyncResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVMPerformance">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="VmID" type="xs:int" />
+        <xs:element xmlns:q161="http://schemas.datacontract.org/2004/07/WcfPerformance.Entities" minOccurs="0" name="infoTypes" nillable="true" type="q161:VMPInformationType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVMPerformanceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q162="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVMPerformanceResult" nillable="true" type="q162:WsResultOfVMPerformanceResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVMPerformances">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q163="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="VmIDs" nillable="true" type="q163:ArrayOfint" />
+        <xs:element xmlns:q164="http://schemas.datacontract.org/2004/07/WcfPerformance.Entities" minOccurs="0" name="infoTypes" nillable="true" type="q164:VMPInformationType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVMPerformancesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q165="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVMPerformancesResult" nillable="true" type="q165:WsResultOfArrayOfVMPerformanceResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVMMetrics">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q166="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Operations" minOccurs="0" name="infoTypes" nillable="true" type="q166:ArrayOfGetVMMetricsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVMMetricsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q167="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVMMetricsResult" nillable="true" type="q167:WsResultOfArrayOfVMMetricsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualMachineCost">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q168="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="server" nillable="true" type="q168:NewServer" />
+        <xs:element minOccurs="0" name="virtualMachineID" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualMachineCostResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q169="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVirtualMachineCostResult" nillable="true" type="q169:WsResultOfVirtualMachineCost" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualMachineResourcesProducts">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q170="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q170:GetVirtualMachineResourcesProductsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVirtualMachineResourcesProductsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q171="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVirtualMachineResourcesProductsResult" nillable="true" type="q171:WsResultOfPagedListOfVirtualMachineResourcesProducts" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckEnqueueServerCreation">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckEnqueueServerCreationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q172="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="CheckEnqueueServerCreationResult" nillable="true" type="q172:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerCreation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q173="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="server" nillable="true" type="q173:NewServer" />
+        <xs:element xmlns:q174="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="surveyanswers" nillable="true" type="q174:ArrayOfSurveyAnswer" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerCreationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q175="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerCreationResult" nillable="true" type="q175:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerCreationEx">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q176="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="server" nillable="true" type="q176:NewServer" />
+        <xs:element xmlns:q177="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="surveyanswers" nillable="true" type="q177:ArrayOfSurveyAnswer" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerCreationExResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q178="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerCreationExResult" nillable="true" type="q178:WsResultOfSetEnqueueServerCreationResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerUpdate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q179="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="server" nillable="true" type="q179:ServerUpdate" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerUpdateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q180="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerUpdateResult" nillable="true" type="q180:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerStart">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerStartResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q181="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerStartResult" nillable="true" type="q181:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerStop">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerStopResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q182="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerStopResult" nillable="true" type="q182:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerDeletion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+        <xs:element minOccurs="0" name="removeIP" type="xs:boolean" />
+        <xs:element minOccurs="0" name="now" type="xs:boolean" />
+        <xs:element minOccurs="0" name="migrateIP" nillable="true" type="xs:boolean" />
+        <xs:element xmlns:q183="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="surveyanswers" nillable="true" type="q183:ArrayOfSurveyAnswer" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerDeletionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q184="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerDeletionResult" nillable="true" type="q184:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerReset">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerResetResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q185="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerResetResult" nillable="true" type="q185:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerRestart">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerRestartResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q186="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerRestartResult" nillable="true" type="q186:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerPowerOff">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerPowerOffResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q187="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerPowerOffResult" nillable="true" type="q187:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerArchiviation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerArchiviationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q188="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerArchiviationResult" nillable="true" type="q188:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerRestore">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q189="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="server" nillable="true" type="q189:ServerRestore" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerRestoreResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q190="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerRestoreResult" nillable="true" type="q190:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRenameServer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+        <xs:element minOccurs="0" name="serverName" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRenameServerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q191="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetRenameServerResult" nillable="true" type="q191:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueMountDvdIso">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q192="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="iso" nillable="true" type="q192:NewIso" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueMountDvdIsoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q193="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueMountDvdIsoResult" nillable="true" type="q193:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueUnmountDvdIso">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueUnmountDvdIsoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q194="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueUnmountDvdIsoResult" nillable="true" type="q194:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueVirtualDiskExport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q195="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="disk" nillable="true" type="q195:ExportVirtualDisk" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueVirtualDiskExportResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q196="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueVirtualDiskExportResult" nillable="true" type="q196:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueVirtualDiskManage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+        <xs:element xmlns:q197="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="disk" nillable="true" type="q197:VirtualDiskUpdate" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueVirtualDiskManageResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q198="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueVirtualDiskManageResult" nillable="true" type="q198:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerSnapshot">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+        <xs:element xmlns:q199="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="snapshotOperation" type="q199:SnapshotOperationTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueServerSnapshotResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q200="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueServerSnapshotResult" nillable="true" type="q200:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePersonalTemplateCreation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q201="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="template" nillable="true" type="q201:NewPersonalTemplate" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePersonalTemplateCreationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q202="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueuePersonalTemplateCreationResult" nillable="true" type="q202:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetChangeNoteServer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverId" type="xs:int" />
+        <xs:element minOccurs="0" name="note" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetChangeNoteServerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q203="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetChangeNoteServerResult" nillable="true" type="q203:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetPurchaseIpAddress">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="clusterGroupTypeId" nillable="true" type="xs:int" />
+        <xs:element minOccurs="0" name="publicVLanId" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetPurchaseIpAddressResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q204="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetPurchaseIpAddressResult" nillable="true" type="q204:WsResultOfIPAddress" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveIpAddress">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ipAddressResourceId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveIpAddressResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q205="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetRemoveIpAddressResult" nillable="true" type="q205:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueAssociateIpAddress">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q206="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ipRequest" nillable="true" type="q206:IpAddressesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueAssociateIpAddressResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q207="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueAssociateIpAddressResult" nillable="true" type="q207:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueDeassociateIpAddress">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q208="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ipRequest" nillable="true" type="q208:IpAddressesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueDeassociateIpAddressResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q209="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueDeassociateIpAddressResult" nillable="true" type="q209:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetPurchaseVLan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="vLanName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="clusterGroupTypeID" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetPurchaseVLanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q210="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetPurchaseVLanResult" nillable="true" type="q210:WsResultOfVLan" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveVLan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="vLanResourceId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveVLanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q211="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetRemoveVLanResult" nillable="true" type="q211:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRenameVLan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="vLanResourceId" type="xs:int" />
+        <xs:element minOccurs="0" name="vLanName" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRenameVLanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q212="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetRenameVLanResult" nillable="true" type="q212:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueAssociateVLan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q213="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="vlanRequest" nillable="true" type="q213:SetVlanRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueAssociateVLanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q214="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueAssociateVLanResult" nillable="true" type="q214:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueDeassociateVLan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q215="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="vlanRequest" nillable="true" type="q215:VlanRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueDeassociateVLanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q216="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueDeassociateVLanResult" nillable="true" type="q216:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueCreateFTPAccount">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueCreateFTPAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q217="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueCreateFTPAccountResult" nillable="true" type="q217:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueResizeFTPAccount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="FtpSize" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueResizeFTPAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q218="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueResizeFTPAccountResult" nillable="true" type="q218:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetReadNews">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="newsID" type="xs:int" />
+        <xs:element xmlns:q219="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="senderType" type="q219:NewsSenderTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetReadNewsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q220="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetReadNewsResult" nillable="true" type="q220:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAddServerScheduledOperation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q221="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q221:SetAddScheduledOperationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAddServerScheduledOperationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q222="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetAddServerScheduledOperationResult" nillable="true" type="q222:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpdateServerScheduledOperation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q223="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q223:SetUpdateScheduledOperationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpdateServerScheduledOperationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q224="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetUpdateServerScheduledOperationResult" nillable="true" type="q224:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveServerScheduledOperation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q225="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q225:SetRemoveScheduledOperationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemoveServerScheduledOperationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q226="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetRemoveServerScheduledOperationResult" nillable="true" type="q226:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePurchaseSharedStorage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q227="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" minOccurs="0" name="operationRequest" nillable="true" type="q227:EnqueuePurchaseSharedStorageRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePurchaseSharedStorageResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q228="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueuePurchaseSharedStorageResult" nillable="true" type="q228:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueRemoveSharedStorage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q229="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" minOccurs="0" name="operationRequest" nillable="true" type="q229:EnqueueRemoveSharedStorageRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueRemoveSharedStorageResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q230="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueRemoveSharedStorageResult" nillable="true" type="q230:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueModifySharedStorage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q231="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" minOccurs="0" name="operationRequest" nillable="true" type="q231:EnqueueModifySharedStorageRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueModifySharedStorageResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q232="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueModifySharedStorageResult" nillable="true" type="q232:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueAddIQNSharedStorage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q233="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" minOccurs="0" name="operationRequest" nillable="true" type="q233:EnqueueAddIQNSharedStorageRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueAddIQNSharedStorageResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q234="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueAddIQNSharedStorageResult" nillable="true" type="q234:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueRemoveIQNSharedStorage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q235="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" minOccurs="0" name="operationRequest" nillable="true" type="q235:EnqueueRemoveIQNSharedStorageRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueRemoveIQNSharedStorageResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q236="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueRemoveIQNSharedStorageResult" nillable="true" type="q236:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRenameSharedStorage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q237="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SharedStorage" minOccurs="0" name="operationRequest" nillable="true" type="q237:RenameSharedStorageRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRenameSharedStorageResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q238="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetRenameSharedStorageResult" nillable="true" type="q238:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpdatePersonalTemplate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q239="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="template" nillable="true" type="q239:UpdatePersonalTemplate" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpdatePersonalTemplateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q240="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetUpdatePersonalTemplateResult" nillable="true" type="q240:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemovePersonalTemplate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="templateID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetRemovePersonalTemplateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q241="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetRemovePersonalTemplateResult" nillable="true" type="q241:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetPurchasedAdditionalServices">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q242="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.AdditionalServices" minOccurs="0" name="operationRequest" nillable="true" type="q242:SetPurchasedAdditionalServicesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetPurchasedAdditionalServicesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q243="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetPurchasedAdditionalServicesResult" nillable="true" type="q243:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetControlToolActive">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetControlToolActiveResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q244="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetControlToolActiveResult" nillable="true" type="q244:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetControlToolDisable">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetControlToolDisableResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q245="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetControlToolDisableResult" nillable="true" type="q245:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetControlToolCheck">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetControlToolCheckResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q246="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetControlToolCheckResult" nillable="true" type="q246:WsResultOfboolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetControlToolActivationRequests">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetControlToolActivationRequestsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q247="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetControlToolActivationRequestsResult" nillable="true" type="q247:WsResultOfArrayOfControlToolActivationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetControlToolActivationRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q248="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serverIDs" nillable="true" type="q248:ArrayOfint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetControlToolActivationRequestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q249="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetControlToolActivationRequestResult" nillable="true" type="q249:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNetworkAdapterConfiguration">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverID" type="xs:int" />
+        <xs:element minOccurs="0" name="networkAdapter" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNetworkAdapterConfigurationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q250="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetNetworkAdapterConfigurationResult" nillable="true" type="q250:WsResultOfNetworkAdapterEntity" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetControlToolCommandResult">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverID" type="xs:int" />
+        <xs:element minOccurs="0" name="command" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetControlToolCommandResultResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q251="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetControlToolCommandResultResult" nillable="true" type="q251:WsResultOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueUpdateControlTool">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serverID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueUpdateControlToolResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q252="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueUpdateControlToolResult" nillable="true" type="q252:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetScheduleOccurrences">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q253="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="operationRequest" nillable="true" type="q253:GetScheduleOccurrencesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetScheduleOccurrencesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q254="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetScheduleOccurrencesResult" nillable="true" type="q254:WsResultOfArrayOfScheduledOperationOccurrence" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVDCGraph">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVDCGraphResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q255="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetVDCGraphResult" nillable="true" type="q255:WsResultOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAddVDCGraph">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="jsonSerialization" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAddVDCGraphResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q256="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetAddVDCGraphResult" nillable="true" type="q256:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpdateVDCGraph">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="jsonSerialization" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpdateVDCGraphResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q257="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetUpdateVDCGraphResult" nillable="true" type="q257:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAssistanceLanguages">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAssistanceLanguagesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q258="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetAssistanceLanguagesResult" nillable="true" type="q258:WsResultOfArrayOfLanguages" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAssistanceLanguagesList">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAssistanceLanguagesListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q259="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetAssistanceLanguagesListResult" nillable="true" type="q259:WsResultOfArrayOfLanguages" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpdateAssistanceRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q260="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="assistanceRequest" nillable="true" type="q260:UpdateAssistanceRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetUpdateAssistanceRequestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q261="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetUpdateAssistanceRequestResult" nillable="true" type="q261:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAssistanceRequestDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="requestID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAssistanceRequestDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q262="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetAssistanceRequestDetailsResult" nillable="true" type="q262:WsResultOfAssistanceRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAssistanceQuotationAcceptance">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="quotationID" type="xs:int" />
+        <xs:element xmlns:q263="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="status" type="q263:AssistanceRequestQuotationAcceptanceStatus" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetAssistanceQuotationAcceptanceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q264="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetAssistanceQuotationAcceptanceResult" nillable="true" type="q264:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetSendAssistanceRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q265="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="request" nillable="true" type="q265:SendAssistanceRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetSendAssistanceRequestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q266="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetSendAssistanceRequestResult" nillable="true" type="q266:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetInsertAssistanceRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q267="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="newAssistanceRequest" nillable="true" type="q267:NewAssistanceRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetInsertAssistanceRequestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q268="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetInsertAssistanceRequestResult" nillable="true" type="q268:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserAssistanceRequests">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="DateStart" nillable="true" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="DateEnd" nillable="true" type="xs:dateTime" />
+        <xs:element xmlns:q269="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="status" nillable="true" type="q269:AssistanceRequestStatus" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUserAssistanceRequestsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q270="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetUserAssistanceRequestsResult" nillable="true" type="q270:WsResultOfArrayOfAssistanceRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePurchasePrivateCloud">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q271="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q271:PurchasePrivateCloudRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePurchasePrivateCloudResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q272="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueuePurchasePrivateCloudResult" nillable="true" type="q272:WsResultOfPurchasePrivateCloudResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudResourcesTypes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q273="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q273:PrivateCloudResourcesTypesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudResourcesTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q274="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPrivateCloudResourcesTypesResult" nillable="true" type="q274:WsResultOfArrayOfPrivateCloudResurcesTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudResourcesTypes2">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q275="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="request" nillable="true" type="q275:GetPrivateCloudResourcesTypesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudResourcesTypes2Response">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q276="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPrivateCloudResourcesTypes2Result" nillable="true" type="q276:WsResultOfPrivateCloudResurcesTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedPrivateClouds">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedPrivateCloudsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q277="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPurchasedPrivateCloudsResult" nillable="true" type="q277:WsResultOfPrivateCloudEntities" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedPrivateCloudDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="privateCloudID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedPrivateCloudDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q278="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPurchasedPrivateCloudDetailsResult" nillable="true" type="q278:WsResultOfPrivateCloudEntityDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedPrivateCloudDetails2">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q279="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="request" nillable="true" type="q279:GetPurchasedPrivateCloudDetailsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPurchasedPrivateCloudDetails2Response">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q280="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPurchasedPrivateCloudDetails2Result" nillable="true" type="q280:WsResultOfPrivateCloudEntityDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueModifyPrivateCloudResources">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q281="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="request" nillable="true" type="q281:ModifyPrivateCloudResources" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueModifyPrivateCloudResourcesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q282="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueModifyPrivateCloudResourcesResult" nillable="true" type="q282:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePrivateCloudDeletion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="privateCloudID" type="xs:int" />
+        <xs:element minOccurs="0" name="Now" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePrivateCloudDeletionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q283="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueuePrivateCloudDeletionResult" nillable="true" type="q283:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelDeletePrivateCloudInstance">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="privateCloudID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelDeletePrivateCloudInstanceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q284="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="CancelDeletePrivateCloudInstanceResult" nillable="true" type="q284:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePrivateCloudActivation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="privateCloudID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueuePrivateCloudActivationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q285="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueuePrivateCloudActivationResult" nillable="true" type="q285:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudOrganizations">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudOrganizationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q286="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPrivateCloudOrganizationsResult" nillable="true" type="q286:WsResultOfArrayOfPrivateCloudOrganizationBaseInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudOrganizationDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q287="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q287:PrivateCloudOrganizationDetailsRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPrivateCloudOrganizationDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q288="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetPrivateCloudOrganizationDetailsResult" nillable="true" type="q288:WsResultOfPrivateCloudOrganizationDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHybridLinksbyOrg">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q289="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q289:HybridLinkbyOrgRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetHybridLinksbyOrgResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q290="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetHybridLinksbyOrgResult" nillable="true" type="q290:WsResultOfArrayOfHybridLinkbyOrg" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivatedPrivateCloudFeatures">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q291="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q291:ActivatedPrivateCloudFeaturesRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivatedPrivateCloudFeaturesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q292="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetActivatedPrivateCloudFeaturesResult" nillable="true" type="q292:WsResultOfArrayOfActivatedFeaturesOnDatacenter" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueModifyPrivateCloudOrganization">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q293="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="request" nillable="true" type="q293:SetEnqueueModifyPrivateCloudOrganizationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueModifyPrivateCloudOrganizationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q294="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueModifyPrivateCloudOrganizationResult" nillable="true" type="q294:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerCreation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q295="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="request" nillable="true" type="q295:LoadBalancerCreationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerCreationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q296="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueLoadBalancerCreationResult" nillable="true" type="q296:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerDeletion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="loadBalancerID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEnqueueLoadBalancerDeletionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q297="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="SetEnqueueLoadBalancerDeletionResult" nillable="true" type="q297:WsResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoadBalancers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q298="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" minOccurs="0" name="filter" nillable="true" type="q298:LoadBalancersFilter" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetLoadBalancersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q299="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="GetLoadBalancersResult" nillable="true" type="q299:WsResultOfArrayOfLoadBalancer" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

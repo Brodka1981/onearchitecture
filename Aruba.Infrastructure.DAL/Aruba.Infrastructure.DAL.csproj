@@ -1,0 +1,367 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{64EABCFB-5806-4632-A4CC-27A569D3626A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Infrastructure.DAL</RootNamespace>
+    <AssemblyName>Aruba.Infrastructure.DAL</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ArubaConfigFullDAL.cs" />
+    <Compile Include="ArubaNotificationFullDAL.cs" />
+    <Compile Include="ArubaNotificationReadDAL.cs" />
+    <Compile Include="ArubaRegistryFullDAL.cs" />
+    <Compile Include="ArubaCommSysFullDAL.cs" />
+    <Compile Include="ArubaConfigReadDAL.cs" />
+    <Compile Include="ArubaRegistryReadDAL.cs" />
+    <Compile Include="ArubaCommSysReadDAL.cs" />
+    <Compile Include="ArubaWebApiLogReadDAL.cs" />
+    <Compile Include="ArubaWebApiLogFullDAL.cs" />
+    <Compile Include="ArubaMessageBrokerFullDAL.cs" />
+    <Compile Include="ArubaMessageBrokerReadDAL.cs" />
+    <Compile Include="Contexts\ArubaInfrastructureCommSys.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureCommSys.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureCommSys.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureCommSys.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureCommSys.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureConfig.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureConfig.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureConfig.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureConfig.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureConfig.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureConfig.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureConfigEntities.cs" />
+    <Compile Include="Contexts\ArubaInfrastructureNotification.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureNotification.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureNotification.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureNotification.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureNotification.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureNotificationEntities.cs" />
+    <Compile Include="Contexts\ArubaInfrastructureRegistryEntities.cs" />
+    <Compile Include="Contexts\ArubaInfrastructureMessageBroker.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureMessageBroker.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureMessageBroker.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureMessageBroker.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureMessageBroker.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureMessageBroker.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureCommSysEntities.cs" />
+    <Compile Include="Contexts\ArubaInfrastructureRegistry.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureRegistry.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureRegistry.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureRegistry.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureRegistry.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureWebApiLog.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureWebApiLog.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureWebApiLog.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureWebApiLog.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureWebApiLog.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArubaInfrastructureWebApiLog.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\ArubaInfrastructureWebApiLogEntities.cs" />
+    <Compile Include="Contexts\ArubaInfrastructureMessageBrokerEntities.cs" />
+    <Compile Include="Contexts\Infrastructure_GetOperations_Result.cs">
+      <DependentUpon>ArubaInfrastructureRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Infrastructure_GetOperatorSubjects_Result.cs">
+      <DependentUpon>ArubaInfrastructureCommSys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Infrastructure_GetPermissions_Result.cs">
+      <DependentUpon>ArubaInfrastructureRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Infrastructure_GetRoles_Result.cs">
+      <DependentUpon>ArubaInfrastructureRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Infrastructure_GetUserById_Result.cs">
+      <DependentUpon>ArubaInfrastructureRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Infrastructure_GetUserByUsername_Result.cs">
+      <DependentUpon>ArubaInfrastructureRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Infrastructure_GetUserRoles_Result.cs">
+      <DependentUpon>ArubaInfrastructureRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\Infrastructure_GetUsers_Result.cs">
+      <DependentUpon>ArubaInfrastructureRegistry.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetConfigQueues_Result.cs">
+      <DependentUpon>ArubaInfrastructureMessageBroker.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetDeliveryDataSnapshot_Result.cs">
+      <DependentUpon>ArubaInfrastructureNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetFailedMessageQueues_Result.cs">
+      <DependentUpon>ArubaInfrastructureMessageBroker.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetFailedWebAPIs_Result.cs">
+      <DependentUpon>ArubaInfrastructureWebApiLog.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetLookupValues_Languages_Result.cs">
+      <DependentUpon>ArubaInfrastructureNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetLookupValues_NotificationTypes_Result.cs">
+      <DependentUpon>ArubaInfrastructureNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetMessageQueueExecStats_Result.cs">
+      <DependentUpon>ArubaInfrastructureMessageBroker.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetReloadConfigCache_Result.cs">
+      <DependentUpon>ArubaInfrastructureMessageBroker.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetSchedulers_Result.cs">
+      <DependentUpon>ArubaInfrastructureMessageBroker.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetSlowMessageQueues_Result.cs">
+      <DependentUpon>ArubaInfrastructureMessageBroker.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetSlowWebAPIs_Result.cs">
+      <DependentUpon>ArubaInfrastructureWebApiLog.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetTemplateDetails_Result.cs">
+      <DependentUpon>ArubaInfrastructureNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetTemplateParameters_Result.cs">
+      <DependentUpon>ArubaInfrastructureNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetTemplates_Result.cs">
+      <DependentUpon>ArubaInfrastructureNotification.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contexts\USP_Infrastructure_GetWebApiExecStats_Result.cs">
+      <DependentUpon>ArubaInfrastructureWebApiLog.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Common\Aruba.DAL.Common\Aruba.DAL.Common.csproj">
+      <Project>{b6e39e06-9f6b-4b5a-bed0-c1165b5b98ae}</Project>
+      <Name>Aruba.DAL.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config" />
+    <EntityDeploy Include="Contexts\ArubaInfrastructureMessageBroker.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaInfrastructureMessageBroker.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Contexts\ArubaInfrastructureCommSys.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaInfrastructureCommSys.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\ArubaInfrastructureCommSys.edmx.diagram">
+      <DependentUpon>ArubaInfrastructureCommSys.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Contexts\ArubaInfrastructureConfig.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaInfrastructureConfig.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\ArubaInfrastructureConfig.edmx.diagram">
+      <DependentUpon>ArubaInfrastructureConfig.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaInfrastructureMessageBroker.edmx.diagram">
+      <DependentUpon>ArubaInfrastructureMessageBroker.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Contexts\ArubaInfrastructureWebApiLog.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaInfrastructureWebApiLog.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Contexts\ArubaInfrastructureRegistry.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaInfrastructureRegistry.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Contexts\ArubaInfrastructureNotification.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ArubaInfrastructureNotification.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Contexts\ArubaInfrastructureNotification.edmx.diagram">
+      <DependentUpon>ArubaInfrastructureNotification.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaInfrastructureRegistry.edmx.diagram">
+      <DependentUpon>ArubaInfrastructureRegistry.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaInfrastructureWebApiLog.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureWebApiLog.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureWebApiLog.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Contexts\ArubaInfrastructureWebApiLog.edmx.diagram">
+      <DependentUpon>ArubaInfrastructureWebApiLog.edmx</DependentUpon>
+    </None>
+    <None Include="Contexts\ArubaInfrastructureWebApiLog.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureWebApiLog.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureWebApiLog.cs</LastGenOutput>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Contexts\ArubaInfrastructureCommSys.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureCommSys.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureCommSys.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaInfrastructureCommSys.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureCommSys.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureCommSys.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaInfrastructureConfig.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureConfig.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureConfig.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaInfrastructureConfig.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureConfig.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureConfig.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaInfrastructureMessageBroker.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureMessageBroker.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureMessageBroker.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaInfrastructureMessageBroker.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureMessageBroker.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureMessageBroker.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaInfrastructureNotification.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureNotification.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureNotification.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaInfrastructureNotification.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureNotification.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureNotification.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaInfrastructureRegistry.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureRegistry.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureRegistry.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Contexts\ArubaInfrastructureRegistry.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ArubaInfrastructureRegistry.edmx</DependentUpon>
+      <LastGenOutput>ArubaInfrastructureRegistry.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

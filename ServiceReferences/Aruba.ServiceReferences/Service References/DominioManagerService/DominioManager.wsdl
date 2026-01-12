@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap11="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap12="http://www.w3.org/2003/05/soap-envelope" xmlns:tns="http://service.rpc.arubapec.it" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soapenc12="http://www.w3.org/2003/05/soap-encoding" xmlns:soapenc11="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="http://service.rpc.arubapec.it" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://service.rpc.arubapec.it">
+      <xsd:element name="IsDomainCertificate">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="Nome" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Estensione" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="ReturnValues">
+        <xsd:sequence>
+          <xsd:element name="errorDesc" type="xsd:string" />
+          <xsd:element name="errorNum" type="xsd:string" />
+          <xsd:element name="returnValue" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="IsDomainCertificateResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" type="tns:ReturnValues" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="RichiediDisdettaDominio">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="Nome" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Estensione" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="RichiediDisdettaDominioResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" type="tns:ReturnValues" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateDominio">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="Nome" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Estensione" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Tipologia" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="IDTitolare" nillable="true" type="xsd:int" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateDominioResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" type="tns:ReturnValues" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="AuthHeader">
+        <xsd:sequence>
+          <xsd:element name="password" type="xsd:string" />
+          <xsd:element name="username" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="AuthHeader" type="tns:AuthHeader" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="CreateDominioRequestHeaders">
+    <wsdl:part name="AuthHeader" element="tns:AuthHeader" />
+  </wsdl:message>
+  <wsdl:message name="CreateDominioRequest">
+    <wsdl:part name="parameters" element="tns:CreateDominio" />
+  </wsdl:message>
+  <wsdl:message name="IsDomainCertificateResponse">
+    <wsdl:part name="parameters" element="tns:IsDomainCertificateResponse" />
+  </wsdl:message>
+  <wsdl:message name="RichiediDisdettaDominioRequestHeaders">
+    <wsdl:part name="AuthHeader" element="tns:AuthHeader" />
+  </wsdl:message>
+  <wsdl:message name="CreateDominioResponse">
+    <wsdl:part name="parameters" element="tns:CreateDominioResponse" />
+  </wsdl:message>
+  <wsdl:message name="RichiediDisdettaDominioRequest">
+    <wsdl:part name="parameters" element="tns:RichiediDisdettaDominio" />
+  </wsdl:message>
+  <wsdl:message name="IsDomainCertificateRequestHeaders">
+    <wsdl:part name="AuthHeader" element="tns:AuthHeader" />
+  </wsdl:message>
+  <wsdl:message name="RichiediDisdettaDominioResponse">
+    <wsdl:part name="parameters" element="tns:RichiediDisdettaDominioResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsDomainCertificateRequest">
+    <wsdl:part name="parameters" element="tns:IsDomainCertificate" />
+  </wsdl:message>
+  <wsdl:portType name="DominioManagerPortType">
+    <wsdl:operation name="IsDomainCertificate">
+      <wsdl:input name="IsDomainCertificateRequest" message="tns:IsDomainCertificateRequest" />
+      <wsdl:output name="IsDomainCertificateResponse" message="tns:IsDomainCertificateResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="RichiediDisdettaDominio">
+      <wsdl:input name="RichiediDisdettaDominioRequest" message="tns:RichiediDisdettaDominioRequest" />
+      <wsdl:output name="RichiediDisdettaDominioResponse" message="tns:RichiediDisdettaDominioResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateDominio">
+      <wsdl:input name="CreateDominioRequest" message="tns:CreateDominioRequest" />
+      <wsdl:output name="CreateDominioResponse" message="tns:CreateDominioResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DominioManagerHttpBinding" type="tns:DominioManagerPortType">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="IsDomainCertificate">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="IsDomainCertificateRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:IsDomainCertificateRequestHeaders" part="AuthHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="IsDomainCertificateResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RichiediDisdettaDominio">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="RichiediDisdettaDominioRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:RichiediDisdettaDominioRequestHeaders" part="AuthHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="RichiediDisdettaDominioResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDominio">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="CreateDominioRequest">
+        <wsdlsoap:body use="literal" />
+        <wsdlsoap:header message="tns:CreateDominioRequestHeaders" part="AuthHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output name="CreateDominioResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DominioManager">
+    <wsdl:port name="DominioManagerHttpPort" binding="tns:DominioManagerHttpBinding">
+      <wsdlsoap:address location="http://95.110.151.37/rpc/DominioManager" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

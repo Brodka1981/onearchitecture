@@ -1,0 +1,19 @@
+﻿using System.Collections.Generic;
+
+namespace Aruba.Business.ReadModel
+{
+    public class ProcessFiberAppointmentSurveyResult
+    {
+        public int ToProcess { get; set; }
+        public int Sent { get; set; }
+        public int Failed { get; set; }
+        public List<ProcessFiberAppointmentSurveyDetail> Details { get; set; }
+    }
+
+    public class ProcessFiberAppointmentSurveyDetail
+    {
+        public int SurveyId { get; set; }
+        public bool IsProcessed { get; set; }
+        public string ProcessingError { get; set; }
+    }
+}

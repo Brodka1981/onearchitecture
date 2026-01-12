@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesResponse" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesResponse" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://wcfcerberoserver.aruba.it/WsCerbero.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" />
+  <xs:complexType name="ResponseResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" type="xs:int" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Result" type="tns:enumResult" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ResponseResult" nillable="true" type="tns:ResponseResult" />
+  <xs:simpleType name="enumResult">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Failed" />
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="Warning" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="enumResult" nillable="true" type="tns:enumResult" />
+  <xs:complexType name="CreateUserSsoTokenResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ResponseResult" nillable="true" type="tns:ResponseResult" />
+      <xs:element minOccurs="0" name="userSsoToken" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreateUserSsoTokenResponse" nillable="true" type="tns:CreateUserSsoTokenResponse" />
+  <xs:complexType name="CheckUserSsoTokenResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CheckUserSsoTokenResponse" nillable="true" type="tns:CheckUserSsoTokenResponse" />
+  <xs:complexType name="ChangePasswordResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ResponseResult" nillable="true" type="tns:ResponseResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ChangePasswordResponse" nillable="true" type="tns:ChangePasswordResponse" />
+  <xs:complexType name="ConvertToHashedRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q1:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ConvertType" type="tns:ConvertToHashedRequest.eConvertType" />
+          <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ConvertToHashedRequest" nillable="true" type="tns:ConvertToHashedRequest" />
+  <xs:simpleType name="ConvertToHashedRequest.eConvertType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="standard" />
+      <xs:enumeration value="unix" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ConvertToHashedRequest.eConvertType" nillable="true" type="tns:ConvertToHashedRequest.eConvertType" />
+  <xs:complexType name="CheckHashRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.WSCerbero.Business.EntitiesRequest" base="q2:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ConvertType" type="tns:CheckHashRequest.eConvertType" />
+          <xs:element minOccurs="0" name="clearString" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="hashedString" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckHashRequest" nillable="true" type="tns:CheckHashRequest" />
+  <xs:simpleType name="CheckHashRequest.eConvertType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="standard" />
+      <xs:enumeration value="unix" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CheckHashRequest.eConvertType" nillable="true" type="tns:CheckHashRequest.eConvertType" />
+</xs:schema>

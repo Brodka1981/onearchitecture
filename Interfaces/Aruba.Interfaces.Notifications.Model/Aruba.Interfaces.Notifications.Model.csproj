@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{966177A5-0F69-4224-9E1E-A9794C5C37A9}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.Interfaces.Notifications.Model</RootNamespace>
+    <AssemblyName>Aruba.Interfaces.Notifications.Model</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+    <Reference Include="MongoDB.Bson">
+      <HintPath>..\..\lib\MongoDB.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.5.0.6\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.CompilerServices.Unsafe.5.0.0\lib\net45\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Extensions\MongoDBExtensions.cs" />
+    <Compile Include="Extensions\AttachmentsHelper.cs" />
+    <Compile Include="Extensions\ParametersParser.cs" />
+    <Compile Include="Extensions\SnippetParametersValuesCollection.cs" />
+    <Compile Include="Extensions\SnippetsParser.cs" />
+    <Compile Include="Extensions\ResourceParser.cs" />
+    <Compile Include="Extensions\XMLHelper.cs" />
+    <Compile Include="Extensions\XMLParameterMappingExtensions.cs" />
+    <Compile Include="MessageCodes\MessageCodes.cs" />
+    <Compile Include="MessageCodes\MessageCodesGeneric.cs" />
+    <Compile Include="MessageCodes\MessageCodesRepository.cs" />
+    <Compile Include="NotificationsModelInterfaceBase.cs" />
+    <Compile Include="NOTIFICATIONV2_ModelInterface.cs" />
+    <Compile Include="NOTIFICATIONV2_ReadModelInterface.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="MESSAGEBROKER_ReadModelInterface.cs" />
+    <Compile Include="REGISTRY_ReadModelInterface.cs" />
+    <Compile Include="SendNotificationBL.cs" />
+    <Compile Include="TemplateParser\Nodes\ArrayParameterNode.cs" />
+    <Compile Include="TemplateParser\Nodes\ComparisonSign.cs" />
+    <Compile Include="TemplateParser\Nodes\CompositeNode.cs" />
+    <Compile Include="TemplateParser\Nodes\ConditionBranch.cs" />
+    <Compile Include="TemplateParser\Nodes\DefaultExpressionEvaluator.cs" />
+    <Compile Include="TemplateParser\Nodes\ForNode.cs" />
+    <Compile Include="TemplateParser\Nodes\IExpressionEvaluator.cs" />
+    <Compile Include="TemplateParser\Nodes\IfNode.cs" />
+    <Compile Include="TemplateParser\Nodes\IMergeableNode.cs" />
+    <Compile Include="TemplateParser\Nodes\ParameterNode.cs" />
+    <Compile Include="TemplateParser\Nodes\ParameterNodeConfig.cs" />
+    <Compile Include="TemplateParser\Nodes\SectionNode.cs" />
+    <Compile Include="TemplateParser\Nodes\SnippetNode.cs" />
+    <Compile Include="TemplateParser\Nodes\TextBlockNode.cs" />
+    <Compile Include="TemplateParser\Nodes\TreeNode.cs" />
+    <Compile Include="TemplateParser\ParsingContext.cs" />
+    <Compile Include="TemplateParser\Parsing\DefaultLastChanceParser.cs" />
+    <Compile Include="TemplateParser\Parsing\ForParser.cs" />
+    <Compile Include="TemplateParser\Parsing\IfParser.cs" />
+    <Compile Include="TemplateParser\Parsing\IParser.cs" />
+    <Compile Include="TemplateParser\Parsing\ParameterParser.cs" />
+    <Compile Include="TemplateParser\Parsing\SectionParser.cs" />
+    <Compile Include="TemplateParser\Parsing\SnippetParser.cs" />
+    <Compile Include="TemplateParser\Parsing\TextBlockParser.cs" />
+    <Compile Include="TemplateParser\TemplateFormatException.cs" />
+    <Compile Include="TemplateParser\Visitors\INodeVisitor.cs" />
+    <Compile Include="TemplateParser\Visitors\IParametersResolver.cs" />
+    <Compile Include="TemplateParser\Visitors\ISnippetsResolver.cs" />
+    <Compile Include="TemplateParser\Visitors\IParametersModifier.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\DefaultParameterConverter.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\DefaultParameterFormatter.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\EscapeKind.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\IParameterConverter.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\IParameterFormatter.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\Output\ConsoleRenderingOutput.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\Output\IRenderingOutput.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\Output\StringBuilderRenderingOutput.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\RenderingContext.cs" />
+    <Compile Include="TemplateParser\Visitors\Rendering\RenderingVisitor.cs" />
+    <Compile Include="TemplateParser\TemplateReader.cs" />
+    <Compile Include="TemplateParser\Utils.cs" />
+    <Compile Include="TemplateParser\Visitors\Validation\ArubaValidationContext.cs" />
+    <Compile Include="TemplateParser\Visitors\Validation\ValidationContext.cs" />
+    <Compile Include="TemplateParser\Visitors\Validation\ValidationVisitor.cs" />
+    <Compile Include="TemplateParser\Visitors\VisitingContext.cs" />
+    <Compile Include="XMLParameters\DeliveryAddressesCollection.cs" />
+    <Compile Include="XMLParameters\AttachmentsCollection.cs" />
+    <Compile Include="XMLParameters\GuidCollection.cs" />
+    <Compile Include="XMLParameters\NotificationSendersCollection.cs" />
+    <Compile Include="XMLParameters\DeliveryProvidersCollection.cs" />
+    <Compile Include="XMLParameters\NotificationEventParametersCollection.cs" />
+    <Compile Include="XMLParameters\EventParametersCollection.cs" />
+    <Compile Include="XMLParameters\ParametersCollection.cs" />
+    <Compile Include="XMLParameters\PushRecipient.cs" />
+    <Compile Include="XMLParameters\ActiveReleasesCollection.cs" />
+    <Compile Include="XMLParameters\SentAttachmentsCollection.cs" />
+    <Compile Include="XMLParameters\UsedParametersCollection.cs" />
+    <Compile Include="XMLParameters\UsedSnippetsCollection.cs" />
+    <Compile Include="XMLParameters\XMLParametersCollectionBase.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Aruba.Notification.MongoDB.DAL\Aruba.Notification.MongoDB.DAL.csproj">
+      <Project>{4B4569FB-F750-4E83-A566-E75036EF93E2}</Project>
+      <Name>Aruba.Notification.MongoDB.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Common\Aruba.DAL.Common\Aruba.DAL.Common.csproj">
+      <Project>{b6e39e06-9f6b-4b5a-bed0-c1165b5b98ae}</Project>
+      <Name>Aruba.DAL.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Common\Aruba.Utils\Aruba.Utils.csproj">
+      <Project>{35d52aef-8844-42f3-9403-b4009c5d31e8}</Project>
+      <Name>Aruba.Utils</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DAL\Aruba.Notifications.DAL\Aruba.Notifications.DAL.csproj">
+      <Project>{84A3D0E1-51EC-494C-9967-C9E8D1E9014F}</Project>
+      <Name>Aruba.Notifications.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.Business.Notifications.Model\Aruba.Business.Notifications.Model.csproj">
+      <Project>{a2303979-4942-41ff-a935-13a6acbf976a}</Project>
+      <Name>Aruba.Business.Notifications.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Entities\Aruba.MessageCodes\Aruba.MessageCodes.csproj">
+      <Project>{aa608eec-3e50-4120-a995-92a67d3bd31f}</Project>
+      <Name>Aruba.MessageCodes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Client\Aruba.MessageBrokerSystem.Client.csproj">
+      <Project>{91bf0ac1-6b0e-4299-8bd5-58d5e600a204}</Project>
+      <Name>Aruba.MessageBrokerSystem.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\MessageBrokerSystem\Aruba.MessageBrokerSystem.Entities\Aruba.MessageBrokerSystem.Entities.csproj">
+      <Project>{a857dc0d-8d0f-434a-856d-c7aee2ecbe39}</Project>
+      <Name>Aruba.MessageBrokerSystem.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WebApi\Aruba.WebApi.Client\Aruba.WebApi.Client.csproj">
+      <Project>{49e4b7b8-66fe-4689-aa49-90d1eb22892f}</Project>
+      <Name>Aruba.WebApi.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Aruba.Interfaces.Common\Aruba.Interfaces.Common.csproj">
+      <Project>{5330D4DA-3EF0-4811-A15B-1D38B88E2C30}</Project>
+      <Name>Aruba.Interfaces.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="TemplateParser\README.txt" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

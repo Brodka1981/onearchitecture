@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aruba.Business.ReadModel
+{
+    public class CommercialContractSAPRequestsInfoResult
+    {
+        public int? CurrentPage { get; set; }
+
+        public int TotalRecord { get; set; }
+
+        public List<CommercialContractSAPRequestInfo> CommercialContractsRequestSAP { get; set; }
+    }
+}

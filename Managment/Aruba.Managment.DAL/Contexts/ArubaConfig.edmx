@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaConfigModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="GetCacheManager" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CacheName" Type="varchar" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="BrandCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetSsoDestination" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="BrandCode" Type="varchar" Mode="In" />
+          <Parameter Name="ServiceName" Type="varchar" Mode="In" />
+          <Parameter Name="CloudCompanyID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetSsoDestinationParameters" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="BrandCode" Type="varchar" Mode="In" />
+          <Parameter Name="ServiceName" Type="varchar" Mode="In" />
+          <Parameter Name="CloudCompanyID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="IsOperationAuthorized" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ServiceName" Type="varchar" Mode="In" />
+          <Parameter Name="OperationName" Type="varchar" Mode="In" />
+          <Parameter Name="RoleID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="UpdateCacheDateForCompany" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CacheName" Type="varchar" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="CacheDate" Type="datetime" Mode="In" />
+        </Function>
+        <EntityContainer Name="ArubaConfigModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaConfigModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaConfigEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="IsOperationAuthorized" ReturnType="Collection(Boolean)">
+            <Parameter Name="ServiceName" Mode="In" Type="String" />
+            <Parameter Name="OperationName" Mode="In" Type="String" />
+            <Parameter Name="RoleID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetCacheManager" ReturnType="Collection(ArubaConfigModel.GetCacheManager_Result)">
+            <Parameter Name="CacheName" Mode="In" Type="String" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="BrandCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="UpdateCacheDateForCompany">
+            <Parameter Name="CacheName" Mode="In" Type="String" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="CacheDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="GetSsoDestination" ReturnType="Collection(ArubaConfigModel.GetSsoDestination_Result)">
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="BrandCode" Mode="In" Type="String" />
+            <Parameter Name="ServiceName" Mode="In" Type="String" />
+            <Parameter Name="CloudCompanyID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetSsoDestinationParameters" ReturnType="Collection(ArubaConfigModel.GetSsoDestinationParameters_Result)">
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="BrandCode" Mode="In" Type="String" />
+            <Parameter Name="ServiceName" Mode="In" Type="String" />
+            <Parameter Name="CloudCompanyID" Mode="In" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="GetCacheManager_Result">
+          <Property Type="String" Name="CacheName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="CompanyCode" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="BrandCode" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="CacheDate" Nullable="false" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="GetSsoDestination_Result">
+          <Property Type="String" Name="DestinationHttpMethod" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="DestinationUrl" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="RequiredBrandCodes" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="RequiredSubjectTypes" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="RequiredRoles" Nullable="true" MaxLength="255" />
+        </ComplexType>
+        <ComplexType Name="GetSsoDestinationParameters_Result">
+          <Property Type="String" Name="ParameterName" Nullable="false" MaxLength="255" />
+          <Property Type="String" Name="ParameterValue" Nullable="true" MaxLength="255" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaConfigModelStoreContainer" CdmEntityContainer="ArubaConfigEntities" >
+          <FunctionImportMapping FunctionImportName="IsOperationAuthorized" FunctionName="ArubaConfigModel.Store.IsOperationAuthorized" />
+          <FunctionImportMapping FunctionImportName="GetCacheManager" FunctionName="ArubaConfigModel.Store.GetCacheManager">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaConfigModel.GetCacheManager_Result">
+                <ScalarProperty Name="CacheName" ColumnName="CacheName" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="BrandCode" ColumnName="BrandCode" />
+                <ScalarProperty Name="CacheDate" ColumnName="CacheDate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="UpdateCacheDateForCompany" FunctionName="ArubaConfigModel.Store.UpdateCacheDateForCompany" />
+          <FunctionImportMapping FunctionImportName="GetSsoDestination" FunctionName="ArubaConfigModel.Store.GetSsoDestination">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaConfigModel.GetSsoDestination_Result">
+                <ScalarProperty Name="DestinationHttpMethod" ColumnName="DestinationHttpMethod" />
+                <ScalarProperty Name="DestinationUrl" ColumnName="DestinationUrl" />
+                <ScalarProperty Name="RequiredBrandCodes" ColumnName="RequiredBrandCodes" />
+                <ScalarProperty Name="RequiredSubjectTypes" ColumnName="RequiredSubjectTypes" />
+                <ScalarProperty Name="RequiredRoles" ColumnName="RequiredRoles" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetSsoDestinationParameters" FunctionName="ArubaConfigModel.Store.GetSsoDestinationParameters">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaConfigModel.GetSsoDestinationParameters_Result">
+                <ScalarProperty Name="ParameterName" ColumnName="ParameterName" />
+                <ScalarProperty Name="ParameterValue" ColumnName="ParameterValue" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

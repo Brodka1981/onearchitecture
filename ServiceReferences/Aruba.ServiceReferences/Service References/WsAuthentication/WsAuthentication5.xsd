@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="UserToken">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AttempsLeft" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Token" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TokenType" type="tns:TokenType" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserToken" nillable="true" type="tns:UserToken" />
+  <xs:simpleType name="TokenType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unknown" />
+      <xs:enumeration value="Standard" />
+      <xs:enumeration value="Administrative" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TokenType" nillable="true" type="tns:TokenType" />
+</xs:schema>

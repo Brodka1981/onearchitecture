@@ -1,0 +1,3564 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="Provision">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="spClick" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WSResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Servers_Entity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ServersID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPV6" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPV4" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserServer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PwdServer" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServerTypesID" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Services_Entity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ServicesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceStatusID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceTypesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreationDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ParentServiceID" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastModifyDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExternalID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CompaniesID" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ProvisioningQueue_Entity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ProvisioningQueueID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServicesID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceTypesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Priority" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="XMLObject" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="XMLResponse" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="AvailableOperationsID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="OperationQueueStatusID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExternalID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CompaniesID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UsersID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataExecute" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataIns" nillable="true" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ServizioPubblicitarioMIXIn">
+        <s:attribute name="Titolo" type="s:string" />
+        <s:attribute name="Url" type="s:string" />
+        <s:attribute name="ParoleChiave" type="s:string" />
+        <s:attribute name="Descrizione" type="s:string" />
+        <s:attribute name="TerzoLivello" type="s:string" />
+        <s:attribute name="IDExternal" type="s:int" use="required" />
+        <s:attribute name="Priority" type="s:int" use="required" />
+        <s:attribute name="NumeroClick" type="s:int" use="required" />
+        <s:attribute name="NumeroLanding" type="s:int" use="required" />
+        <s:attribute name="ParticolareRisalto" type="s:string" />
+        <s:attribute name="Redirect" type="s:string" />
+        <s:attribute name="PreferenzaPubblicazione" type="s:string" />
+        <s:attribute name="DataScadenza" type="s:dateTime" use="required" />
+        <s:attribute name="NoteCliente" type="s:string" />
+      </s:complexType>
+      <s:complexType name="ArrayOfProvisioningQueue_Entity">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ProvisioningQueue_Entity" nillable="true" type="tns:ProvisioningQueue_Entity" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfServices_Entity">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Services_Entity" nillable="true" type="tns:Services_Entity" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ProvisionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisionResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AuthSoapHd" type="tns:AuthSoapHd" />
+      <s:complexType name="AuthSoapHd">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="User" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="ProvisioningQueueServizioPubblicitario">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objService" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="action" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningQueueServizioPubblicitarioResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisioningQueueServizioPubblicitarioResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServiceStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="confirmState" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServiceStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryServiceStatusResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryProvisioningQueue">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="availableOperation" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryProvisioningQueueResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryProvisioningQueueResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryProvisioningQueue_ServiceID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryProvisioningQueue_ServiceIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryProvisioningQueue_ServiceIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryExternalID_ServiceID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryExternalID_ServiceIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryExternalID_ServiceIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryProvisioningQueue_QueueID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="queueID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryProvisioningQueue_QueueIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryProvisioningQueue_QueueIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryFailedMail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryFailedMailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryFailedMailResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryFailedMailPQ">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="operation" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryFailedMailPQResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryFailedMailPQResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryFreeServer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryFreeServerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryFreeServerResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertService">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="spIn" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertServiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertServiceResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertServiceServer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serverID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertServiceServerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertServiceServerResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Services_ParentServicesID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="parentID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Services_ParentServicesIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Services_ParentServicesIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ServerServicesInstances_CurrentInstances">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serverID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="delta" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ServerServicesInstances_CurrentInstancesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ServerServicesInstances_CurrentInstancesResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServicesServer_ServerID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServicesServer_ServerIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryServicesServer_ServerIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServer_ServerID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serverID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServer_ServerIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryServer_ServerIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServices_ParentServerID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="parentServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServices_ParentServerIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryServices_ParentServerIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServices_ParentServiceIDByServiceID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServices_ParentServiceIDByServiceIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryServices_ParentServiceIDByServiceIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryPath_ServiceID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryPath_ServiceIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryPath_ServiceIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryThirdLevel_ServiceID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryThirdLevel_ServiceIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryThirdLevel_ServiceIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServiceName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="landing" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="click" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="QueryServiceNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="QueryServiceNameResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Services_ServicesStatusID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="statusDesc" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Services_ServicesStatusIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Services_ServicesStatusIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Services_UpdateServiziPubblicitariSeo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="servizioSeo" type="tns:ServiziPubblicitariSeo_Entity" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServiziPubblicitariSeo_Entity">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="_ServicesID" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="_Titolo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="_Url" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="_ParoleChiave" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="_Descrizione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="_TerzoLivello" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="_Path" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="Services_UpdateServiziPubblicitariSeoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Services_UpdateServiziPubblicitariSeoResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ServicesServers_DeAssociationDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="deAssociationDate" nillable="true" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ServicesServers_DeAssociationDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ServicesServers_DeAssociationDateResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Services_LastModifyDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Services_LastModifyDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Services_LastModifyDateResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertServiziPubblicitari_SEO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ServizioPubblicitarioSEOIn" type="tns:ServizioPubblicitarioSEOIn" />
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServizioPubblicitarioSEOIn">
+        <s:attribute name="Titolo" type="s:string" />
+        <s:attribute name="Url" type="s:string" />
+        <s:attribute name="ParoleChiave" type="s:string" />
+        <s:attribute name="Descrizione" type="s:string" />
+        <s:attribute name="TerzoLivello" type="s:string" />
+        <s:attribute name="IDExternal" type="s:int" use="required" />
+        <s:attribute name="Priority" type="s:int" use="required" />
+        <s:attribute name="NumeroLanding" type="s:int" use="required" />
+        <s:attribute name="NoteCliente" type="s:string" />
+        <s:attribute name="DataScadenza" type="s:dateTime" use="required" />
+      </s:complexType>
+      <s:element name="InsertServiziPubblicitari_SEOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertServiziPubblicitari_SEOResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ServiziPubblicitari_SEO_Path">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="path" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="terzoLivello" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ServiziPubblicitari_SEO_PathResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ServiziPubblicitari_SEO_PathResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertProvisioningEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="spIn" />
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="eventType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="provisioningQueueID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertProvisioningEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertProvisioningEventResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertServiziPubblicitari_Mail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="mail" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="tipoProdotto" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="url" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ottimizzazioneHP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="terzoLivello" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="note" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertServiziPubblicitari_MailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertServiziPubblicitari_MailResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertServiziPubblicitari_Click">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ServizioPubblicitarioClickIn" type="tns:ServizioPubblicitarioClickIn" />
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServizioPubblicitarioClickIn">
+        <s:attribute name="Titolo" type="s:string" />
+        <s:attribute name="Url" type="s:string" />
+        <s:attribute name="ParoleChiave" type="s:string" />
+        <s:attribute name="Descrizione" type="s:string" />
+        <s:attribute name="ParticolareRisalto" type="s:string" />
+        <s:attribute name="Redirect" type="s:string" />
+        <s:attribute name="PreferenzaPubblicazione" type="s:string" />
+        <s:attribute name="IDExternal" type="s:int" use="required" />
+        <s:attribute name="Priority" type="s:int" use="required" />
+        <s:attribute name="NumeroClick" type="s:int" use="required" />
+        <s:attribute name="DataScadenza" type="s:dateTime" use="required" />
+      </s:complexType>
+      <s:element name="InsertServiziPubblicitari_ClickResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertServiziPubblicitari_ClickResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningQueue_ServicesID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ProvisioningQueueID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="servicesID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningQueue_ServicesIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisioningQueue_ServicesIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningQueue_OperationQueueStatusID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ProvisioningQueueID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="status" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningQueue_OperationQueueStatusIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisioningQueue_OperationQueueStatusIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningQueue_DataExecute">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ProvisioningQueueID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningQueue_DataExecuteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisioningQueue_DataExecuteResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisionEPages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EPagesIn" type="tns:EPagesIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EPagesIn">
+        <s:attribute name="IDExternal" type="s:int" use="required" />
+        <s:attribute name="DomainName" type="s:string" />
+        <s:attribute name="ServiceTypeID" type="s:int" use="required" />
+        <s:attribute name="Priority" type="s:int" use="required" />
+        <s:attribute name="LoginName" type="s:string" />
+        <s:attribute name="IDTipoConversione" type="s:int" use="required" />
+      </s:complexType>
+      <s:complexType name="WSResultOfBoolean">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ProvisionEPagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisionEPagesResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisionBaseKit">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BaseKitIn" type="tns:BaseKitIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="BaseKitIn">
+        <s:attribute name="Subdomain" type="s:string" />
+        <s:attribute name="NomeDominio" type="s:string" />
+        <s:attribute name="ExternalID" type="s:int" use="required" />
+        <s:attribute name="Email" type="s:string" />
+        <s:attribute name="Password" type="s:string" />
+        <s:attribute name="Firstname" type="s:string" />
+        <s:attribute name="LastName" type="s:string" />
+        <s:attribute name="languageCode" type="s:int" use="required" />
+        <s:attribute name="expireDate" type="s:dateTime" use="required" />
+        <s:attribute name="IDDominio" type="s:int" use="required" />
+        <s:attribute name="ServicesTypeID" type="s:int" use="required" />
+        <s:attribute name="Priority" type="s:int" use="required" />
+        <s:attribute name="templateRef" type="s:int" use="required" />
+        <s:attribute name="IdArticolo" type="s:int" use="required" />
+      </s:complexType>
+      <s:element name="ProvisionBaseKitResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisionBaseKitResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisionBaseKitDelete">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BaseKitIn" type="tns:BaseKitIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisionBaseKitDeleteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisionBaseKitDeleteResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisionBaseKitUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BaseKitIn" type="tns:BaseKitIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisionBaseKitUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisionBaseKitUpdateResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisionBaseKitDeactivate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BaseKitIn" type="tns:BaseKitIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisionBaseKitDeactivateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisionBaseKitDeactivateResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateEPages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EPagesIn" type="tns:EPagesIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateEPagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateEPagesResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MarkForDeletionEPages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EPagesIn" type="tns:EPagesIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MarkForDeletionEPagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MarkForDeletionEPagesResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEPages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EPagesIn" type="tns:EPagesIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEPagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteEPagesResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetEpagesHasSsl">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="externalID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="hasSSL" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetEpagesHasSslResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetEpagesHasSslResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDetailEPagesProvisioned">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="externalID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WSResultOfEPagesOut">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:EPagesOut" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EPagesOut">
+        <s:attribute name="Alias" type="s:string" />
+        <s:attribute name="ShopType" type="s:string" />
+        <s:attribute name="Database" type="s:string" />
+        <s:attribute name="Provider" type="s:string" />
+        <s:attribute name="ObjectPath" type="s:string" />
+        <s:attribute name="IsClosed" type="s:boolean" use="required" />
+        <s:attribute name="IsDeleted" type="s:boolean" use="required" />
+        <s:attribute name="IsTrialShop" type="s:boolean" use="required" />
+        <s:attribute name="IsInternalTestShop" type="s:boolean" use="required" />
+        <s:attribute name="DomainName" type="s:string" />
+        <s:attribute name="HasSSLCertificate" type="s:boolean" use="required" />
+        <s:attribute name="WebServerScriptNamePart" type="s:string" />
+        <s:attribute name="MerchantLogin" type="s:string" />
+        <s:attribute name="MerchantEMail" type="s:string" />
+        <s:attribute name="LastMerchantLoginDate" type="s:dateTime" use="required" />
+        <s:attribute name="IsMarkedForDel" type="s:boolean" use="required" />
+        <s:attribute name="StorefrontURL" type="s:string" />
+        <s:attribute name="BackofficeURL" type="s:string" />
+      </s:complexType>
+      <s:element name="GetDetailEPagesProvisionedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDetailEPagesProvisionedResult" type="tns:WSResultOfEPagesOut" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ExistsEPages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="externalID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ExistsEPagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ExistsEPagesResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUrlAdminSSO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="externalID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WSResultOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetUrlAdminSSOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUrlAdminSSOResult" type="tns:WSResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServiceTypeById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServiceTypeByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServiceTypeByIdResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProvisioningQueueItems">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="externalID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="provisioningType" type="tns:ProvisioningType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ProvisioningType">
+        <s:restriction base="s:string">
+          <s:enumeration value="ServiziPubblicitari" />
+          <s:enumeration value="EPages" />
+          <s:enumeration value="BaseKit" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="WSResultOfListOfProvisioningQueueOut">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfProvisioningQueueOut" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfProvisioningQueueOut">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ProvisioningQueueOut" nillable="true" type="tns:ProvisioningQueueOut" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ProvisioningQueueOut">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ServicesID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceTypesID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExternalID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CompaniesID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UsersID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataExecute" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataIns" nillable="true" type="s:dateTime" />
+        </s:sequence>
+        <s:attribute name="ProvisioningQueueID" type="s:int" use="required" />
+        <s:attribute name="Priority" type="s:int" use="required" />
+        <s:attribute name="XMLObject" type="s:string" />
+        <s:attribute name="XMLResponse" type="s:string" />
+        <s:attribute name="AvailableOperationsID" type="s:int" use="required" />
+        <s:attribute name="OperationQueueStatusID" type="s:int" use="required" />
+      </s:complexType>
+      <s:element name="GetProvisioningQueueItemsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProvisioningQueueItemsResult" type="tns:WSResultOfListOfProvisioningQueueOut" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServicesIDEPagesByExternalID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="externalID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServicesIDEPagesByExternalIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServicesIDEPagesByExternalIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServicesIDByExternalID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="externalID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="serviceTypes" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServicesIDByExternalIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServicesIDByExternalIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServersIDByServicesID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServersIDByServicesIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServersIDByServicesIDResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEPagesByExternalID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="externalID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WSResultOfEPages_Entity">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:EPages_Entity" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EPages_Entity">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Alias" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DomainName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExternalID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantLogin" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MerchantPassword" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServicesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServicesTypeID" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetEPagesByExternalIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEPagesByExternalIDResult" type="tns:WSResultOfEPages_Entity" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServizioPubbSeoByServiceID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WSResultOfServiziPubblicitariSeo_Entity">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ServiziPubblicitariSeo_Entity" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetServizioPubbSeoByServiceIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetServizioPubbSeoByServiceIDResult" type="tns:WSResultOfServiziPubblicitariSeo_Entity" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateEPagesDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ePages" type="tns:EPages_Entity" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateEPagesDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateEPagesDetailsResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningEPagesDeactivate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EPagesIn" type="tns:EPagesIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningEPagesDeactivateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisioningEPagesDeactivateResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningEPagesDelete">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EPagesIn" type="tns:EPagesIn" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProvisioningEPagesDeleteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProvisioningEPagesDeleteResult" type="tns:WSResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEvents">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="req" type="tns:RequestEvent" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RequestEvent">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceTypesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CompaniesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServicesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExternalID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="QueueID" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetEventsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEventsResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFirstEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="provisioningType" type="tns:ProvisioningType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFirstEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFirstEventResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllEvents">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="provisioningType" type="tns:ProvisioningType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllEventsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllEventsResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDetailClickProvisioned">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="provisioningQueueID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDetailClickProvisionedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDetailClickProvisionedResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDetailSeoProvisioned">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="provisioningQueueID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDetailSeoProvisionedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDetailSeoProvisionedResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDetailMailProvisioned">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="eventTypeID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="provisioningQueueID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDetailMailProvisionedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDetailMailProvisionedResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetDelivery">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="provisioningEventsID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="val" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetDeliveryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetDeliveryResult" type="tns:WSResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="publishEvent">
+        <s:complexType />
+      </s:element>
+      <s:complexType name="Event">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ProvisioningEventsID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServicesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExternalID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceTypesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventsTypesID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataIns" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="QueueID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Delivery" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="publishEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="publishEventResult" type="tns:Event" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="publishServizioPubblicitarioSEOOut">
+        <s:complexType />
+      </s:element>
+      <s:complexType name="ServizioPubblicitarioSEOOut">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Titolo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Url" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ParoleChiave" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Descrizione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TerzoLivello" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDExternal" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="NumeroLanding" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceStatusID" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="publishServizioPubblicitarioSEOOutResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="publishServizioPubblicitarioSEOOutResult" type="tns:ServizioPubblicitarioSEOOut" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="publishServizioPubblicitarioClickOut">
+        <s:complexType />
+      </s:element>
+      <s:complexType name="ServizioPubblicitarioClickOut">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Titolo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Url" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ParoleChiave" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Descrizione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ParticolareRisalto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Redirect" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PreferenzaPubblicazione" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDExternal" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="NumeroClick" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceStatusID" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="publishServizioPubblicitarioClickOutResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="publishServizioPubblicitarioClickOutResult" type="tns:ServizioPubblicitarioClickOut" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="publishMailReceived">
+        <s:complexType />
+      </s:element>
+      <s:complexType name="MailReceived">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ServiziPubblicitariMailID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoProdotto" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="URL" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OttimizzazioneHP" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTerzoLivello" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CorpoMail" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="publishMailReceivedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="publishMailReceivedResult" type="tns:MailReceived" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetExternalServiceRefByArticle">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IdArticolo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WSResultOfExternalArticlesServicesTypes">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ExternalArticlesServicesTypes" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExternalArticlesServicesTypes">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdExternalArticlesServicesTypes" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdExternalArticle" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProductName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Users" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ServiceTypeId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExternalServiceRef" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetExternalServiceRefByArticleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetExternalServiceRefByArticleResult" type="tns:WSResultOfExternalArticlesServicesTypes" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetExternalServiceRefByProvisioningType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prodotto" type="tns:ProvisioningType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WSResultOfListOfExternalArticlesServicesTypes">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfExternalArticlesServicesTypes" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfExternalArticlesServicesTypes">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ExternalArticlesServicesTypes" nillable="true" type="tns:ExternalArticlesServicesTypes" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetExternalServiceRefByProvisioningTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetExternalServiceRefByProvisioningTypeResult" type="tns:WSResultOfListOfExternalArticlesServicesTypes" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ProvisionSoapIn">
+    <wsdl:part name="parameters" element="tns:Provision" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueueServizioPubblicitarioSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisioningQueueServizioPubblicitario" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueueServizioPubblicitarioSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisioningQueueServizioPubblicitarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueueServizioPubblicitarioAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryServiceStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryServiceStatus" />
+  </wsdl:message>
+  <wsdl:message name="QueryServiceStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryServiceStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryServiceStatusAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryProvisioningQueueSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryProvisioningQueue" />
+  </wsdl:message>
+  <wsdl:message name="QueryProvisioningQueueSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryProvisioningQueueResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryProvisioningQueueAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryProvisioningQueue_ServiceIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryProvisioningQueue_ServiceID" />
+  </wsdl:message>
+  <wsdl:message name="QueryProvisioningQueue_ServiceIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryProvisioningQueue_ServiceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryProvisioningQueue_ServiceIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryExternalID_ServiceIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryExternalID_ServiceID" />
+  </wsdl:message>
+  <wsdl:message name="QueryExternalID_ServiceIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryExternalID_ServiceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryExternalID_ServiceIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryProvisioningQueue_QueueIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryProvisioningQueue_QueueID" />
+  </wsdl:message>
+  <wsdl:message name="QueryProvisioningQueue_QueueIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryProvisioningQueue_QueueIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryProvisioningQueue_QueueIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryFailedMailSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryFailedMail" />
+  </wsdl:message>
+  <wsdl:message name="QueryFailedMailSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryFailedMailResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryFailedMailAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryFailedMailPQSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryFailedMailPQ" />
+  </wsdl:message>
+  <wsdl:message name="QueryFailedMailPQSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryFailedMailPQResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryFailedMailPQAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryFreeServerSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryFreeServer" />
+  </wsdl:message>
+  <wsdl:message name="QueryFreeServerSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryFreeServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryFreeServerAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiceSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertService" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiceSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiceAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiceServerSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertServiceServer" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiceServerSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertServiceServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiceServerAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="Services_ParentServicesIDSoapIn">
+    <wsdl:part name="parameters" element="tns:Services_ParentServicesID" />
+  </wsdl:message>
+  <wsdl:message name="Services_ParentServicesIDSoapOut">
+    <wsdl:part name="parameters" element="tns:Services_ParentServicesIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="Services_ParentServicesIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ServerServicesInstances_CurrentInstancesSoapIn">
+    <wsdl:part name="parameters" element="tns:ServerServicesInstances_CurrentInstances" />
+  </wsdl:message>
+  <wsdl:message name="ServerServicesInstances_CurrentInstancesSoapOut">
+    <wsdl:part name="parameters" element="tns:ServerServicesInstances_CurrentInstancesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ServerServicesInstances_CurrentInstancesAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryServicesServer_ServerIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryServicesServer_ServerID" />
+  </wsdl:message>
+  <wsdl:message name="QueryServicesServer_ServerIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryServicesServer_ServerIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryServicesServer_ServerIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryServer_ServerIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryServer_ServerID" />
+  </wsdl:message>
+  <wsdl:message name="QueryServer_ServerIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryServer_ServerIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryServer_ServerIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryServices_ParentServerIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryServices_ParentServerID" />
+  </wsdl:message>
+  <wsdl:message name="QueryServices_ParentServerIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryServices_ParentServerIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryServices_ParentServerIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryServices_ParentServiceIDByServiceIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryServices_ParentServiceIDByServiceID" />
+  </wsdl:message>
+  <wsdl:message name="QueryServices_ParentServiceIDByServiceIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryServices_ParentServiceIDByServiceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryServices_ParentServiceIDByServiceIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryPath_ServiceIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryPath_ServiceID" />
+  </wsdl:message>
+  <wsdl:message name="QueryPath_ServiceIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryPath_ServiceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryPath_ServiceIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryThirdLevel_ServiceIDSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryThirdLevel_ServiceID" />
+  </wsdl:message>
+  <wsdl:message name="QueryThirdLevel_ServiceIDSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryThirdLevel_ServiceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryThirdLevel_ServiceIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="QueryServiceNameSoapIn">
+    <wsdl:part name="parameters" element="tns:QueryServiceName" />
+  </wsdl:message>
+  <wsdl:message name="QueryServiceNameSoapOut">
+    <wsdl:part name="parameters" element="tns:QueryServiceNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryServiceNameAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="Services_ServicesStatusIDSoapIn">
+    <wsdl:part name="parameters" element="tns:Services_ServicesStatusID" />
+  </wsdl:message>
+  <wsdl:message name="Services_ServicesStatusIDSoapOut">
+    <wsdl:part name="parameters" element="tns:Services_ServicesStatusIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="Services_ServicesStatusIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="Services_UpdateServiziPubblicitariSeoSoapIn">
+    <wsdl:part name="parameters" element="tns:Services_UpdateServiziPubblicitariSeo" />
+  </wsdl:message>
+  <wsdl:message name="Services_UpdateServiziPubblicitariSeoSoapOut">
+    <wsdl:part name="parameters" element="tns:Services_UpdateServiziPubblicitariSeoResponse" />
+  </wsdl:message>
+  <wsdl:message name="Services_UpdateServiziPubblicitariSeoAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ServicesServers_DeAssociationDateSoapIn">
+    <wsdl:part name="parameters" element="tns:ServicesServers_DeAssociationDate" />
+  </wsdl:message>
+  <wsdl:message name="ServicesServers_DeAssociationDateSoapOut">
+    <wsdl:part name="parameters" element="tns:ServicesServers_DeAssociationDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="ServicesServers_DeAssociationDateAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="Services_LastModifyDateSoapIn">
+    <wsdl:part name="parameters" element="tns:Services_LastModifyDate" />
+  </wsdl:message>
+  <wsdl:message name="Services_LastModifyDateSoapOut">
+    <wsdl:part name="parameters" element="tns:Services_LastModifyDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="Services_LastModifyDateAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziPubblicitari_SEOSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertServiziPubblicitari_SEO" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziPubblicitari_SEOSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertServiziPubblicitari_SEOResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziPubblicitari_SEOAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ServiziPubblicitari_SEO_PathSoapIn">
+    <wsdl:part name="parameters" element="tns:ServiziPubblicitari_SEO_Path" />
+  </wsdl:message>
+  <wsdl:message name="ServiziPubblicitari_SEO_PathSoapOut">
+    <wsdl:part name="parameters" element="tns:ServiziPubblicitari_SEO_PathResponse" />
+  </wsdl:message>
+  <wsdl:message name="ServiziPubblicitari_SEO_PathAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="InsertProvisioningEventSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertProvisioningEvent" />
+  </wsdl:message>
+  <wsdl:message name="InsertProvisioningEventSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertProvisioningEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertProvisioningEventAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziPubblicitari_MailSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertServiziPubblicitari_Mail" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziPubblicitari_MailSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertServiziPubblicitari_MailResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziPubblicitari_MailAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziPubblicitari_ClickSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertServiziPubblicitari_Click" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziPubblicitari_ClickSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertServiziPubblicitari_ClickResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertServiziPubblicitari_ClickAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueue_ServicesIDSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisioningQueue_ServicesID" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueue_ServicesIDSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisioningQueue_ServicesIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueue_ServicesIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueue_OperationQueueStatusIDSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisioningQueue_OperationQueueStatusID" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueue_OperationQueueStatusIDSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisioningQueue_OperationQueueStatusIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueue_OperationQueueStatusIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueue_DataExecuteSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisioningQueue_DataExecute" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueue_DataExecuteSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisioningQueue_DataExecuteResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningQueue_DataExecuteAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionEPagesSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisionEPages" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionEPagesSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisionEPagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionEPagesAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisionBaseKit" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisionBaseKitResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitDeleteSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisionBaseKitDelete" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitDeleteSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisionBaseKitDeleteResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitDeleteAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisionBaseKitUpdate" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisionBaseKitUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitUpdateAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitDeactivateSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisionBaseKitDeactivate" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitDeactivateSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisionBaseKitDeactivateResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisionBaseKitDeactivateAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="UpdateEPagesSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateEPages" />
+  </wsdl:message>
+  <wsdl:message name="UpdateEPagesSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateEPagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateEPagesAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="MarkForDeletionEPagesSoapIn">
+    <wsdl:part name="parameters" element="tns:MarkForDeletionEPages" />
+  </wsdl:message>
+  <wsdl:message name="MarkForDeletionEPagesSoapOut">
+    <wsdl:part name="parameters" element="tns:MarkForDeletionEPagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="MarkForDeletionEPagesAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEPagesSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteEPages" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEPagesSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteEPagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEPagesAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="SetEpagesHasSslSoapIn">
+    <wsdl:part name="parameters" element="tns:SetEpagesHasSsl" />
+  </wsdl:message>
+  <wsdl:message name="SetEpagesHasSslSoapOut">
+    <wsdl:part name="parameters" element="tns:SetEpagesHasSslResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetEpagesHasSslAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailEPagesProvisionedSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDetailEPagesProvisioned" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailEPagesProvisionedSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDetailEPagesProvisionedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailEPagesProvisionedAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ExistsEPagesSoapIn">
+    <wsdl:part name="parameters" element="tns:ExistsEPages" />
+  </wsdl:message>
+  <wsdl:message name="ExistsEPagesSoapOut">
+    <wsdl:part name="parameters" element="tns:ExistsEPagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ExistsEPagesAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetUrlAdminSSOSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUrlAdminSSO" />
+  </wsdl:message>
+  <wsdl:message name="GetUrlAdminSSOSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUrlAdminSSOResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUrlAdminSSOAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceTypeByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServiceTypeById" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceTypeByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServiceTypeByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServiceTypeByIdAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetProvisioningQueueItemsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProvisioningQueueItems" />
+  </wsdl:message>
+  <wsdl:message name="GetProvisioningQueueItemsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProvisioningQueueItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProvisioningQueueItemsAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesIDEPagesByExternalIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServicesIDEPagesByExternalID" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesIDEPagesByExternalIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServicesIDEPagesByExternalIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesIDEPagesByExternalIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesIDByExternalIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServicesIDByExternalID" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesIDByExternalIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServicesIDByExternalIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServicesIDByExternalIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetServersIDByServicesIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServersIDByServicesID" />
+  </wsdl:message>
+  <wsdl:message name="GetServersIDByServicesIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServersIDByServicesIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServersIDByServicesIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetEPagesByExternalIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEPagesByExternalID" />
+  </wsdl:message>
+  <wsdl:message name="GetEPagesByExternalIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEPagesByExternalIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEPagesByExternalIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetServizioPubbSeoByServiceIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServizioPubbSeoByServiceID" />
+  </wsdl:message>
+  <wsdl:message name="GetServizioPubbSeoByServiceIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServizioPubbSeoByServiceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServizioPubbSeoByServiceIDAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="UpdateEPagesDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateEPagesDetails" />
+  </wsdl:message>
+  <wsdl:message name="UpdateEPagesDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateEPagesDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateEPagesDetailsAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningEPagesDeactivateSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisioningEPagesDeactivate" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningEPagesDeactivateSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisioningEPagesDeactivateResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningEPagesDeactivateAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningEPagesDeleteSoapIn">
+    <wsdl:part name="parameters" element="tns:ProvisioningEPagesDelete" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningEPagesDeleteSoapOut">
+    <wsdl:part name="parameters" element="tns:ProvisioningEPagesDeleteResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProvisioningEPagesDeleteAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetEventsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEvents" />
+  </wsdl:message>
+  <wsdl:message name="GetEventsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEventsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEventsAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetFirstEventSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFirstEvent" />
+  </wsdl:message>
+  <wsdl:message name="GetFirstEventSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFirstEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFirstEventAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetAllEventsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllEvents" />
+  </wsdl:message>
+  <wsdl:message name="GetAllEventsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllEventsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllEventsAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailClickProvisionedSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDetailClickProvisioned" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailClickProvisionedSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDetailClickProvisionedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailClickProvisionedAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailSeoProvisionedSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDetailSeoProvisioned" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailSeoProvisionedSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDetailSeoProvisionedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailSeoProvisionedAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailMailProvisionedSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDetailMailProvisioned" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailMailProvisionedSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDetailMailProvisionedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDetailMailProvisionedAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="SetDeliverySoapIn">
+    <wsdl:part name="parameters" element="tns:SetDelivery" />
+  </wsdl:message>
+  <wsdl:message name="SetDeliverySoapOut">
+    <wsdl:part name="parameters" element="tns:SetDeliveryResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetDeliveryAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="publishEventSoapIn">
+    <wsdl:part name="parameters" element="tns:publishEvent" />
+  </wsdl:message>
+  <wsdl:message name="publishEventSoapOut">
+    <wsdl:part name="parameters" element="tns:publishEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="publishServizioPubblicitarioSEOOutSoapIn">
+    <wsdl:part name="parameters" element="tns:publishServizioPubblicitarioSEOOut" />
+  </wsdl:message>
+  <wsdl:message name="publishServizioPubblicitarioSEOOutSoapOut">
+    <wsdl:part name="parameters" element="tns:publishServizioPubblicitarioSEOOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="publishServizioPubblicitarioClickOutSoapIn">
+    <wsdl:part name="parameters" element="tns:publishServizioPubblicitarioClickOut" />
+  </wsdl:message>
+  <wsdl:message name="publishServizioPubblicitarioClickOutSoapOut">
+    <wsdl:part name="parameters" element="tns:publishServizioPubblicitarioClickOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="publishMailReceivedSoapIn">
+    <wsdl:part name="parameters" element="tns:publishMailReceived" />
+  </wsdl:message>
+  <wsdl:message name="publishMailReceivedSoapOut">
+    <wsdl:part name="parameters" element="tns:publishMailReceivedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetExternalServiceRefByArticleSoapIn">
+    <wsdl:part name="parameters" element="tns:GetExternalServiceRefByArticle" />
+  </wsdl:message>
+  <wsdl:message name="GetExternalServiceRefByArticleSoapOut">
+    <wsdl:part name="parameters" element="tns:GetExternalServiceRefByArticleResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetExternalServiceRefByArticleAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:message name="GetExternalServiceRefByProvisioningTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetExternalServiceRefByProvisioningType" />
+  </wsdl:message>
+  <wsdl:message name="GetExternalServiceRefByProvisioningTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetExternalServiceRefByProvisioningTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetExternalServiceRefByProvisioningTypeAuthSoapHd">
+    <wsdl:part name="AuthSoapHd" element="tns:AuthSoapHd" />
+  </wsdl:message>
+  <wsdl:portType name="FrameworkProvisioningSoap">
+    <wsdl:operation name="Provision">
+      <wsdl:input message="tns:ProvisionSoapIn" />
+      <wsdl:output message="tns:ProvisionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueueServizioPubblicitario">
+      <wsdl:input message="tns:ProvisioningQueueServizioPubblicitarioSoapIn" />
+      <wsdl:output message="tns:ProvisioningQueueServizioPubblicitarioSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryServiceStatus">
+      <wsdl:input message="tns:QueryServiceStatusSoapIn" />
+      <wsdl:output message="tns:QueryServiceStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryProvisioningQueue">
+      <wsdl:input message="tns:QueryProvisioningQueueSoapIn" />
+      <wsdl:output message="tns:QueryProvisioningQueueSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryProvisioningQueue_ServiceID">
+      <wsdl:input message="tns:QueryProvisioningQueue_ServiceIDSoapIn" />
+      <wsdl:output message="tns:QueryProvisioningQueue_ServiceIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryExternalID_ServiceID">
+      <wsdl:input message="tns:QueryExternalID_ServiceIDSoapIn" />
+      <wsdl:output message="tns:QueryExternalID_ServiceIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryProvisioningQueue_QueueID">
+      <wsdl:input message="tns:QueryProvisioningQueue_QueueIDSoapIn" />
+      <wsdl:output message="tns:QueryProvisioningQueue_QueueIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryFailedMail">
+      <wsdl:input message="tns:QueryFailedMailSoapIn" />
+      <wsdl:output message="tns:QueryFailedMailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryFailedMailPQ">
+      <wsdl:input message="tns:QueryFailedMailPQSoapIn" />
+      <wsdl:output message="tns:QueryFailedMailPQSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryFreeServer">
+      <wsdl:input message="tns:QueryFreeServerSoapIn" />
+      <wsdl:output message="tns:QueryFreeServerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertService">
+      <wsdl:input message="tns:InsertServiceSoapIn" />
+      <wsdl:output message="tns:InsertServiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiceServer">
+      <wsdl:input message="tns:InsertServiceServerSoapIn" />
+      <wsdl:output message="tns:InsertServiceServerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Services_ParentServicesID">
+      <wsdl:input message="tns:Services_ParentServicesIDSoapIn" />
+      <wsdl:output message="tns:Services_ParentServicesIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ServerServicesInstances_CurrentInstances">
+      <wsdl:input message="tns:ServerServicesInstances_CurrentInstancesSoapIn" />
+      <wsdl:output message="tns:ServerServicesInstances_CurrentInstancesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryServicesServer_ServerID">
+      <wsdl:input message="tns:QueryServicesServer_ServerIDSoapIn" />
+      <wsdl:output message="tns:QueryServicesServer_ServerIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryServer_ServerID">
+      <wsdl:input message="tns:QueryServer_ServerIDSoapIn" />
+      <wsdl:output message="tns:QueryServer_ServerIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryServices_ParentServerID">
+      <wsdl:input message="tns:QueryServices_ParentServerIDSoapIn" />
+      <wsdl:output message="tns:QueryServices_ParentServerIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryServices_ParentServiceIDByServiceID">
+      <wsdl:input message="tns:QueryServices_ParentServiceIDByServiceIDSoapIn" />
+      <wsdl:output message="tns:QueryServices_ParentServiceIDByServiceIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryPath_ServiceID">
+      <wsdl:input message="tns:QueryPath_ServiceIDSoapIn" />
+      <wsdl:output message="tns:QueryPath_ServiceIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryThirdLevel_ServiceID">
+      <wsdl:input message="tns:QueryThirdLevel_ServiceIDSoapIn" />
+      <wsdl:output message="tns:QueryThirdLevel_ServiceIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryServiceName">
+      <wsdl:input message="tns:QueryServiceNameSoapIn" />
+      <wsdl:output message="tns:QueryServiceNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Services_ServicesStatusID">
+      <wsdl:input message="tns:Services_ServicesStatusIDSoapIn" />
+      <wsdl:output message="tns:Services_ServicesStatusIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Services_UpdateServiziPubblicitariSeo">
+      <wsdl:input message="tns:Services_UpdateServiziPubblicitariSeoSoapIn" />
+      <wsdl:output message="tns:Services_UpdateServiziPubblicitariSeoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ServicesServers_DeAssociationDate">
+      <wsdl:input message="tns:ServicesServers_DeAssociationDateSoapIn" />
+      <wsdl:output message="tns:ServicesServers_DeAssociationDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Services_LastModifyDate">
+      <wsdl:input message="tns:Services_LastModifyDateSoapIn" />
+      <wsdl:output message="tns:Services_LastModifyDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziPubblicitari_SEO">
+      <wsdl:input message="tns:InsertServiziPubblicitari_SEOSoapIn" />
+      <wsdl:output message="tns:InsertServiziPubblicitari_SEOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ServiziPubblicitari_SEO_Path">
+      <wsdl:input message="tns:ServiziPubblicitari_SEO_PathSoapIn" />
+      <wsdl:output message="tns:ServiziPubblicitari_SEO_PathSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertProvisioningEvent">
+      <wsdl:input message="tns:InsertProvisioningEventSoapIn" />
+      <wsdl:output message="tns:InsertProvisioningEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziPubblicitari_Mail">
+      <wsdl:input message="tns:InsertServiziPubblicitari_MailSoapIn" />
+      <wsdl:output message="tns:InsertServiziPubblicitari_MailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziPubblicitari_Click">
+      <wsdl:input message="tns:InsertServiziPubblicitari_ClickSoapIn" />
+      <wsdl:output message="tns:InsertServiziPubblicitari_ClickSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueue_ServicesID">
+      <wsdl:input message="tns:ProvisioningQueue_ServicesIDSoapIn" />
+      <wsdl:output message="tns:ProvisioningQueue_ServicesIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueue_OperationQueueStatusID">
+      <wsdl:input message="tns:ProvisioningQueue_OperationQueueStatusIDSoapIn" />
+      <wsdl:output message="tns:ProvisioningQueue_OperationQueueStatusIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueue_DataExecute">
+      <wsdl:input message="tns:ProvisioningQueue_DataExecuteSoapIn" />
+      <wsdl:output message="tns:ProvisioningQueue_DataExecuteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionEPages">
+      <wsdl:input message="tns:ProvisionEPagesSoapIn" />
+      <wsdl:output message="tns:ProvisionEPagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKit">
+      <wsdl:input message="tns:ProvisionBaseKitSoapIn" />
+      <wsdl:output message="tns:ProvisionBaseKitSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKitDelete">
+      <wsdl:input message="tns:ProvisionBaseKitDeleteSoapIn" />
+      <wsdl:output message="tns:ProvisionBaseKitDeleteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKitUpdate">
+      <wsdl:input message="tns:ProvisionBaseKitUpdateSoapIn" />
+      <wsdl:output message="tns:ProvisionBaseKitUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKitDeactivate">
+      <wsdl:input message="tns:ProvisionBaseKitDeactivateSoapIn" />
+      <wsdl:output message="tns:ProvisionBaseKitDeactivateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEPages">
+      <wsdl:input message="tns:UpdateEPagesSoapIn" />
+      <wsdl:output message="tns:UpdateEPagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MarkForDeletionEPages">
+      <wsdl:input message="tns:MarkForDeletionEPagesSoapIn" />
+      <wsdl:output message="tns:MarkForDeletionEPagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEPages">
+      <wsdl:input message="tns:DeleteEPagesSoapIn" />
+      <wsdl:output message="tns:DeleteEPagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEpagesHasSsl">
+      <wsdl:input message="tns:SetEpagesHasSslSoapIn" />
+      <wsdl:output message="tns:SetEpagesHasSslSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailEPagesProvisioned">
+      <wsdl:input message="tns:GetDetailEPagesProvisionedSoapIn" />
+      <wsdl:output message="tns:GetDetailEPagesProvisionedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ExistsEPages">
+      <wsdl:input message="tns:ExistsEPagesSoapIn" />
+      <wsdl:output message="tns:ExistsEPagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUrlAdminSSO">
+      <wsdl:input message="tns:GetUrlAdminSSOSoapIn" />
+      <wsdl:output message="tns:GetUrlAdminSSOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceTypeById">
+      <wsdl:input message="tns:GetServiceTypeByIdSoapIn" />
+      <wsdl:output message="tns:GetServiceTypeByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProvisioningQueueItems">
+      <wsdl:input message="tns:GetProvisioningQueueItemsSoapIn" />
+      <wsdl:output message="tns:GetProvisioningQueueItemsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesIDEPagesByExternalID">
+      <wsdl:input message="tns:GetServicesIDEPagesByExternalIDSoapIn" />
+      <wsdl:output message="tns:GetServicesIDEPagesByExternalIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesIDByExternalID">
+      <wsdl:input message="tns:GetServicesIDByExternalIDSoapIn" />
+      <wsdl:output message="tns:GetServicesIDByExternalIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServersIDByServicesID">
+      <wsdl:input message="tns:GetServersIDByServicesIDSoapIn" />
+      <wsdl:output message="tns:GetServersIDByServicesIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEPagesByExternalID">
+      <wsdl:input message="tns:GetEPagesByExternalIDSoapIn" />
+      <wsdl:output message="tns:GetEPagesByExternalIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServizioPubbSeoByServiceID">
+      <wsdl:input message="tns:GetServizioPubbSeoByServiceIDSoapIn" />
+      <wsdl:output message="tns:GetServizioPubbSeoByServiceIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEPagesDetails">
+      <wsdl:input message="tns:UpdateEPagesDetailsSoapIn" />
+      <wsdl:output message="tns:UpdateEPagesDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningEPagesDeactivate">
+      <wsdl:input message="tns:ProvisioningEPagesDeactivateSoapIn" />
+      <wsdl:output message="tns:ProvisioningEPagesDeactivateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningEPagesDelete">
+      <wsdl:input message="tns:ProvisioningEPagesDeleteSoapIn" />
+      <wsdl:output message="tns:ProvisioningEPagesDeleteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEvents">
+      <wsdl:input message="tns:GetEventsSoapIn" />
+      <wsdl:output message="tns:GetEventsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFirstEvent">
+      <wsdl:input message="tns:GetFirstEventSoapIn" />
+      <wsdl:output message="tns:GetFirstEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllEvents">
+      <wsdl:input message="tns:GetAllEventsSoapIn" />
+      <wsdl:output message="tns:GetAllEventsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailClickProvisioned">
+      <wsdl:input message="tns:GetDetailClickProvisionedSoapIn" />
+      <wsdl:output message="tns:GetDetailClickProvisionedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailSeoProvisioned">
+      <wsdl:input message="tns:GetDetailSeoProvisionedSoapIn" />
+      <wsdl:output message="tns:GetDetailSeoProvisionedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailMailProvisioned">
+      <wsdl:input message="tns:GetDetailMailProvisionedSoapIn" />
+      <wsdl:output message="tns:GetDetailMailProvisionedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDelivery">
+      <wsdl:input message="tns:SetDeliverySoapIn" />
+      <wsdl:output message="tns:SetDeliverySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="publishEvent">
+      <wsdl:input message="tns:publishEventSoapIn" />
+      <wsdl:output message="tns:publishEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="publishServizioPubblicitarioSEOOut">
+      <wsdl:input message="tns:publishServizioPubblicitarioSEOOutSoapIn" />
+      <wsdl:output message="tns:publishServizioPubblicitarioSEOOutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="publishServizioPubblicitarioClickOut">
+      <wsdl:input message="tns:publishServizioPubblicitarioClickOutSoapIn" />
+      <wsdl:output message="tns:publishServizioPubblicitarioClickOutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="publishMailReceived">
+      <wsdl:input message="tns:publishMailReceivedSoapIn" />
+      <wsdl:output message="tns:publishMailReceivedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetExternalServiceRefByArticle">
+      <wsdl:input message="tns:GetExternalServiceRefByArticleSoapIn" />
+      <wsdl:output message="tns:GetExternalServiceRefByArticleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetExternalServiceRefByProvisioningType">
+      <wsdl:input message="tns:GetExternalServiceRefByProvisioningTypeSoapIn" />
+      <wsdl:output message="tns:GetExternalServiceRefByProvisioningTypeSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="FrameworkProvisioningSoap" type="tns:FrameworkProvisioningSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Provision">
+      <soap:operation soapAction="http://tempuri.org/Provision" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisionAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueueServizioPubblicitario">
+      <soap:operation soapAction="http://tempuri.org/ProvisioningQueueServizioPubblicitario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisioningQueueServizioPubblicitarioAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServiceStatus">
+      <soap:operation soapAction="http://tempuri.org/QueryServiceStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryServiceStatusAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProvisioningQueue">
+      <soap:operation soapAction="http://tempuri.org/QueryProvisioningQueue" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryProvisioningQueueAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProvisioningQueue_ServiceID">
+      <soap:operation soapAction="http://tempuri.org/QueryProvisioningQueue_ServiceID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryProvisioningQueue_ServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryExternalID_ServiceID">
+      <soap:operation soapAction="http://tempuri.org/QueryExternalID_ServiceID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryExternalID_ServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProvisioningQueue_QueueID">
+      <soap:operation soapAction="http://tempuri.org/QueryProvisioningQueue_QueueID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryProvisioningQueue_QueueIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryFailedMail">
+      <soap:operation soapAction="http://tempuri.org/QueryFailedMail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryFailedMailAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryFailedMailPQ">
+      <soap:operation soapAction="http://tempuri.org/QueryFailedMailPQ" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryFailedMailPQAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryFreeServer">
+      <soap:operation soapAction="http://tempuri.org/QueryFreeServer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryFreeServerAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertService">
+      <soap:operation soapAction="http://tempuri.org/InsertService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:InsertServiceAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiceServer">
+      <soap:operation soapAction="http://tempuri.org/InsertServiceServer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:InsertServiceServerAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Services_ParentServicesID">
+      <soap:operation soapAction="http://tempuri.org/Services_ParentServicesID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Services_ParentServicesIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServerServicesInstances_CurrentInstances">
+      <soap:operation soapAction="http://tempuri.org/ServerServicesInstances_CurrentInstances" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ServerServicesInstances_CurrentInstancesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServicesServer_ServerID">
+      <soap:operation soapAction="http://tempuri.org/QueryServicesServer_ServerID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryServicesServer_ServerIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServer_ServerID">
+      <soap:operation soapAction="http://tempuri.org/QueryServer_ServerID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryServer_ServerIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServices_ParentServerID">
+      <soap:operation soapAction="http://tempuri.org/QueryServices_ParentServerID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryServices_ParentServerIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServices_ParentServiceIDByServiceID">
+      <soap:operation soapAction="http://tempuri.org/QueryServices_ParentServiceIDByServiceID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryServices_ParentServiceIDByServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPath_ServiceID">
+      <soap:operation soapAction="http://tempuri.org/QueryPath_ServiceID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryPath_ServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryThirdLevel_ServiceID">
+      <soap:operation soapAction="http://tempuri.org/QueryThirdLevel_ServiceID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryThirdLevel_ServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServiceName">
+      <soap:operation soapAction="http://tempuri.org/QueryServiceName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:QueryServiceNameAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Services_ServicesStatusID">
+      <soap:operation soapAction="http://tempuri.org/Services_ServicesStatusID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Services_ServicesStatusIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Services_UpdateServiziPubblicitariSeo">
+      <soap:operation soapAction="http://tempuri.org/Services_UpdateServiziPubblicitariSeo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Services_UpdateServiziPubblicitariSeoAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServicesServers_DeAssociationDate">
+      <soap:operation soapAction="http://tempuri.org/ServicesServers_DeAssociationDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ServicesServers_DeAssociationDateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Services_LastModifyDate">
+      <soap:operation soapAction="http://tempuri.org/Services_LastModifyDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:Services_LastModifyDateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziPubblicitari_SEO">
+      <soap:operation soapAction="http://tempuri.org/InsertServiziPubblicitari_SEO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:InsertServiziPubblicitari_SEOAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServiziPubblicitari_SEO_Path">
+      <soap:operation soapAction="http://tempuri.org/ServiziPubblicitari_SEO_Path" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ServiziPubblicitari_SEO_PathAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertProvisioningEvent">
+      <soap:operation soapAction="http://tempuri.org/InsertProvisioningEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:InsertProvisioningEventAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziPubblicitari_Mail">
+      <soap:operation soapAction="http://tempuri.org/InsertServiziPubblicitari_Mail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:InsertServiziPubblicitari_MailAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziPubblicitari_Click">
+      <soap:operation soapAction="http://tempuri.org/InsertServiziPubblicitari_Click" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:InsertServiziPubblicitari_ClickAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueue_ServicesID">
+      <soap:operation soapAction="http://tempuri.org/ProvisioningQueue_ServicesID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisioningQueue_ServicesIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueue_OperationQueueStatusID">
+      <soap:operation soapAction="http://tempuri.org/ProvisioningQueue_OperationQueueStatusID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisioningQueue_OperationQueueStatusIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueue_DataExecute">
+      <soap:operation soapAction="http://tempuri.org/ProvisioningQueue_DataExecute" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisioningQueue_DataExecuteAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionEPages">
+      <soap:operation soapAction="http://tempuri.org/ProvisionEPages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisionEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKit">
+      <soap:operation soapAction="http://tempuri.org/ProvisionBaseKit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisionBaseKitAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKitDelete">
+      <soap:operation soapAction="http://tempuri.org/ProvisionBaseKitDelete" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisionBaseKitDeleteAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKitUpdate">
+      <soap:operation soapAction="http://tempuri.org/ProvisionBaseKitUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisionBaseKitUpdateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKitDeactivate">
+      <soap:operation soapAction="http://tempuri.org/ProvisionBaseKitDeactivate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisionBaseKitDeactivateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEPages">
+      <soap:operation soapAction="http://tempuri.org/UpdateEPages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:UpdateEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MarkForDeletionEPages">
+      <soap:operation soapAction="http://tempuri.org/MarkForDeletionEPages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:MarkForDeletionEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEPages">
+      <soap:operation soapAction="http://tempuri.org/DeleteEPages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:DeleteEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetEpagesHasSsl">
+      <soap:operation soapAction="http://tempuri.org/SetEpagesHasSsl" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetEpagesHasSslAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailEPagesProvisioned">
+      <soap:operation soapAction="http://tempuri.org/GetDetailEPagesProvisioned" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetDetailEPagesProvisionedAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExistsEPages">
+      <soap:operation soapAction="http://tempuri.org/ExistsEPages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ExistsEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUrlAdminSSO">
+      <soap:operation soapAction="http://tempuri.org/GetUrlAdminSSO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetUrlAdminSSOAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceTypeById">
+      <soap:operation soapAction="http://tempuri.org/GetServiceTypeById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetServiceTypeByIdAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProvisioningQueueItems">
+      <soap:operation soapAction="http://tempuri.org/GetProvisioningQueueItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetProvisioningQueueItemsAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesIDEPagesByExternalID">
+      <soap:operation soapAction="http://tempuri.org/GetServicesIDEPagesByExternalID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetServicesIDEPagesByExternalIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesIDByExternalID">
+      <soap:operation soapAction="http://tempuri.org/GetServicesIDByExternalID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetServicesIDByExternalIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServersIDByServicesID">
+      <soap:operation soapAction="http://tempuri.org/GetServersIDByServicesID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetServersIDByServicesIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEPagesByExternalID">
+      <soap:operation soapAction="http://tempuri.org/GetEPagesByExternalID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetEPagesByExternalIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServizioPubbSeoByServiceID">
+      <soap:operation soapAction="http://tempuri.org/GetServizioPubbSeoByServiceID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetServizioPubbSeoByServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEPagesDetails">
+      <soap:operation soapAction="http://tempuri.org/UpdateEPagesDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:UpdateEPagesDetailsAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningEPagesDeactivate">
+      <soap:operation soapAction="http://tempuri.org/ProvisioningEPagesDeactivate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisioningEPagesDeactivateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningEPagesDelete">
+      <soap:operation soapAction="http://tempuri.org/ProvisioningEPagesDelete" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ProvisioningEPagesDeleteAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEvents">
+      <soap:operation soapAction="http://tempuri.org/GetEvents" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetEventsAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFirstEvent">
+      <soap:operation soapAction="http://tempuri.org/GetFirstEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetFirstEventAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllEvents">
+      <soap:operation soapAction="http://tempuri.org/GetAllEvents" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetAllEventsAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailClickProvisioned">
+      <soap:operation soapAction="http://tempuri.org/GetDetailClickProvisioned" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetDetailClickProvisionedAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailSeoProvisioned">
+      <soap:operation soapAction="http://tempuri.org/GetDetailSeoProvisioned" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetDetailSeoProvisionedAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailMailProvisioned">
+      <soap:operation soapAction="http://tempuri.org/GetDetailMailProvisioned" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetDetailMailProvisionedAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDelivery">
+      <soap:operation soapAction="http://tempuri.org/SetDelivery" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetDeliveryAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="publishEvent">
+      <soap:operation soapAction="http://tempuri.org/publishEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="publishServizioPubblicitarioSEOOut">
+      <soap:operation soapAction="http://tempuri.org/publishServizioPubblicitarioSEOOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="publishServizioPubblicitarioClickOut">
+      <soap:operation soapAction="http://tempuri.org/publishServizioPubblicitarioClickOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="publishMailReceived">
+      <soap:operation soapAction="http://tempuri.org/publishMailReceived" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetExternalServiceRefByArticle">
+      <soap:operation soapAction="http://tempuri.org/GetExternalServiceRefByArticle" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetExternalServiceRefByArticleAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetExternalServiceRefByProvisioningType">
+      <soap:operation soapAction="http://tempuri.org/GetExternalServiceRefByProvisioningType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetExternalServiceRefByProvisioningTypeAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="FrameworkProvisioningSoap12" type="tns:FrameworkProvisioningSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Provision">
+      <soap12:operation soapAction="http://tempuri.org/Provision" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisionAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueueServizioPubblicitario">
+      <soap12:operation soapAction="http://tempuri.org/ProvisioningQueueServizioPubblicitario" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisioningQueueServizioPubblicitarioAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServiceStatus">
+      <soap12:operation soapAction="http://tempuri.org/QueryServiceStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryServiceStatusAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProvisioningQueue">
+      <soap12:operation soapAction="http://tempuri.org/QueryProvisioningQueue" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryProvisioningQueueAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProvisioningQueue_ServiceID">
+      <soap12:operation soapAction="http://tempuri.org/QueryProvisioningQueue_ServiceID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryProvisioningQueue_ServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryExternalID_ServiceID">
+      <soap12:operation soapAction="http://tempuri.org/QueryExternalID_ServiceID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryExternalID_ServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryProvisioningQueue_QueueID">
+      <soap12:operation soapAction="http://tempuri.org/QueryProvisioningQueue_QueueID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryProvisioningQueue_QueueIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryFailedMail">
+      <soap12:operation soapAction="http://tempuri.org/QueryFailedMail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryFailedMailAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryFailedMailPQ">
+      <soap12:operation soapAction="http://tempuri.org/QueryFailedMailPQ" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryFailedMailPQAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryFreeServer">
+      <soap12:operation soapAction="http://tempuri.org/QueryFreeServer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryFreeServerAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertService">
+      <soap12:operation soapAction="http://tempuri.org/InsertService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:InsertServiceAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiceServer">
+      <soap12:operation soapAction="http://tempuri.org/InsertServiceServer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:InsertServiceServerAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Services_ParentServicesID">
+      <soap12:operation soapAction="http://tempuri.org/Services_ParentServicesID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Services_ParentServicesIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServerServicesInstances_CurrentInstances">
+      <soap12:operation soapAction="http://tempuri.org/ServerServicesInstances_CurrentInstances" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ServerServicesInstances_CurrentInstancesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServicesServer_ServerID">
+      <soap12:operation soapAction="http://tempuri.org/QueryServicesServer_ServerID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryServicesServer_ServerIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServer_ServerID">
+      <soap12:operation soapAction="http://tempuri.org/QueryServer_ServerID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryServer_ServerIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServices_ParentServerID">
+      <soap12:operation soapAction="http://tempuri.org/QueryServices_ParentServerID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryServices_ParentServerIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServices_ParentServiceIDByServiceID">
+      <soap12:operation soapAction="http://tempuri.org/QueryServices_ParentServiceIDByServiceID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryServices_ParentServiceIDByServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPath_ServiceID">
+      <soap12:operation soapAction="http://tempuri.org/QueryPath_ServiceID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryPath_ServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryThirdLevel_ServiceID">
+      <soap12:operation soapAction="http://tempuri.org/QueryThirdLevel_ServiceID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryThirdLevel_ServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryServiceName">
+      <soap12:operation soapAction="http://tempuri.org/QueryServiceName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:QueryServiceNameAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Services_ServicesStatusID">
+      <soap12:operation soapAction="http://tempuri.org/Services_ServicesStatusID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Services_ServicesStatusIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Services_UpdateServiziPubblicitariSeo">
+      <soap12:operation soapAction="http://tempuri.org/Services_UpdateServiziPubblicitariSeo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Services_UpdateServiziPubblicitariSeoAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServicesServers_DeAssociationDate">
+      <soap12:operation soapAction="http://tempuri.org/ServicesServers_DeAssociationDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ServicesServers_DeAssociationDateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Services_LastModifyDate">
+      <soap12:operation soapAction="http://tempuri.org/Services_LastModifyDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:Services_LastModifyDateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziPubblicitari_SEO">
+      <soap12:operation soapAction="http://tempuri.org/InsertServiziPubblicitari_SEO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:InsertServiziPubblicitari_SEOAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServiziPubblicitari_SEO_Path">
+      <soap12:operation soapAction="http://tempuri.org/ServiziPubblicitari_SEO_Path" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ServiziPubblicitari_SEO_PathAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertProvisioningEvent">
+      <soap12:operation soapAction="http://tempuri.org/InsertProvisioningEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:InsertProvisioningEventAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziPubblicitari_Mail">
+      <soap12:operation soapAction="http://tempuri.org/InsertServiziPubblicitari_Mail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:InsertServiziPubblicitari_MailAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiziPubblicitari_Click">
+      <soap12:operation soapAction="http://tempuri.org/InsertServiziPubblicitari_Click" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:InsertServiziPubblicitari_ClickAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueue_ServicesID">
+      <soap12:operation soapAction="http://tempuri.org/ProvisioningQueue_ServicesID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisioningQueue_ServicesIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueue_OperationQueueStatusID">
+      <soap12:operation soapAction="http://tempuri.org/ProvisioningQueue_OperationQueueStatusID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisioningQueue_OperationQueueStatusIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningQueue_DataExecute">
+      <soap12:operation soapAction="http://tempuri.org/ProvisioningQueue_DataExecute" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisioningQueue_DataExecuteAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionEPages">
+      <soap12:operation soapAction="http://tempuri.org/ProvisionEPages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisionEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKit">
+      <soap12:operation soapAction="http://tempuri.org/ProvisionBaseKit" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisionBaseKitAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKitDelete">
+      <soap12:operation soapAction="http://tempuri.org/ProvisionBaseKitDelete" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisionBaseKitDeleteAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKitUpdate">
+      <soap12:operation soapAction="http://tempuri.org/ProvisionBaseKitUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisionBaseKitUpdateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisionBaseKitDeactivate">
+      <soap12:operation soapAction="http://tempuri.org/ProvisionBaseKitDeactivate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisionBaseKitDeactivateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEPages">
+      <soap12:operation soapAction="http://tempuri.org/UpdateEPages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:UpdateEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MarkForDeletionEPages">
+      <soap12:operation soapAction="http://tempuri.org/MarkForDeletionEPages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:MarkForDeletionEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEPages">
+      <soap12:operation soapAction="http://tempuri.org/DeleteEPages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:DeleteEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetEpagesHasSsl">
+      <soap12:operation soapAction="http://tempuri.org/SetEpagesHasSsl" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetEpagesHasSslAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailEPagesProvisioned">
+      <soap12:operation soapAction="http://tempuri.org/GetDetailEPagesProvisioned" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetDetailEPagesProvisionedAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ExistsEPages">
+      <soap12:operation soapAction="http://tempuri.org/ExistsEPages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ExistsEPagesAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUrlAdminSSO">
+      <soap12:operation soapAction="http://tempuri.org/GetUrlAdminSSO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetUrlAdminSSOAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceTypeById">
+      <soap12:operation soapAction="http://tempuri.org/GetServiceTypeById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetServiceTypeByIdAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProvisioningQueueItems">
+      <soap12:operation soapAction="http://tempuri.org/GetProvisioningQueueItems" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetProvisioningQueueItemsAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesIDEPagesByExternalID">
+      <soap12:operation soapAction="http://tempuri.org/GetServicesIDEPagesByExternalID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetServicesIDEPagesByExternalIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServicesIDByExternalID">
+      <soap12:operation soapAction="http://tempuri.org/GetServicesIDByExternalID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetServicesIDByExternalIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServersIDByServicesID">
+      <soap12:operation soapAction="http://tempuri.org/GetServersIDByServicesID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetServersIDByServicesIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEPagesByExternalID">
+      <soap12:operation soapAction="http://tempuri.org/GetEPagesByExternalID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetEPagesByExternalIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServizioPubbSeoByServiceID">
+      <soap12:operation soapAction="http://tempuri.org/GetServizioPubbSeoByServiceID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetServizioPubbSeoByServiceIDAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEPagesDetails">
+      <soap12:operation soapAction="http://tempuri.org/UpdateEPagesDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:UpdateEPagesDetailsAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningEPagesDeactivate">
+      <soap12:operation soapAction="http://tempuri.org/ProvisioningEPagesDeactivate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisioningEPagesDeactivateAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProvisioningEPagesDelete">
+      <soap12:operation soapAction="http://tempuri.org/ProvisioningEPagesDelete" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ProvisioningEPagesDeleteAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEvents">
+      <soap12:operation soapAction="http://tempuri.org/GetEvents" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetEventsAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFirstEvent">
+      <soap12:operation soapAction="http://tempuri.org/GetFirstEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetFirstEventAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllEvents">
+      <soap12:operation soapAction="http://tempuri.org/GetAllEvents" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetAllEventsAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailClickProvisioned">
+      <soap12:operation soapAction="http://tempuri.org/GetDetailClickProvisioned" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetDetailClickProvisionedAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailSeoProvisioned">
+      <soap12:operation soapAction="http://tempuri.org/GetDetailSeoProvisioned" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetDetailSeoProvisionedAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDetailMailProvisioned">
+      <soap12:operation soapAction="http://tempuri.org/GetDetailMailProvisioned" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetDetailMailProvisionedAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDelivery">
+      <soap12:operation soapAction="http://tempuri.org/SetDelivery" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetDeliveryAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="publishEvent">
+      <soap12:operation soapAction="http://tempuri.org/publishEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="publishServizioPubblicitarioSEOOut">
+      <soap12:operation soapAction="http://tempuri.org/publishServizioPubblicitarioSEOOut" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="publishServizioPubblicitarioClickOut">
+      <soap12:operation soapAction="http://tempuri.org/publishServizioPubblicitarioClickOut" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="publishMailReceived">
+      <soap12:operation soapAction="http://tempuri.org/publishMailReceived" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetExternalServiceRefByArticle">
+      <soap12:operation soapAction="http://tempuri.org/GetExternalServiceRefByArticle" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetExternalServiceRefByArticleAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetExternalServiceRefByProvisioningType">
+      <soap12:operation soapAction="http://tempuri.org/GetExternalServiceRefByProvisioningType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetExternalServiceRefByProvisioningTypeAuthSoapHd" part="AuthSoapHd" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="FrameworkProvisioning">
+    <wsdl:port name="FrameworkProvisioningSoap" binding="tns:FrameworkProvisioningSoap">
+      <soap:address location="http://provisioning.ws.aruba.it/FrameworkProvisioning.asmx" />
+    </wsdl:port>
+    <wsdl:port name="FrameworkProvisioningSoap12" binding="tns:FrameworkProvisioningSoap12">
+      <soap12:address location="http://provisioning.ws.aruba.it/FrameworkProvisioning.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

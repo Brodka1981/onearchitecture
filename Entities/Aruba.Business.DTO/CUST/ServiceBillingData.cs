@@ -1,0 +1,29 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aruba.Business.DTO
+{
+    public class ServiceBillingData
+    {
+        public int? BillingDataId { get; set; }
+        public string Name { get; set; }
+        public string Surname { get; set; }
+        public string FiscalCode { get; set; }
+        public string VatNumber { get; set; }
+        public string DocumentNumber { get; set; }
+        public string Address { get; set; }
+        public string City { get; set; }
+        public string ZipCode { get; set; }
+        public string Province { get; set; }
+        public string Country { get; set; }
+        public string PhoneNumber { get; set; }
+        public string FaxNumber { get; set; }
+        public string Email { get; set; }
+        public int CustomerId { get; set; }
+        public int UserTypeIdIn { get; set; }
+       
+    }
+}

@@ -1,0 +1,20 @@
+﻿CATALOG IMPORT TOOL MANUAL
+--------------------------
+
+To import catalog data from an excel file to the ArubaCommSys database do the following steps:
+
+1. Save file from https://docs.google.com/spreadsheets/d/13rnU4wU77GTbLDD57W1_6IhBTlvQQTyiNj261LyTyhw/ to C:\Aruba 
+   and name it as Catalog.xlsx. The input path and file name can be change in app.config file in Aruba.ImportTool project.
+
+2. Execute WipeCatalogDataByCompanyID procedure (ArubaCommSys Stored Procedures) for specified CompanyID. 
+   This procedure deletes all catalog data from database for specified CompanyID.
+
+3. Run ImportTool application. It is in Common folder. The application closes automatically and output data goes to C:\Aruba directory. 
+   There should be created two new files: CatalogScript.sql and CatalogImportLog.txt. 
+   CatalogScript file contains SQL script to execute. CatalogImportLog file contains information about errors if occured. 
+   The output path and file names can be change in app.config file in Aruba.ImportTool project.
+
+4. Execute script created in previous step from CatalogScript.sql file in ArubaCommSys database. 
+   Executing should take about one or two minutes.
+
+5. Reload catalog cache: http://api.aruba.it/common/Help/Api/POST-api-System-ReloadCatalogCache_authKey_force.

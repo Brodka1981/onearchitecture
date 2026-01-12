@@ -1,0 +1,7 @@
+USE ArubaCommSys
+GO
+
+
+UPDATE COMM_Discounts
+SET ValidityEndUtc = '2024-04-29 22:00'
+WHERE DiscountCode = 'FIBER_ADDON_DOWNLOAD10G_UP2500_LAUNCH'

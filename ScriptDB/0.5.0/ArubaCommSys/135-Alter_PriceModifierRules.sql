@@ -1,0 +1,23 @@
+SET XACT_ABORT ON
+BEGIN TRANSACTION
+SET QUOTED_IDENTIFIER ON
+SET ARITHABORT ON
+SET NUMERIC_ROUNDABORT OFF
+SET CONCAT_NULL_YIELDS_NULL ON
+SET ANSI_NULLS ON
+SET ANSI_PADDING ON
+SET ANSI_WARNINGS ON
+COMMIT
+BEGIN TRANSACTION
+
+if not exists(select * from sys.columns 
+            where Name = N'CustomModifier' and Object_ID = Object_ID(N'COMM_PriceModifierRules'))
+begin
+
+ALTER TABLE dbo.COMM_PriceModifierRules ADD 
+	CustomModifier nvarchar(256) NULL
+	
+end
+
+COMMIT
+GO

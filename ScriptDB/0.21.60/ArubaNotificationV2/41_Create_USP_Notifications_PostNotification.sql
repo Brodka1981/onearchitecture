@@ -1,0 +1,119 @@
+SET XACT_ABORT ON
+BEGIN TRAN
+
+USE [ArubaNotificationV2]
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE type = 'P' AND name = 'USP_Notifications_PostNotification')
+	DROP PROCEDURE [dbo].[USP_Notifications_PostNotification]
+GO
+
+CREATE PROCEDURE [dbo].[USP_Notifications_PostNotification]
+	@ServiceTypeID INT,
+	@NotificationTypeID INT,
+	@Description NVARCHAR(255),
+	@Priority INT,
+	@MaxRetries INT,
+	@Sender VARCHAR(255),
+	@Parameters XML,
+
+	@UserName NVARCHAR(50),
+	@CheckScope BIT = 0,
+
+	@ID INT OUTPUT
+AS
+BEGIN
+	
+	IF NOT EXISTS(SELECT * FROM ServiceTypes WHERE ServiceTypeID = @ServiceTypeID)
+	BEGIN
+		RAISERROR('VLD_NOTIFICATION_NON_EXISTING_SERVICE_TYPE|Service type does not exist.', 16, 1);
+		RETURN;
+	END
+	
+	IF NOT EXISTS(SELECT * FROM NotificationTypes WHERE NotificationTypeID = @NotificationTypeID)
+	BEGIN
+		RAISERROR('VLD_NOTIFICATION_NON_EXISTING_NOTIFICATION_TYPE|Notification type does not exist.', 16, 1);
+		RETURN;
+	END
+
+	IF(@CheckScope = 1)
+	BEGIN
+		DECLARE @RC INT
+		EXEC @RC = [dbo].[USP_Notifications_CheckUserScope] @UserName, @ServiceTypeID;
+		IF(@RC=0) RETURN;
+	END
+
+	IF EXISTS(SELECT * FROM Notifications WHERE ServiceTypeID = @ServiceTypeID AND NotificationTypeID = @NotificationTypeID)
+	BEGIN
+		RAISERROR('VLD_NOTIFICATION_NOTIFICATION_ALREADY_EXISTS|Notification already exists for the same service type and notification type.', 16, 1);
+		RETURN;
+	END
+
+
+	/* 
+	Parsing @Parameters 
+	(See http://svn.ad.aruba.it/svn/aruba/branches/Notifications_Rev1/OneArchitecture/Interfaces/Aruba.Interfaces.Notifications.Model/XMLParameters/ParametersCollection.cs)
+	*/
+	DECLARE @Pars TABLE(ParameterName VARCHAR(50), ParameterTypeID INT, IsMandatory BIT, ToObfuscate BIT)
+	INSERT INTO @Pars (ParameterName, ParameterTypeID, IsMandatory, ToObfuscate)
+	(SELECT
+		UPPER(x.v.value('(ParameterName/text())[1]', 'varchar(50)')) ParameterName, 
+		x.v.value('(ParameterTypeID/text())[1]', 'int') ParameterTypeID, 
+		x.v.value('(IsMandatory/text())[1]', 'bit') IsMandatory, 
+		x.v.value('(ToObfuscate/text())[1]', 'bit') ToObfuscate 
+	FROM @Parameters.nodes('//ParametersCollection/Items/Parameter') x(v))
+
+
+	IF EXISTS(SELECT p.ParameterName FROM @Pars p LEFT JOIN ParameterTypes pt ON p.ParameterTypeID = pt.ParameterTypeID WHERE pt.ParameterTypeID IS NULL)
+	BEGIN
+		RAISERROR('VLD_NOTIFICATION_NON_EXISTING_PARAMETER_TYPE|One or more of specified parameter types does not exist.', 16, 1);
+		RETURN;
+	END
+
+	
+	BEGIN TRANSACTION
+
+	BEGIN TRY
+
+		INSERT INTO [Notifications] ([ServiceTypeID], [NotificationTypeID], [Description], [Priority], [MaxRetries], [Sender], [CreatedBy], [CreatedOnUtc])
+			 VALUES (@ServiceTypeID, @NotificationTypeID, @Description, @Priority, @MaxRetries, @Sender, @UserName, GETUTCDATE())
+
+		SELECT @ID = SCOPE_IDENTITY()
+
+		INSERT INTO [Parameters]
+			([NotificationID]
+			,[ParameterName]
+			,[ParameterTypeID]
+			,[IsMandatory]
+			,[ToObfuscate]
+			,[CreatedOnUtc]
+			,[CreatedBy])
+		 SELECT 
+			 @ID
+			,[ParameterName]
+			,[ParameterTypeID]
+			,[IsMandatory]
+			,[ToObfuscate]
+			,GETUTCDATE()
+			,@UserName
+		 FROM @Pars
+
+
+		 COMMIT TRANSACTION
+
+	END TRY
+	BEGIN CATCH
+
+		ROLLBACK TRANSACTION
+
+		DECLARE @ErrorMessage NVARCHAR(4000), @ErrorSeverity INT, @ErrorState INT;
+		SELECT @ErrorMessage = ERROR_MESSAGE(), @ErrorSeverity = ERROR_SEVERITY(), @ErrorState = ERROR_STATE();
+		RAISERROR (@ErrorMessage, @ErrorSeverity, @ErrorState);
+
+	END CATCH
+
+END
+GO
+
+COMMIT TRAN
+GO

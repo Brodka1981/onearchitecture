@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.OperatorPlatform.PrivateCloud" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd10" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="SetEnqueueDeleteCloudResourcesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Resources" nillable="true" type="q1:ArrayOfint" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SetEnqueueDeleteCloudResourcesRequest" nillable="true" type="tns:SetEnqueueDeleteCloudResourcesRequest" />
+  <xs:complexType name="SetEnqueueDeleteCloudResourcesResponse">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Jobs" nillable="true" type="q2:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SetEnqueueDeleteCloudResourcesResponse" nillable="true" type="tns:SetEnqueueDeleteCloudResourcesResponse" />
+  <xs:complexType name="SetEnqueueModifyPrivateCloudResourcesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewResources" nillable="true" type="tns:ArrayOfNewResource" />
+      <xs:element minOccurs="0" name="Resources" nillable="true" type="tns:ArrayOfEditResource" />
+      <xs:element minOccurs="0" name="TelephoneNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SetEnqueueModifyPrivateCloudResourcesRequest" nillable="true" type="tns:SetEnqueueModifyPrivateCloudResourcesRequest" />
+  <xs:complexType name="ArrayOfNewResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NewResource" nillable="true" type="tns:NewResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNewResource" nillable="true" type="tns:ArrayOfNewResource" />
+  <xs:complexType name="NewResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="Tag" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NewResource" nillable="true" type="tns:NewResource" />
+  <xs:complexType name="ArrayOfEditResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="EditResource" nillable="true" type="tns:EditResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEditResource" nillable="true" type="tns:ArrayOfEditResource" />
+  <xs:complexType name="EditResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Quantity" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EditResource" nillable="true" type="tns:EditResource" />
+  <xs:complexType name="SetEnqueueModifyPrivateCloudResourcesResponse">
+    <xs:sequence>
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Jobs" nillable="true" type="q3:ArrayOfint" />
+      <xs:element minOccurs="0" name="NewResources" nillable="true" type="tns:ArrayOfNewResourceResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SetEnqueueModifyPrivateCloudResourcesResponse" nillable="true" type="tns:SetEnqueueModifyPrivateCloudResourcesResponse" />
+  <xs:complexType name="ArrayOfNewResourceResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NewResourceResult" nillable="true" type="tns:NewResourceResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNewResourceResult" nillable="true" type="tns:ArrayOfNewResourceResult" />
+  <xs:complexType name="NewResourceResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element minOccurs="0" name="Tag" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NewResourceResult" nillable="true" type="tns:NewResourceResult" />
+  <xs:complexType name="SetEnqueuePurchasePrivateCloudRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewResources" nillable="true" type="tns:ArrayOfNewResource" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelephoneNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SetEnqueuePurchasePrivateCloudRequest" nillable="true" type="tns:SetEnqueuePurchasePrivateCloudRequest" />
+  <xs:complexType name="SetEnqueuePurchasePrivateCloudResponse">
+    <xs:sequence>
+      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Jobs" nillable="true" type="q4:ArrayOfint" />
+      <xs:element minOccurs="0" name="NewResources" nillable="true" type="tns:ArrayOfNewResourceResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SetEnqueuePurchasePrivateCloudResponse" nillable="true" type="tns:SetEnqueuePurchasePrivateCloudResponse" />
+</xs:schema>

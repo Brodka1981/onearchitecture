@@ -1,0 +1,31 @@
+USE [ArubaMessageBroker]
+GO
+ 
+ DECLARE @ExpiryDate DATETIME = DATEADD(MONTH, -1, CAST(CAST(GETDATE() AS DATE) AS DATETIME)),
+        @NextDate DATETIME = DATEADD(YEAR, 100, CAST(CAST(GETDATE() AS DATE) AS DATETIME)),
+        @UM CHAR(2) = 'YY',
+        @NextQuantity INT = 100,
+        @Enabled BIT = 0;
+
+ UPDATE Scheduler 
+    SET NextDate = @NextDate,
+        ExpiryDate = @ExpiryDate,
+        UM = @UM,
+        NextQuantity = @NextQuantity,       
+        Enabled = @Enabled
+    WHERE Name IN 
+    (
+        'OFFICE365_ORDERS_SET_TOBEPROVISIONED',
+        'OFFICE365_SET_SERVICES_DELETED',
+        'OFFICE365_AUTO_RENEW',
+        'OFFICE365_CANCEL_EXPIRED_ORDERS',
+        'OFFICE365_SET_SERVICES_SUSPENDED',
+        'OFFICE365_SEND_AUTORENEW_REMINDER',
+        'OFFICE365_SEND_SUSPENSION_REMINDER',
+        'OFFICE365_SEND_EXPIRATION_REMINDER',
+        'OFFICE365_SEND_UNPAIDORDER_REMINDER',
+        'OFFICE365_SEND_DNSCONFIG_REMINDER',
+        'OFFICE365_REFRESH_TOKEN_REMINDER',
+        'OFFICE365_QUADRATURE'
+    )
+

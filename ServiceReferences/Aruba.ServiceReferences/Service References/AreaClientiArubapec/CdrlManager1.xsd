@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://cdrl.service.rpc.arubapec.it/" targetNamespace="http://cdrl.service.rpc.arubapec.it/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ReturnValues">
+    <xs:sequence>
+      <xs:element name="errorNum" type="xs:string" />
+      <xs:element name="errorDesc" type="xs:string" />
+      <xs:element name="returnValue" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AuthHeader">
+    <xs:sequence>
+      <xs:element name="password" type="xs:string" />
+      <xs:element name="username" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CensisciSportelloRequest">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="idCdrl" type="xs:int" />
+      <xs:element name="nome" type="xs:string" />
+      <xs:element name="regione" type="xs:string" />
+      <xs:element name="siglaProvincia">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:length value="2" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="cap">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="5" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="comune" type="xs:string" />
+      <xs:element name="indirizzo" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="attivoPiattaformaFirma">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="S" />
+            <xs:enumeration value="N" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="attivoPiattaformaSpid">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="S" />
+            <xs:enumeration value="N" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="telefono1" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="telefono2" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="externalId">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="0" />
+            <xs:maxLength value="10" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AggiornaSportelloRequest">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="idSportello" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="nome" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="indirizzo" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="attivoPiattaformaFirma">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="S" />
+            <xs:enumeration value="N" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="attivoPiattaformaSpid">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="S" />
+            <xs:enumeration value="N" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="telefono1" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="telefono2" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ElencoSportelliRequest">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="idCdrl" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="idSportelloDa" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="pageSize" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DatiCdrl">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="idCdrl" type="xs:int" />
+      <xs:element name="nome" type="xs:string" />
+      <xs:element name="cognome" type="xs:string" />
+      <xs:element minOccurs="1" maxOccurs="1" name="codiceFiscale" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="email" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="telefono" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AggiornaSportelloRequest" type="tns:AggiornaSportelloRequest" />
+  <xs:element name="CensisciSportelloRequest" type="tns:CensisciSportelloRequest" />
+  <xs:complexType name="CensisciSportelloResponse">
+    <xs:sequence>
+      <xs:element name="out" type="tns:ReturnValues" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AggiornaSportelloResponse">
+    <xs:sequence>
+      <xs:element name="out" type="tns:ReturnValues" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ElencoSportelliRequest" type="tns:ElencoSportelliRequest" />
+  <xs:complexType name="ElencoSportelliResponse">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="out" type="tns:ReturnValues" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="datiSportello" type="tns:DatiSportello" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DatiSportello">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="idCdrl" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="idSportello" type="xs:int" />
+      <xs:element name="nome" type="xs:string" />
+      <xs:element name="regione" type="xs:string" />
+      <xs:element name="provincia" type="xs:string" />
+      <xs:element name="cap">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="5" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="comune" type="xs:string" />
+      <xs:element name="indirizzo" type="xs:string" />
+      <xs:element name="attivoPiattaformaFirma">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="S" />
+            <xs:enumeration value="N" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="attivoPiattaformaSpid">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="S" />
+            <xs:enumeration value="N" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="telefono1" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="telefono2" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="externalId" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="odrAssociati" type="tns:DatiOdr" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DatiOdr">
+    <xs:sequence>
+      <xs:element name="id" type="xs:int" />
+      <xs:element name="nome" type="xs:string" />
+      <xs:element name="cognome" type="xs:string" />
+      <xs:element name="codiceFiscale" type="xs:string" />
+      <xs:element name="email" type="xs:string" />
+      <xs:element name="tipoDocumento" type="xs:string" />
+      <xs:element name="dataScadenzaDocumento" type="xs:string" />
+      <xs:element name="dataSuperamentoCorso" type="xs:string" />
+      <xs:element name="stato" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ElencoSportelliResponse" type="tns:ElencoSportelliResponse" />
+  <xs:complexType name="OttieniSportelloRequest">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="idSportello" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="OttieniSportelloResponse">
+    <xs:sequence>
+      <xs:element name="out" type="tns:ReturnValues" />
+      <xs:element minOccurs="0" maxOccurs="1" name="datiSportello" type="tns:DatiSportello" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CercaSportelliRequest">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="siglaProvincia">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:length value="2" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="cap">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="5" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="nome" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="externalId" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CercaSportelliResponse">
+    <xs:sequence>
+      <xs:element name="out" type="tns:ReturnValues" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="datiSportello" type="tns:DatiSportello" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CercaSportelliRequest" type="tns:CercaSportelliRequest" />
+  <xs:element name="CercaSportelliResponse" type="tns:CercaSportelliResponse" />
+  <xs:element name="OttieniSportelloRequest" type="tns:OttieniSportelloRequest" />
+  <xs:element name="OttieniSportelloResponse" type="tns:OttieniSportelloResponse" />
+  <xs:complexType name="CercaOdrRequest">
+    <xs:sequence minOccurs="1" maxOccurs="1">
+      <xs:element minOccurs="1" maxOccurs="1" name="idCdrl" type="xs:int" />
+      <xs:choice>
+        <xs:element minOccurs="0" maxOccurs="1" name="codiceFiscale" type="xs:string" />
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="idOdrDa" type="xs:int" />
+          <xs:element minOccurs="0" maxOccurs="1" name="pageSize" type="xs:int" />
+        </xs:sequence>
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CercaOdrResponse">
+    <xs:sequence>
+      <xs:element name="out" type="tns:ReturnValues" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="datiOdr" type="tns:DatiOdr" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AssociaOdrRequest" type="tns:AssociaOdrRequest" />
+  <xs:element name="CercaOdrRequest" type="tns:CercaOdrRequest" />
+  <xs:element name="CercaOdrResponse" type="tns:CercaOdrResponse" />
+  <xs:complexType name="AssociaOdrRequest">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="idOdr" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="idSportello" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AssociaOdrResponse">
+    <xs:sequence>
+      <xs:element name="out" type="tns:ReturnValues" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AssociaOdrResponse" type="tns:AssociaOdrResponse" />
+  <xs:complexType name="DisassociaOdrRequest">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="idOdr" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="idSportello" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DisassociaOdrRequest" type="tns:DisassociaOdrRequest" />
+  <xs:element name="DisassociaOdrResponse" type="tns:DisassociaOdrResponse" />
+  <xs:complexType name="DisassociaOdrResponse">
+    <xs:sequence>
+      <xs:element name="out" type="tns:ReturnValues" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CercaCdrlResponse">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="out" type="tns:ReturnValues" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="datiCdrl" type="tns:DatiCdrl" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CercaCdrlResponse" type="tns:CercaCdrlResponse" />
+  <xs:element name="AuthHeader" type="tns:AuthHeader" />
+  <xs:complexType name="ElencoSportelliWebRequest">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="idCdrl" type="xs:int" />
+      <xs:element minOccurs="1" maxOccurs="1" name="regione" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="siglaProvincia" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="cap">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:minLength value="3" />
+            <xs:maxLength value="5" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element minOccurs="1" maxOccurs="1" name="pageNum" type="xs:int" />
+      <xs:element minOccurs="0" maxOccurs="1" name="pageSize" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ElencoSportelliWebResponse">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="out" type="tns:ReturnValues" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="datiSportello" type="tns:DatiSportello" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ElencoSportelliWebRequest" type="tns:ElencoSportelliWebRequest" />
+  <xs:element name="ElencoSportelliWebResponse" type="tns:ElencoSportelliWebResponse" />
+  <xs:complexType name="CercaCdrlRequest">
+    <xs:choice>
+      <xs:element minOccurs="0" maxOccurs="1" name="codiceFiscale" type="xs:string" />
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="1" name="idCdrlDa" type="xs:int" />
+        <xs:element minOccurs="0" maxOccurs="1" name="pageSize" type="xs:int" />
+      </xs:sequence>
+    </xs:choice>
+  </xs:complexType>
+  <xs:element name="CercaCdrlRequest" type="tns:CercaCdrlRequest" />
+</xs:schema>

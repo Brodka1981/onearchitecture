@@ -1,0 +1,107 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF EXISTS (SELECT 1 FROM sys.objects WHERE [type] = 'P' AND [name] = 'GetFiberService')
+	DROP PROCEDURE [dbo].[GetFiberService]
+GO
+
+CREATE PROCEDURE [dbo].[GetFiberService]
+(
+    @ServiceId INT    
+)
+AS
+BEGIN
+ 
+    SET NOCOUNT ON     
+ 
+	SELECT 
+		S.ServiceID,
+		S.CompanyID,
+		S.CustomerID,
+		S.ProvisioningTypeID,
+		S.ActivatedOnUtc,
+		S.ExpiresOnUtc,
+		S.DeactivatedOnUtc,
+		S.ClassOfServiceID,
+		S.Quantity,
+		S.ServiceStatusID,
+		S.OrderID,
+		S.SuspendedOnUtc,
+		S.LoginID,
+		S.[Login],
+		ClOS.[Description] AS ClassOfServiceName,
+		FS.FiberServiceType AS FiberServiceTypeId,
+		FSTypes.Code AS FiberServiceTypeCode,
+		FSTypes.[Description] AS FiberServiceTypeDescription,
+		FS.ConnectivityServiceStatusId,
+		FS.Duration,
+		FS.ContactFirstName,
+		FS.ContactLastName,
+		FS.ContactPhoneNumber,
+		FS.ContactPhoneCountryCode,
+		FS.ActivationBuildingId,
+		FS.ActivationCity,
+		FS.ActivationAddress,
+		FS.ActivationAddressNumber,
+		FS.ActivationZipCode,
+		FS.ActivationProvinceCode,
+		FS.ActivationAppointmentDate,
+		FS.MigrationCode,
+		FS.CosCode,
+		FS.MigrationLinePhoneNumber,
+		FS.AutoRenewFrequency,
+		S.OrderID FirstOrderId,
+		S.CreatedOnUtc FirstOrderDate,
+		(SELECT MAX(OrderID) FROM ServiceOrdersToProcess WHERE ServiceId = @ServiceId AND Processed = 1) AS LastOrderId,
+		FS.IsActivationAppointmentDateConfirmed,
+		FS.OFResourceId,
+		FS.OFServiceId,
+		FS.OFRouterId,
+		FSP.OFProfile,
+		FSP.RadiusProfile,
+		FS.ProfileId,
+		FS.Pop,
+		FS.Kit,
+		FS.Uvlan,
+		FS.Svlan,
+		FS.Cvlan,
+		FS.RadiusUserId,
+		FS.FiberServiceActivationTypeId,
+		FSSupport.Code AS SupportTypeCode,
+		FSSupport.OFServiceName AS SupportOFServiceName,
+		FSRouter.Code AS RouterTypeCode,
+		FSRouter.OFDeviceType AS RouterOFDeviceType,
+        FSActivationBilling.Code AS ActivationBillingTypeCode,
+		FSActivationBilling.MainProductCode AS ActivationMainProductCode,
+		FSActivationBilling.ExtraProductCode AS ActivationExtraProductCode,
+		FSRouterDR.FiberServiceAdditionalDeliveryStatusId AS RouterDeliveryStatusId,
+		FSSupportDR.FiberServiceAdditionalDeliveryStatusId AS SupportDeliveryStatusId,
+		FSCustomInstallationDR.FiberServiceAdditionalDeliveryStatusId AS CustomInstallationDeliveryStatusId,
+		FS.RouterDeliveryResultId,
+		FS.SupportDeliveryResultId,
+		FS.CustomInstallationDeliveryResultId,
+		FS.CustomInstallationOrderId,
+		FS.PostDeliveryCheckOnUtc,
+		FS.IsPostDeliveryCheckPerformed,
+		FS.AutoSuspensionRequested,
+		FS.AutoDeactivationRequested
+	FROM FiberServices FS
+	JOIN [Services] S ON S.ServiceID = FS.ServiceId
+	LEFT JOIN FiberServiceProfiles FSP ON FSP.FiberServiceProfileId = FS.ProfileId
+	JOIN FiberServiceTypes FSTypes ON FSTypes.Id = FS.FiberServiceType
+	JOIN ClassesOfService ClOS ON ClOS.ClassOfServiceID = S.ClassOfServiceID
+	LEFT JOIN FiberServiceSupportTypes FSSupport ON FSSupport.FiberServiceSupportTypeId = FS.SupportTypeId
+	LEFT JOIN FiberServiceRouterTypes FSRouter ON FSRouter.FiberServiceRouterTypeId = FS.RouterTypeId
+	LEFT JOIN FiberServiceActivationBillingTypes FSActivationBilling ON FSActivationBilling.FiberServiceActivationBillingTypeId = FS.ActivationBillingTypeId
+	LEFT JOIN FiberServiceAdditionalDeliveryResults FSRouterDR ON FSRouterDR.FiberServiceAdditionalDeliveryResultId = FS.RouterDeliveryResultId
+	LEFT JOIN FiberServiceAdditionalDeliveryResults FSSupportDR ON FSSupportDR.FiberServiceAdditionalDeliveryResultId = FS.SupportDeliveryResultId
+	LEFT JOIN FiberServiceAdditionalDeliveryResults FSCustomInstallationDR ON FSCustomInstallationDR.FiberServiceAdditionalDeliveryResultId = FS.CustomInstallationDeliveryResultId
+	WHERE S.ServiceID = @ServiceId
+ 
+END

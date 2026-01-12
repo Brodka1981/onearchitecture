@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Auth.Business.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Auth.Business.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.central.computing.cloud.it/WsAuthentication/WsAuthentication.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:complexType name="UserTokenData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="OtpAttempsLeft" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Reference" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RequestStatus" type="tns:NewTokenRequestStatus" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Token" nillable="true" type="q1:UserToken" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="TokenType" type="q2:TokenType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserTokenData" nillable="true" type="tns:UserTokenData" />
+  <xs:simpleType name="NewTokenRequestStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Validated" />
+      <xs:enumeration value="RequiredOtpValue" />
+      <xs:enumeration value="RequiredChangePassword" />
+      <xs:enumeration value="PasswordExpired" />
+      <xs:enumeration value="RequiredChangePasswordFirstAccess" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="NewTokenRequestStatus" nillable="true" type="tns:NewTokenRequestStatus" />
+</xs:schema>

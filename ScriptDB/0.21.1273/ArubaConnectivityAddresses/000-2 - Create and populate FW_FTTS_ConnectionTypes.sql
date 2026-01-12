@@ -1,0 +1,27 @@
+USE [ArubaConnectivityAddresses]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N'FW_FTTS_ConnectionTypes')
+BEGIN
+
+	CREATE TABLE FW_FTTS_ConnectionTypes(
+		Code NVARCHAR(50) NOT NULL,
+		MaxDownloadMbps DECIMAL(5,2) NOT NULL,
+		MaxUploadMbps DECIMAL(5,2) NOT NULL,
+	CONSTRAINT [PK_FW_FTTS_ConnectionTypes] PRIMARY KEY CLUSTERED (Code ASC))
+
+END
+
+
+IF NOT EXISTS (SELECT 1 FROM FW_FTTS_ConnectionTypes WHERE Code = 'VDSL')
+	INSERT INTO FW_FTTS_ConnectionTypes(Code, MaxDownloadMbps, MaxUploadMbps)
+	VALUES ('VDSL', 100, 30)
+
+IF NOT EXISTS (SELECT 1 FROM FW_FTTS_ConnectionTypes WHERE Code = 'EVDSL')
+	INSERT INTO FW_FTTS_ConnectionTypes(Code, MaxDownloadMbps, MaxUploadMbps)
+	VALUES ('EVDSL', 200, 30)

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Response" xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Response" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" />
+  <xs:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="OrderInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.CBA.Enums" minOccurs="0" name="Device" type="q1:Device" />
+      <xs:element minOccurs="0" name="Device_ID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="OrderId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OrderInfo" nillable="true" type="tns:OrderInfo" />
+  <xs:complexType name="DecryptedData">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ResultBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AuthorizationCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BankTransactionID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CBA_Correlation_ID" type="ser:guid" />
+          <xs:element minOccurs="0" name="CBA_CustomInfo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CBA_TransactionItem_ID" type="ser:guid" />
+          <xs:element minOccurs="0" name="ShopTransactionID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TokenExpiryMonth" type="xs:int" />
+          <xs:element minOccurs="0" name="TokenExpiryYear" type="xs:int" />
+          <xs:element minOccurs="0" name="TokenValue" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="threeDSVal" nillable="true" type="tns:ThreeDSValue" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DecryptedData" nillable="true" type="tns:DecryptedData" />
+  <xs:complexType name="ResultBase">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ResultBase" nillable="true" type="tns:ResultBase" />
+  <xs:complexType name="ThreeDSValue">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AuthenticationResult" nillable="true" type="tns:AuthenticationResultValue" />
+      <xs:element minOccurs="0" name="TransDetails" nillable="true" type="tns:TransDetailsValue" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ThreeDSValue" nillable="true" type="tns:ThreeDSValue" />
+  <xs:complexType name="AuthenticationResultValue">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AV" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AuthenticationLevel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AuthenticationStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ECI" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="XID" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AuthenticationResultValue" nillable="true" type="tns:AuthenticationResultValue" />
+  <xs:complexType name="TransDetailsValue">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AcsID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AuthMethod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AuthTimeStamp" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TransDetailsValue" nillable="true" type="tns:TransDetailsValue" />
+</xs:schema>

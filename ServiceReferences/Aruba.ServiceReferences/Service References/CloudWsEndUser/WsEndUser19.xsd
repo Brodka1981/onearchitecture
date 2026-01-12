@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" />
+  <xs:complexType name="GetPreConfiguredPackagesRequestEntity">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="HypervisorType" type="q1:HypervisorTypes" />
+      <xs:element minOccurs="0" name="IncludeMigrationPackages" nillable="true" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetPreConfiguredPackagesRequestEntity" nillable="true" type="tns:GetPreConfiguredPackagesRequestEntity" />
+  <xs:complexType name="ArrayOfCloudPackage">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudPackage" nillable="true" type="tns:CloudPackage" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudPackage" nillable="true" type="tns:ArrayOfCloudPackage" />
+  <xs:complexType name="CloudPackage">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BandWidthQuantity" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="BillingType" type="q2:BillingTypes" />
+      <xs:element minOccurs="0" name="CpuQuantity" type="xs:int" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Descriptions" nillable="true" type="q3:ArrayOfLocalizedText" />
+      <xs:element minOccurs="0" name="Hdd0Quantity" type="xs:int" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="HypervisorType" nillable="true" type="q4:HypervisorTypes" />
+      <xs:element minOccurs="0" name="IdentificationCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsLuckySmart" type="xs:boolean" />
+      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="MigratedFromEasyCloudPackageIDs" nillable="true" type="q5:ArrayOfint" />
+      <xs:element minOccurs="0" name="PackageID" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="RAMQuantity" type="xs:int" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="TemplateType" nillable="true" type="q6:TemplateTypes" />
+      <xs:element minOccurs="0" name="UserOffer" nillable="true" type="tns:UserOffer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudPackage" nillable="true" type="tns:CloudPackage" />
+  <xs:complexType name="UserOffer">
+    <xs:sequence>
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Descriptions" nillable="true" type="q7:ArrayOfLocalizedText" />
+      <xs:element minOccurs="0" name="Duration" type="xs:int" />
+      <xs:element minOccurs="0" name="PeriodA" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PeriodFrom" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserOffer" nillable="true" type="tns:UserOffer" />
+  <xs:complexType name="ArrayOfNetworkResourceProducts">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NetworkResourceProducts" nillable="true" type="tns:NetworkResourceProducts" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNetworkResourceProducts" nillable="true" type="tns:ArrayOfNetworkResourceProducts" />
+  <xs:complexType name="NetworkResourceProducts">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:NetworkResourceProductsBase">
+        <xs:sequence>
+          <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" minOccurs="0" name="ProductInfo" nillable="true" type="q8:ProductInfo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="NetworkResourceProducts" nillable="true" type="tns:NetworkResourceProducts" />
+  <xs:complexType name="NetworkResourceProductsBase">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PublicIPType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="VMMServerTypeId" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NetworkResourceProductsBase" nillable="true" type="tns:NetworkResourceProductsBase" />
+  <xs:complexType name="ReinitializeServerRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdministratorPassword" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfigureIPv4ForVPSStarter" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ConfigureIPv6" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OSTemplateId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ServerId" type="xs:int" />
+      <xs:element minOccurs="0" name="SshKey" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SshPasswordAuthAllowed" nillable="true" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ReinitializeServerRequest" nillable="true" type="tns:ReinitializeServerRequest" />
+</xs:schema>

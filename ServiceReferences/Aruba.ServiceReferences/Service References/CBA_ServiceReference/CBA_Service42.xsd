@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Fabrick.Response" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.CBA.ServiceModel.Fabrick.Response" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://wcfcba.aruba.it/CBA_Service.svc?xsd=xsd0" namespace="https://wcfcba.aruba.it/" />
+  <xs:complexType name="AccountTransaction_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="https://wcfcba.aruba.it/" base="q1:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccountID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Transactions" nillable="true" type="q1:ArrayOfAccountTransactionData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AccountTransaction_Response" nillable="true" type="tns:AccountTransaction_Response" />
+  <xs:complexType name="FabricTransactions_Response">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="https://wcfcba.aruba.it/" base="q2:CBA_Response">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccountID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Transactions" nillable="true" type="q2:ArrayOfFabricTransactionData" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="FabricTransactions_Response" nillable="true" type="tns:FabricTransactions_Response" />
+</xs:schema>

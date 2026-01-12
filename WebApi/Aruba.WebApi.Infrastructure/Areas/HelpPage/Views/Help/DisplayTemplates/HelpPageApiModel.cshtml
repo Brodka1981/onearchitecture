@@ -1,0 +1,64 @@
+@using System.Web.Http
+@using Aruba.WebApi.Infrastructure.Areas.HelpPage.Models
+@model HelpPageApiModel
+
+@{ 
+    var description = Model.ApiDescription;
+    var responseDescription = Model.ApiResponseDocumentation.Description;
+    bool hasParameters = description.ParameterDescriptions.Count > 0;
+    bool hasResponseDescription = !String.IsNullOrEmpty(responseDescription);
+    bool hasRequestSamples = Model.SampleRequests.Count > 0;
+    bool hasResponseSamples = Model.SampleResponses.Count > 0;
+}
+
+<style>
+    .wrap-pre-line { white-space: pre-line; }
+</style>
+
+<h1>@description.HttpMethod.Method @description.RelativePath</h1>
+<div>
+    @if (description.Documentation != null)
+    {
+        <p class="wrap-pre-line">@description.Documentation</p>
+    }
+    else
+    {
+        <p>No documentation available.</p>
+    }
+
+    @if(Model.RequiresHttpBasicAuthentication)
+    {
+        <p>Requires <a href="http://en.wikipedia.org/wiki/Basic_access_authentication" target="_blank">HTTP Basic Authentication</a> (see <a href="POST-api-Auth-PostAuthorize">POST /api/Auth/PostAuthorize</a>).</p>
+    }
+
+    @if (hasParameters || hasRequestSamples)
+    {
+        <h2>Request Information</h2>
+        if (hasParameters)
+        {
+            <h3>Parameters</h3>
+            @Html.DisplayFor(apiModel => apiModel.ApiDescription.ParameterDescriptions, "Parameters")
+        }
+        if (hasRequestSamples)
+        {
+            <h3>Request body formats</h3>
+            @Html.DisplayFor(apiModel => apiModel.SampleRequests, "Samples")
+        }
+    } 
+
+    @if (hasResponseSamples || hasResponseDescription)
+    {
+        <h2>Response Information</h2>
+        if (hasResponseDescription)
+        {
+            <p class="wrap-pre-line">@responseDescription</p>
+        }
+        else
+        {
+            <p>No documentation available.</p>
+        }
+        
+        <h3>Response body formats</h3>
+        @Html.DisplayFor(apiModel => apiModel.SampleResponses, "Samples")
+    }
+</div>

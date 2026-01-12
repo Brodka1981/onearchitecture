@@ -1,0 +1,1042 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{800F19E8-257D-47C4-B79D-27DDC26749FE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aruba.WebApi.ClientLegacy</RootNamespace>
+    <AssemblyName>Aruba.WebApi.ClientLegacy</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\Aruba.WebApi.ClientLegacy.XML</DocumentationFile>
+    <NoWarn>1591,1570</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>Aruba.WebApi.ClientLegacy.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.9.0.1\lib\net35\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Aruba.Business.Infrastructure.Model\ReadModel\Notification\NotificationParameter.cs">
+      <Link>ReadModel\Infrastructure\NotificationParameter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Aruba.Business.Infrastructure.Model\ReadModel\Notification\NotificationTemplate.cs">
+      <Link>ReadModel\Infrastructure\NotificationTemplate.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Aruba.Business.Infrastructure.Model\ReadModel\Notification\Template.cs">
+      <Link>ReadModel\NOTF\Template.cs</Link>
+    </Compile>
+    <Compile Include="..\..\ArubaConfig\Aruba.Config.Entities\ValidationResult.cs">
+      <Link>Aruba.Config.Entities\ValidationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\ArubaConfig\Aruba.Config.Entities\ValidationResultSummary.cs">
+      <Link>Aruba.Config.Entities\ValidationResultSummary.cs</Link>
+    </Compile>
+    <Compile Include="..\..\ArubaConfig\Aruba.Config.Entities\ValidationRule.cs">
+      <Link>Aruba.Config.Entities\ValidationRule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\Aruba.Utils\JsonSerializer.cs">
+      <Link>Legacy\Aruba.Utils\JsonSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\AUTH\UserAuthData.cs">
+      <Link>DTO\AUTH\UserAuthData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\AUTH\UserAuthSsoToken.cs">
+      <Link>DTO\AUTH\UserAuthSsoToken.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\COMM\Order\CustomerOrder.cs">
+      <Link>DTO\COMM\Order\CustomerOrder.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\COMM\Order\Order.cs">
+      <Link>DTO\COMM\Order\Order.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\COMM\Order\OrderCustomerIdentity.cs">
+      <Link>DTO\COMM\Order\OrderCustomerIdentity.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\COMM\Order\OrderElement.cs">
+      <Link>DTO\COMM\Order\OrderElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\COMM\Order\OrderElementPrevisioningParameter.cs">
+      <Link>DTO\COMM\Order\OrderElementPrevisioningParameter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\COMM\Order\SelectedPaymentType.cs">
+      <Link>DTO\COMM\Order\SelectedPaymentType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\COMM\Order\ShipmentDetail.cs">
+      <Link>DTO\COMM\Order\ShipmentDetail.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\CUST\CustomerContactData.cs">
+      <Link>DTO\CUST\CustomerContactData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\CUST\CustomerContactDataExtension.cs">
+      <Link>DTO\CUST\CustomerContactDataExtension.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\CUST\CustomerNote.cs">
+      <Link>DTO\CUST\CustomerNote.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\CUST\CustomerSubAccount.cs">
+      <Link>DTO\CUST\CustomerSubAccount.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\CUST\PhoneNumber.cs">
+      <Link>DTO\CUST\PhoneNumber.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\Office365\ChangeOffice365Password.cs">
+      <Link>DTO\ChangeOffice365Password.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\Office365\Office365CreateMicrosoftRefreshToken.cs">
+      <Link>DTO\Office365\Office365CreateMicrosoftRefreshToken.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\Office365\Office365MicrosoftRefreshTokenUrl.cs">
+      <Link>DTO\Office365\Office365MicrosoftRefreshTokenUrl.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\Office365\SyncOffice365MicrosoftData.cs">
+      <Link>DTO\Office365\SyncOffice365MicrosoftData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\GetSslCertificateInstallationBulkQuery.cs">
+      <Link>DTO\SslCertificate\GetSslCertificateInstallationBulkQuery.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SetHttpsRedirect.cs">
+      <Link>DTO\SetHttpsRedirect.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateInstallationBulk.cs">
+      <Link>DTO\SslCertificate\SslCertificateInstallationBulk.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateInstallationBulkFromFile.cs">
+      <Link>DTO\SslCertificate\SslCertificateInstallationBulkFromFile.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateInstallationConversion.cs">
+      <Link>DTO\SslCertificate\SslCertificateInstallationConversion.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateInstallServiceChangeStatus.cs">
+      <Link>DTO\SslCertificate\SslCertificateInstallServiceChangeStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateNoteCreation.cs">
+      <Link>DTO\SslCertificate\SslCertificateNoteCreation.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateRenewal.cs">
+      <Link>DTO\SslCertificate\SslCertificateRenewal.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateRenewBulk.cs">
+      <Link>DTO\SslCertificate\SslCertificateRenewBulk.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateServiceChangeStatus.cs">
+      <Link>DTO\SslCertificate\SslCertificateServiceChangeStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateServiceNotRenew.cs">
+      <Link>DTO\SslCertificate\SslCertificateServiceNotRenew.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificatesRenewBulkFromFile.cs">
+      <Link>DTO\SslCertificate\SslCertificatesRenewBulkFromFile.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificatesRenovationSingle.cs">
+      <Link>DTO\SslCertificate\SslCertificatesRenovationSingle.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\AidpCertifiedType.cs">
+      <Link>DTO\Enums\AidpCertifiedType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\AidpCredentialStates.cs">
+      <Link>DTO\Enums\AidpCredentialStates.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\AidpDeVisuType.cs">
+      <Link>DTO\Enums\AidpDeVisuType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\AidpIdentityStates.cs">
+      <Link>DTO\Enums\AidpIdentityStates.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\AidpLevelType.cs">
+      <Link>DTO\Enums\AidpLevelType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\AidpPersonType.cs">
+      <Link>DTO\Enums\AidpPersonType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\CommConventionType.cs">
+      <Link>DTO\Enums\CommConventionType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\ConventionPayerTypes.cs">
+      <Link>DTO\ESecurity\ConventionPayerTypes.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\CustomerIdentityType.cs">
+      <Link>DTO\Enums\CustomerIdentityType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\InvoiceCustomerType.cs">
+      <Link>DTO\Enums\InvoiceCustomerType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\InvoiceServiceType.cs">
+      <Link>DTO\Enums\InvoiceServiceType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\OwnerType.cs">
+      <Link>DTO\Enums\OwnerType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\ServiceStatus.cs">
+      <Link>DTO\Enums\ServiceStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\SpidCredentialType.cs">
+      <Link>DTO\Enums\SpidCredentialType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\SpidStatesForPAT.cs">
+      <Link>DTO\Enums\SpidStatesForPAT.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\SslCertificateServiceStatus.cs">
+      <Link>DTO\Enums\SslCertificateServiceStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\AutoRenewOrderPriceResult.cs">
+      <Link>DTO\ESecurity\AutoRenewOrderPriceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\DocFly\MigrationStatusResponse.cs">
+      <Link>DTO\ESecurity\DocFly\MigrationStatusResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\DocFly\QuotaResponse.cs">
+      <Link>DTO\ESecurity\DocFly\QuotaResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\SpidIdentityResponse.cs">
+      <Link>DTO\ESecurity\SpidIdentityResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\SpidShipmentFilterPIRequest.cs">
+      <Link>DTO\ESecurity\SpidShipmentFilterPIRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\SpidShipmentPIRequest.cs">
+      <Link>DTO\ESecurity\SpidShipmentPIRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\SpidShipmentPIResponse.cs">
+      <Link>DTO\ESecurity\SpidShipmentPIResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\SubConservationIntranetSearchRequest.cs">
+      <Link>DTO\ESecurity\SubConservationIntranetSearchRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\UpdateSpidShipmentOrderPIRequest.cs">
+      <Link>DTO\ESecurity\UpdateSpidShipmentOrderPIRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\UpdateSpidShipmentOrderPIResponse.cs">
+      <Link>DTO\ESecurity\UpdateSpidShipmentOrderPIResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ESecurity\UpdateSubConservationServiceStatusRequest.cs">
+      <Link>DTO\ESecurity\UpdateSubConservationServiceStatusRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ExternalServices\Exentrica\Spid.cs">
+      <Link>DTO\ExternalServices\Exentrica\Spid.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ExternalServices\Exentrica\SpidCredentialBase.cs">
+      <Link>DTO\ExternalServices\Exentrica\SpidCredentialBase.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ExternalServices\Exentrica\SpidDvoDetails.cs">
+      <Link>DTO\ExternalServices\Exentrica\SpidDvoDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ExternalServices\Exentrica\SpidIdentityDetails.cs">
+      <Link>DTO\ExternalServices\Exentrica\SpidIdentityDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ExternalServices\Exentrica\SpidIdentityRenewabilityData.cs">
+      <Link>DTO\ExternalServices\Exentrica\SpidIdentityRenewabilityData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ExternalServices\Exentrica\SpidL3Details.cs">
+      <Link>DTO\ExternalServices\Exentrica\SpidL3Details.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\ExternalServices\Exentrica\SpidOTPDetails.cs">
+      <Link>DTO\ExternalServices\Exentrica\SpidOTPDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Invoice\CustomerInvoiceIdentity.cs">
+      <Link>DTO\Invoice\CustomerInvoiceIdentity.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Invoice\InvoiceData.cs">
+      <Link>DTO\Invoice\InvoiceData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Invoice\InvoiceDataService.cs">
+      <Link>DTO\Invoice\InvoiceDataService.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Invoice\SetInvoiceDataDto.cs">
+      <Link>DTO\Invoice\SetInvoiceDataDto.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Invoice\SetInvoicingDataRequest.cs">
+      <Link>DTO\Invoice\SetInvoicingDataRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Invoice\ThirdPartyInvoiceData.cs">
+      <Link>DTO\Invoice\ThirdPartyInvoiceData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\LEGL\LegalContractSignature.cs">
+      <Link>DTO\LEGL\LegalContractSignature.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\TECHNORAIL\ESecurity\Order\GetInfoAziendaResponse.cs">
+      <Link>DTO\ESecurity\GetInfoAziendaResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\SslCertificateInstallServiceStatus.cs">
+      <Link>DTO\Enums\SslCertificateInstallServiceStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\TECHNORAIL\Cloud\CloudCreditNotificationRequest.cs">
+      <Link>DTO\Cloud\CloudCreditNotificationRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\TECHNORAIL\ESecurity\Spid\ChangeSPIDIdentificationTypeRequest.cs">
+      <Link>ReadModel\ESecurity\ChangeSPIDIdentificationTypeRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.Notifications.Model\ReadModel\Notifications\DeliveryData.cs">
+      <Link>Notifications\Model\ReadModel\DeliveryData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.Notifications.Model\ReadModel\Notifications\Notification.cs">
+      <Link>Notifications\Model\ReadModel\Notification.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.Notifications.Model\ReadModel\Notifications\NotificationSender.cs">
+      <Link>Notifications\Model\ReadModel\NotificationSender.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.Notifications.Model\ReadModel\Notifications\NotificationTemplate.cs">
+      <Link>Notifications\Model\ReadModel\NotificationTemplate.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.Notifications.Model\ReadModel\Notifications\NotificationTemplateBase.cs">
+      <Link>Notifications\Model\ReadModel\NotificationTemplateBase.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.Notifications.Model\ReadModel\Notifications\Parameter.cs">
+      <Link>Notifications\Model\ReadModel\Parameter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.Notifications.Model\ReadModel\Notifications\SentAttachment.cs">
+      <Link>Notifications\Model\ReadModel\SentAttachment.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.Notifications.Model\ReadModel\Releases\ActiveRelease.cs">
+      <Link>Notifications\Model\ReadModel\ActiveRelease.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.Notifications.Model\ReadModel\Sync\DeliveryDataDetails.cs">
+      <Link>Notifications\Model\ReadModel\DeliveryDataDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\AUTH\AuthResult.cs">
+      <Link>ReadModel\AUTH\AuthResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\AUTH\OperationAuthorization.cs">
+      <Link>ReadModel\AUTH\OperationAuthorization.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\BaseCatalogProduct.cs">
+      <Link>ReadModel\COMM\BaseCatalogProduct.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\BaseConfiguration.cs">
+      <Link>ReadModel\COMM\BaseConfiguration.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\BaseConfigurationProduct.cs">
+      <Link>ReadModel\COMM\BaseConfigurationProduct.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\Catalog.cs">
+      <Link>ReadModel\COMM\Catalog.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\CatalogAdditionalProduct.cs">
+      <Link>ReadModel\COMM\CatalogAdditionalProduct.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\CatalogProduct.cs">
+      <Link>ReadModel\COMM\CatalogProduct.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\CatalogProductInfo.cs">
+      <Link>ReadModel\COMM\CatalogProductInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\CatalogRule.cs">
+      <Link>ReadModel\COMM\CatalogRule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\CatalogRuleInfo.cs">
+      <Link>ReadModel\COMM\CatalogRuleInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\ConventionData.cs">
+      <Link>ReadModel\COMM\ConventionData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\ConventionProductPrice.cs">
+      <Link>ReadModel\COMM\ConventionProductPrice.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\ConventionProductPriceList.cs">
+      <Link>ReadModel\COMM\ConventionProductPriceList.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\Discount.cs">
+      <Link>ReadModel\COMM\Discount.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\Payment\GetTransactionInfoResult.cs">
+      <Link>ReadModel\COMM\GetTransactionInfoResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\PriceListInfo.cs">
+      <Link>ReadModel\COMM\PriceListInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\PriceModifierRule.cs">
+      <Link>ReadModel\COMM\PriceModifierRule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\PriceModifierRuleInfo.cs">
+      <Link>ReadModel\COMM\PriceModifierRuleInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\ProductCategory.cs">
+      <Link>ReadModel\COMM\ProductCategory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\ProductFeature.cs">
+      <Link>ReadModel\COMM\ProductFeature.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\ProductPricing.cs">
+      <Link>ReadModel\COMM\ProductPricing.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\ProductVariant.cs">
+      <Link>ReadModel\COMM\ProductVariant.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\ProvisioningParameter.cs">
+      <Link>ReadModel\COMM\ProvisioningParameter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\ProvisioningType.cs">
+      <Link>ReadModel\COMM\ProvisioningType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\VatRate.cs">
+      <Link>ReadModel\COMM\VatRate.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\VatRateMOSS.cs">
+      <Link>ReadModel\COMM\VatRateMOSS.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\CONF\CacheManager.cs">
+      <Link>ReadModel\CONF\CacheManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\CONNECTIVITY\FiberService.cs">
+      <Link>ReadModel\Connectivity\FiberService.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\CUST\City.cs">
+      <Link>ReadModel\CUST\City.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\CUST\Country.cs">
+      <Link>ReadModel\CUST\Country.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\CUST\PhoneNumber.cs">
+      <Link>ReadModel\CUST\PhoneNumber.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\CUST\Province.cs">
+      <Link>ReadModel\CUST\Province.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\GetSslCertificateInstallationBulkPreviewPagedResult.cs">
+      <Link>ReadModel\SslCertificate\GetSslCertificateInstallationBulkPreviewPagedResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\GetSslCertificateRenewBulkPreviewPagedResult.cs">
+      <Link>ReadModel\SslCertificate\GetSslCertificateRenewBulkPreviewPagedResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateInstallationBulkFromFileResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateInstallationBulkFromFileResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateInstallationBulkResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateInstallationBulkResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateInstallationsResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateInstallationsResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateInstallServiceChangeStatusResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateInstallServiceChangeStatusResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateServiceChangeStatusResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateServiceChangeStatusResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificatesRenovationResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificatesRenovationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateVerifyInstallationResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateVerifyInstallationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateVerifyUninstallResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateVerifyUninstallResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\Timing.cs">
+      <Link>DTO\SslCertificate\Timing.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\ConnectivityServiceStatus.cs">
+      <Link>ReadModel\Enums\ConnectivityServiceStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\DiscountBehaviourType.cs">
+      <Link>ReadModel\Enums\DiscountBehaviourType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\Payment\HostedCheckoutGetResult.cs">
+      <Link>ReadModel\COMM\HostedCheckoutGetResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\ChangeOffice365PasswordResult.cs">
+      <Link>ReadModel\ChangeOffice365PasswordResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\GetOffice365AvailableDomainsResult.cs">
+      <Link>ReadModel\Office365\GetOffice365AvailableDomainsResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\SyncOffice365MicrosoftDataResult.cs">
+      <Link>ReadModel\Office365\SyncOffice365MicrosoftDataResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\GetSslCertificateInstallServicesReport.cs">
+      <Link>ReadModel\SslCertificate\GetSslCertificateInstallServicesReport.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\TECHNORAIL\ESecurity\Spid\PostDeliveredSpidOtpServicesRequest.cs">
+      <Link>DTO\ESecurity\PostDeliveredSpidOtpServicesRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\GetSslCertificateServicesReport.cs">
+      <Link>ReadModel\SslCertificate\GetSslCertificateServicesReport.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateCustomInstallationResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateCustomInstallationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateCustomUninstallationResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateCustomUninstallationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslInstallationsOnDomain.cs">
+      <Link>ReadModel\SslCertificate\SslInstallationsOnDomain.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslReportDomainActive.cs">
+      <Link>ReadModel\SslCertificate\SslReportDomainActive.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Aruba.Business.Infrastructure.Model\ReadModel\Notification\DeliveryDataDetails.cs">
+      <Link>ReadModel\Infrastructure\DeliveryDataDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Aruba.Business.Infrastructure.Model\ReadModel\Notification\DeliveryDataSummary.cs">
+      <Link>ReadModel\Infrastructure\DeliveryDataSummary.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\COMM\Payment\AutomaticRenewal.cs">
+      <Link>DTO\Common\AutomaticRenewal.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\DeviceType.cs">
+      <Link>DTO\Common\DeviceType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\ProductFamily.cs">
+      <Link>DTO\Common\ProductFamily.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\ServiceType.cs">
+      <Link>DTO\Common\ServiceType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\UserType.cs">
+      <Link>DTO\Common\UserType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\AutomaticRenewalDetails.cs">
+      <Link>ReadModel\COMM\AutomaticRenewalDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\AutomaticRenewalSummary.cs">
+      <Link>ReadModel\COMM\AutomaticRenewalSummary.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\ActivateOffice365ServiceResult.cs">
+      <Link>ReadModel\Office365\ActivateOffice365ServiceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\SuspendOffice365ServiceResult.cs">
+      <Link>ReadModel\Office365\SuspendOffice365ServiceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceActivationAppointmentStatus.cs">
+      <Link>ReadModel\Enums\FiberServiceActivationAppointmentStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceActivationType.cs">
+      <Link>ReadModel\Enums\FiberServiceActivationType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceAdditionalDeliveryStatus.cs">
+      <Link>ReadModel\Enums\FiberServiceAdditionalDeliveryStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceDeactivationReason.cs">
+      <Link>ReadModel\Enums\FiberServiceDeactivationReason.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceSuspensionReason.cs">
+      <Link>ReadModel\Enums\FiberServiceSuspensionReason.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceType.cs">
+      <Link>ReadModel\Enums\FiberServiceType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceConnectionType.cs">
+      <Link>ReadModel\Enums\FiberServiceConnectionType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceProvider.cs">
+      <Link>ReadModel\Enums\FiberServiceProvider.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceTechnology.cs">
+      <Link>ReadModel\Enums\FiberServiceTechnology.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceConnectionTypeVariant.cs">
+      <Link>ReadModel\Enums\FiberServiceConnectionTypeVariant.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceVoiceActivationType.cs">
+      <Link>ReadModel\Enums\FiberServiceVoiceActivationType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\FiberServiceVoiceProvisioningStatus.cs">
+      <Link>ReadModel\Enums\FiberServiceVoiceProvisioningStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\IngenicoPaymentStatus.cs">
+      <Link>ReadModel\Enums\IngenicoPaymentStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\ProductFamilyCodes.cs">
+      <Link>ReadModel\Enums\ProductFamilyCodes.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\ServiceType.cs">
+      <Link>ReadModel\Enums\ServiceType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\DeviceType.cs">
+      <Link>ReadModel\Enums\DeviceType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\AutomaticRenewalUserType.cs">
+      <Link>ReadModel\Enums\AutomaticRenewalUserType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\Cloud\CloudCreditNotificationResponse.cs">
+      <Link>ReadModel\Cloud\CloudCreditNotificationResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\CustomerPec\CustomerSpidOrder.cs">
+      <Link>ReadModel\CustAreaPec\CustomerSpidOrder.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\CustomerPec\SpidDevisuDetails.cs">
+      <Link>ReadModel\CustAreaPec\SpidDevisuDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\CustomerPec\SpidServiceData.cs">
+      <Link>ReadModel\CustAreaPec\SpidServiceData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\CustomerPec\TipiStatiCredenziali.cs">
+      <Link>ReadModel\CustAreaPec\TipiStatiCredenziali.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Order\CustAreaOrderResponse.cs">
+      <Link>ReadModel\ESecurity\CustAreaOrderResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Order\ESecurityOrderResult.cs">
+      <Link>ReadModel\TECHNORAIL\ESecurity\Order\ESecurityOrderResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Spid\ChangeSPIDIdentificationTypeResponse.cs">
+      <Link>ReadModel\ESecurity\ChangeSPIDIdentificationTypeResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Spid\DeleteExentricaServiceResult.cs">
+      <Link>ReadModel\ESecurity\DeleteExentricaServiceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Spid\DeleteSpidService.cs">
+      <Link>ReadModel\ESecurity\DeleteSpidService.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Spid\DeleteSpidServiceResponse.cs">
+      <Link>ReadModel\ESecurity\DeleteSpidServiceResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\ValidationVatNumberVIESState.cs">
+      <Link>ReadModel\TECHNORAIL\Vies\ValidationVatNumberVIESState.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Spid\DeleteSpidServiceResult.cs">
+      <Link>ReadModel\ESecurity\DeleteSpidServiceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Spid\PostDeliveredSpidOtpService.cs">
+      <Link>ReadModel\ESecurity\PostDeliveredSpidOtpService.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Spid\PostDeliveredSpidOtpServicesResponse.cs">
+      <Link>ReadModel\ESecurity\PostDeliveredSpidOtpServicesResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Spid\RenewLockingCondition.cs">
+      <Link>ReadModel\TECHNORAIL\Spid\RenewLockingCondition.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\Spid\SPIDOrderNotDelivered.cs">
+      <Link>ReadModel\TECHNORAIL\ESecurity\Spid\SPIDOrderNotDelivered.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\SubConservation\ManageSubConservationServicesResult.cs">
+      <Link>ReadModel\ManageSubConservationServicesResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\SubConservation\SubConservationDeliveryResult.cs">
+      <Link>ReadModel\SubConservationDeliveryResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\SubConservation\SubConservationDocFlyResult.cs">
+      <Link>ReadModel\SubConservationDocFlyResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\ESecurity\SubConservation\SubConservationIntranetSearchResult.cs">
+      <Link>ReadModel\SubConservationIntranetSearchResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\Services\ESecurity\GetSubConservationServiceResult.cs">
+      <Link>ReadModel\TECHNORAIL\Services\Esecurity\GetSubConservationServiceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\Services\ESecurity\SpidStatisticheResult.cs">
+      <Link>ReadModel\SpidStatisticheResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\Vies\ValidationVatNumberVIES.cs">
+      <Link>ReadModel\TECHNORAIL\Vies\ValidationVatNumberVIES.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\Vies\VIESValidationDetails.cs">
+      <Link>ReadModel\TECHNORAIL\Vies\VIESValidationDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.MessageCodes\MessageCode.cs">
+      <Link>Legacy\Aruba.MessageCodes\MessageCode.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.MessageCodes\MessageCodeAuth.cs">
+      <Link>Legacy\Aruba.MessageCodes\MessageCodeAuth.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.MessageCodes\MessageCodesSystem.cs">
+      <Link>Legacy\Aruba.MessageCodes\MessageCodesSystem.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Interfaces\Aruba.Interfaces.Common\PaginatedResult.cs">
+      <Link>ReadModel\Infrastructure\PaginatedResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Aruba.Business.Infrastructure.Model\ReadModel\Notification\DeliveryData.cs">
+      <Link>ReadModel\Infrastructure\DeliveryData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\Office365\ChangeOffice365EmailAddress.cs">
+      <Link>DTO\Office365\ChangeOffice365EmailAddress.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\Office365\ChangeOffice365MicrosoftData.cs">
+      <Link>DTO\Office365\ChangeOffice365MicrosoftData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\Office365\CreateOffice365Note.cs">
+      <Link>DTO\Office365\CreateOffice365Note.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateGeneration.cs">
+      <Link>DTO\SslCertificate\SslCertificateGeneration.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateInstallation.cs">
+      <Link>DTO\SslCertificate\SslCertificateInstallation.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateReactivation.cs">
+      <Link>DTO\SslCertificate\SslCertificateReactivation.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateRevocation.cs">
+      <Link>DTO\SslCertificate\SslCertificateRevocation.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateSuspension.cs">
+      <Link>DTO\SslCertificate\SslCertificateSuspension.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\SslCertificate\SslCertificateUninstallation.cs">
+      <Link>DTO\SslCertificate\SslCertificateUninstallation.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\NotificationType.cs">
+      <Link>DTO\Enums\NotificationType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\SslCertificateInstallServiceHostingType.cs">
+      <Link>DTO\Enums\SslCertificateInstallServiceHostingType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Enums\Vouchers.cs">
+      <Link>DTO\Enums\Vouchers.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\NOTF\NotificationEvent.cs">
+      <Link>NOTF\NotificationEvent.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\NOTF\PostDeliveryData.cs">
+      <Link>NOTF\PostDeliveryData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\NOTF\PostNotificationEvent.cs">
+      <Link>NOTF\PostNotificationEvent.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\NOTF\PostNotificationEventParameter.cs">
+      <Link>NOTF\PostNotificationEventParameter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\NOTF\ReadNotificationDetails.cs">
+      <Link>NOTF\ReadNotificationDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\NotificationUser.cs">
+      <Link>DTO\Voucher\NotificationUser.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\Order.cs">
+      <Link>DTO\Voucher\Order.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\Voucher.cs">
+      <Link>DTO\Voucher\Voucher.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\VoucherBulkGeneration.cs">
+      <Link>DTO\Voucher\VoucherBulkGeneration.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\VoucherCampaignCreate.cs">
+      <Link>DTO\Voucher\VoucherCampaignCreate.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\VoucherCampaignUpdate.cs">
+      <Link>DTO\Voucher\VoucherCampaignUpdate.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\VoucherDiscountUsed.cs">
+      <Link>DTO\Voucher\VoucherDiscountUsed.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\VoucherDiscountUsedDeletion.cs">
+      <Link>DTO\Voucher\VoucherDiscountUsedDeletion.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\VoucherGeneration.cs">
+      <Link>DTO\Voucher\VoucherGeneration.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\VoucherNotification.cs">
+      <Link>DTO\Voucher\VoucherNotification.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\COMM\GetServiceNotesResult.cs">
+      <Link>ReadModel\COMM\GetServiceNotesResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\ChangeOffice365MicrosoftDataResult.cs">
+      <Link>ReadModel\Office365\ChangeOffice365MicrosoftDataResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\CreateOffice365NoteResult.cs">
+      <Link>ReadModel\Office365\CreateOffice365NoteResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\GetOffice365StatisticResult.cs">
+      <Link>ReadModel\Office365\GetOffice365StatisticResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\Office365StatisticItem.cs">
+      <Link>ReadModel\Office365\Office365StatisticItem.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\GetSslCertificateServicesByDomainNameResult.cs">
+      <Link>ReadModel\SslCertificate\GetSslCertificateServicesByDomainNameResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\GetSslCertificateServicesWithItemSearchItems.cs">
+      <Link>ReadModel\SslCertificate\GetSslCertificateServicesWithItemSearchItems.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\GetSslCertificateServicesWithItemSearchResult.cs">
+      <Link>ReadModel\SslCertificate\GetSslCertificateServicesWithItemSearchResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateGenerationResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateGenerationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateInstallationResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateInstallationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateInstallServicesResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateInstallServicesResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateReactivationResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateReactivationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateRevocationResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateRevocationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateServicesResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateServicesResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateSuspensionResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateSuspensionResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslCertificateUninstallationResult.cs">
+      <Link>ReadModel\SslCertificate\SslCertificateUninstallationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslMonthlyReport.cs">
+      <Link>ReadModel\SslCertificate\SslMonthlyReport.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslReportDomainInstalled.cs">
+      <Link>ReadModel\SslCertificate\SslReportDomainInstalled.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslReportGeneratedOnDomain.cs">
+      <Link>ReadModel\SslCertificate\SslReportGeneratedOnDomain.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\SslCertificate\SslReportStatusGroupByProduct.cs">
+      <Link>ReadModel\SslCertificate\SslReportStatusGroupByProduct.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\ServiceDeliveryStatus.cs">
+      <Link>ReadModel\Enums\ServiceDeliveryStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\ServiceStatuses.cs">
+      <Link>ReadModel\Enums\ServiceStatuses.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\SslCertificateInstallServiceHostingType.cs">
+      <Link>ReadModel\Enums\SslCertificateInstallServiceHostingType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\SslCertificateInstallServiceStatus.cs">
+      <Link>ReadModel\Enums\SslCertificateInstallServiceStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\SslCertificateServiceStatus.cs">
+      <Link>ReadModel\Enums\SslCertificateServiceStatus.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\Office365\ChangeOffice365Status.cs">
+      <Link>DTO\Office365\ChangeOffice365Status.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\DELIVERY\Office365\Office365Service.cs">
+      <Link>DTO\Office365\Office365Service.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\ChangeOffice365EmailAddressResult.cs">
+      <Link>ReadModel\Office365\ChangeOffice365EmailAddressResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\Services\Office365\GetAnagraficaByLoginIdResult.cs">
+      <Link>ReadModel\Office365\GetAnagraficaByLoginIdResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\Services\Office365\GetOffice365OrdersByServiceIDResult.cs">
+      <Link>ReadModel\Office365\GetOffice365OrdersByServiceIDResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\ChangeOffice365StatusResult.cs">
+      <Link>ReadModel\Office365\ChangeOffice365StatusResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\GetOffice365ServiceByServiceIDResult.cs">
+      <Link>ReadModel\Office365\GetOffice365ServiceByServiceIDResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\GetOffice365ServiceByStatusResult.cs">
+      <Link>ReadModel\Office365\GetOffice365ServiceByStatusResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\GetOffice365Services.cs">
+      <Link>ReadModel\Office365\GetOffice365Services.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\Office365ServiceDetailsItem.cs">
+      <Link>ReadModel\Office365\Office365ServiceDetailsItem.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\DELIVERY\Office365\CreateOffice365Result.cs">
+      <Link>ReadModel\Office365\CreateOffice365Result.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\Office365Offers.cs">
+      <Link>ReadModel\Enums\Office365Offers.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Enums\Vouchers.cs">
+      <Link>ReadModel\Enums\Vouchers.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\NOTF\GetNotificationEventByDeliveryIDResult.cs">
+      <Link>ReadModel\NOTF\GetNotificationEventByDeliveryIDResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\NOTF\PostDeliveryDataResult.cs">
+      <Link>ReadModel\NOTF\PostDeliveryDataResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\NOTF\PostNotificationEventResult.cs">
+      <Link>ReadModel\NOTF\PostNotificationEventResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\NOTF\SearchNotificationEvent.cs">
+      <Link>ReadModel\NOTF\SearchNotificationEvent.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\TECHNORAIL\Cloud\CloudCompanySettings.cs">
+      <Link>ReadModel\Cloud\CloudCompanySettings.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\CreateVoucherCampaignResult.cs">
+      <Link>ReadModel\Voucher\CreateVoucherCampaignResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVoucherCampaignsResult.cs">
+      <Link>ReadModel\Voucher\GetVoucherCampaignsResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVoucherHistoryResult.cs">
+      <Link>ReadModel\Voucher\GetVoucherHistoryResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVoucherResult.cs">
+      <Link>ReadModel\Voucher\GetVoucherResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVouchersResult.cs">
+      <Link>ReadModel\Voucher\GetVouchersResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVouchersWithPagingResult.cs">
+      <Link>ReadModel\Voucher\GetVouchersWithPagingResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVoucherUseItemsGroupByArticleCountResult.cs">
+      <Link>ReadModel\Voucher\GetVoucherUseItemsGroupByArticleCountResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVoucherUseItemsResult.cs">
+      <Link>ReadModel\Voucher\GetVoucherUseItemsResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVoucherUsesByItemCodeResult.cs">
+      <Link>ReadModel\Voucher\GetVoucherUsesByItemCodeResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVoucherUsesCountResult.cs">
+      <Link>ReadModel\Voucher\GetVoucherUsesCountResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVoucherUsesResult.cs">
+      <Link>ReadModel\Voucher\GetVoucherUsesResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\UpdateVoucherCampaignResult.cs">
+      <Link>ReadModel\Voucher\UpdateVoucherCampaignResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\VoucherDiscountResult.cs">
+      <Link>ReadModel\Voucher\VoucherDiscountResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\VoucherDiscountUsedResult.cs">
+      <Link>ReadModel\Voucher\VoucherDiscountUsedResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\VoucherGenerationResult.cs">
+      <Link>ReadModel\Voucher\VoucherGenerationResult.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\AuthenticationHeader.cs">
+      <Link>AuthenticationHeader.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\FileData.cs">
+      <Link>FileData.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\Notifications\AdditionalInfo.cs">
+      <Link>Notifications\AdditionalInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\Notifications\NotificationsCaller.cs">
+      <Link>Notifications\NotificationsCaller.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\Notifications\NotificationTypes.cs">
+      <Link>Notifications\NotificationTypes.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\Notifications\Parameter.cs">
+      <Link>Notifications\Parameter.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\Notifications\Recipient.cs">
+      <Link>Notifications\Recipient.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\Notifications\SendNotification.cs">
+      <Link>Notifications\SendNotification.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\Notifications\ServiceTypes.cs">
+      <Link>Notifications\ServiceTypes.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\Notifications\SwitchStatement.cs">
+      <Link>Notifications\SwitchStatement.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\QueryParameter.cs">
+      <Link>QueryParameter.cs</Link>
+    </Compile>
+    <Compile Include="..\Aruba.WebApi.Client\WebApiCaller.cs">
+      <Link>WebApiCaller.cs</Link>
+    </Compile>
+    <Compile Include="Legacy\Aruba.Utils\Extender.cs" />
+    <Compile Include="Legacy\Aruba.Utils\SecureString.cs" />
+    <Compile Include="Legacy\Aruba.Workflow.WebApi.Entities\ApiRequest.cs" />
+    <Compile Include="Legacy\Aruba.Workflow.WebApi.Entities\ApiResponse.cs" />
+    <Compile Include="Legacy\Aruba.Utils\DESCryptoExtensions.cs" />
+    <Compile Include="DTO\CustAreaPec\ConsSost_cancelOrder.cs" />
+    <Compile Include="DTO\CustAreaPec\ModifiedOrderStatus.cs" />
+    <Compile Include="DTO\Dummy\Dummy.cs" />
+    <!--
+
+    <Compile Include="DTO\Voucher\PromotionalVoucherRequest.cs" />
+    <Compile Include="DTO\Voucher\TemplateDeletion.cs" />
+    <Compile Include="DTO\Voucher\VoucherTemplate.cs" />
+    <Compile Include="DTO\Voucher\VoucherTemplateInfo.cs" />	
+-->
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\PromotionalVoucher.cs">
+      <Link>DTO\Voucher\PromotionalVoucherRequest.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\TemplateDeletion.cs">
+      <Link>DTO\Voucher\TemplateDeletion.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\VoucherTemplate.cs">
+      <Link>DTO\Voucher\VoucherTemplate.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.DTO\Voucher\VoucherTemplateInfo.cs">
+      <Link>DTO\Voucher\VoucherTemplateInfo.cs</Link>
+    </Compile>
+    <Compile Include="DTO\Enums\Office365DomainTypes.cs" />
+    <Compile Include="DTO\Enums\ServiceDeliveryStatus.cs" />
+    <Compile Include="DTO\Sso\SsoRequest.cs" />
+    <Compile Include="DTO\Sso\SsoRequestParameter.cs" />
+    <Compile Include="Legacy\System.Web\MimeMapping.cs" />
+    <Compile Include="Notifications\Model\ReadModel\Category.cs" />
+    <Compile Include="ReadModel\CustAreaPec\CustAreaOrderResponse.cs" />
+    <Compile Include="ReadModel\CustAreaPec\CustomerPecOrder.cs" />
+    <Compile Include="ReadModel\Dummy\DummyInfo.cs" />
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\GetVoucherTemplatesResult.cs">
+      <Link>ReadModel\Voucher\GetVoucherTemplatesResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\PromotionalVoucherResult.cs">
+      <Link>ReadModel\Voucher\PromotionalVoucherResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Entities\Aruba.Business.ReadModel\Voucher\VoucherBulkGenerationResult.cs">
+      <Link>ReadModel\Voucher\VoucherBulkGenerationResult.cs</Link>
+    </Compile>
+    <Compile Include="ReadModel\Enums\FiberServiceOrderCustomerType.cs" />
+    <Compile Include="ReadModel\SslCertificate\SslCertificateNoteCreationResult.cs" />
+    <Compile Include="ReadModel\Sso\SsoResponse.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Legacy\System.Net.Http\HttpClient.cs" />
+    <Compile Include="Utilities.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Aruba.WebApi.ClientLegacy.snk" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

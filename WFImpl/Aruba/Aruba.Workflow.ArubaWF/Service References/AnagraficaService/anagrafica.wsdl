@@ -1,0 +1,2350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/services/anagrafica/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/services/anagrafica/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/services/anagrafica/">
+      <s:element name="GetAnagraficaByLoginPwd">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByLoginPwdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnagraficaByLoginPwdResult" type="tns:WebServiceResultOfDatiAnagrafici" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfDatiAnagrafici">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:DatiAnagrafici" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DatiAnagrafici">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsAzienda" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cognome_RagSoc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodFiscale" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PIVA" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataNascita_CHK" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodComuneNascita_CHK" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sesso_CHK" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Comune" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Provincia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Indirizzo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAP" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Stato" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FAX" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cell" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EMail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserPwd" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsItaliano" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailPassword" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsStranieroResidenteInItalia" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailSecondaria" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoUtenteAnagrafica" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAnagraficaByLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnagraficaByLoginResult" type="tns:WebServiceResultOfDatiAnagrafici" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByAccount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByAccountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnagraficaByAccountResult" type="tns:WebServiceResultOfDatiAnagrafici" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByIDLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDLogin" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByIDLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnagraficaByIDLoginResult" type="tns:WebServiceResultOfAnagrafica" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfAnagrafica">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:Anagrafica" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Anagrafica">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Abi" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cab" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cap" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cell" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CodCliente" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodClienteDominiAruba" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodFisPi" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CodiceAnagrafico" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceFiscale" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodicePasspartout" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CognomeRs" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Comune" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ContoCorrente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Fax" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagAzPr" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlagRivenditore" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Importato" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Indirizzo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeBanca" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroDocumento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PartitaIva" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PasswordDominiAruba" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Provincia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Realm" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Stato" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoDocumento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserPass" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDTipoUtenteAnagrafica" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAnagraficaByEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnagraficaByEmailResult" type="tns:WebServiceResultOfListOfAnagrafica" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfAnagrafica">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfAnagrafica" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfAnagrafica">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Anagrafica" nillable="true" type="tns:Anagrafica" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAnagraficaByCodiceFiscale">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="codiceFiscale" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByCodiceFiscaleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnagraficaByCodiceFiscaleResult" type="tns:WebServiceResultOfAnagrafica" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByPartitaIVA">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IVA" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByPartitaIVAResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnagraficaByPartitaIVAResult" type="tns:WebServiceResultOfAnagrafica" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateAnagrafica">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="anagrafica" type="tns:Anagrafica" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipRequest" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateAnagraficaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateAnagraficaResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByIDAnagrafica">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnagraficaByIDAnagraficaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnagraficaByIDAnagraficaResult" type="tns:WebServiceResultOfAnagrafica" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertAnagraficaPecAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="anagrafica" type="tns:DatiAnagrafici" />
+            <s:element minOccurs="1" maxOccurs="1" name="validatePIVAstranger" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sendMail" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipRequest" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cerberoUsr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cerberoKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertAnagraficaPecAuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertAnagraficaPecAuthResult" type="tns:WebServiceResultOfAnagResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfAnagResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:AnagResult" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="AnagResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdAnagrafica" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertAnagraficaAuth">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="anagrafica" type="tns:DatiAnagrafici" />
+            <s:element minOccurs="1" maxOccurs="1" name="validatePIVAstranger" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sendMail" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipRequest" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cerberoUsr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cerberoKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertAnagraficaAuthResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertAnagraficaAuthResult" type="tns:WebServiceResultOfAnagResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertAnagrafica">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="anagrafica" type="tns:DatiAnagrafici" />
+            <s:element minOccurs="1" maxOccurs="1" name="validatePIVAstranger" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="sendMail" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipRequest" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertAnagraficaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertAnagraficaResult" type="tns:WebServiceResultOfAnagResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInternetFreeByEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInternetFreeByEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInternetFreeByEmailResult" type="tns:WebServiceResultOfInternetFree" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfInternetFree">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:InternetFree" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="InternetFree">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDInternetFree" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDLogin" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagInt" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CodiceAnagrafico" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAttivazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailCreata" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailPassword" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDistricts">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetDistrictsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDistrictsResult" type="tns:WebServiceResultOfListOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfString" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCommunebyDistrict">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="districtCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCommunebyDistrictResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCommunebyDistrictResult" type="tns:WebServiceResultOfListOfComuni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfComuni">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfComuni" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfComuni">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Comuni" nillable="true" type="tns:Comuni" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Comuni">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CodComune" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeComune" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProvComune" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceIstat" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetNations">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetNationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetNationsResult" type="tns:WebServiceResultOfListOfNazioni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfNazioni">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfNazioni" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfNazioni">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Nazioni" nillable="true" type="tns:Nazioni" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Nazioni">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDNazione" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeNazione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglaNazione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglaCFItaliano" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrefissoIntl" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeLingua" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglaPrNazione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nazionalita" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAvailableNations">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAvailableNationsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAvailableNationsResult" type="tns:WebServiceResultOfListOfNazioni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInternationalDialing">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetInternationalDialingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInternationalDialingResult" type="tns:WebServiceResultOfListOfNazioni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="anagrafica" type="tns:DatiAnagrafici" />
+            <s:element minOccurs="1" maxOccurs="1" name="validaPIVAstraniera" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckDataResult" type="tns:ValidationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ValidationResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="isValid" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="campiNonValidi" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ValidaCodiceFiscale">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nome" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cognome" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="dataDiNascita" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceComuneNascita" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sesso" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceFiscale" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaCodiceFiscaleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ValidaCodiceFiscaleResult" type="tns:ValidationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateAnagrafica_IntranetServiziPub">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="newAnagrafica" type="tns:Anagrafica" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipChange" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateAnagrafica_IntranetServiziPubResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateAnagrafica_IntranetServiziPubResult" type="tns:WebServiceResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Insert_AnagraficaDatiAggiuntivi">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="dataNascita" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="comuneNascita" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="provinciaNascita" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="iDAnagraficaDocumenti" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="numeroDocumento" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="enteRilascioDocumento" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="dataRilascioDocumento" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="emailCertificata" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Insert_AnagraficaDatiAggiuntiviResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Insert_AnagraficaDatiAggiuntiviResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfBoolean">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="InsertAnagraficaOnly">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="anagrafica" type="tns:DatiAnagrafici" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertAnagraficaOnlyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertAnagraficaOnlyResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="CreateFreeEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:CreateFreeEmailRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CreateFreeEmailRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDLogin" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeCasella" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreateFreeEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateFreeEmailResult" type="tns:WebServiceResultOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FreeSendMailRestorePassword">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeCasella" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cfpiva" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FreeSendMailRestorePasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FreeSendMailRestorePasswordResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LinkInternetFreeToService">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idInternetFree" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idTabServizio" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nomeTabServizio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LinkInternetFreeToServiceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LinkInternetFreeToServiceResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCommuneByCodComune">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="codComune" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCommuneByCodComuneResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCommuneByCodComuneResult" type="tns:WebServiceResultOfComuni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfComuni">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:Comuni" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetCommuneByNome">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomeComune" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCommuneByNomeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCommuneByNomeResult" type="tns:WebServiceResultOfComuni" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WebServiceResultOfDatiAnagrafici" nillable="true" type="tns:WebServiceResultOfDatiAnagrafici" />
+      <s:element name="WebServiceResultOfAnagrafica" nillable="true" type="tns:WebServiceResultOfAnagrafica" />
+      <s:element name="WebServiceResultOfListOfAnagrafica" nillable="true" type="tns:WebServiceResultOfListOfAnagrafica" />
+      <s:element name="WebServiceResultOfInternetFree" nillable="true" type="tns:WebServiceResultOfInternetFree" />
+      <s:element name="WebServiceResultOfListOfString" nillable="true" type="tns:WebServiceResultOfListOfString" />
+      <s:element name="WebServiceResultOfListOfComuni" nillable="true" type="tns:WebServiceResultOfListOfComuni" />
+      <s:element name="WebServiceResultOfListOfNazioni" nillable="true" type="tns:WebServiceResultOfListOfNazioni" />
+      <s:element name="ValidationResult" nillable="true" type="tns:ValidationResult" />
+      <s:element name="WebServiceResultOfBoolean" nillable="true" type="tns:WebServiceResultOfBoolean" />
+      <s:element name="WebServiceResultOfComuni" nillable="true" type="tns:WebServiceResultOfComuni" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetAnagraficaByLoginPwdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByLoginPwd" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginPwdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByLoginPwdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByAccountSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByAccount" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByAccountSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByIDLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByIDLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByEmail" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByCodiceFiscaleSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByCodiceFiscale" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByCodiceFiscaleSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByCodiceFiscaleResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByPartitaIVASoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByPartitaIVA" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByPartitaIVASoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByPartitaIVAResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAnagraficaSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAnagraficaSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateAnagraficaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDAnagraficaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByIDAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDAnagraficaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnagraficaByIDAnagraficaResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertAnagraficaPecAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertAnagraficaPecAuth" />
+  </wsdl:message>
+  <wsdl:message name="InsertAnagraficaPecAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertAnagraficaPecAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertAnagraficaAuthSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertAnagraficaAuth" />
+  </wsdl:message>
+  <wsdl:message name="InsertAnagraficaAuthSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertAnagraficaAuthResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertAnagraficaSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="InsertAnagraficaSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertAnagraficaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInternetFreeByEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:GetInternetFreeByEmail" />
+  </wsdl:message>
+  <wsdl:message name="GetInternetFreeByEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:GetInternetFreeByEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDistrictsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDistricts" />
+  </wsdl:message>
+  <wsdl:message name="GetDistrictsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDistrictsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCommunebyDistrictSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCommunebyDistrict" />
+  </wsdl:message>
+  <wsdl:message name="GetCommunebyDistrictSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCommunebyDistrictResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNationsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNations" />
+  </wsdl:message>
+  <wsdl:message name="GetNationsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAvailableNationsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAvailableNations" />
+  </wsdl:message>
+  <wsdl:message name="GetAvailableNationsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAvailableNationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInternationalDialingSoapIn">
+    <wsdl:part name="parameters" element="tns:GetInternationalDialing" />
+  </wsdl:message>
+  <wsdl:message name="GetInternationalDialingSoapOut">
+    <wsdl:part name="parameters" element="tns:GetInternationalDialingResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckDataSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckData" />
+  </wsdl:message>
+  <wsdl:message name="CheckDataSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaCodiceFiscaleSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaCodiceFiscale" />
+  </wsdl:message>
+  <wsdl:message name="ValidaCodiceFiscaleSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaCodiceFiscaleResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAnagrafica_IntranetServiziPubSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateAnagrafica_IntranetServiziPub" />
+  </wsdl:message>
+  <wsdl:message name="UpdateAnagrafica_IntranetServiziPubSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateAnagrafica_IntranetServiziPubResponse" />
+  </wsdl:message>
+  <wsdl:message name="Insert_AnagraficaDatiAggiuntiviSoapIn">
+    <wsdl:part name="parameters" element="tns:Insert_AnagraficaDatiAggiuntivi" />
+  </wsdl:message>
+  <wsdl:message name="Insert_AnagraficaDatiAggiuntiviSoapOut">
+    <wsdl:part name="parameters" element="tns:Insert_AnagraficaDatiAggiuntiviResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertAnagraficaOnlySoapIn">
+    <wsdl:part name="parameters" element="tns:InsertAnagraficaOnly" />
+  </wsdl:message>
+  <wsdl:message name="InsertAnagraficaOnlySoapOut">
+    <wsdl:part name="parameters" element="tns:InsertAnagraficaOnlyResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateFreeEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateFreeEmail" />
+  </wsdl:message>
+  <wsdl:message name="CreateFreeEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateFreeEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="FreeSendMailRestorePasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:FreeSendMailRestorePassword" />
+  </wsdl:message>
+  <wsdl:message name="FreeSendMailRestorePasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:FreeSendMailRestorePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="LinkInternetFreeToServiceSoapIn">
+    <wsdl:part name="parameters" element="tns:LinkInternetFreeToService" />
+  </wsdl:message>
+  <wsdl:message name="LinkInternetFreeToServiceSoapOut">
+    <wsdl:part name="parameters" element="tns:LinkInternetFreeToServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByCodComuneSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCommuneByCodComune" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByCodComuneSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCommuneByCodComuneResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByNomeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCommuneByNome" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByNomeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCommuneByNomeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginPwdHttpGetIn">
+    <wsdl:part name="login" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginPwdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDatiAnagrafici" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginHttpGetIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDatiAnagrafici" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByAccountHttpGetIn">
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByAccountHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDatiAnagrafici" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDLoginHttpGetIn">
+    <wsdl:part name="IDLogin" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDLoginHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByEmailHttpGetIn">
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByEmailHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByCodiceFiscaleHttpGetIn">
+    <wsdl:part name="codiceFiscale" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByCodiceFiscaleHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByPartitaIVAHttpGetIn">
+    <wsdl:part name="IVA" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByPartitaIVAHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDAnagraficaHttpGetIn">
+    <wsdl:part name="IDAnagrafica" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDAnagraficaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetInternetFreeByEmailHttpGetIn">
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetInternetFreeByEmailHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInternetFree" />
+  </wsdl:message>
+  <wsdl:message name="GetDistrictsHttpGetIn" />
+  <wsdl:message name="GetDistrictsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfString" />
+  </wsdl:message>
+  <wsdl:message name="GetCommunebyDistrictHttpGetIn">
+    <wsdl:part name="districtCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCommunebyDistrictHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfComuni" />
+  </wsdl:message>
+  <wsdl:message name="GetNationsHttpGetIn" />
+  <wsdl:message name="GetNationsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfNazioni" />
+  </wsdl:message>
+  <wsdl:message name="GetAvailableNationsHttpGetIn" />
+  <wsdl:message name="GetAvailableNationsHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfNazioni" />
+  </wsdl:message>
+  <wsdl:message name="GetInternationalDialingHttpGetIn" />
+  <wsdl:message name="GetInternationalDialingHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfNazioni" />
+  </wsdl:message>
+  <wsdl:message name="ValidaCodiceFiscaleHttpGetIn">
+    <wsdl:part name="nome" type="s:string" />
+    <wsdl:part name="cognome" type="s:string" />
+    <wsdl:part name="dataDiNascita" type="s:string" />
+    <wsdl:part name="codiceComuneNascita" type="s:string" />
+    <wsdl:part name="sesso" type="s:string" />
+    <wsdl:part name="codiceFiscale" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ValidaCodiceFiscaleHttpGetOut">
+    <wsdl:part name="Body" element="tns:ValidationResult" />
+  </wsdl:message>
+  <wsdl:message name="Insert_AnagraficaDatiAggiuntiviHttpGetIn">
+    <wsdl:part name="idAnagrafica" type="s:string" />
+    <wsdl:part name="dataNascita" type="s:string" />
+    <wsdl:part name="comuneNascita" type="s:string" />
+    <wsdl:part name="provinciaNascita" type="s:string" />
+    <wsdl:part name="iDAnagraficaDocumenti" type="s:string" />
+    <wsdl:part name="numeroDocumento" type="s:string" />
+    <wsdl:part name="enteRilascioDocumento" type="s:string" />
+    <wsdl:part name="dataRilascioDocumento" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="emailCertificata" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Insert_AnagraficaDatiAggiuntiviHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="FreeSendMailRestorePasswordHttpGetIn">
+    <wsdl:part name="nomeCasella" type="s:string" />
+    <wsdl:part name="cfpiva" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="FreeSendMailRestorePasswordHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="LinkInternetFreeToServiceHttpGetIn">
+    <wsdl:part name="idInternetFree" type="s:string" />
+    <wsdl:part name="idTabServizio" type="s:string" />
+    <wsdl:part name="nomeTabServizio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LinkInternetFreeToServiceHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByCodComuneHttpGetIn">
+    <wsdl:part name="codComune" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByCodComuneHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfComuni" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByNomeHttpGetIn">
+    <wsdl:part name="nomeComune" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByNomeHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfComuni" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginPwdHttpPostIn">
+    <wsdl:part name="login" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginPwdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDatiAnagrafici" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginHttpPostIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByLoginHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDatiAnagrafici" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByAccountHttpPostIn">
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByAccountHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfDatiAnagrafici" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDLoginHttpPostIn">
+    <wsdl:part name="IDLogin" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDLoginHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByEmailHttpPostIn">
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByEmailHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByCodiceFiscaleHttpPostIn">
+    <wsdl:part name="codiceFiscale" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByCodiceFiscaleHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByPartitaIVAHttpPostIn">
+    <wsdl:part name="IVA" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByPartitaIVAHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDAnagraficaHttpPostIn">
+    <wsdl:part name="IDAnagrafica" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetAnagraficaByIDAnagraficaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetInternetFreeByEmailHttpPostIn">
+    <wsdl:part name="email" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetInternetFreeByEmailHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfInternetFree" />
+  </wsdl:message>
+  <wsdl:message name="GetDistrictsHttpPostIn" />
+  <wsdl:message name="GetDistrictsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfString" />
+  </wsdl:message>
+  <wsdl:message name="GetCommunebyDistrictHttpPostIn">
+    <wsdl:part name="districtCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCommunebyDistrictHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfComuni" />
+  </wsdl:message>
+  <wsdl:message name="GetNationsHttpPostIn" />
+  <wsdl:message name="GetNationsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfNazioni" />
+  </wsdl:message>
+  <wsdl:message name="GetAvailableNationsHttpPostIn" />
+  <wsdl:message name="GetAvailableNationsHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfNazioni" />
+  </wsdl:message>
+  <wsdl:message name="GetInternationalDialingHttpPostIn" />
+  <wsdl:message name="GetInternationalDialingHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfNazioni" />
+  </wsdl:message>
+  <wsdl:message name="ValidaCodiceFiscaleHttpPostIn">
+    <wsdl:part name="nome" type="s:string" />
+    <wsdl:part name="cognome" type="s:string" />
+    <wsdl:part name="dataDiNascita" type="s:string" />
+    <wsdl:part name="codiceComuneNascita" type="s:string" />
+    <wsdl:part name="sesso" type="s:string" />
+    <wsdl:part name="codiceFiscale" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ValidaCodiceFiscaleHttpPostOut">
+    <wsdl:part name="Body" element="tns:ValidationResult" />
+  </wsdl:message>
+  <wsdl:message name="Insert_AnagraficaDatiAggiuntiviHttpPostIn">
+    <wsdl:part name="idAnagrafica" type="s:string" />
+    <wsdl:part name="dataNascita" type="s:string" />
+    <wsdl:part name="comuneNascita" type="s:string" />
+    <wsdl:part name="provinciaNascita" type="s:string" />
+    <wsdl:part name="iDAnagraficaDocumenti" type="s:string" />
+    <wsdl:part name="numeroDocumento" type="s:string" />
+    <wsdl:part name="enteRilascioDocumento" type="s:string" />
+    <wsdl:part name="dataRilascioDocumento" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="emailCertificata" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Insert_AnagraficaDatiAggiuntiviHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="FreeSendMailRestorePasswordHttpPostIn">
+    <wsdl:part name="nomeCasella" type="s:string" />
+    <wsdl:part name="cfpiva" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="FreeSendMailRestorePasswordHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="LinkInternetFreeToServiceHttpPostIn">
+    <wsdl:part name="idInternetFree" type="s:string" />
+    <wsdl:part name="idTabServizio" type="s:string" />
+    <wsdl:part name="nomeTabServizio" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LinkInternetFreeToServiceHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByCodComuneHttpPostIn">
+    <wsdl:part name="codComune" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByCodComuneHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfComuni" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByNomeHttpPostIn">
+    <wsdl:part name="nomeComune" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetCommuneByNomeHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfComuni" />
+  </wsdl:message>
+  <wsdl:portType name="AnagraficaSoap">
+    <wsdl:operation name="GetAnagraficaByLoginPwd">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns DatiAnagrafici by Login and Password and ResultCode 0 if operation succeed - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByLoginPwdSoapIn" />
+      <wsdl:output message="tns:GetAnagraficaByLoginPwdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns DatiAnagrafici by Login and ResultCode 0 if operation succeed - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByLoginSoapIn" />
+      <wsdl:output message="tns:GetAnagraficaByLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByAccount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns DatiAnagrafici by UserAccount and ResultCode 0 if operation succeed - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByAccountSoapIn" />
+      <wsdl:output message="tns:GetAnagraficaByAccountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un anagrafica utente a partire dal IDLogin</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByIDLoginSoapIn" />
+      <wsdl:output message="tns:GetAnagraficaByIDLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un'anagrafica utente a partire dall'Email</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByEmailSoapIn" />
+      <wsdl:output message="tns:GetAnagraficaByEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByCodiceFiscale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un anagrafica utente a partire dal CodiceFiscale</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByCodiceFiscaleSoapIn" />
+      <wsdl:output message="tns:GetAnagraficaByCodiceFiscaleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByPartitaIVA">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un anagrafica utente a partire dalla Partita IVA</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByPartitaIVASoapIn" />
+      <wsdl:output message="tns:GetAnagraficaByPartitaIVASoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Aggiorna un anagrafica esistente</wsdl:documentation>
+      <wsdl:input message="tns:UpdateAnagraficaSoapIn" />
+      <wsdl:output message="tns:UpdateAnagraficaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Anagrafica and ResultCode 0 by IDAnagrafica - Returns ResultCode -1 if No record was found; else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByIDAnagraficaSoapIn" />
+      <wsdl:output message="tns:GetAnagraficaByIDAnagraficaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagraficaPecAuth">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts data in Anagrafica, Login, LoginTemp and AreaFree - Sends Mail - da Iscrizione multi-prodotto www.pec.it</wsdl:documentation>
+      <wsdl:input message="tns:InsertAnagraficaPecAuthSoapIn" />
+      <wsdl:output message="tns:InsertAnagraficaPecAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagraficaAuth">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts data in Anagrafica, Login, LoginTemp and AreaFree - Sends Mail</wsdl:documentation>
+      <wsdl:input message="tns:InsertAnagraficaAuthSoapIn" />
+      <wsdl:output message="tns:InsertAnagraficaAuthSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserts data in Anagrafica, Login, LoginTemp and AreaFree - Sends Mail</wsdl:documentation>
+      <wsdl:input message="tns:InsertAnagraficaSoapIn" />
+      <wsdl:output message="tns:InsertAnagraficaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInternetFreeByEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the InternetFree Record associated by email. WebServiceResult.Value is null if not exists</wsdl:documentation>
+      <wsdl:input message="tns:GetInternetFreeByEmailSoapIn" />
+      <wsdl:output message="tns:GetInternetFreeByEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDistricts">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;String&gt; and ResultCode 0 with Districts(Province) list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetDistrictsSoapIn" />
+      <wsdl:output message="tns:GetDistrictsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommunebyDistrict">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;Comuni&gt; and ResultCode 0 with Communes(Comuni) list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetCommunebyDistrictSoapIn" />
+      <wsdl:output message="tns:GetCommunebyDistrictSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;Nazioni&gt; and ResultCode 0 with Nations list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetNationsSoapIn" />
+      <wsdl:output message="tns:GetNationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a available List&lt;Nazioni&gt; and ResultCode 0 with Nations list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAvailableNationsSoapIn" />
+      <wsdl:output message="tns:GetAvailableNationsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInternationalDialing">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;Nazioni&gt; and ResultCode 0 with Nations and International Dialing list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetInternationalDialingSoapIn" />
+      <wsdl:output message="tns:GetInternationalDialingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Checks Data of an Anagrafica</wsdl:documentation>
+      <wsdl:input message="tns:CheckDataSoapIn" />
+      <wsdl:output message="tns:CheckDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaCodiceFiscale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Validazione Codice Fiscale con Omocodia</wsdl:documentation>
+      <wsdl:input message="tns:ValidaCodiceFiscaleSoapIn" />
+      <wsdl:output message="tns:ValidaCodiceFiscaleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAnagrafica_IntranetServiziPub">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Update anagrafica e backup di quella attuale</wsdl:documentation>
+      <wsdl:input message="tns:UpdateAnagrafica_IntranetServiziPubSoapIn" />
+      <wsdl:output message="tns:UpdateAnagrafica_IntranetServiziPubSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_AnagraficaDatiAggiuntivi">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserimento dati aggintivi anagrafica nella tabella AnagraficaDatiAggiuntivi</wsdl:documentation>
+      <wsdl:input message="tns:Insert_AnagraficaDatiAggiuntiviSoapIn" />
+      <wsdl:output message="tns:Insert_AnagraficaDatiAggiuntiviSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagraficaOnly">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce dati in anagrafica senza passare dalla USP_Anagrafica_InserisciAnagrafica</wsdl:documentation>
+      <wsdl:input message="tns:InsertAnagraficaOnlySoapIn" />
+      <wsdl:output message="tns:InsertAnagraficaOnlySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateFreeEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Crea una casella email gratuita associata ad una login aruba</wsdl:documentation>
+      <wsdl:input message="tns:CreateFreeEmailSoapIn" />
+      <wsdl:output message="tns:CreateFreeEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FreeSendMailRestorePassword">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Crea una casella email gratuita associata ad una login aruba</wsdl:documentation>
+      <wsdl:input message="tns:FreeSendMailRestorePasswordSoapIn" />
+      <wsdl:output message="tns:FreeSendMailRestorePasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LinkInternetFreeToService">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce un record nella tabella InternetFree_ServiziAssociati.</wsdl:documentation>
+      <wsdl:input message="tns:LinkInternetFreeToServiceSoapIn" />
+      <wsdl:output message="tns:LinkInternetFreeToServiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByCodComune">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ritorna i dati del comune tramite CodComune</wsdl:documentation>
+      <wsdl:input message="tns:GetCommuneByCodComuneSoapIn" />
+      <wsdl:output message="tns:GetCommuneByCodComuneSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByNome">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ritorna i dati del comune tramite il nome</wsdl:documentation>
+      <wsdl:input message="tns:GetCommuneByNomeSoapIn" />
+      <wsdl:output message="tns:GetCommuneByNomeSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AnagraficaHttpGet">
+    <wsdl:operation name="GetAnagraficaByLoginPwd">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns DatiAnagrafici by Login and Password and ResultCode 0 if operation succeed - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByLoginPwdHttpGetIn" />
+      <wsdl:output message="tns:GetAnagraficaByLoginPwdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns DatiAnagrafici by Login and ResultCode 0 if operation succeed - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByLoginHttpGetIn" />
+      <wsdl:output message="tns:GetAnagraficaByLoginHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByAccount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns DatiAnagrafici by UserAccount and ResultCode 0 if operation succeed - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByAccountHttpGetIn" />
+      <wsdl:output message="tns:GetAnagraficaByAccountHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un anagrafica utente a partire dal IDLogin</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByIDLoginHttpGetIn" />
+      <wsdl:output message="tns:GetAnagraficaByIDLoginHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un'anagrafica utente a partire dall'Email</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByEmailHttpGetIn" />
+      <wsdl:output message="tns:GetAnagraficaByEmailHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByCodiceFiscale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un anagrafica utente a partire dal CodiceFiscale</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByCodiceFiscaleHttpGetIn" />
+      <wsdl:output message="tns:GetAnagraficaByCodiceFiscaleHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByPartitaIVA">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un anagrafica utente a partire dalla Partita IVA</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByPartitaIVAHttpGetIn" />
+      <wsdl:output message="tns:GetAnagraficaByPartitaIVAHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Anagrafica and ResultCode 0 by IDAnagrafica - Returns ResultCode -1 if No record was found; else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByIDAnagraficaHttpGetIn" />
+      <wsdl:output message="tns:GetAnagraficaByIDAnagraficaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInternetFreeByEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the InternetFree Record associated by email. WebServiceResult.Value is null if not exists</wsdl:documentation>
+      <wsdl:input message="tns:GetInternetFreeByEmailHttpGetIn" />
+      <wsdl:output message="tns:GetInternetFreeByEmailHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDistricts">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;String&gt; and ResultCode 0 with Districts(Province) list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetDistrictsHttpGetIn" />
+      <wsdl:output message="tns:GetDistrictsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommunebyDistrict">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;Comuni&gt; and ResultCode 0 with Communes(Comuni) list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetCommunebyDistrictHttpGetIn" />
+      <wsdl:output message="tns:GetCommunebyDistrictHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;Nazioni&gt; and ResultCode 0 with Nations list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetNationsHttpGetIn" />
+      <wsdl:output message="tns:GetNationsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a available List&lt;Nazioni&gt; and ResultCode 0 with Nations list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAvailableNationsHttpGetIn" />
+      <wsdl:output message="tns:GetAvailableNationsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInternationalDialing">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;Nazioni&gt; and ResultCode 0 with Nations and International Dialing list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetInternationalDialingHttpGetIn" />
+      <wsdl:output message="tns:GetInternationalDialingHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaCodiceFiscale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Validazione Codice Fiscale con Omocodia</wsdl:documentation>
+      <wsdl:input message="tns:ValidaCodiceFiscaleHttpGetIn" />
+      <wsdl:output message="tns:ValidaCodiceFiscaleHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_AnagraficaDatiAggiuntivi">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserimento dati aggintivi anagrafica nella tabella AnagraficaDatiAggiuntivi</wsdl:documentation>
+      <wsdl:input message="tns:Insert_AnagraficaDatiAggiuntiviHttpGetIn" />
+      <wsdl:output message="tns:Insert_AnagraficaDatiAggiuntiviHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FreeSendMailRestorePassword">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Crea una casella email gratuita associata ad una login aruba</wsdl:documentation>
+      <wsdl:input message="tns:FreeSendMailRestorePasswordHttpGetIn" />
+      <wsdl:output message="tns:FreeSendMailRestorePasswordHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LinkInternetFreeToService">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce un record nella tabella InternetFree_ServiziAssociati.</wsdl:documentation>
+      <wsdl:input message="tns:LinkInternetFreeToServiceHttpGetIn" />
+      <wsdl:output message="tns:LinkInternetFreeToServiceHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByCodComune">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ritorna i dati del comune tramite CodComune</wsdl:documentation>
+      <wsdl:input message="tns:GetCommuneByCodComuneHttpGetIn" />
+      <wsdl:output message="tns:GetCommuneByCodComuneHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByNome">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ritorna i dati del comune tramite il nome</wsdl:documentation>
+      <wsdl:input message="tns:GetCommuneByNomeHttpGetIn" />
+      <wsdl:output message="tns:GetCommuneByNomeHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AnagraficaHttpPost">
+    <wsdl:operation name="GetAnagraficaByLoginPwd">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns DatiAnagrafici by Login and Password and ResultCode 0 if operation succeed - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByLoginPwdHttpPostIn" />
+      <wsdl:output message="tns:GetAnagraficaByLoginPwdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns DatiAnagrafici by Login and ResultCode 0 if operation succeed - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByLoginHttpPostIn" />
+      <wsdl:output message="tns:GetAnagraficaByLoginHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByAccount">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns DatiAnagrafici by UserAccount and ResultCode 0 if operation succeed - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByAccountHttpPostIn" />
+      <wsdl:output message="tns:GetAnagraficaByAccountHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un anagrafica utente a partire dal IDLogin</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByIDLoginHttpPostIn" />
+      <wsdl:output message="tns:GetAnagraficaByIDLoginHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un'anagrafica utente a partire dall'Email</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByEmailHttpPostIn" />
+      <wsdl:output message="tns:GetAnagraficaByEmailHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByCodiceFiscale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un anagrafica utente a partire dal CodiceFiscale</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByCodiceFiscaleHttpPostIn" />
+      <wsdl:output message="tns:GetAnagraficaByCodiceFiscaleHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByPartitaIVA">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce un anagrafica utente a partire dalla Partita IVA</wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByPartitaIVAHttpPostIn" />
+      <wsdl:output message="tns:GetAnagraficaByPartitaIVAHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns Anagrafica and ResultCode 0 by IDAnagrafica - Returns ResultCode -1 if No record was found; else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAnagraficaByIDAnagraficaHttpPostIn" />
+      <wsdl:output message="tns:GetAnagraficaByIDAnagraficaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInternetFreeByEmail">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the InternetFree Record associated by email. WebServiceResult.Value is null if not exists</wsdl:documentation>
+      <wsdl:input message="tns:GetInternetFreeByEmailHttpPostIn" />
+      <wsdl:output message="tns:GetInternetFreeByEmailHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDistricts">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;String&gt; and ResultCode 0 with Districts(Province) list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetDistrictsHttpPostIn" />
+      <wsdl:output message="tns:GetDistrictsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommunebyDistrict">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;Comuni&gt; and ResultCode 0 with Communes(Comuni) list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetCommunebyDistrictHttpPostIn" />
+      <wsdl:output message="tns:GetCommunebyDistrictHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;Nazioni&gt; and ResultCode 0 with Nations list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetNationsHttpPostIn" />
+      <wsdl:output message="tns:GetNationsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNations">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a available List&lt;Nazioni&gt; and ResultCode 0 with Nations list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetAvailableNationsHttpPostIn" />
+      <wsdl:output message="tns:GetAvailableNationsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInternationalDialing">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns a List&lt;Nazioni&gt; and ResultCode 0 with Nations and International Dialing list - else ResultCode &gt; 0 </wsdl:documentation>
+      <wsdl:input message="tns:GetInternationalDialingHttpPostIn" />
+      <wsdl:output message="tns:GetInternationalDialingHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaCodiceFiscale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Validazione Codice Fiscale con Omocodia</wsdl:documentation>
+      <wsdl:input message="tns:ValidaCodiceFiscaleHttpPostIn" />
+      <wsdl:output message="tns:ValidaCodiceFiscaleHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Insert_AnagraficaDatiAggiuntivi">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserimento dati aggintivi anagrafica nella tabella AnagraficaDatiAggiuntivi</wsdl:documentation>
+      <wsdl:input message="tns:Insert_AnagraficaDatiAggiuntiviHttpPostIn" />
+      <wsdl:output message="tns:Insert_AnagraficaDatiAggiuntiviHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FreeSendMailRestorePassword">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Crea una casella email gratuita associata ad una login aruba</wsdl:documentation>
+      <wsdl:input message="tns:FreeSendMailRestorePasswordHttpPostIn" />
+      <wsdl:output message="tns:FreeSendMailRestorePasswordHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LinkInternetFreeToService">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Inserisce un record nella tabella InternetFree_ServiziAssociati.</wsdl:documentation>
+      <wsdl:input message="tns:LinkInternetFreeToServiceHttpPostIn" />
+      <wsdl:output message="tns:LinkInternetFreeToServiceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByCodComune">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ritorna i dati del comune tramite CodComune</wsdl:documentation>
+      <wsdl:input message="tns:GetCommuneByCodComuneHttpPostIn" />
+      <wsdl:output message="tns:GetCommuneByCodComuneHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByNome">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ritorna i dati del comune tramite il nome</wsdl:documentation>
+      <wsdl:input message="tns:GetCommuneByNomeHttpPostIn" />
+      <wsdl:output message="tns:GetCommuneByNomeHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AnagraficaSoap" type="tns:AnagraficaSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetAnagraficaByLoginPwd">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByLoginPwd" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByLogin">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByAccount">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDLogin">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByIDLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByEmail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByCodiceFiscale">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByCodiceFiscale" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByPartitaIVA">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByPartitaIVA" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAnagrafica">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/UpdateAnagrafica" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDAnagrafica">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByIDAnagrafica" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagraficaPecAuth">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/InsertAnagraficaPecAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagraficaAuth">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/InsertAnagraficaAuth" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagrafica">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/InsertAnagrafica" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternetFreeByEmail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetInternetFreeByEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDistricts">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetDistricts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommunebyDistrict">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetCommunebyDistrict" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNations">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetNations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNations">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAvailableNations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternationalDialing">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetInternationalDialing" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckData">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/CheckData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaCodiceFiscale">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/ValidaCodiceFiscale" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAnagrafica_IntranetServiziPub">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/UpdateAnagrafica_IntranetServiziPub" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_AnagraficaDatiAggiuntivi">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/Insert_AnagraficaDatiAggiuntivi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagraficaOnly">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/InsertAnagraficaOnly" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateFreeEmail">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/CreateFreeEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FreeSendMailRestorePassword">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/FreeSendMailRestorePassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LinkInternetFreeToService">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/LinkInternetFreeToService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByCodComune">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetCommuneByCodComune" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByNome">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetCommuneByNome" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AnagraficaSoap12" type="tns:AnagraficaSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetAnagraficaByLoginPwd">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByLoginPwd" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByLogin">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByAccount">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDLogin">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByIDLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByEmail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByCodiceFiscale">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByCodiceFiscale" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByPartitaIVA">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByPartitaIVA" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAnagrafica">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/UpdateAnagrafica" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDAnagrafica">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAnagraficaByIDAnagrafica" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagraficaPecAuth">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/InsertAnagraficaPecAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagraficaAuth">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/InsertAnagraficaAuth" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagrafica">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/InsertAnagrafica" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternetFreeByEmail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetInternetFreeByEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDistricts">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetDistricts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommunebyDistrict">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetCommunebyDistrict" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNations">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetNations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNations">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetAvailableNations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternationalDialing">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetInternationalDialing" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckData">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/CheckData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaCodiceFiscale">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/ValidaCodiceFiscale" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAnagrafica_IntranetServiziPub">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/UpdateAnagrafica_IntranetServiziPub" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_AnagraficaDatiAggiuntivi">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/Insert_AnagraficaDatiAggiuntivi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertAnagraficaOnly">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/InsertAnagraficaOnly" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateFreeEmail">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/CreateFreeEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FreeSendMailRestorePassword">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/FreeSendMailRestorePassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LinkInternetFreeToService">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/LinkInternetFreeToService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByCodComune">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetCommuneByCodComune" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByNome">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/anagrafica/GetCommuneByNome" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AnagraficaHttpGet" type="tns:AnagraficaHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GetAnagraficaByLoginPwd">
+      <http:operation location="/GetAnagraficaByLoginPwd" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByLogin">
+      <http:operation location="/GetAnagraficaByLogin" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByAccount">
+      <http:operation location="/GetAnagraficaByAccount" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDLogin">
+      <http:operation location="/GetAnagraficaByIDLogin" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByEmail">
+      <http:operation location="/GetAnagraficaByEmail" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByCodiceFiscale">
+      <http:operation location="/GetAnagraficaByCodiceFiscale" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByPartitaIVA">
+      <http:operation location="/GetAnagraficaByPartitaIVA" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDAnagrafica">
+      <http:operation location="/GetAnagraficaByIDAnagrafica" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternetFreeByEmail">
+      <http:operation location="/GetInternetFreeByEmail" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDistricts">
+      <http:operation location="/GetDistricts" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommunebyDistrict">
+      <http:operation location="/GetCommunebyDistrict" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNations">
+      <http:operation location="/GetNations" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNations">
+      <http:operation location="/GetAvailableNations" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternationalDialing">
+      <http:operation location="/GetInternationalDialing" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaCodiceFiscale">
+      <http:operation location="/ValidaCodiceFiscale" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_AnagraficaDatiAggiuntivi">
+      <http:operation location="/Insert_AnagraficaDatiAggiuntivi" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FreeSendMailRestorePassword">
+      <http:operation location="/FreeSendMailRestorePassword" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LinkInternetFreeToService">
+      <http:operation location="/LinkInternetFreeToService" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByCodComune">
+      <http:operation location="/GetCommuneByCodComune" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByNome">
+      <http:operation location="/GetCommuneByNome" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AnagraficaHttpPost" type="tns:AnagraficaHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GetAnagraficaByLoginPwd">
+      <http:operation location="/GetAnagraficaByLoginPwd" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByLogin">
+      <http:operation location="/GetAnagraficaByLogin" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByAccount">
+      <http:operation location="/GetAnagraficaByAccount" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDLogin">
+      <http:operation location="/GetAnagraficaByIDLogin" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByEmail">
+      <http:operation location="/GetAnagraficaByEmail" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByCodiceFiscale">
+      <http:operation location="/GetAnagraficaByCodiceFiscale" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByPartitaIVA">
+      <http:operation location="/GetAnagraficaByPartitaIVA" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnagraficaByIDAnagrafica">
+      <http:operation location="/GetAnagraficaByIDAnagrafica" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternetFreeByEmail">
+      <http:operation location="/GetInternetFreeByEmail" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDistricts">
+      <http:operation location="/GetDistricts" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommunebyDistrict">
+      <http:operation location="/GetCommunebyDistrict" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNations">
+      <http:operation location="/GetNations" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableNations">
+      <http:operation location="/GetAvailableNations" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInternationalDialing">
+      <http:operation location="/GetInternationalDialing" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaCodiceFiscale">
+      <http:operation location="/ValidaCodiceFiscale" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Insert_AnagraficaDatiAggiuntivi">
+      <http:operation location="/Insert_AnagraficaDatiAggiuntivi" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FreeSendMailRestorePassword">
+      <http:operation location="/FreeSendMailRestorePassword" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LinkInternetFreeToService">
+      <http:operation location="/LinkInternetFreeToService" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByCodComune">
+      <http:operation location="/GetCommuneByCodComune" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommuneByNome">
+      <http:operation location="/GetCommuneByNome" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Anagrafica">
+    <wsdl:port name="AnagraficaSoap" binding="tns:AnagraficaSoap">
+      <soap:address location="http://private.ws.aruba.it/aruba/services/anagrafica/anagrafica.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AnagraficaSoap12" binding="tns:AnagraficaSoap12">
+      <soap12:address location="http://private.ws.aruba.it/aruba/services/anagrafica/anagrafica.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AnagraficaHttpGet" binding="tns:AnagraficaHttpGet">
+      <http:address location="http://private.ws.aruba.it/aruba/services/anagrafica/anagrafica.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AnagraficaHttpPost" binding="tns:AnagraficaHttpPost">
+      <http:address location="http://private.ws.aruba.it/aruba/services/anagrafica/anagrafica.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

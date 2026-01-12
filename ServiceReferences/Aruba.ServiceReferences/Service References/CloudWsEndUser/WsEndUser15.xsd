@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.LoadBalancer" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="LoadBalancerLoadRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EndTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="StartTime" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerLoadRequest" nillable="true" type="tns:LoadBalancerLoadRequest" />
+  <xs:complexType name="LoadBalancerLoads">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="Loads" nillable="true" type="tns:ArrayOfLoad" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerLoads" nillable="true" type="tns:LoadBalancerLoads" />
+  <xs:complexType name="ArrayOfLoad">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Load" nillable="true" type="tns:Load" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoad" nillable="true" type="tns:ArrayOfLoad" />
+  <xs:complexType name="Load">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EventTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LoadID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Load" nillable="true" type="tns:Load" />
+  <xs:complexType name="LoadBalancerRuleStatisticsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EndTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LoadBalancerRuleID" type="xs:int" />
+      <xs:element minOccurs="0" name="StartTime" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerRuleStatisticsRequest" nillable="true" type="tns:LoadBalancerRuleStatisticsRequest" />
+  <xs:complexType name="LoadBalancerRuleStatistics">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerRuleID" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Statistics" nillable="true" type="tns:ArrayOfStatistics" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerRuleStatistics" nillable="true" type="tns:LoadBalancerRuleStatistics" />
+  <xs:complexType name="ArrayOfStatistics">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Statistics" nillable="true" type="tns:Statistics" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfStatistics" nillable="true" type="tns:ArrayOfStatistics" />
+  <xs:complexType name="Statistics">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActiveSession" type="xs:int" />
+      <xs:element minOccurs="0" name="EventTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="KbpsIn" type="xs:int" />
+      <xs:element minOccurs="0" name="KbpsOut" type="xs:int" />
+      <xs:element minOccurs="0" name="RateSession" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Statistics" nillable="true" type="tns:Statistics" />
+  <xs:complexType name="LoadBalancerNotificationsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerRuleID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerNotificationsRequest" nillable="true" type="tns:LoadBalancerNotificationsRequest" />
+  <xs:complexType name="LoadBalancerNotifications">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RuleNotificationEvents" nillable="true" type="tns:ArrayOfRuleNotificationEvent" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerNotifications" nillable="true" type="tns:LoadBalancerNotifications" />
+  <xs:complexType name="ArrayOfRuleNotificationEvent">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RuleNotificationEvent" nillable="true" type="tns:RuleNotificationEvent" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRuleNotificationEvent" nillable="true" type="tns:ArrayOfRuleNotificationEvent" />
+  <xs:complexType name="RuleNotificationEvent">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Communications" nillable="true" type="tns:ArrayOfCommunication" />
+      <xs:element minOccurs="0" name="EventDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="HostIP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LoadBalancerRuleID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RuleNotificationEvent" nillable="true" type="tns:RuleNotificationEvent" />
+  <xs:complexType name="ArrayOfCommunication">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Communication" nillable="true" type="tns:Communication" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCommunication" nillable="true" type="tns:ArrayOfCommunication" />
+  <xs:complexType name="Communication">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="NotificationType" type="q1:NotificationType" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Recipients" nillable="true" type="tns:ArrayOfRecipient" />
+      <xs:element minOccurs="0" name="ResourceID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="SendDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Communication" nillable="true" type="tns:Communication" />
+  <xs:complexType name="ArrayOfRecipient">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Recipient" nillable="true" type="tns:Recipient" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRecipient" nillable="true" type="tns:ArrayOfRecipient" />
+  <xs:complexType name="Recipient">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Recipient" nillable="true" type="tns:Recipient" />
+  <xs:complexType name="AddLoadBalancerContactsRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:LoadBalancerContactsRequest">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AddLoadBalancerContactsRequest" nillable="true" type="tns:AddLoadBalancerContactsRequest" />
+  <xs:complexType name="LoadBalancerContactsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="NotificationContacts" nillable="true" type="tns:ArrayOfNotificationContact" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerContactsRequest" nillable="true" type="tns:LoadBalancerContactsRequest" />
+  <xs:complexType name="ArrayOfNotificationContact">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NotificationContact" nillable="true" type="tns:NotificationContact" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNotificationContact" nillable="true" type="tns:ArrayOfNotificationContact" />
+  <xs:complexType name="NotificationContact">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ContactValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LoadBalancerContactID" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Type" type="q2:NotificationType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NotificationContact" nillable="true" type="tns:NotificationContact" />
+  <xs:complexType name="RemoveLoadBalancerContactsRequest">
+    <xs:sequence>
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="LoadBalancerContactsID" nillable="true" type="q3:ArrayOfint" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RemoveLoadBalancerContactsRequest" nillable="true" type="tns:RemoveLoadBalancerContactsRequest" />
+  <xs:complexType name="LoadBalancerInstancesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Instances" nillable="true" type="tns:ArrayOfLoadBalancerInstance" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerInstancesRequest" nillable="true" type="tns:LoadBalancerInstancesRequest" />
+  <xs:complexType name="ArrayOfLoadBalancerInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancerInstance" nillable="true" type="tns:LoadBalancerInstance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancerInstance" nillable="true" type="tns:ArrayOfLoadBalancerInstance" />
+  <xs:complexType name="LoadBalancerInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerInstance" nillable="true" type="tns:LoadBalancerInstance" />
+  <xs:complexType name="ModifyLoadBalancerRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HealthCheckNotification" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ModifyLoadBalancerRequest" nillable="true" type="tns:ModifyLoadBalancerRequest" />
+  <xs:complexType name="AddLoadBalancerRuleRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="NewLoadBalancerRule" nillable="true" type="tns:LoadBalancerRule" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddLoadBalancerRuleRequest" nillable="true" type="tns:AddLoadBalancerRuleRequest" />
+  <xs:complexType name="LoadBalancerRule">
+    <xs:sequence>
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="BalanceType" type="q4:LoadBalancerAlgorithmType" />
+      <xs:element minOccurs="0" name="Certificate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="InstancePort" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerPort" type="xs:int" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Protocol" type="q5:LoadBalancerProtocol" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerRule" nillable="true" type="tns:LoadBalancerRule" />
+  <xs:complexType name="RemoveLoadBalancerRuleRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LoadBalancerRuleID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RemoveLoadBalancerRuleRequest" nillable="true" type="tns:RemoveLoadBalancerRuleRequest" />
+  <xs:complexType name="SetEnqueueReinitializeLoadBalancerRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SetEnqueueReinitializeLoadBalancerRequest" nillable="true" type="tns:SetEnqueueReinitializeLoadBalancerRequest" />
+  <xs:complexType name="ArrayOfLoadBalancer">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancer" nillable="true" type="tns:LoadBalancer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancer" nillable="true" type="tns:ArrayOfLoadBalancer" />
+  <xs:complexType name="LoadBalancer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="HealthCheckNotification" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Instances" nillable="true" type="tns:ArrayOfLoadBalancerInstance" />
+      <xs:element minOccurs="0" name="LoadBalancerClassOfServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerIPAddresses" nillable="true" type="tns:ArrayOfLoadBalancerIPAddress" />
+      <xs:element minOccurs="0" name="LoadBalancerRules" nillable="true" type="tns:ArrayOfLoadBalancerRule" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="LoadBalancerStatus" type="q6:LoadBalancerStatus" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NotificationContacts" nillable="true" type="tns:ArrayOfNotificationContact" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ResourceType" type="q7:ResourceTypes" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancer" nillable="true" type="tns:LoadBalancer" />
+  <xs:complexType name="ArrayOfLoadBalancerIPAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancerIPAddress" nillable="true" type="tns:LoadBalancerIPAddress" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancerIPAddress" nillable="true" type="tns:ArrayOfLoadBalancerIPAddress" />
+  <xs:complexType name="LoadBalancerIPAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ResourceType" type="q8:ResourceTypes" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerIPAddress" nillable="true" type="tns:LoadBalancerIPAddress" />
+  <xs:complexType name="ArrayOfLoadBalancerRule">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancerRule" nillable="true" type="tns:LoadBalancerRule" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancerRule" nillable="true" type="tns:ArrayOfLoadBalancerRule" />
+  <xs:complexType name="ArrayOfLoadBalancerCost">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancerCost" nillable="true" type="tns:LoadBalancerCost" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancerCost" nillable="true" type="tns:ArrayOfLoadBalancerCost" />
+  <xs:complexType name="LoadBalancerCost">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" base="q9:ResourceCost">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="LoadBalancerCost" nillable="true" type="tns:LoadBalancerCost" />
+  <xs:complexType name="LoadBalancerCreationRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HealthCheckNotification" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Instance" nillable="true" type="tns:ArrayOfLoadBalancerInstance" />
+      <xs:element xmlns:q10="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="IpAddressResourceId" nillable="true" type="q10:ArrayOfint" />
+      <xs:element minOccurs="0" name="LoadBalancerClassOfServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NotificationContacts" nillable="true" type="tns:ArrayOfNotificationContact" />
+      <xs:element minOccurs="0" name="Rules" nillable="true" type="tns:ArrayOfLoadBalancerRule" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerCreationRequest" nillable="true" type="tns:LoadBalancerCreationRequest" />
+  <xs:complexType name="LoadBalancersFilter">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LoadBalancerID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancersFilter" nillable="true" type="tns:LoadBalancersFilter" />
+</xs:schema>

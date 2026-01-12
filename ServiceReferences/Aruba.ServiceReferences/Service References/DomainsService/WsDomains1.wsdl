@@ -1,0 +1,791 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="https://api.services.cloud.it/WsDomains" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WsDomains" targetNamespace="https://api.services.cloud.it/WsDomains" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="HttpsEndpoint_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+            <sp:IncludeTimestamp />
+          </wsp:Policy>
+        </sp:TransportBinding>
+        <sp:SignedSupportingTokens xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:UsernameToken sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient">
+              <wsp:Policy>
+                <sp:WssUsernameToken10 />
+              </wsp:Policy>
+            </sp:UsernameToken>
+          </wsp:Policy>
+        </sp:SignedSupportingTokens>
+        <sp:Wss11 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy />
+        </sp:Wss11>
+        <sp:Trust10 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:MustSupportIssuedTokens />
+            <sp:RequireClientEntropy />
+            <sp:RequireServerEntropy />
+          </wsp:Policy>
+        </sp:Trust10>
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsp:Policy wsu:Id="BasicHttpsEndpoint_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Lax />
+              </wsp:Policy>
+            </sp:Layout>
+            <sp:IncludeTimestamp />
+          </wsp:Policy>
+        </sp:TransportBinding>
+        <sp:SignedSupportingTokens xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:UsernameToken sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient">
+              <wsp:Policy>
+                <sp:WssUsernameToken10 />
+              </wsp:Policy>
+            </sp:UsernameToken>
+          </wsp:Policy>
+        </sp:SignedSupportingTokens>
+        <sp:Wss10 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy />
+        </sp:Wss10>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="https://api.services.cloud.it/WsDomains/Imports">
+      <xsd:import schemaLocation="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc?xsd=xsd0" namespace="https://api.services.cloud.it/WsDomains" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Domains.Common.Entities.Wcf" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Orchestrator.Core.Entities" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Domains.Common.Entities" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IWsDomains_GetDomainTlds_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainTlds" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainTlds_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainTldsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetIsAvailableDomainName_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIsAvailableDomainName" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetIsAvailableDomainName_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIsAvailableDomainNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetPurchaseCloudDomain_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetPurchaseCloudDomain" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetPurchaseCloudDomain_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetPurchaseCloudDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainApplicationData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainApplicationData" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainApplicationData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainApplicationDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetAllDomains_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllDomains" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetAllDomains_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllDomainsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetAllDomainsCost_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllDomainsCost" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetAllDomainsCost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllDomainsCostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetActivateDomainPrivacy_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetActivateDomainPrivacy" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetActivateDomainPrivacy_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetActivateDomainPrivacyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDeactivateDomainPrivacy_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeactivateDomainPrivacy" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDeactivateDomainPrivacy_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeactivateDomainPrivacyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDomainLockStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDomainLockStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDomainLockStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDomainLockStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDomainUnlockStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDomainUnlockStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDomainUnlockStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDomainUnlockStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainLockStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainLockStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainLockStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainLockStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainAuthInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainAuthInfo" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainAuthInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainAuthInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDomainNameServers_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDomainNameServers" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDomainNameServers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDomainNameServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetChangeDomainOwner_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeDomainOwner" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetChangeDomainOwner_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeDomainOwnerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainWhois_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainWhois" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainWhois_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainWhoisResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetJobs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobs" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetJobs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainDetails" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetDomainDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDomainDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDomainAutoRenew_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDomainAutoRenew" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetDomainAutoRenew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDomainAutoRenewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetChangeDomainAuthInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeDomainAuthInfo" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetChangeDomainAuthInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetChangeDomainAuthInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetIsTransferableDomain_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIsTransferableDomain" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetIsTransferableDomain_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIsTransferableDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetTransferCloudDomain_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetTransferCloudDomain" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetTransferCloudDomain_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetTransferCloudDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetModifyDomain_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetModifyDomain" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_SetModifyDomain_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetModifyDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetIsAvailableDomainNameFree_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetIsAvailableDomainNameFree" />
+  </wsdl:message>
+  <wsdl:message name="IWsDomains_GetIsAvailableDomainNameFree_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetIsAvailableDomainNameFreeResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IWsDomains">
+    <wsdl:operation name="GetDomainTlds">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainTlds" message="tns:IWsDomains_GetDomainTlds_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainTldsResponse" message="tns:IWsDomains_GetDomainTlds_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIsAvailableDomainName">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsAvailableDomainName" message="tns:IWsDomains_GetIsAvailableDomainName_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsAvailableDomainNameResponse" message="tns:IWsDomains_GetIsAvailableDomainName_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetPurchaseCloudDomain">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetPurchaseCloudDomain" message="tns:IWsDomains_SetPurchaseCloudDomain_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetPurchaseCloudDomainResponse" message="tns:IWsDomains_SetPurchaseCloudDomain_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainApplicationData">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainApplicationData" message="tns:IWsDomains_GetDomainApplicationData_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainApplicationDataResponse" message="tns:IWsDomains_GetDomainApplicationData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDomains">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetAllDomains" message="tns:IWsDomains_GetAllDomains_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetAllDomainsResponse" message="tns:IWsDomains_GetAllDomains_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDomainsCost">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetAllDomainsCost" message="tns:IWsDomains_GetAllDomainsCost_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetAllDomainsCostResponse" message="tns:IWsDomains_GetAllDomainsCost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetActivateDomainPrivacy">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetActivateDomainPrivacy" message="tns:IWsDomains_SetActivateDomainPrivacy_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetActivateDomainPrivacyResponse" message="tns:IWsDomains_SetActivateDomainPrivacy_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDeactivateDomainPrivacy">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDeactivateDomainPrivacy" message="tns:IWsDomains_SetDeactivateDomainPrivacy_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDeactivateDomainPrivacyResponse" message="tns:IWsDomains_SetDeactivateDomainPrivacy_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainLockStatus">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainLockStatus" message="tns:IWsDomains_SetDomainLockStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainLockStatusResponse" message="tns:IWsDomains_SetDomainLockStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainUnlockStatus">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainUnlockStatus" message="tns:IWsDomains_SetDomainUnlockStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainUnlockStatusResponse" message="tns:IWsDomains_SetDomainUnlockStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainLockStatus">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainLockStatus" message="tns:IWsDomains_GetDomainLockStatus_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainLockStatusResponse" message="tns:IWsDomains_GetDomainLockStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainAuthInfo">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainAuthInfo" message="tns:IWsDomains_GetDomainAuthInfo_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainAuthInfoResponse" message="tns:IWsDomains_GetDomainAuthInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainNameServers">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainNameServers" message="tns:IWsDomains_SetDomainNameServers_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainNameServersResponse" message="tns:IWsDomains_SetDomainNameServers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeDomainOwner">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetChangeDomainOwner" message="tns:IWsDomains_SetChangeDomainOwner_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetChangeDomainOwnerResponse" message="tns:IWsDomains_SetChangeDomainOwner_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainWhois">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainWhois" message="tns:IWsDomains_GetDomainWhois_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainWhoisResponse" message="tns:IWsDomains_GetDomainWhois_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetLogs" message="tns:IWsDomains_GetLogs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetLogsResponse" message="tns:IWsDomains_GetLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJobs">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetJobs" message="tns:IWsDomains_GetJobs_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetJobsResponse" message="tns:IWsDomains_GetJobs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainDetails">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainDetails" message="tns:IWsDomains_GetDomainDetails_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainDetailsResponse" message="tns:IWsDomains_GetDomainDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainAutoRenew">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainAutoRenew" message="tns:IWsDomains_SetDomainAutoRenew_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainAutoRenewResponse" message="tns:IWsDomains_SetDomainAutoRenew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeDomainAuthInfo">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetChangeDomainAuthInfo" message="tns:IWsDomains_SetChangeDomainAuthInfo_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetChangeDomainAuthInfoResponse" message="tns:IWsDomains_SetChangeDomainAuthInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIsTransferableDomain">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsTransferableDomain" message="tns:IWsDomains_GetIsTransferableDomain_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsTransferableDomainResponse" message="tns:IWsDomains_GetIsTransferableDomain_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetTransferCloudDomain">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetTransferCloudDomain" message="tns:IWsDomains_SetTransferCloudDomain_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetTransferCloudDomainResponse" message="tns:IWsDomains_SetTransferCloudDomain_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetModifyDomain">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetModifyDomain" message="tns:IWsDomains_SetModifyDomain_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/SetModifyDomainResponse" message="tns:IWsDomains_SetModifyDomain_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIsAvailableDomainNameFree">
+      <wsdl:input wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsAvailableDomainNameFree" message="tns:IWsDomains_GetIsAvailableDomainNameFree_InputMessage" />
+      <wsdl:output wsaw:Action="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsAvailableDomainNameFreeResponse" message="tns:IWsDomains_GetIsAvailableDomainNameFree_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="HttpsEndpoint" type="tns:IWsDomains">
+    <wsp:PolicyReference URI="#HttpsEndpoint_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainTlds">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainTlds" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIsAvailableDomainName">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsAvailableDomainName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPurchaseCloudDomain">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetPurchaseCloudDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainApplicationData">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainApplicationData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDomains">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetAllDomains" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDomainsCost">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetAllDomainsCost" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetActivateDomainPrivacy">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetActivateDomainPrivacy" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeactivateDomainPrivacy">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDeactivateDomainPrivacy" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainLockStatus">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainLockStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainUnlockStatus">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainUnlockStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainLockStatus">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainLockStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainAuthInfo">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainAuthInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainNameServers">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainNameServers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeDomainOwner">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetChangeDomainOwner" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainWhois">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainWhois" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetLogs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJobs">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetJobs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainDetails">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainAutoRenew">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainAutoRenew" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeDomainAuthInfo">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetChangeDomainAuthInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIsTransferableDomain">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsTransferableDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetTransferCloudDomain">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetTransferCloudDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetModifyDomain">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetModifyDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIsAvailableDomainNameFree">
+      <soap12:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsAvailableDomainNameFree" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="BasicHttpsEndpoint" type="tns:IWsDomains">
+    <wsp:PolicyReference URI="#BasicHttpsEndpoint_policy" />
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainTlds">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainTlds" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIsAvailableDomainName">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsAvailableDomainName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPurchaseCloudDomain">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetPurchaseCloudDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainApplicationData">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainApplicationData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDomains">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetAllDomains" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDomainsCost">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetAllDomainsCost" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetActivateDomainPrivacy">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetActivateDomainPrivacy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDeactivateDomainPrivacy">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDeactivateDomainPrivacy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainLockStatus">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainLockStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainUnlockStatus">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainUnlockStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainLockStatus">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainLockStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainAuthInfo">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainAuthInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainNameServers">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainNameServers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeDomainOwner">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetChangeDomainOwner" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainWhois">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainWhois" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLogs">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetLogs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetJobs">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetJobs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainDetails">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetDomainDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainAutoRenew">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetDomainAutoRenew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetChangeDomainAuthInfo">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetChangeDomainAuthInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIsTransferableDomain">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsTransferableDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetTransferCloudDomain">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetTransferCloudDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetModifyDomain">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/SetModifyDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIsAvailableDomainNameFree">
+      <soap:operation soapAction="https://api.services.cloud.it/WsDomains/IWsDomains/GetIsAvailableDomainNameFree" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WsDomains">
+    <wsdl:port name="HttpsEndpoint" binding="tns:HttpsEndpoint">
+      <soap12:address location="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+    <wsdl:port name="BasicHttpsEndpoint" binding="tns:BasicHttpsEndpoint">
+      <soap:address location="https://api.services.cloud.it/WsDomains/v2.8/WsDomains.svc/soap11" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

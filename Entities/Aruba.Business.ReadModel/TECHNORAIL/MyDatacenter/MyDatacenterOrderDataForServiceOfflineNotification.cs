@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aruba.Business.ReadModel
+{
+    public class MyDatacenterOrderDataForServiceOfflineNotification
+    {
+        public int ServiceID { get; set; }
+        public DateTime DataScadenza { get; set; }
+        public Enums.MyDatacenterModuleType ServiceType { get; set; }
+        public string ServiceName { get; set; }
+        public string Email { get; set; }
+        public string Login { get; set; }
+        public string FirstName { get; set; }
+        public string BusinessName { get; set; }
+        public int OrderID { get; set; }
+        public string MultiOrderID { get; set; }
+        public string CommLanguage { get; set; }
+    }
+}

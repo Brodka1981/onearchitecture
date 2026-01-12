@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/WcfVat.DTO" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WcfVat.DTO" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://ws1.aruba.it/WcfVat/Vat.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="DtoGetVatCustomer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CustomerId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerTableName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerType" type="xs:int" />
+      <xs:element minOccurs="0" name="IsVatExempt" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NationIsoCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VatNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DtoGetVatCustomer" nillable="true" type="tns:DtoGetVatCustomer" />
+  <xs:complexType name="DtoGetVatCustomerResult">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DtoVatResultAbstract">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Token" type="ser:guid" />
+          <xs:element minOccurs="0" name="VatCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="VatRate" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DtoGetVatCustomerResult" nillable="true" type="tns:DtoGetVatCustomerResult" />
+  <xs:complexType name="DtoVatResultAbstract">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Error" type="xs:int" />
+      <xs:element minOccurs="0" name="ErrorDescription" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DtoVatResultAbstract" nillable="true" type="tns:DtoVatResultAbstract" />
+  <xs:complexType name="DtoSetIdOrder">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IdOrder" type="xs:int" />
+      <xs:element minOccurs="0" name="Token" type="ser:guid" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DtoSetIdOrder" nillable="true" type="tns:DtoSetIdOrder" />
+  <xs:complexType name="DtoSetIdOrderResult">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:DtoVatResultAbstract">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Result" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DtoSetIdOrderResult" nillable="true" type="tns:DtoSetIdOrderResult" />
+</xs:schema>

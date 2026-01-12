@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities.PrivateCloud" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities.PrivateCloud" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+  <xs:import schemaLocation="https://api.dc1.computing.cloud.it/WsEndUser/v2.9/WsEndUser.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" />
+  <xs:complexType name="ArrayOfPurchasedPrivateCloudsBaseResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PurchasedPrivateCloudsBaseResponse" nillable="true" type="tns:PurchasedPrivateCloudsBaseResponse" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPurchasedPrivateCloudsBaseResponse" nillable="true" type="tns:ArrayOfPurchasedPrivateCloudsBaseResponse" />
+  <xs:complexType name="PurchasedPrivateCloudsBaseResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" base="q1:PrivateCloudEntityBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CanActivate" type="xs:boolean" />
+          <xs:element minOccurs="0" name="PrivateCloudOrganizationID" type="xs:int" />
+          <xs:element minOccurs="0" name="PrivateCloudOrganizationName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PurchasedPrivateCloudsBaseResponse" nillable="true" type="tns:PurchasedPrivateCloudsBaseResponse" />
+  <xs:complexType name="GetPrivateCloudPricingTypesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PrivateCloudOrganizationID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PrivateCloudPricingTypeID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetPrivateCloudPricingTypesRequest" nillable="true" type="tns:GetPrivateCloudPricingTypesRequest" />
+  <xs:complexType name="GetPrivateCloudResourcesRequest">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" minOccurs="0" name="Pagination" nillable="true" type="q2:Pagination" />
+      <xs:element minOccurs="0" name="PrivateCloudInstanceID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PrivateCloudOrganizationID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetPrivateCloudResourcesRequest" nillable="true" type="tns:GetPrivateCloudResourcesRequest" />
+  <xs:complexType name="ArrayOfPrivateCloudResources">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PrivateCloudResources" nillable="true" type="tns:PrivateCloudResources" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPrivateCloudResources" nillable="true" type="tns:ArrayOfPrivateCloudResources" />
+  <xs:complexType name="PrivateCloudResources">
+    <xs:sequence>
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="AdditionalServices" nillable="true" type="q3:ArrayOfAdditionalService" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="CPU" nillable="true" type="q4:ResourceBaseEntity" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="DedicatedNetworks" nillable="true" type="q5:ArrayOfPrivateCloudDedicatedNetwork" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="Disks" nillable="true" type="q6:ArrayOfResourceBaseEntity" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="RAM" nillable="true" type="q7:ResourceBaseEntity" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="RAM_DR" nillable="true" type="q8:ResourceBaseEntity" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="SharedNetwork" nillable="true" type="q9:PrivateCloudSharedNetwork" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsEndUser.Business.Entities" minOccurs="0" name="VLan" nillable="true" type="q10:ResourceBaseEntity" />
+      <xs:element minOccurs="0" name="VdcID" type="xs:int" />
+      <xs:element minOccurs="0" name="VdcName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="WindowsCore" nillable="true" type="q11:WindowsCore" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PrivateCloudResources" nillable="true" type="tns:PrivateCloudResources" />
+</xs:schema>

@@ -1,0 +1,899 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaNotificationV2Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Notifications">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+          </Key>
+          <Property Name="NotificationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceTypeID" Type="int" Nullable="false" />
+          <Property Name="NotificationTypeID" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Priority" Type="int" Nullable="false" />
+          <Property Name="MaxRetries" Type="int" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CertificationTypeID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NotificationSenders">
+          <Key>
+            <PropertyRef Name="NotificationSenderID" />
+          </Key>
+          <Property Name="NotificationSenderID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NotificationID" Type="int" Nullable="false" />
+          <Property Name="ProviderTypeID" Type="int" Nullable="false" />
+          <Property Name="Sender" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="NotificationTemplateAttachments">
+          <Key>
+            <PropertyRef Name="AttachmentID" />
+          </Key>
+          <Property Name="AttachmentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NotificationID" Type="int" Nullable="false" />
+          <Property Name="LanguageID" Type="int" Nullable="false" />
+          <Property Name="ChannelID" Type="int" Nullable="false" />
+          <Property Name="AttachmentPath" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NotificationTemplates">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+            <PropertyRef Name="LanguageID" />
+            <PropertyRef Name="ChannelID" />
+          </Key>
+          <Property Name="NotificationID" Type="int" Nullable="false" />
+          <Property Name="LanguageID" Type="int" Nullable="false" />
+          <Property Name="ChannelID" Type="int" Nullable="false" />
+          <Property Name="FormatID" Type="int" Nullable="false" />
+          <Property Name="TemplateTitle" Type="nvarchar" MaxLength="1000" />
+          <Property Name="TemplateContent" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="StatusID" Type="int" Nullable="false" />
+          <Property Name="Note" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="NotificationTypes">
+          <Key>
+            <PropertyRef Name="NotificationTypeID" />
+          </Key>
+          <Property Name="NotificationTypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NotificationTypeCode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Parameters">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+            <PropertyRef Name="ParameterName" />
+          </Key>
+          <Property Name="NotificationID" Type="int" Nullable="false" />
+          <Property Name="ParameterName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ParameterTypeID" Type="int" Nullable="false" />
+          <Property Name="IsMandatory" Type="bit" Nullable="false" />
+          <Property Name="ToObfuscate" Type="bit" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Note" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="ReleaseNotifications">
+          <Key>
+            <PropertyRef Name="ReleaseNotificationID" />
+          </Key>
+          <Property Name="ReleaseNotificationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReleaseID" Type="int" Nullable="false" />
+          <Property Name="ServiceTypeCode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NotificationTypeCode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Releases">
+          <Key>
+            <PropertyRef Name="ReleaseID" />
+          </Key>
+          <Property Name="ReleaseID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReleaseName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="StatusID" Type="int" Nullable="false" />
+          <Property Name="ReleaseNumber" Type="varchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+          <Property Name="TestQueue" Type="int" />
+          <Property Name="ExternalUrl" Type="nvarchar" MaxLength="1000" />
+          <Property Name="ReleasedOnUtc" Type="datetime" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Resources">
+          <Key>
+            <PropertyRef Name="ResourceID" />
+          </Key>
+          <Property Name="ResourceID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ResourceName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ResourceUrl" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ServiceTypes">
+          <Key>
+            <PropertyRef Name="ServiceTypeID" />
+          </Key>
+          <Property Name="ServiceTypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceTypeCode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="datetime" />
+          <Property Name="ModifiedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="UsedParameters">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+            <PropertyRef Name="LanguageID" />
+            <PropertyRef Name="ChannelID" />
+            <PropertyRef Name="ParameterName" />
+            <PropertyRef Name="ParameterTypeID" />
+          </Key>
+          <Property Name="NotificationID" Type="int" Nullable="false" />
+          <Property Name="LanguageID" Type="int" Nullable="false" />
+          <Property Name="ChannelID" Type="int" Nullable="false" />
+          <Property Name="ParameterName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ParameterTypeID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UsedResources">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+            <PropertyRef Name="LanguageID" />
+            <PropertyRef Name="ChannelID" />
+            <PropertyRef Name="ResourceName" />
+          </Key>
+          <Property Name="NotificationID" Type="int" Nullable="false" />
+          <Property Name="LanguageID" Type="int" Nullable="false" />
+          <Property Name="ChannelID" Type="int" Nullable="false" />
+          <Property Name="ResourceName" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Notifications_NotificationTypes">
+          <End Role="NotificationTypes" Type="Self.NotificationTypes" Multiplicity="1" />
+          <End Role="Notifications" Type="Self.Notifications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationTypes">
+              <PropertyRef Name="NotificationTypeID" />
+            </Principal>
+            <Dependent Role="Notifications">
+              <PropertyRef Name="NotificationTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Notifications_ServiceTypes">
+          <End Role="ServiceTypes" Type="Self.ServiceTypes" Multiplicity="1" />
+          <End Role="Notifications" Type="Self.Notifications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServiceTypes">
+              <PropertyRef Name="ServiceTypeID" />
+            </Principal>
+            <Dependent Role="Notifications">
+              <PropertyRef Name="ServiceTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NotificationSenders_Notifications">
+          <End Role="Notifications" Type="Self.Notifications" Multiplicity="1" />
+          <End Role="NotificationSenders" Type="Self.NotificationSenders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Notifications">
+              <PropertyRef Name="NotificationID" />
+            </Principal>
+            <Dependent Role="NotificationSenders">
+              <PropertyRef Name="NotificationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NotificationTemplateAttachments_NotificationTemplates">
+          <End Role="NotificationTemplates" Type="Self.NotificationTemplates" Multiplicity="1" />
+          <End Role="NotificationTemplateAttachments" Type="Self.NotificationTemplateAttachments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationTemplates">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Principal>
+            <Dependent Role="NotificationTemplateAttachments">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NotificationTemplates_Notifications">
+          <End Role="Notifications" Type="Self.Notifications" Multiplicity="1" />
+          <End Role="NotificationTemplates" Type="Self.NotificationTemplates" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Notifications">
+              <PropertyRef Name="NotificationID" />
+            </Principal>
+            <Dependent Role="NotificationTemplates">
+              <PropertyRef Name="NotificationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Parameters_Notifications">
+          <End Role="Notifications" Type="Self.Notifications" Multiplicity="1" />
+          <End Role="Parameters" Type="Self.Parameters" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Notifications">
+              <PropertyRef Name="NotificationID" />
+            </Principal>
+            <Dependent Role="Parameters">
+              <PropertyRef Name="NotificationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ReleaseNotifications_Releases">
+          <End Role="Releases" Type="Self.Releases" Multiplicity="1" />
+          <End Role="ReleaseNotifications" Type="Self.ReleaseNotifications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Releases">
+              <PropertyRef Name="ReleaseID" />
+            </Principal>
+            <Dependent Role="ReleaseNotifications">
+              <PropertyRef Name="ReleaseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UsedParameters_NotificationTemplates">
+          <End Role="NotificationTemplates" Type="Self.NotificationTemplates" Multiplicity="1" />
+          <End Role="UsedParameters" Type="Self.UsedParameters" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationTemplates">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Principal>
+            <Dependent Role="UsedParameters">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UsedResources_NotificationTemplates">
+          <End Role="NotificationTemplates" Type="Self.NotificationTemplates" Multiplicity="1" />
+          <End Role="UsedResources" Type="Self.UsedResources" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationTemplates">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Principal>
+            <Dependent Role="UsedResources">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ArubaNotificationV2ModelStoreContainer">
+          <EntitySet Name="Notifications" EntityType="Self.Notifications" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NotificationSenders" EntityType="Self.NotificationSenders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NotificationTemplateAttachments" EntityType="Self.NotificationTemplateAttachments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NotificationTemplates" EntityType="Self.NotificationTemplates" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NotificationTypes" EntityType="Self.NotificationTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Parameters" EntityType="Self.Parameters" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReleaseNotifications" EntityType="Self.ReleaseNotifications" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Releases" EntityType="Self.Releases" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Resources" EntityType="Self.Resources" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServiceTypes" EntityType="Self.ServiceTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UsedParameters" EntityType="Self.UsedParameters" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UsedResources" EntityType="Self.UsedResources" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Notifications_NotificationTypes" Association="Self.FK_Notifications_NotificationTypes">
+            <End Role="NotificationTypes" EntitySet="NotificationTypes" />
+            <End Role="Notifications" EntitySet="Notifications" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Notifications_ServiceTypes" Association="Self.FK_Notifications_ServiceTypes">
+            <End Role="ServiceTypes" EntitySet="ServiceTypes" />
+            <End Role="Notifications" EntitySet="Notifications" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NotificationSenders_Notifications" Association="Self.FK_NotificationSenders_Notifications">
+            <End Role="Notifications" EntitySet="Notifications" />
+            <End Role="NotificationSenders" EntitySet="NotificationSenders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NotificationTemplateAttachments_NotificationTemplates" Association="Self.FK_NotificationTemplateAttachments_NotificationTemplates">
+            <End Role="NotificationTemplates" EntitySet="NotificationTemplates" />
+            <End Role="NotificationTemplateAttachments" EntitySet="NotificationTemplateAttachments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NotificationTemplates_Notifications" Association="Self.FK_NotificationTemplates_Notifications">
+            <End Role="Notifications" EntitySet="Notifications" />
+            <End Role="NotificationTemplates" EntitySet="NotificationTemplates" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Parameters_Notifications" Association="Self.FK_Parameters_Notifications">
+            <End Role="Notifications" EntitySet="Notifications" />
+            <End Role="Parameters" EntitySet="Parameters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ReleaseNotifications_Releases" Association="Self.FK_ReleaseNotifications_Releases">
+            <End Role="Releases" EntitySet="Releases" />
+            <End Role="ReleaseNotifications" EntitySet="ReleaseNotifications" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UsedParameters_NotificationTemplates" Association="Self.FK_UsedParameters_NotificationTemplates">
+            <End Role="NotificationTemplates" EntitySet="NotificationTemplates" />
+            <End Role="UsedParameters" EntitySet="UsedParameters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UsedResources_NotificationTemplates" Association="Self.FK_UsedResources_NotificationTemplates">
+            <End Role="NotificationTemplates" EntitySet="NotificationTemplates" />
+            <End Role="UsedResources" EntitySet="UsedResources" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaNotificationV2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Notification">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+          </Key>
+          <Property Name="NotificationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceTypeID" Type="Int32" Nullable="false" />
+          <Property Name="NotificationTypeID" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Priority" Type="Int32" Nullable="false" />
+          <Property Name="MaxRetries" Type="Int32" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="NotificationType" Relationship="Self.FK_Notifications_NotificationTypes" FromRole="Notifications" ToRole="NotificationTypes" />
+          <NavigationProperty Name="ServiceType" Relationship="Self.FK_Notifications_ServiceTypes" FromRole="Notifications" ToRole="ServiceTypes" />
+          <NavigationProperty Name="NotificationSenders" Relationship="Self.FK_NotificationSenders_Notifications" FromRole="Notifications" ToRole="NotificationSenders" />
+          <NavigationProperty Name="NotificationTemplates" Relationship="Self.FK_NotificationTemplates_Notifications" FromRole="Notifications" ToRole="NotificationTemplates" />
+          <NavigationProperty Name="Parameters" Relationship="Self.FK_Parameters_Notifications" FromRole="Notifications" ToRole="Parameters" />
+          <Property Name="CertificationTypeID" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NotificationSender">
+          <Key>
+            <PropertyRef Name="NotificationSenderID" />
+          </Key>
+          <Property Name="NotificationSenderID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NotificationID" Type="Int32" Nullable="false" />
+          <Property Name="ProviderTypeID" Type="Int32" Nullable="false" />
+          <Property Name="Sender" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Notification" Relationship="Self.FK_NotificationSenders_Notifications" FromRole="NotificationSenders" ToRole="Notifications" />
+        </EntityType>
+        <EntityType Name="NotificationTemplateAttachment">
+          <Key>
+            <PropertyRef Name="AttachmentID" />
+          </Key>
+          <Property Name="AttachmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NotificationID" Type="Int32" Nullable="false" />
+          <Property Name="LanguageID" Type="Int32" Nullable="false" />
+          <Property Name="ChannelID" Type="Int32" Nullable="false" />
+          <Property Name="AttachmentPath" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="NotificationTemplate" Relationship="Self.FK_NotificationTemplateAttachments_NotificationTemplates" FromRole="NotificationTemplateAttachments" ToRole="NotificationTemplates" />
+        </EntityType>
+        <EntityType Name="NotificationTemplate">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+            <PropertyRef Name="LanguageID" />
+            <PropertyRef Name="ChannelID" />
+          </Key>
+          <Property Name="NotificationID" Type="Int32" Nullable="false" />
+          <Property Name="LanguageID" Type="Int32" Nullable="false" />
+          <Property Name="ChannelID" Type="Int32" Nullable="false" />
+          <Property Name="FormatID" Type="Int32" Nullable="false" />
+          <Property Name="TemplateTitle" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="TemplateContent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StatusID" Type="Int32" Nullable="false" />
+          <Property Name="Note" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Notification" Relationship="Self.FK_NotificationTemplates_Notifications" FromRole="NotificationTemplates" ToRole="Notifications" />
+          <NavigationProperty Name="NotificationTemplateAttachments" Relationship="Self.FK_NotificationTemplateAttachments_NotificationTemplates" FromRole="NotificationTemplates" ToRole="NotificationTemplateAttachments" />
+          <NavigationProperty Name="UsedParameters" Relationship="Self.FK_UsedParameters_NotificationTemplates" FromRole="NotificationTemplates" ToRole="UsedParameters" />
+          <NavigationProperty Name="UsedResources" Relationship="Self.FK_UsedResources_NotificationTemplates" FromRole="NotificationTemplates" ToRole="UsedResources" />
+        </EntityType>
+        <EntityType Name="NotificationType">
+          <Key>
+            <PropertyRef Name="NotificationTypeID" />
+          </Key>
+          <Property Name="NotificationTypeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NotificationTypeCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Notifications" Relationship="Self.FK_Notifications_NotificationTypes" FromRole="NotificationTypes" ToRole="Notifications" />
+        </EntityType>
+        <EntityType Name="Parameter">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+            <PropertyRef Name="ParameterName" />
+          </Key>
+          <Property Name="NotificationID" Type="Int32" Nullable="false" />
+          <Property Name="ParameterName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ParameterTypeID" Type="Int32" Nullable="false" />
+          <Property Name="IsMandatory" Type="Boolean" Nullable="false" />
+          <Property Name="ToObfuscate" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Notification" Relationship="Self.FK_Parameters_Notifications" FromRole="Parameters" ToRole="Notifications" />
+          <Property Name="Note" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Resource">
+          <Key>
+            <PropertyRef Name="ResourceID" />
+          </Key>
+          <Property Name="ResourceID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ResourceName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ResourceUrl" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ServiceType">
+          <Key>
+            <PropertyRef Name="ServiceTypeID" />
+          </Key>
+          <Property Name="ServiceTypeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceTypeCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Notifications" Relationship="Self.FK_Notifications_ServiceTypes" FromRole="ServiceTypes" ToRole="Notifications" />
+        </EntityType>
+        <EntityType Name="UsedParameter">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+            <PropertyRef Name="LanguageID" />
+            <PropertyRef Name="ChannelID" />
+            <PropertyRef Name="ParameterName" />
+            <PropertyRef Name="ParameterTypeID" />
+          </Key>
+          <Property Name="NotificationID" Type="Int32" Nullable="false" />
+          <Property Name="LanguageID" Type="Int32" Nullable="false" />
+          <Property Name="ChannelID" Type="Int32" Nullable="false" />
+          <Property Name="ParameterName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="NotificationTemplate" Relationship="Self.FK_UsedParameters_NotificationTemplates" FromRole="UsedParameters" ToRole="NotificationTemplates" />
+          <Property Name="ParameterTypeID" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UsedResource">
+          <Key>
+            <PropertyRef Name="NotificationID" />
+            <PropertyRef Name="LanguageID" />
+            <PropertyRef Name="ChannelID" />
+            <PropertyRef Name="ResourceName" />
+          </Key>
+          <Property Name="NotificationID" Type="Int32" Nullable="false" />
+          <Property Name="LanguageID" Type="Int32" Nullable="false" />
+          <Property Name="ChannelID" Type="Int32" Nullable="false" />
+          <Property Name="ResourceName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="NotificationTemplate" Relationship="Self.FK_UsedResources_NotificationTemplates" FromRole="UsedResources" ToRole="NotificationTemplates" />
+        </EntityType>
+        <Association Name="FK_Notifications_NotificationTypes">
+          <End Role="NotificationTypes" Type="Self.NotificationType" Multiplicity="1" />
+          <End Role="Notifications" Type="Self.Notification" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationTypes">
+              <PropertyRef Name="NotificationTypeID" />
+            </Principal>
+            <Dependent Role="Notifications">
+              <PropertyRef Name="NotificationTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Notifications_ServiceTypes">
+          <End Role="ServiceTypes" Type="Self.ServiceType" Multiplicity="1" />
+          <End Role="Notifications" Type="Self.Notification" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServiceTypes">
+              <PropertyRef Name="ServiceTypeID" />
+            </Principal>
+            <Dependent Role="Notifications">
+              <PropertyRef Name="ServiceTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NotificationSenders_Notifications">
+          <End Role="Notifications" Type="Self.Notification" Multiplicity="1" />
+          <End Role="NotificationSenders" Type="Self.NotificationSender" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Notifications">
+              <PropertyRef Name="NotificationID" />
+            </Principal>
+            <Dependent Role="NotificationSenders">
+              <PropertyRef Name="NotificationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NotificationTemplates_Notifications">
+          <End Role="Notifications" Type="Self.Notification" Multiplicity="1" />
+          <End Role="NotificationTemplates" Type="Self.NotificationTemplate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Notifications">
+              <PropertyRef Name="NotificationID" />
+            </Principal>
+            <Dependent Role="NotificationTemplates">
+              <PropertyRef Name="NotificationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Parameters_Notifications">
+          <End Role="Notifications" Type="Self.Notification" Multiplicity="1" />
+          <End Role="Parameters" Type="Self.Parameter" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Notifications">
+              <PropertyRef Name="NotificationID" />
+            </Principal>
+            <Dependent Role="Parameters">
+              <PropertyRef Name="NotificationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NotificationTemplateAttachments_NotificationTemplates">
+          <End Role="NotificationTemplates" Type="Self.NotificationTemplate" Multiplicity="1" />
+          <End Role="NotificationTemplateAttachments" Type="Self.NotificationTemplateAttachment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationTemplates">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Principal>
+            <Dependent Role="NotificationTemplateAttachments">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UsedParameters_NotificationTemplates">
+          <End Role="NotificationTemplates" Type="Self.NotificationTemplate" Multiplicity="1" />
+          <End Role="UsedParameters" Type="Self.UsedParameter" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationTemplates">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Principal>
+            <Dependent Role="UsedParameters">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UsedResources_NotificationTemplates">
+          <End Role="NotificationTemplates" Type="Self.NotificationTemplate" Multiplicity="1" />
+          <End Role="UsedResources" Type="Self.UsedResource" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationTemplates">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Principal>
+            <Dependent Role="UsedResources">
+              <PropertyRef Name="NotificationID" />
+              <PropertyRef Name="LanguageID" />
+              <PropertyRef Name="ChannelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ArubaNotificationV2Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Notifications" EntityType="Self.Notification" />
+          <EntitySet Name="NotificationSenders" EntityType="Self.NotificationSender" />
+          <EntitySet Name="NotificationTemplateAttachments" EntityType="Self.NotificationTemplateAttachment" />
+          <EntitySet Name="NotificationTemplates" EntityType="Self.NotificationTemplate" />
+          <EntitySet Name="NotificationTypes" EntityType="Self.NotificationType" />
+          <EntitySet Name="Parameters" EntityType="Self.Parameter" />
+          <EntitySet Name="Resources" EntityType="Self.Resource" />
+          <EntitySet Name="ServiceTypes" EntityType="Self.ServiceType" />
+          <EntitySet Name="UsedParameters" EntityType="Self.UsedParameter" />
+          <EntitySet Name="UsedResources" EntityType="Self.UsedResource" />
+          <AssociationSet Name="FK_Notifications_NotificationTypes" Association="Self.FK_Notifications_NotificationTypes">
+            <End Role="NotificationTypes" EntitySet="NotificationTypes" />
+            <End Role="Notifications" EntitySet="Notifications" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Notifications_ServiceTypes" Association="Self.FK_Notifications_ServiceTypes">
+            <End Role="ServiceTypes" EntitySet="ServiceTypes" />
+            <End Role="Notifications" EntitySet="Notifications" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NotificationSenders_Notifications" Association="Self.FK_NotificationSenders_Notifications">
+            <End Role="Notifications" EntitySet="Notifications" />
+            <End Role="NotificationSenders" EntitySet="NotificationSenders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NotificationTemplates_Notifications" Association="Self.FK_NotificationTemplates_Notifications">
+            <End Role="Notifications" EntitySet="Notifications" />
+            <End Role="NotificationTemplates" EntitySet="NotificationTemplates" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Parameters_Notifications" Association="Self.FK_Parameters_Notifications">
+            <End Role="Notifications" EntitySet="Notifications" />
+            <End Role="Parameters" EntitySet="Parameters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NotificationTemplateAttachments_NotificationTemplates" Association="Self.FK_NotificationTemplateAttachments_NotificationTemplates">
+            <End Role="NotificationTemplates" EntitySet="NotificationTemplates" />
+            <End Role="NotificationTemplateAttachments" EntitySet="NotificationTemplateAttachments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UsedParameters_NotificationTemplates" Association="Self.FK_UsedParameters_NotificationTemplates">
+            <End Role="NotificationTemplates" EntitySet="NotificationTemplates" />
+            <End Role="UsedParameters" EntitySet="UsedParameters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UsedResources_NotificationTemplates" Association="Self.FK_UsedResources_NotificationTemplates">
+            <End Role="NotificationTemplates" EntitySet="NotificationTemplates" />
+            <End Role="UsedResources" EntitySet="UsedResources" />
+          </AssociationSet>
+          <EntitySet Name="ReleaseNotifications" EntityType="ArubaNotificationV2Model.ReleaseNotification" />
+          <EntitySet Name="Releases" EntityType="ArubaNotificationV2Model.Release" />
+          <AssociationSet Name="FK_ReleaseNotifications_Releases" Association="ArubaNotificationV2Model.FK_ReleaseNotifications_Releases">
+            <End Role="Release" EntitySet="Releases" />
+            <End Role="ReleaseNotification" EntitySet="ReleaseNotifications" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ReleaseNotification">
+          <Key>
+            <PropertyRef Name="ReleaseNotificationID" />
+          </Key>
+          <Property Name="ReleaseNotificationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReleaseID" Type="Int32" Nullable="false" />
+          <Property Name="ServiceTypeCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NotificationTypeCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Release" Relationship="ArubaNotificationV2Model.FK_ReleaseNotifications_Releases" FromRole="ReleaseNotification" ToRole="Release" />
+        </EntityType>
+        <EntityType Name="Release">
+          <Key>
+            <PropertyRef Name="ReleaseID" />
+          </Key>
+          <Property Name="ReleaseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReleaseName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="StatusID" Type="Int32" Nullable="false" />
+          <Property Name="ReleaseNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="TestQueue" Type="Int32" />
+          <Property Name="ExternalUrl" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="ReleasedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="ModifiedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ReleaseNotifications" Relationship="ArubaNotificationV2Model.FK_ReleaseNotifications_Releases" FromRole="Release" ToRole="ReleaseNotification" />
+        </EntityType>
+        <Association Name="FK_ReleaseNotifications_Releases">
+          <End Type="ArubaNotificationV2Model.Release" Role="Release" Multiplicity="1" />
+          <End Type="ArubaNotificationV2Model.ReleaseNotification" Role="ReleaseNotification" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Release">
+              <PropertyRef Name="ReleaseID" />
+            </Principal>
+            <Dependent Role="ReleaseNotification">
+              <PropertyRef Name="ReleaseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaNotificationV2ModelStoreContainer" CdmEntityContainer="ArubaNotificationV2Entities">
+          <EntitySetMapping Name="Notifications">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.Notification">
+              <MappingFragment StoreEntitySet="Notifications">
+                <ScalarProperty Name="CertificationTypeID" ColumnName="CertificationTypeID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="MaxRetries" ColumnName="MaxRetries" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NotificationSenders">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.NotificationSender">
+              <MappingFragment StoreEntitySet="NotificationSenders">
+                <ScalarProperty Name="NotificationSenderID" ColumnName="NotificationSenderID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="ProviderTypeID" ColumnName="ProviderTypeID" />
+                <ScalarProperty Name="Sender" ColumnName="Sender" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NotificationTemplateAttachments">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.NotificationTemplateAttachment">
+              <MappingFragment StoreEntitySet="NotificationTemplateAttachments">
+                <ScalarProperty Name="AttachmentID" ColumnName="AttachmentID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="AttachmentPath" ColumnName="AttachmentPath" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NotificationTemplates">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.NotificationTemplate">
+              <MappingFragment StoreEntitySet="NotificationTemplates">
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="FormatID" ColumnName="FormatID" />
+                <ScalarProperty Name="TemplateTitle" ColumnName="TemplateTitle" />
+                <ScalarProperty Name="TemplateContent" ColumnName="TemplateContent" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NotificationTypes">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.NotificationType">
+              <MappingFragment StoreEntitySet="NotificationTypes">
+                <ScalarProperty Name="NotificationTypeID" ColumnName="NotificationTypeID" />
+                <ScalarProperty Name="NotificationTypeCode" ColumnName="NotificationTypeCode" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Parameters">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.Parameter">
+              <MappingFragment StoreEntitySet="Parameters">
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="ParameterName" ColumnName="ParameterName" />
+                <ScalarProperty Name="ParameterTypeID" ColumnName="ParameterTypeID" />
+                <ScalarProperty Name="IsMandatory" ColumnName="IsMandatory" />
+                <ScalarProperty Name="ToObfuscate" ColumnName="ToObfuscate" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Resources">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.Resource">
+              <MappingFragment StoreEntitySet="Resources">
+                <ScalarProperty Name="ResourceID" ColumnName="ResourceID" />
+                <ScalarProperty Name="ResourceName" ColumnName="ResourceName" />
+                <ScalarProperty Name="ResourceUrl" ColumnName="ResourceUrl" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServiceTypes">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.ServiceType">
+              <MappingFragment StoreEntitySet="ServiceTypes">
+                <ScalarProperty Name="ServiceTypeID" ColumnName="ServiceTypeID" />
+                <ScalarProperty Name="ServiceTypeCode" ColumnName="ServiceTypeCode" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UsedParameters">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.UsedParameter">
+              <MappingFragment StoreEntitySet="UsedParameters">
+                <ScalarProperty Name="ParameterTypeID" ColumnName="ParameterTypeID" />
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="ParameterName" ColumnName="ParameterName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UsedResources">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.UsedResource">
+              <MappingFragment StoreEntitySet="UsedResources">
+                <ScalarProperty Name="NotificationID" ColumnName="NotificationID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="ResourceName" ColumnName="ResourceName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReleaseNotifications">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.ReleaseNotification">
+              <MappingFragment StoreEntitySet="ReleaseNotifications">
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="NotificationTypeCode" ColumnName="NotificationTypeCode" />
+                <ScalarProperty Name="ServiceTypeCode" ColumnName="ServiceTypeCode" />
+                <ScalarProperty Name="ReleaseID" ColumnName="ReleaseID" />
+                <ScalarProperty Name="ReleaseNotificationID" ColumnName="ReleaseNotificationID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Releases">
+            <EntityTypeMapping TypeName="ArubaNotificationV2Model.Release">
+              <MappingFragment StoreEntitySet="Releases">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="ReleasedOnUtc" ColumnName="ReleasedOnUtc" />
+                <ScalarProperty Name="ExternalUrl" ColumnName="ExternalUrl" />
+                <ScalarProperty Name="TestQueue" ColumnName="TestQueue" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ReleaseNumber" ColumnName="ReleaseNumber" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="ReleaseName" ColumnName="ReleaseName" />
+                <ScalarProperty Name="ReleaseID" ColumnName="ReleaseID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,64 @@
+﻿<div id="body">
+    <section class="featured">
+        <div class="content-wrapper">
+            <hgroup class="title">
+                <h1>General Information</h1>
+            </hgroup>
+        </div>
+    </section>
+    <section class="content-wrapper main-content clear-fix">
+        <h3>Standard Input</h3>
+        <p>
+            All API operations accept a standard set of HTTP headers:
+        </p>
+        <ul>
+            <li><b>X-SessionID</b>: the frontend sessionID, used for logging and tracing purposes, should be set to an actual session, for example the entire purchase flow.</li>
+            <li><b>X-IsAsync</b>: if true, the API operation not waits for the result from the backend systems.</li>
+            <li><b>X-ClientIP</b>: the IP of client, used for logging, tracing and auditing (namely the user's browser).</li>
+            <li><b>X-AppName</b>: the name of the client application, used for logging and tracing (for example <i>PecCart</i>).</li>
+            <li><b>X-Version</b>: the version of the operation (default: 1).</li>
+            <li><b>X-ContextUsername</b>: the username to impersonate when authenticating as CompanyAdmin.</li>
+            <li><b>WWW-Authenticate</b>: if the operation is authenticated, contains <a href="http://en.wikipedia.org/wiki/Basic_access_authentication" target="_blank">authentication data</a>.</li>
+        </ul>
+        <ul>
+            <li><b>Body</b>: the actual input of the operation, whose type depends on the specific API operation.</li>
+        </ul>
+        <h3>Standard Output</h3>
+        <p>
+            All API operations return a standard <b>ApiResponse</b> object with the following properties:
+        </p>
+        <ul>
+            <li><b>IsAsync</b>: indicates if the operation is asynchronous.</li>
+            <li><b>MessageId</b>: the ID of the internal message.</li>
+            <li><b>Success</b>: true if the operation was executed successfully, false otherwise.</li>
+            <li><b>ResultMessage</b>: an explicative message of the operation result.</li>
+            <li><b>ResultCode</b>: an alphanumeric error code (0 for Success).</li>
+            <li><b>Version</b>: the version of the operation.</li>
+            <li><b>ValidationResultSummary</b>: the result of any validation that were run against the input data (optional).</li>
+            <li><b>Body</b>: the optional output of the operation, whose type depends on the specific API operation.</li>
+        </ul>
+        <!--
+        <ol class="round">
+            <li class="one">
+                <h5>Getting Started</h5>
+                ASP.NET Web API is a framework that makes it easy to build HTTP services that reach
+                a broad range of clients, including browsers and mobile devices. ASP.NET Web API
+                is an ideal platform for building RESTful applications on the .NET Framework.
+                <a href="http://go.microsoft.com/fwlink/?LinkId=245160">Learn more…</a>
+            </li>
+
+            <li class="two">
+                <h5>Add NuGet packages and jump-start your coding</h5>
+                NuGet makes it easy to install and update free libraries and tools.
+                <a href="http://go.microsoft.com/fwlink/?LinkId=245161">Learn more…</a>
+            </li>
+            <li class="three">
+                <h5>Find Web Hosting</h5>
+                You can easily find a web hosting company that offers the right mix of features
+                and price for your applications.
+                <a href="http://go.microsoft.com/fwlink/?LinkId=245164">Learn more…</a>
+            </li>
+        </ol>
+        -->
+    </section>
+</div>

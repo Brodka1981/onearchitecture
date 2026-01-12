@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="InserisciAnagraficaDaIntranet">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="codFisPi" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="flagAzPr" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="idAnaIntr" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idOrdine" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="tipoOrdine" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idPagamento" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="partitaIvaT" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceFiscaleT" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagraficaIntranet" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="codiceIvaOrdine" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nuovoCarrello" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InserisciAnagraficaDaIntranetResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InserisciAnagraficaDaIntranetResult" type="tns:ValoreRitorno" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ValoreRitorno">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="NumeroErrore" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DescrizioneErrore" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Valore" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AggiornaCustomerValidate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idAnaIntra" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="codIvaDefault" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AggiornaCustomerValidateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AggiornaCustomerValidateResult" type="tns:ValoreRitorno" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ModificaAnagrafica">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="tns:DtoModificaAnagrafica" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DtoModificaAnagrafica">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IdAnagrafica" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PartitaIva" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodiceFiscale" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RagioneSociale" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cognome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Indirizzo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Comune" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Provincia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cap" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Fax" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EMail" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ModificaAnagraficaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ModificaAnagraficaResult" type="tns:ValoreRitorno" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValoreRitorno" nillable="true" type="tns:ValoreRitorno" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="InserisciAnagraficaDaIntranetSoapIn">
+    <wsdl:part name="parameters" element="tns:InserisciAnagraficaDaIntranet" />
+  </wsdl:message>
+  <wsdl:message name="InserisciAnagraficaDaIntranetSoapOut">
+    <wsdl:part name="parameters" element="tns:InserisciAnagraficaDaIntranetResponse" />
+  </wsdl:message>
+  <wsdl:message name="AggiornaCustomerValidateSoapIn">
+    <wsdl:part name="parameters" element="tns:AggiornaCustomerValidate" />
+  </wsdl:message>
+  <wsdl:message name="AggiornaCustomerValidateSoapOut">
+    <wsdl:part name="parameters" element="tns:AggiornaCustomerValidateResponse" />
+  </wsdl:message>
+  <wsdl:message name="ModificaAnagraficaSoapIn">
+    <wsdl:part name="parameters" element="tns:ModificaAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="ModificaAnagraficaSoapOut">
+    <wsdl:part name="parameters" element="tns:ModificaAnagraficaResponse" />
+  </wsdl:message>
+  <wsdl:message name="InserisciAnagraficaDaIntranetHttpGetIn">
+    <wsdl:part name="codFisPi" type="s:string" />
+    <wsdl:part name="flagAzPr" type="s:string" />
+    <wsdl:part name="idAnaIntr" type="s:string" />
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="tipoOrdine" type="s:string" />
+    <wsdl:part name="idPagamento" type="s:string" />
+    <wsdl:part name="partitaIvaT" type="s:string" />
+    <wsdl:part name="codiceFiscaleT" type="s:string" />
+    <wsdl:part name="idAnagraficaIntranet" type="s:string" />
+    <wsdl:part name="codiceIvaOrdine" type="s:string" />
+    <wsdl:part name="nuovoCarrello" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InserisciAnagraficaDaIntranetHttpGetOut">
+    <wsdl:part name="Body" element="tns:ValoreRitorno" />
+  </wsdl:message>
+  <wsdl:message name="AggiornaCustomerValidateHttpGetIn">
+    <wsdl:part name="idAnaIntra" type="s:string" />
+    <wsdl:part name="codIvaDefault" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AggiornaCustomerValidateHttpGetOut">
+    <wsdl:part name="Body" element="tns:ValoreRitorno" />
+  </wsdl:message>
+  <wsdl:message name="InserisciAnagraficaDaIntranetHttpPostIn">
+    <wsdl:part name="codFisPi" type="s:string" />
+    <wsdl:part name="flagAzPr" type="s:string" />
+    <wsdl:part name="idAnaIntr" type="s:string" />
+    <wsdl:part name="idOrdine" type="s:string" />
+    <wsdl:part name="tipoOrdine" type="s:string" />
+    <wsdl:part name="idPagamento" type="s:string" />
+    <wsdl:part name="partitaIvaT" type="s:string" />
+    <wsdl:part name="codiceFiscaleT" type="s:string" />
+    <wsdl:part name="idAnagraficaIntranet" type="s:string" />
+    <wsdl:part name="codiceIvaOrdine" type="s:string" />
+    <wsdl:part name="nuovoCarrello" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InserisciAnagraficaDaIntranetHttpPostOut">
+    <wsdl:part name="Body" element="tns:ValoreRitorno" />
+  </wsdl:message>
+  <wsdl:message name="AggiornaCustomerValidateHttpPostIn">
+    <wsdl:part name="idAnaIntra" type="s:string" />
+    <wsdl:part name="codIvaDefault" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AggiornaCustomerValidateHttpPostOut">
+    <wsdl:part name="Body" element="tns:ValoreRitorno" />
+  </wsdl:message>
+  <wsdl:portType name="AnagraficaSoap">
+    <wsdl:operation name="InserisciAnagraficaDaIntranet">
+      <wsdl:input message="tns:InserisciAnagraficaDaIntranetSoapIn" />
+      <wsdl:output message="tns:InserisciAnagraficaDaIntranetSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AggiornaCustomerValidate">
+      <wsdl:input message="tns:AggiornaCustomerValidateSoapIn" />
+      <wsdl:output message="tns:AggiornaCustomerValidateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificaAnagrafica">
+      <wsdl:input message="tns:ModificaAnagraficaSoapIn" />
+      <wsdl:output message="tns:ModificaAnagraficaSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AnagraficaHttpGet">
+    <wsdl:operation name="InserisciAnagraficaDaIntranet">
+      <wsdl:input message="tns:InserisciAnagraficaDaIntranetHttpGetIn" />
+      <wsdl:output message="tns:InserisciAnagraficaDaIntranetHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AggiornaCustomerValidate">
+      <wsdl:input message="tns:AggiornaCustomerValidateHttpGetIn" />
+      <wsdl:output message="tns:AggiornaCustomerValidateHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="AnagraficaHttpPost">
+    <wsdl:operation name="InserisciAnagraficaDaIntranet">
+      <wsdl:input message="tns:InserisciAnagraficaDaIntranetHttpPostIn" />
+      <wsdl:output message="tns:InserisciAnagraficaDaIntranetHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AggiornaCustomerValidate">
+      <wsdl:input message="tns:AggiornaCustomerValidateHttpPostIn" />
+      <wsdl:output message="tns:AggiornaCustomerValidateHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AnagraficaSoap" type="tns:AnagraficaSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="InserisciAnagraficaDaIntranet">
+      <soap:operation soapAction="http://tempuri.org/InserisciAnagraficaDaIntranet" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AggiornaCustomerValidate">
+      <soap:operation soapAction="http://tempuri.org/AggiornaCustomerValidate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificaAnagrafica">
+      <soap:operation soapAction="http://tempuri.org/ModificaAnagrafica" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AnagraficaSoap12" type="tns:AnagraficaSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="InserisciAnagraficaDaIntranet">
+      <soap12:operation soapAction="http://tempuri.org/InserisciAnagraficaDaIntranet" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AggiornaCustomerValidate">
+      <soap12:operation soapAction="http://tempuri.org/AggiornaCustomerValidate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificaAnagrafica">
+      <soap12:operation soapAction="http://tempuri.org/ModificaAnagrafica" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AnagraficaHttpGet" type="tns:AnagraficaHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="InserisciAnagraficaDaIntranet">
+      <http:operation location="/InserisciAnagraficaDaIntranet" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AggiornaCustomerValidate">
+      <http:operation location="/AggiornaCustomerValidate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AnagraficaHttpPost" type="tns:AnagraficaHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="InserisciAnagraficaDaIntranet">
+      <http:operation location="/InserisciAnagraficaDaIntranet" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AggiornaCustomerValidate">
+      <http:operation location="/AggiornaCustomerValidate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Anagrafica">
+    <wsdl:port name="AnagraficaSoap" binding="tns:AnagraficaSoap">
+      <soap:address location="http://caronte.aruba.it/WCFOceanoTechnorail/Anagrafica.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AnagraficaSoap12" binding="tns:AnagraficaSoap12">
+      <soap12:address location="http://caronte.aruba.it/WCFOceanoTechnorail/Anagrafica.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AnagraficaHttpGet" binding="tns:AnagraficaHttpGet">
+      <http:address location="http://caronte.aruba.it/WCFOceanoTechnorail/Anagrafica.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AnagraficaHttpPost" binding="tns:AnagraficaHttpPost">
+      <http:address location="http://caronte.aruba.it/WCFOceanoTechnorail/Anagrafica.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

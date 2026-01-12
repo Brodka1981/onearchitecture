@@ -1,0 +1,3 @@
+use ArubaCommSys
+delete from COMM_CatalogRules where 	ProductAID = (select ProductID from  COMM_Products where ProductCode = 'DI43_22D' )	 and ProductBID = (select ProductID from  COMM_Products where ProductCode = 'BASIC1_5_19A' )
+delete from COMM_CatalogRules where 	ProductAID = (select ProductID from  COMM_Products where ProductCode = 'DI43_22D' )	 and ProductBID = (select ProductID from  COMM_Products where ProductCode = 'BASIC2_5_19A' )

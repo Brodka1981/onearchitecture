@@ -1,0 +1,28 @@
+USE ArubaNotification
+
+GO 
+
+UPDATE [NotificationTemplate]
+SET CreatedOnUtc = GETDATE(),
+CreatedBy = 'system',
+ModifiedOnUtc = GETDATE(),
+ModifiedBy = 'system'
+ WHERE NotificationID IN (SELECT NotificationID FROM Notification
+where ServiceTypeID = 34)
+AND CreatedOnUtc IS NULL
+AND CreatedBy IS NULL
+
+GO
+
+UPDATE [NotificationTemplate]
+SET CreatedOnUtc = GETDATE(),
+CreatedBy = 'system',
+ModifiedOnUtc = GETDATE(),
+ModifiedBy = 'system'
+ WHERE NotificationID IN (SELECT NotificationID FROM Notification
+where ServiceTypeID = 33)
+AND CreatedOnUtc IS NULL
+AND CreatedBy IS NULL
+
+GO
+

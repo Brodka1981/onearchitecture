@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/CerberoEntity.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfServicePassword">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ServicePassword" nillable="true" type="tns:ServicePassword" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfServicePassword" nillable="true" type="tns:ArrayOfServicePassword" />
+  <xs:complexType name="ServicePassword">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="passwordType" type="xs:int" />
+      <xs:element minOccurs="0" name="passwordValue" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServicePassword" nillable="true" type="tns:ServicePassword" />
+  <xs:complexType name="ArrayOfServiceHashedPassword">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ServiceHashedPassword" nillable="true" type="tns:ServiceHashedPassword" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfServiceHashedPassword" nillable="true" type="tns:ArrayOfServiceHashedPassword" />
+  <xs:complexType name="ServiceHashedPassword">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="hashedPassword" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="passwordTypeID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceHashedPassword" nillable="true" type="tns:ServiceHashedPassword" />
+  <xs:complexType name="ArrayOfSecretQuestion">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SecretQuestion" nillable="true" type="tns:SecretQuestion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSecretQuestion" nillable="true" type="tns:ArrayOfSecretQuestion" />
+  <xs:complexType name="SecretQuestion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SecretQuestion" nillable="true" type="tns:SecretQuestion" />
+</xs:schema>

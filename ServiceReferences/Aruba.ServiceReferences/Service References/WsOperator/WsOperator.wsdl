@@ -1,0 +1,1715 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="http://schemas.aruba.it/operator" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WsOperator" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:import namespace="http://schemas.aruba.it/operator" location="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?wsdl=wsdl0" />
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsOperator.Business.Entities" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/System.Data.Linq" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.SmartVMWare" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Events.Entities" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd9" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Common.Entities" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsOperator.Business.Entities.PrivateCloud" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsOperator.Business.Entities.Request" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.DAL.PrivateCloud" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsOperator.Business.Entities.PrivateCloud.Input" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd17" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsOperator.Business.Entities.PrivateCloud.Result" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd18" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsOperator.Business.Entities.PrivateCloudUrls" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd19" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsOperator.Business.Entities.PrivateCloudVDirectorHost" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd20" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.PublicWs.Common.Autentication" />
+      <xsd:import schemaLocation="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc?xsd=xsd21" namespace="http://schemas.datacontract.org/2004/07/Aruba.Settings.Entities" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IWsOperator_AddLockNote_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddLockNote" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_AddLockNote_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddLockNoteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetActiveVirtualMachineLocks_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveVirtualMachineLocks" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetActiveVirtualMachineLocks_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveVirtualMachineLocksResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVirtualMachineLicenses_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualMachineLicenses" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVirtualMachineLicenses_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualMachineLicensesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetVirtualMachineLicenses_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetVirtualMachineLicenses" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetVirtualMachineLicenses_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetVirtualMachineLicensesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplateLicenses_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateLicenses" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplateLicenses_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateLicensesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetTemplatePriority_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetTemplatePriority" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetTemplatePriority_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetTemplatePriorityResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplatePriority_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplatePriority" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplatePriority_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplatePriorityResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SendTestEmail_InputMessage">
+    <wsdl:part name="parameters" element="tns:SendTestEmail" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SendTestEmail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SendTestEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetLanguages_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLanguages" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetLanguages_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLanguagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetEmailTemplateType_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEmailTemplateType" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetEmailTemplateType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEmailTemplateTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SearchTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SearchTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetListOfValues_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOfValues" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetListOfValues_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetListOfValuesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_ExportTemplateConfigurations_InputMessage">
+    <wsdl:part name="parameters" element="tns:ExportTemplateConfigurations" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_ExportTemplateConfigurations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ExportTemplateConfigurationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_ImportTemplateConfigurations_InputMessage">
+    <wsdl:part name="parameters" element="tns:ImportTemplateConfigurations" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_ImportTemplateConfigurations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ImportTemplateConfigurationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetLoadBalancerList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancerList" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetLoadBalancerList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLoadBalancerListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetEnqueueReinitializeLoadBalancer_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueReinitializeLoadBalancer" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetEnqueueReinitializeLoadBalancer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueReinitializeLoadBalancerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetEnqueueLockDbaasInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLockDbaasInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetEnqueueLockDbaasInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnqueueLockDbaasInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UnlockDbaasInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnlockDbaasInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UnlockDbaasInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnlockDbaasInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDbaasRegion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDbaasRegion" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDbaasRegion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDbaasRegionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDbaasInstances_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDbaasInstances" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDbaasInstances_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDbaasInstancesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_AddNoteToLockedDbaasInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddNoteToLockedDbaasInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_AddNoteToLockedDbaasInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddNoteToLockedDbaasInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetHybridLinksRequests_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetHybridLinksRequests" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetHybridLinksRequests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetHybridLinksRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetHybridLinkCustomIPAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetHybridLinkCustomIPAddress" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetHybridLinkCustomIPAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetHybridLinkCustomIPAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDedicatedNetworks_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDedicatedNetworks" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDedicatedNetworks_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDedicatedNetworksResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetCloudAdditionalServiceResourcesProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudAdditionalServiceResourcesProducts" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetCloudAdditionalServiceResourcesProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudAdditionalServiceResourcesProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetHybridLinkRequestStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetHybridLinkRequestStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetHybridLinkRequestStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetHybridLinkRequestStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDedicatedNetworkDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDedicatedNetworkDetails" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDedicatedNetworkDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDedicatedNetworkDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetCountries_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCountries" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetCountries_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCountriesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteHybridLinks_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteHybridLinks" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteHybridLinks_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteHybridLinksResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateDedicatedNetwork_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDedicatedNetwork" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateDedicatedNetwork_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateDedicatedNetworkResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetHybridLinks_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetHybridLinks" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetHybridLinks_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetHybridLinksResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudVDirectorHosts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudVDirectorHosts" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudVDirectorHosts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudVDirectorHostsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudUrls_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudUrls" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudUrls_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudUrlsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPrivateCloudVDirectorHost_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPrivateCloudVDirectorHost" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPrivateCloudVDirectorHost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPrivateCloudVDirectorHostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePrivateCloudVDirectorHost_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePrivateCloudVDirectorHost" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePrivateCloudVDirectorHost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePrivateCloudVDirectorHostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePrivateCloudVDirectorHost_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePrivateCloudVDirectorHost" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePrivateCloudVDirectorHost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePrivateCloudVDirectorHostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudVDirectorHostDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudVDirectorHostDetails" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudVDirectorHostDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudVDirectorHostDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetZertoOrganizations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetZertoOrganizations" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetZertoOrganizations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetZertoOrganizationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetData" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_Authenticate_InputMessage">
+    <wsdl:part name="parameters" element="tns:Authenticate" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_Authenticate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AuthenticateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertVMMServer_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertVMMServer" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertVMMServer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertVMMServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateVMMServer_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateVMMServer" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateVMMServer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateVMMServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteVMMServer_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteVMMServer" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteVMMServer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteVMMServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVMMServers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVMMServers" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVMMServers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVMMServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVMMServerVersion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVMMServerVersion" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVMMServerVersion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVMMServerVersionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVirtualMachines_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualMachines" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVirtualMachines_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualMachinesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertHost_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertHost" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertHost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertHostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateHost_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateHost" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateHost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateHostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetHost_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetHost" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetHost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetHostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteHost_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteHost" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteHost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteHostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetConsole_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsole" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetConsole_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_ConsoleSwitchOnOff_InputMessage">
+    <wsdl:part name="parameters" element="tns:ConsoleSwitchOnOff" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_ConsoleSwitchOnOff_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConsoleSwitchOnOffResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetConsoleConfiguration_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsoleConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetConsoleConfiguration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsoleConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetJobs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobs" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetJobs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetJobsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetProvisioningLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProvisioningLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetProvisioningLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProvisioningLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetOperatorLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOperatorLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetOperatorLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOperatorLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSchedulerLogs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSchedulerLogs" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSchedulerLogs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSchedulerLogsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVmmServerTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVmmServerTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVmmServerTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVmmServerTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetHostStates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetHostStates" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetHostStates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetHostStatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetCompanies_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompanies" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetCompanies_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCompaniesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPublicIPs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublicIPs" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPublicIPs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublicIPsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPublicIpAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPublicIpAddress" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPublicIpAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPublicIpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPublicIpAddressRange_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPublicIpAddressRange" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPublicIpAddressRange_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPublicIpAddressRangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePublicIpAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePublicIpAddress" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePublicIpAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePublicIpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePublicIpAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePublicIpAddress" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePublicIpAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePublicIpAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePublicIpAddressRange_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePublicIpAddressRange" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePublicIpAddressRange_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePublicIpAddressRangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPublicVlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPublicVlan" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPublicVlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPublicVlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePublicVlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePublicVlan" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePublicVlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePublicVlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePublicVlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePublicVlan" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePublicVlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePublicVlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPublicVlans_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublicVlans" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPublicVlans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublicVlansResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPrivateVlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPrivateVlan" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPrivateVlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPrivateVlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePrivateVlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePrivateVlan" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePrivateVlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePrivateVlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePrivateVlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePrivateVlan" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePrivateVlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePrivateVlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPrivateVlanRange_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPrivateVlanRange" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPrivateVlanRange_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPrivateVlanRangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePrivateVlanRange_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePrivateVlanRange" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePrivateVlanRange_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePrivateVlanRangeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateVlans_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateVlans" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateVlans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateVlansResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDatacenterConfigurations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDatacenterConfigurations" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDatacenterConfigurations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDatacenterConfigurationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertSerialPortConcentrator_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSerialPortConcentrator" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertSerialPortConcentrator_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertSerialPortConcentratorResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertClusterGroupConfiguration_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertClusterGroupConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertClusterGroupConfiguration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertClusterGroupConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertClusterGroupWithType_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertClusterGroupWithType" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertClusterGroupWithType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertClusterGroupWithTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertClusterGroup_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertClusterGroup" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertClusterGroup_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertClusterGroupResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateClusterGroup_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateClusterGroup" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateClusterGroup_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateClusterGroupResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteClusterGroupConfiguration_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteClusterGroupConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteClusterGroupConfiguration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteClusterGroupConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteClusterGroup_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteClusterGroup" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteClusterGroup_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteClusterGroupResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetClusterGroups_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetClusterGroups" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetClusterGroups_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetClusterGroupsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetClusterGroupTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetClusterGroupTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetClusterGroupTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetClusterGroupTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetClusterGroupsInformations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetClusterGroupsInformations" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetClusterGroupsInformations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetClusterGroupsInformationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetCloudSummary_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudSummary" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetCloudSummary_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloudSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDatacenters_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDatacenters" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDatacenters_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDatacentersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSharedStorageRequests_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSharedStorageRequests" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSharedStorageRequests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSharedStorageRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetSharedStorageRequestStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetSharedStorageRequestStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetSharedStorageRequestStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetSharedStorageRequestStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSharedStoragePrivateVlansNotAssigned_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSharedStoragePrivateVlansNotAssigned" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSharedStoragePrivateVlansNotAssigned_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSharedStoragePrivateVlansNotAssignedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudRequests_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudRequests" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudRequests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudRequestDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudRequestDetails" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPrivateCloudRequestDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrivateCloudRequestDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetPrivateCloudRequestStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetPrivateCloudRequestStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetPrivateCloudRequestStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetPrivateCloudRequestStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateBackupEVaultService_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBackupEVaultService" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateBackupEVaultService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBackupEVaultServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetBackupEVaultService_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupEVaultService" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetBackupEVaultService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupEVaultServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetRegions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRegions" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetRegions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRegionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateBackupCommVaultService_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBackupCommVaultService" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateBackupCommVaultService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateBackupCommVaultServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetBackupCommVaultService_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupCommVaultService" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetBackupCommVaultService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBackupCommVaultServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertGuacamoleInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertGuacamoleInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertGuacamoleInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertGuacamoleInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateGuacamoleInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateGuacamoleInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateGuacamoleInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateGuacamoleInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetGuacamoleInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetGuacamoleInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetGuacamoleInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetGuacamoleInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_EnableGuacamoleInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:EnableGuacamoleInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_EnableGuacamoleInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EnableGuacamoleInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DisableGuacamoleInstance_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableGuacamoleInstance" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DisableGuacamoleInstance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableGuacamoleInstanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetFTPServers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFTPServers" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetFTPServers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFTPServersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertVMMFTPServerFolder_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertVMMFTPServerFolder" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertVMMFTPServerFolder_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertVMMFTPServerFolderResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateVMMFTPServerFolder_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateVMMFTPServerFolder" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateVMMFTPServerFolder_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateVMMFTPServerFolderResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVMMFTPServerFolder_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVMMFTPServerFolder" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVMMFTPServerFolder_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVMMFTPServerFolderResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteVMMFTPServerFolder_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteVMMFTPServerFolder" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteVMMFTPServerFolder_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteVMMFTPServerFolderResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetArchitectureTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetArchitectureTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetArchitectureTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetArchitectureTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetFeatureTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFeatureTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetFeatureTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFeatureTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertTemplateProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTemplateProduct" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertTemplateProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTemplateProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteTemplateProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteTemplateProduct" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteTemplateProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteTemplateProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetApplianceTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplianceTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetApplianceTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplianceTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVirtualResourceProductID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualResourceProductID" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetVirtualResourceProductID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVirtualResourceProductIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetOsFamilies_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOsFamilies" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetOsFamilies_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOsFamiliesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertTemplates_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTemplates" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertTemplates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertTemplatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertVirtualResourcesProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertVirtualResourcesProduct" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertVirtualResourcesProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertVirtualResourcesProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateTemplates_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTemplates" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateTemplates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTemplatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateSyncEventStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateSyncEventStatus" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateSyncEventStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateSyncEventStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetDeletePlatformNews_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeletePlatformNews" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetDeletePlatformNews_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetDeletePlatformNewsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSyncEvents_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSyncEvents" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSyncEvents_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSyncEventsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSyncAlerts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSyncAlerts" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetSyncAlerts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSyncAlertsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetUsers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsers" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetUsers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetUserAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAccount" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetUserAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetEnableDisableTemplate_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnableDisableTemplate" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetEnableDisableTemplate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetEnableDisableTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplates_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplates" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplates_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplatesNoCustom_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplatesNoCustom" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplatesNoCustom_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplatesNoCustomResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDistinctTemplatesNoCustom_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDistinctTemplatesNoCustom" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetDistinctTemplatesNoCustom_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDistinctTemplatesNoCustomResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetAllTags_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllTags" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetAllTags_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllTagsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplateProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateProducts" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplateProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetUserStatuses_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserStatuses" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetUserStatuses_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserStatusesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplateTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplateTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplateAddonTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateAddonTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetTemplateAddonTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTemplateAddonTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetOperations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOperations" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetOperations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOperationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertServiceMethodAuthorization_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertServiceMethodAuthorization" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertServiceMethodAuthorization_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertServiceMethodAuthorizationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteServiceMethodAuthorization_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteServiceMethodAuthorization" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteServiceMethodAuthorization_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteServiceMethodAuthorizationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteServicePermissionByApplicationMethodId_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteServicePermissionByApplicationMethodId" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteServicePermissionByApplicationMethodId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteServicePermissionByApplicationMethodIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetServiceMethodAuthorizations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceMethodAuthorizations" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetServiceMethodAuthorizations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceMethodAuthorizationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPermission_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPermission" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertPermission_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertPermissionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePermission_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePermission" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeletePermission_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeletePermissionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePermission_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePermission" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdatePermission_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePermissionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPermissions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPermissions" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPermissions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPermissionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertApplicationMethod_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertApplicationMethod" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertApplicationMethod_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertApplicationMethodResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteApplicationMethod_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteApplicationMethod" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteApplicationMethod_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteApplicationMethodResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateApplicationMethod_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateApplicationMethod" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateApplicationMethod_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateApplicationMethodResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetApplicationsMethods_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplicationsMethods" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetApplicationsMethods_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplicationsMethodsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetApplications_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplications" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetApplications_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplicationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertApplication" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_InsertApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateApplication" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UpdateApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteApplication_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteApplication" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_DeleteApplication_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_StartSellingProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:StartSellingProduct" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_StartSellingProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:StartSellingProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProducts" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetAvailableProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAvailableProducts" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetAvailableProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAvailableProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetBillingTypes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillingTypes" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetBillingTypes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillingTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPublicPriceLists_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublicPriceLists" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetPublicPriceLists_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPublicPriceListsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetAllCurrencies_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllCurrencies" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetAllCurrencies_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllCurrenciesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetLuckyDataCenter_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLuckyDataCenter" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_GetLuckyDataCenter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLuckyDataCenterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetLuckyDataCenter_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetLuckyDataCenter" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_SetLuckyDataCenter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetLuckyDataCenterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_LockVirtualMachine_InputMessage">
+    <wsdl:part name="parameters" element="tns:LockVirtualMachine" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_LockVirtualMachine_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LockVirtualMachineResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UnlockVirtualMachine_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnlockVirtualMachine" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperator_UnlockVirtualMachine_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnlockVirtualMachineResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperatorReporting_GetTotalVirtualMachinePerCompanyAndPeriod_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTotalVirtualMachinePerCompanyAndPeriod" />
+  </wsdl:message>
+  <wsdl:message name="IWsOperatorReporting_GetTotalVirtualMachinePerCompanyAndPeriod_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTotalVirtualMachinePerCompanyAndPeriodResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IWsOperator">
+    <wsdl:operation name="AddLockNote">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/AddLockNote" message="tns:IWsOperator_AddLockNote_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/AddLockNoteResponse" message="tns:IWsOperator_AddLockNote_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveVirtualMachineLocks">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetActiveVirtualMachineLocks" message="tns:IWsOperator_GetActiveVirtualMachineLocks_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetActiveVirtualMachineLocksResponse" message="tns:IWsOperator_GetActiveVirtualMachineLocks_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVirtualMachineLicenses">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetVirtualMachineLicenses" message="tns:IWsOperator_GetVirtualMachineLicenses_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetVirtualMachineLicensesResponse" message="tns:IWsOperator_GetVirtualMachineLicenses_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetVirtualMachineLicenses">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetVirtualMachineLicenses" message="tns:IWsOperator_SetVirtualMachineLicenses_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetVirtualMachineLicensesResponse" message="tns:IWsOperator_SetVirtualMachineLicenses_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplateLicenses">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetTemplateLicenses" message="tns:IWsOperator_GetTemplateLicenses_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetTemplateLicensesResponse" message="tns:IWsOperator_GetTemplateLicenses_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetTemplatePriority">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetTemplatePriority" message="tns:IWsOperator_SetTemplatePriority_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetTemplatePriorityResponse" message="tns:IWsOperator_SetTemplatePriority_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplatePriority">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetTemplatePriority" message="tns:IWsOperator_GetTemplatePriority_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetTemplatePriorityResponse" message="tns:IWsOperator_GetTemplatePriority_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SendTestEmail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SendTestEmail" message="tns:IWsOperator_SendTestEmail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SendTestEmailResponse" message="tns:IWsOperator_SendTestEmail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLanguages">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetLanguages" message="tns:IWsOperator_GetLanguages_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetLanguagesResponse" message="tns:IWsOperator_GetLanguages_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmailTemplateType">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetEmailTemplateType" message="tns:IWsOperator_GetEmailTemplateType_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetEmailTemplateTypeResponse" message="tns:IWsOperator_GetEmailTemplateType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchTemplate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SearchTemplate" message="tns:IWsOperator_SearchTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SearchTemplateResponse" message="tns:IWsOperator_SearchTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfValues">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetListOfValues" message="tns:IWsOperator_GetListOfValues_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetListOfValuesResponse" message="tns:IWsOperator_GetListOfValues_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ExportTemplateConfigurations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/ExportTemplateConfigurations" message="tns:IWsOperator_ExportTemplateConfigurations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/ExportTemplateConfigurationsResponse" message="tns:IWsOperator_ExportTemplateConfigurations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ImportTemplateConfigurations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/ImportTemplateConfigurations" message="tns:IWsOperator_ImportTemplateConfigurations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/ImportTemplateConfigurationsResponse" message="tns:IWsOperator_ImportTemplateConfigurations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoadBalancerList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetLoadBalancerList" message="tns:IWsOperator_GetLoadBalancerList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetLoadBalancerListResponse" message="tns:IWsOperator_GetLoadBalancerList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueReinitializeLoadBalancer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetEnqueueReinitializeLoadBalancer" message="tns:IWsOperator_SetEnqueueReinitializeLoadBalancer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetEnqueueReinitializeLoadBalancerResponse" message="tns:IWsOperator_SetEnqueueReinitializeLoadBalancer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnqueueLockDbaasInstance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetEnqueueLockDbaasInstance" message="tns:IWsOperator_SetEnqueueLockDbaasInstance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetEnqueueLockDbaasInstanceResponse" message="tns:IWsOperator_SetEnqueueLockDbaasInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnlockDbaasInstance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UnlockDbaasInstance" message="tns:IWsOperator_UnlockDbaasInstance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UnlockDbaasInstanceResponse" message="tns:IWsOperator_UnlockDbaasInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDbaasRegion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetDbaasRegion" message="tns:IWsOperator_GetDbaasRegion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetDbaasRegionResponse" message="tns:IWsOperator_GetDbaasRegion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDbaasInstances">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetDbaasInstances" message="tns:IWsOperator_GetDbaasInstances_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetDbaasInstancesResponse" message="tns:IWsOperator_GetDbaasInstances_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddNoteToLockedDbaasInstance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/AddNoteToLockedDbaasInstance" message="tns:IWsOperator_AddNoteToLockedDbaasInstance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/AddNoteToLockedDbaasInstanceResponse" message="tns:IWsOperator_AddNoteToLockedDbaasInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHybridLinksRequests">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetHybridLinksRequests" message="tns:IWsOperator_GetHybridLinksRequests_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetHybridLinksRequestsResponse" message="tns:IWsOperator_GetHybridLinksRequests_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetHybridLinkCustomIPAddress">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetHybridLinkCustomIPAddress" message="tns:IWsOperator_SetHybridLinkCustomIPAddress_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetHybridLinkCustomIPAddressResponse" message="tns:IWsOperator_SetHybridLinkCustomIPAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDedicatedNetworks">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetDedicatedNetworks" message="tns:IWsOperator_GetDedicatedNetworks_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetDedicatedNetworksResponse" message="tns:IWsOperator_GetDedicatedNetworks_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudAdditionalServiceResourcesProducts">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetCloudAdditionalServiceResourcesProducts" message="tns:IWsOperator_GetCloudAdditionalServiceResourcesProducts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetCloudAdditionalServiceResourcesProductsResponse" message="tns:IWsOperator_GetCloudAdditionalServiceResourcesProducts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetHybridLinkRequestStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetHybridLinkRequestStatus" message="tns:IWsOperator_SetHybridLinkRequestStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetHybridLinkRequestStatusResponse" message="tns:IWsOperator_SetHybridLinkRequestStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDedicatedNetworkDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetDedicatedNetworkDetails" message="tns:IWsOperator_GetDedicatedNetworkDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetDedicatedNetworkDetailsResponse" message="tns:IWsOperator_GetDedicatedNetworkDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCountries">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetCountries" message="tns:IWsOperator_GetCountries_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetCountriesResponse" message="tns:IWsOperator_GetCountries_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHybridLinks">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteHybridLinks" message="tns:IWsOperator_DeleteHybridLinks_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteHybridLinksResponse" message="tns:IWsOperator_DeleteHybridLinks_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDedicatedNetwork">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateDedicatedNetwork" message="tns:IWsOperator_UpdateDedicatedNetwork_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateDedicatedNetworkResponse" message="tns:IWsOperator_UpdateDedicatedNetwork_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHybridLinks">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetHybridLinks" message="tns:IWsOperator_GetHybridLinks_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetHybridLinksResponse" message="tns:IWsOperator_GetHybridLinks_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivateCloudVDirectorHosts">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudVDirectorHosts" message="tns:IWsOperator_GetPrivateCloudVDirectorHosts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudVDirectorHostsResponse" message="tns:IWsOperator_GetPrivateCloudVDirectorHosts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivateCloudUrls">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudUrls" message="tns:IWsOperator_GetPrivateCloudUrls_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudUrlsResponse" message="tns:IWsOperator_GetPrivateCloudUrls_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPrivateCloudVDirectorHost">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertPrivateCloudVDirectorHost" message="tns:IWsOperator_InsertPrivateCloudVDirectorHost_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertPrivateCloudVDirectorHostResponse" message="tns:IWsOperator_InsertPrivateCloudVDirectorHost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePrivateCloudVDirectorHost">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdatePrivateCloudVDirectorHost" message="tns:IWsOperator_UpdatePrivateCloudVDirectorHost_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdatePrivateCloudVDirectorHostResponse" message="tns:IWsOperator_UpdatePrivateCloudVDirectorHost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePrivateCloudVDirectorHost">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeletePrivateCloudVDirectorHost" message="tns:IWsOperator_DeletePrivateCloudVDirectorHost_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeletePrivateCloudVDirectorHostResponse" message="tns:IWsOperator_DeletePrivateCloudVDirectorHost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivateCloudVDirectorHostDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudVDirectorHostDetails" message="tns:IWsOperator_GetPrivateCloudVDirectorHostDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudVDirectorHostDetailsResponse" message="tns:IWsOperator_GetPrivateCloudVDirectorHostDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetZertoOrganizations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetZertoOrganizations" message="tns:IWsOperator_GetZertoOrganizations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetZertoOrganizationsResponse" message="tns:IWsOperator_GetZertoOrganizations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetData">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetData" message="tns:IWsOperator_GetData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetDataResponse" message="tns:IWsOperator_GetData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/Authenticate" message="tns:IWsOperator_Authenticate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/AuthenticateResponse" message="tns:IWsOperator_Authenticate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertVMMServer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertVMMServer" message="tns:IWsOperator_InsertVMMServer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertVMMServerResponse" message="tns:IWsOperator_InsertVMMServer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVMMServer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateVMMServer" message="tns:IWsOperator_UpdateVMMServer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateVMMServerResponse" message="tns:IWsOperator_UpdateVMMServer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteVMMServer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteVMMServer" message="tns:IWsOperator_DeleteVMMServer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteVMMServerResponse" message="tns:IWsOperator_DeleteVMMServer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVMMServers">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetVMMServers" message="tns:IWsOperator_GetVMMServers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetVMMServersResponse" message="tns:IWsOperator_GetVMMServers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVMMServerVersion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetVMMServerVersion" message="tns:IWsOperator_GetVMMServerVersion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetVMMServerVersionResponse" message="tns:IWsOperator_GetVMMServerVersion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVirtualMachines">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetVirtualMachines" message="tns:IWsOperator_GetVirtualMachines_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetVirtualMachinesResponse" message="tns:IWsOperator_GetVirtualMachines_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertHost">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertHost" message="tns:IWsOperator_InsertHost_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertHostResponse" message="tns:IWsOperator_InsertHost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHost">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateHost" message="tns:IWsOperator_UpdateHost_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateHostResponse" message="tns:IWsOperator_UpdateHost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHost">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetHost" message="tns:IWsOperator_GetHost_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetHostResponse" message="tns:IWsOperator_GetHost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHost">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteHost" message="tns:IWsOperator_DeleteHost_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteHostResponse" message="tns:IWsOperator_DeleteHost_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConsole">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetConsole" message="tns:IWsOperator_GetConsole_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetConsoleResponse" message="tns:IWsOperator_GetConsole_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsoleSwitchOnOff">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/ConsoleSwitchOnOff" message="tns:IWsOperator_ConsoleSwitchOnOff_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/ConsoleSwitchOnOffResponse" message="tns:IWsOperator_ConsoleSwitchOnOff_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConsoleConfiguration">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetConsoleConfiguration" message="tns:IWsOperator_GetConsoleConfiguration_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetConsoleConfigurationResponse" message="tns:IWsOperator_GetConsoleConfiguration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetJobs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetJobs" message="tns:IWsOperator_GetJobs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetJobsResponse" message="tns:IWsOperator_GetJobs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProvisioningLogs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetProvisioningLogs" message="tns:IWsOperator_GetProvisioningLogs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetProvisioningLogsResponse" message="tns:IWsOperator_GetProvisioningLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOperatorLogs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetOperatorLogs" message="tns:IWsOperator_GetOperatorLogs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetOperatorLogsResponse" message="tns:IWsOperator_GetOperatorLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSchedulerLogs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetSchedulerLogs" message="tns:IWsOperator_GetSchedulerLogs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetSchedulerLogsResponse" message="tns:IWsOperator_GetSchedulerLogs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVmmServerTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetVmmServerTypes" message="tns:IWsOperator_GetVmmServerTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetVmmServerTypesResponse" message="tns:IWsOperator_GetVmmServerTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHostStates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetHostStates" message="tns:IWsOperator_GetHostStates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetHostStatesResponse" message="tns:IWsOperator_GetHostStates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCompanies">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetCompanies" message="tns:IWsOperator_GetCompanies_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetCompaniesResponse" message="tns:IWsOperator_GetCompanies_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublicIPs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPublicIPs" message="tns:IWsOperator_GetPublicIPs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPublicIPsResponse" message="tns:IWsOperator_GetPublicIPs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPublicIpAddress">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertPublicIpAddress" message="tns:IWsOperator_InsertPublicIpAddress_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertPublicIpAddressResponse" message="tns:IWsOperator_InsertPublicIpAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPublicIpAddressRange">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertPublicIpAddressRange" message="tns:IWsOperator_InsertPublicIpAddressRange_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertPublicIpAddressRangeResponse" message="tns:IWsOperator_InsertPublicIpAddressRange_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePublicIpAddress">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdatePublicIpAddress" message="tns:IWsOperator_UpdatePublicIpAddress_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdatePublicIpAddressResponse" message="tns:IWsOperator_UpdatePublicIpAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePublicIpAddress">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeletePublicIpAddress" message="tns:IWsOperator_DeletePublicIpAddress_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeletePublicIpAddressResponse" message="tns:IWsOperator_DeletePublicIpAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePublicIpAddressRange">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeletePublicIpAddressRange" message="tns:IWsOperator_DeletePublicIpAddressRange_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeletePublicIpAddressRangeResponse" message="tns:IWsOperator_DeletePublicIpAddressRange_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPublicVlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertPublicVlan" message="tns:IWsOperator_InsertPublicVlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertPublicVlanResponse" message="tns:IWsOperator_InsertPublicVlan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePublicVlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdatePublicVlan" message="tns:IWsOperator_UpdatePublicVlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdatePublicVlanResponse" message="tns:IWsOperator_UpdatePublicVlan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePublicVlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeletePublicVlan" message="tns:IWsOperator_DeletePublicVlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeletePublicVlanResponse" message="tns:IWsOperator_DeletePublicVlan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublicVlans">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPublicVlans" message="tns:IWsOperator_GetPublicVlans_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPublicVlansResponse" message="tns:IWsOperator_GetPublicVlans_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPrivateVlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertPrivateVlan" message="tns:IWsOperator_InsertPrivateVlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertPrivateVlanResponse" message="tns:IWsOperator_InsertPrivateVlan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePrivateVlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdatePrivateVlan" message="tns:IWsOperator_UpdatePrivateVlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdatePrivateVlanResponse" message="tns:IWsOperator_UpdatePrivateVlan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePrivateVlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeletePrivateVlan" message="tns:IWsOperator_DeletePrivateVlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeletePrivateVlanResponse" message="tns:IWsOperator_DeletePrivateVlan_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPrivateVlanRange">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertPrivateVlanRange" message="tns:IWsOperator_InsertPrivateVlanRange_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertPrivateVlanRangeResponse" message="tns:IWsOperator_InsertPrivateVlanRange_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePrivateVlanRange">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeletePrivateVlanRange" message="tns:IWsOperator_DeletePrivateVlanRange_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeletePrivateVlanRangeResponse" message="tns:IWsOperator_DeletePrivateVlanRange_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivateVlans">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateVlans" message="tns:IWsOperator_GetPrivateVlans_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateVlansResponse" message="tns:IWsOperator_GetPrivateVlans_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDatacenterConfigurations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetDatacenterConfigurations" message="tns:IWsOperator_GetDatacenterConfigurations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetDatacenterConfigurationsResponse" message="tns:IWsOperator_GetDatacenterConfigurations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertSerialPortConcentrator">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertSerialPortConcentrator" message="tns:IWsOperator_InsertSerialPortConcentrator_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertSerialPortConcentratorResponse" message="tns:IWsOperator_InsertSerialPortConcentrator_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertClusterGroupConfiguration">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertClusterGroupConfiguration" message="tns:IWsOperator_InsertClusterGroupConfiguration_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertClusterGroupConfigurationResponse" message="tns:IWsOperator_InsertClusterGroupConfiguration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertClusterGroupWithType">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertClusterGroupWithType" message="tns:IWsOperator_InsertClusterGroupWithType_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertClusterGroupWithTypeResponse" message="tns:IWsOperator_InsertClusterGroupWithType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertClusterGroup">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertClusterGroup" message="tns:IWsOperator_InsertClusterGroup_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertClusterGroupResponse" message="tns:IWsOperator_InsertClusterGroup_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateClusterGroup">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateClusterGroup" message="tns:IWsOperator_UpdateClusterGroup_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateClusterGroupResponse" message="tns:IWsOperator_UpdateClusterGroup_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteClusterGroupConfiguration">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteClusterGroupConfiguration" message="tns:IWsOperator_DeleteClusterGroupConfiguration_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteClusterGroupConfigurationResponse" message="tns:IWsOperator_DeleteClusterGroupConfiguration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteClusterGroup">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteClusterGroup" message="tns:IWsOperator_DeleteClusterGroup_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteClusterGroupResponse" message="tns:IWsOperator_DeleteClusterGroup_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClusterGroups">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetClusterGroups" message="tns:IWsOperator_GetClusterGroups_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetClusterGroupsResponse" message="tns:IWsOperator_GetClusterGroups_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClusterGroupTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetClusterGroupTypes" message="tns:IWsOperator_GetClusterGroupTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetClusterGroupTypesResponse" message="tns:IWsOperator_GetClusterGroupTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClusterGroupsInformations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetClusterGroupsInformations" message="tns:IWsOperator_GetClusterGroupsInformations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetClusterGroupsInformationsResponse" message="tns:IWsOperator_GetClusterGroupsInformations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloudSummary">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetCloudSummary" message="tns:IWsOperator_GetCloudSummary_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetCloudSummaryResponse" message="tns:IWsOperator_GetCloudSummary_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDatacenters">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetDatacenters" message="tns:IWsOperator_GetDatacenters_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetDatacentersResponse" message="tns:IWsOperator_GetDatacenters_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSharedStorageRequests">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetSharedStorageRequests" message="tns:IWsOperator_GetSharedStorageRequests_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetSharedStorageRequestsResponse" message="tns:IWsOperator_GetSharedStorageRequests_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetSharedStorageRequestStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetSharedStorageRequestStatus" message="tns:IWsOperator_SetSharedStorageRequestStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetSharedStorageRequestStatusResponse" message="tns:IWsOperator_SetSharedStorageRequestStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSharedStoragePrivateVlansNotAssigned">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetSharedStoragePrivateVlansNotAssigned" message="tns:IWsOperator_GetSharedStoragePrivateVlansNotAssigned_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetSharedStoragePrivateVlansNotAssignedResponse" message="tns:IWsOperator_GetSharedStoragePrivateVlansNotAssigned_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivateCloudRequests">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudRequests" message="tns:IWsOperator_GetPrivateCloudRequests_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudRequestsResponse" message="tns:IWsOperator_GetPrivateCloudRequests_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrivateCloudRequestDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudRequestDetails" message="tns:IWsOperator_GetPrivateCloudRequestDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPrivateCloudRequestDetailsResponse" message="tns:IWsOperator_GetPrivateCloudRequestDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetPrivateCloudRequestStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetPrivateCloudRequestStatus" message="tns:IWsOperator_SetPrivateCloudRequestStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetPrivateCloudRequestStatusResponse" message="tns:IWsOperator_SetPrivateCloudRequestStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBackupEVaultService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateBackupEVaultService" message="tns:IWsOperator_UpdateBackupEVaultService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateBackupEVaultServiceResponse" message="tns:IWsOperator_UpdateBackupEVaultService_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupEVaultService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetBackupEVaultService" message="tns:IWsOperator_GetBackupEVaultService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetBackupEVaultServiceResponse" message="tns:IWsOperator_GetBackupEVaultService_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRegions">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetRegions" message="tns:IWsOperator_GetRegions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetRegionsResponse" message="tns:IWsOperator_GetRegions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateBackupCommVaultService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateBackupCommVaultService" message="tns:IWsOperator_UpdateBackupCommVaultService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateBackupCommVaultServiceResponse" message="tns:IWsOperator_UpdateBackupCommVaultService_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBackupCommVaultService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetBackupCommVaultService" message="tns:IWsOperator_GetBackupCommVaultService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetBackupCommVaultServiceResponse" message="tns:IWsOperator_GetBackupCommVaultService_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertGuacamoleInstance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertGuacamoleInstance" message="tns:IWsOperator_InsertGuacamoleInstance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertGuacamoleInstanceResponse" message="tns:IWsOperator_InsertGuacamoleInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateGuacamoleInstance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateGuacamoleInstance" message="tns:IWsOperator_UpdateGuacamoleInstance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateGuacamoleInstanceResponse" message="tns:IWsOperator_UpdateGuacamoleInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGuacamoleInstance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetGuacamoleInstance" message="tns:IWsOperator_GetGuacamoleInstance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetGuacamoleInstanceResponse" message="tns:IWsOperator_GetGuacamoleInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EnableGuacamoleInstance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/EnableGuacamoleInstance" message="tns:IWsOperator_EnableGuacamoleInstance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/EnableGuacamoleInstanceResponse" message="tns:IWsOperator_EnableGuacamoleInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableGuacamoleInstance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DisableGuacamoleInstance" message="tns:IWsOperator_DisableGuacamoleInstance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DisableGuacamoleInstanceResponse" message="tns:IWsOperator_DisableGuacamoleInstance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFTPServers">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetFTPServers" message="tns:IWsOperator_GetFTPServers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetFTPServersResponse" message="tns:IWsOperator_GetFTPServers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertVMMFTPServerFolder">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertVMMFTPServerFolder" message="tns:IWsOperator_InsertVMMFTPServerFolder_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertVMMFTPServerFolderResponse" message="tns:IWsOperator_InsertVMMFTPServerFolder_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVMMFTPServerFolder">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateVMMFTPServerFolder" message="tns:IWsOperator_UpdateVMMFTPServerFolder_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateVMMFTPServerFolderResponse" message="tns:IWsOperator_UpdateVMMFTPServerFolder_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVMMFTPServerFolder">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetVMMFTPServerFolder" message="tns:IWsOperator_GetVMMFTPServerFolder_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetVMMFTPServerFolderResponse" message="tns:IWsOperator_GetVMMFTPServerFolder_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteVMMFTPServerFolder">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteVMMFTPServerFolder" message="tns:IWsOperator_DeleteVMMFTPServerFolder_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteVMMFTPServerFolderResponse" message="tns:IWsOperator_DeleteVMMFTPServerFolder_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetArchitectureTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetArchitectureTypes" message="tns:IWsOperator_GetArchitectureTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetArchitectureTypesResponse" message="tns:IWsOperator_GetArchitectureTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFeatureTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetFeatureTypes" message="tns:IWsOperator_GetFeatureTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetFeatureTypesResponse" message="tns:IWsOperator_GetFeatureTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertTemplateProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertTemplateProduct" message="tns:IWsOperator_InsertTemplateProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertTemplateProductResponse" message="tns:IWsOperator_InsertTemplateProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTemplateProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteTemplateProduct" message="tns:IWsOperator_DeleteTemplateProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteTemplateProductResponse" message="tns:IWsOperator_DeleteTemplateProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetTemplate" message="tns:IWsOperator_GetTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetTemplateResponse" message="tns:IWsOperator_GetTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApplianceTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetApplianceTypes" message="tns:IWsOperator_GetApplianceTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetApplianceTypesResponse" message="tns:IWsOperator_GetApplianceTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVirtualResourceProductID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetVirtualResourceProductID" message="tns:IWsOperator_GetVirtualResourceProductID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetVirtualResourceProductIDResponse" message="tns:IWsOperator_GetVirtualResourceProductID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOsFamilies">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetOsFamilies" message="tns:IWsOperator_GetOsFamilies_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetOsFamiliesResponse" message="tns:IWsOperator_GetOsFamilies_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertTemplate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertTemplate" message="tns:IWsOperator_InsertTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertTemplateResponse" message="tns:IWsOperator_InsertTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertTemplates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertTemplates" message="tns:IWsOperator_InsertTemplates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertTemplatesResponse" message="tns:IWsOperator_InsertTemplates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertVirtualResourcesProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertVirtualResourcesProduct" message="tns:IWsOperator_InsertVirtualResourcesProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertVirtualResourcesProductResponse" message="tns:IWsOperator_InsertVirtualResourcesProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTemplate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateTemplate" message="tns:IWsOperator_UpdateTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateTemplateResponse" message="tns:IWsOperator_UpdateTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTemplates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateTemplates" message="tns:IWsOperator_UpdateTemplates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateTemplatesResponse" message="tns:IWsOperator_UpdateTemplates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTemplate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteTemplate" message="tns:IWsOperator_DeleteTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteTemplateResponse" message="tns:IWsOperator_DeleteTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSyncEventStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateSyncEventStatus" message="tns:IWsOperator_UpdateSyncEventStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateSyncEventStatusResponse" message="tns:IWsOperator_UpdateSyncEventStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDeletePlatformNews">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetDeletePlatformNews" message="tns:IWsOperator_SetDeletePlatformNews_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetDeletePlatformNewsResponse" message="tns:IWsOperator_SetDeletePlatformNews_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSyncEvents">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetSyncEvents" message="tns:IWsOperator_GetSyncEvents_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetSyncEventsResponse" message="tns:IWsOperator_GetSyncEvents_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSyncAlerts">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetSyncAlerts" message="tns:IWsOperator_GetSyncAlerts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetSyncAlertsResponse" message="tns:IWsOperator_GetSyncAlerts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsers">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetUsers" message="tns:IWsOperator_GetUsers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetUsersResponse" message="tns:IWsOperator_GetUsers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAccount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetUserAccount" message="tns:IWsOperator_GetUserAccount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetUserAccountResponse" message="tns:IWsOperator_GetUserAccount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnableDisableTemplate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetEnableDisableTemplate" message="tns:IWsOperator_SetEnableDisableTemplate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetEnableDisableTemplateResponse" message="tns:IWsOperator_SetEnableDisableTemplate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplates">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetTemplates" message="tns:IWsOperator_GetTemplates_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetTemplatesResponse" message="tns:IWsOperator_GetTemplates_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplatesNoCustom">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetTemplatesNoCustom" message="tns:IWsOperator_GetTemplatesNoCustom_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetTemplatesNoCustomResponse" message="tns:IWsOperator_GetTemplatesNoCustom_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDistinctTemplatesNoCustom">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetDistinctTemplatesNoCustom" message="tns:IWsOperator_GetDistinctTemplatesNoCustom_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetDistinctTemplatesNoCustomResponse" message="tns:IWsOperator_GetDistinctTemplatesNoCustom_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllTags">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetAllTags" message="tns:IWsOperator_GetAllTags_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetAllTagsResponse" message="tns:IWsOperator_GetAllTags_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplateProducts">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetTemplateProducts" message="tns:IWsOperator_GetTemplateProducts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetTemplateProductsResponse" message="tns:IWsOperator_GetTemplateProducts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserStatuses">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetUserStatuses" message="tns:IWsOperator_GetUserStatuses_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetUserStatusesResponse" message="tns:IWsOperator_GetUserStatuses_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplateTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetTemplateTypes" message="tns:IWsOperator_GetTemplateTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetTemplateTypesResponse" message="tns:IWsOperator_GetTemplateTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTemplateAddonTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetTemplateAddonTypes" message="tns:IWsOperator_GetTemplateAddonTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetTemplateAddonTypesResponse" message="tns:IWsOperator_GetTemplateAddonTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOperations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetOperations" message="tns:IWsOperator_GetOperations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetOperationsResponse" message="tns:IWsOperator_GetOperations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertServiceMethodAuthorization">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertServiceMethodAuthorization" message="tns:IWsOperator_InsertServiceMethodAuthorization_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertServiceMethodAuthorizationResponse" message="tns:IWsOperator_InsertServiceMethodAuthorization_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServiceMethodAuthorization">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteServiceMethodAuthorization" message="tns:IWsOperator_DeleteServiceMethodAuthorization_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteServiceMethodAuthorizationResponse" message="tns:IWsOperator_DeleteServiceMethodAuthorization_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteServicePermissionByApplicationMethodId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteServicePermissionByApplicationMethodId" message="tns:IWsOperator_DeleteServicePermissionByApplicationMethodId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteServicePermissionByApplicationMethodIdResponse" message="tns:IWsOperator_DeleteServicePermissionByApplicationMethodId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceMethodAuthorizations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetServiceMethodAuthorizations" message="tns:IWsOperator_GetServiceMethodAuthorizations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetServiceMethodAuthorizationsResponse" message="tns:IWsOperator_GetServiceMethodAuthorizations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertPermission">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertPermission" message="tns:IWsOperator_InsertPermission_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertPermissionResponse" message="tns:IWsOperator_InsertPermission_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePermission">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeletePermission" message="tns:IWsOperator_DeletePermission_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeletePermissionResponse" message="tns:IWsOperator_DeletePermission_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePermission">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdatePermission" message="tns:IWsOperator_UpdatePermission_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdatePermissionResponse" message="tns:IWsOperator_UpdatePermission_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPermissions">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPermissions" message="tns:IWsOperator_GetPermissions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPermissionsResponse" message="tns:IWsOperator_GetPermissions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertApplicationMethod">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertApplicationMethod" message="tns:IWsOperator_InsertApplicationMethod_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertApplicationMethodResponse" message="tns:IWsOperator_InsertApplicationMethod_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteApplicationMethod">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteApplicationMethod" message="tns:IWsOperator_DeleteApplicationMethod_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteApplicationMethodResponse" message="tns:IWsOperator_DeleteApplicationMethod_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApplicationMethod">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateApplicationMethod" message="tns:IWsOperator_UpdateApplicationMethod_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateApplicationMethodResponse" message="tns:IWsOperator_UpdateApplicationMethod_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationsMethods">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetApplicationsMethods" message="tns:IWsOperator_GetApplicationsMethods_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetApplicationsMethodsResponse" message="tns:IWsOperator_GetApplicationsMethods_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApplications">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetApplications" message="tns:IWsOperator_GetApplications_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetApplicationsResponse" message="tns:IWsOperator_GetApplications_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/InsertApplication" message="tns:IWsOperator_InsertApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/InsertApplicationResponse" message="tns:IWsOperator_InsertApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UpdateApplication" message="tns:IWsOperator_UpdateApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UpdateApplicationResponse" message="tns:IWsOperator_UpdateApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteApplication">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/DeleteApplication" message="tns:IWsOperator_DeleteApplication_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/DeleteApplicationResponse" message="tns:IWsOperator_DeleteApplication_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="StartSellingProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/StartSellingProduct" message="tns:IWsOperator_StartSellingProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/StartSellingProductResponse" message="tns:IWsOperator_StartSellingProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProducts">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetProducts" message="tns:IWsOperator_GetProducts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetProductsResponse" message="tns:IWsOperator_GetProducts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableProducts">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetAvailableProducts" message="tns:IWsOperator_GetAvailableProducts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetAvailableProductsResponse" message="tns:IWsOperator_GetAvailableProducts_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBillingTypes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetBillingTypes" message="tns:IWsOperator_GetBillingTypes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetBillingTypesResponse" message="tns:IWsOperator_GetBillingTypes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPublicPriceLists">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetPublicPriceLists" message="tns:IWsOperator_GetPublicPriceLists_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetPublicPriceListsResponse" message="tns:IWsOperator_GetPublicPriceLists_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllCurrencies">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetAllCurrencies" message="tns:IWsOperator_GetAllCurrencies_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetAllCurrenciesResponse" message="tns:IWsOperator_GetAllCurrencies_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLuckyDataCenter">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/GetLuckyDataCenter" message="tns:IWsOperator_GetLuckyDataCenter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/GetLuckyDataCenterResponse" message="tns:IWsOperator_GetLuckyDataCenter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetLuckyDataCenter">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/SetLuckyDataCenter" message="tns:IWsOperator_SetLuckyDataCenter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/SetLuckyDataCenterResponse" message="tns:IWsOperator_SetLuckyDataCenter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LockVirtualMachine">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/LockVirtualMachine" message="tns:IWsOperator_LockVirtualMachine_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/LockVirtualMachineResponse" message="tns:IWsOperator_LockVirtualMachine_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnlockVirtualMachine">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperator/UnlockVirtualMachine" message="tns:IWsOperator_UnlockVirtualMachine_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperator/UnlockVirtualMachineResponse" message="tns:IWsOperator_UnlockVirtualMachine_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="IWsOperatorReporting">
+    <wsdl:operation name="GetTotalVirtualMachinePerCompanyAndPeriod">
+      <wsdl:input wsaw:Action="http://tempuri.org/IWsOperatorReporting/GetTotalVirtualMachinePerCompanyAndPeriod" message="tns:IWsOperatorReporting_GetTotalVirtualMachinePerCompanyAndPeriod_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IWsOperatorReporting/GetTotalVirtualMachinePerCompanyAndPeriodResponse" message="tns:IWsOperatorReporting_GetTotalVirtualMachinePerCompanyAndPeriod_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:service name="WsOperator">
+    <wsdl:port name="HttpsEndpoint" binding="i0:HttpsEndpoint">
+      <soap12:address location="https://api.central.computing.cloud.it/WsOperator/WsOperator.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>https://api.central.computing.cloud.it/WsOperator/WsOperator.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+    <wsdl:port name="HttpsEndpoint2" binding="i0:HttpsEndpoint2">
+      <soap12:address location="http://api.central.computing.cloud.it/WsOperator/WsOperator.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

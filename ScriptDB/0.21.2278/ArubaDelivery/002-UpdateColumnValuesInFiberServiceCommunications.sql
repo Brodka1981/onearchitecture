@@ -1,0 +1,3 @@
+USE ArubaDelivery
+
+UPDATE FiberServiceComplianceCommunications SET FiberServiceComplianceCommunicationTypeId = 1 WHERE FiberServiceComplianceCommunicationTypeId IS NULL

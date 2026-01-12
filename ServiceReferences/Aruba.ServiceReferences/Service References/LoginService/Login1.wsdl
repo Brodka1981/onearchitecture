@@ -1,0 +1,1144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://private.ws.aruba.it/aruba/services/login/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:s1="http://microsoft.com/wsdl/types/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://private.ws.aruba.it/aruba/services/login/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://private.ws.aruba.it/aruba/services/login/">
+      <s:import namespace="http://microsoft.com/wsdl/types/" />
+      <s:element name="CheckLogon">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckLogonResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckLogonResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginResult" type="tns:WebServiceResultOfLoginData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfLoginData">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:LoginData" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="WebServiceResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ResultMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExceptionInfo" type="tns:ExceptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ExceptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StackTrace" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="LoginData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDLogin" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDLoginTemp" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetLoginByCodiceFiscale">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="codiceFiscale" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginByCodiceFiscaleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginByCodiceFiscaleResult" type="tns:WebServiceResultOfLogin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfLogin">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:Login" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Login">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDLogin" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login_" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CodiceAnagrafico" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataAssegnazione" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="TipoLogin" nillable="true" type="s:unsignedByte" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetLoginServices">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="tns:LoginInfoBase" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LoginInfoBase">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetLoginServicesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginServicesResult" type="tns:WebServiceResultOfListOfServicesEnum" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfServicesEnum">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfServicesEnum" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfServicesEnum">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ServicesEnum" type="tns:ServicesEnum" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ServicesEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="DigitalSignatureKit" />
+          <s:enumeration value="AdditionaServicesIngPecEU" />
+          <s:enumeration value="Domain" />
+          <s:enumeration value="ArubaPec" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetLoginById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idlogin" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginByIdResult" type="tns:WebServiceResultOfLogin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginByIdAnagrafica">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginByIdAnagraficaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginByIdAnagraficaResult" type="tns:WebServiceResultOfLogin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginsByIdAnagrafica">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginsByIdAnagraficaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginsByIdAnagraficaResult" type="tns:WebServiceResultOfListOfLogin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfListOfLogin">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:ArrayOfLogin" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfLogin">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Login" nillable="true" type="tns:Login" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetGuestLogin">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetGuestLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGuestLoginResult" type="tns:WebServiceResultOfLoginData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginByLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginByLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginByLoginResult" type="tns:WebServiceResultOfLoginData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GeneratePassword">
+        <s:complexType />
+      </s:element>
+      <s:element name="GeneratePasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GeneratePasswordResult" type="tns:WebServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfString">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="InsertRestorePasswordRequests">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="restorePasswordRequests" type="tns:RestorePasswordRequests" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RestorePasswordRequests">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IDAnagrafica" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Logins" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertRestorePasswordRequestsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertRestorePasswordRequestsResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="WebServiceResultOfBoolean">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:WebServiceResult">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="Value" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="InsertRestorePasswordRequestsAsp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idAnagrafica" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="loginList" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="loginsSeparetor" type="s1:char" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertRestorePasswordRequestsAspResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertRestorePasswordRequestsAspResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertChangePasswordRequest">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="changePasswordRequest" type="tns:ChangePasswordRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ChangePasswordRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="OldPassword" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NewPassword" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RequestIP" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertChangePasswordRequestResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="InsertChangePasswordRequestResult" type="tns:WebServiceResultOfBoolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="boolean" type="s:boolean" />
+      <s:element name="WebServiceResultOfLoginData" nillable="true" type="tns:WebServiceResultOfLoginData" />
+      <s:element name="WebServiceResultOfLogin" nillable="true" type="tns:WebServiceResultOfLogin" />
+      <s:element name="WebServiceResultOfListOfLogin" nillable="true" type="tns:WebServiceResultOfListOfLogin" />
+      <s:element name="WebServiceResultOfString" nillable="true" type="tns:WebServiceResultOfString" />
+      <s:element name="WebServiceResultOfBoolean" nillable="true" type="tns:WebServiceResultOfBoolean" />
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="char">
+        <s:restriction base="s:unsignedShort" />
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="CheckLogonSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckLogon" />
+  </wsdl:message>
+  <wsdl:message name="CheckLogonSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckLogonResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByCodiceFiscaleSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginByCodiceFiscale" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByCodiceFiscaleSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginByCodiceFiscaleResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginServicesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginServices" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginServicesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginById" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdAnagraficaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginByIdAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdAnagraficaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginByIdAnagraficaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginsByIdAnagraficaSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginsByIdAnagrafica" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginsByIdAnagraficaSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginsByIdAnagraficaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGuestLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGuestLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetGuestLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGuestLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginByLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginByLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GeneratePasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:GeneratePassword" />
+  </wsdl:message>
+  <wsdl:message name="GeneratePasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:GeneratePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertRestorePasswordRequestsSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertRestorePasswordRequests" />
+  </wsdl:message>
+  <wsdl:message name="InsertRestorePasswordRequestsSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertRestorePasswordRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertRestorePasswordRequestsAspSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertRestorePasswordRequestsAsp" />
+  </wsdl:message>
+  <wsdl:message name="InsertRestorePasswordRequestsAspSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertRestorePasswordRequestsAspResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertChangePasswordRequestSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertChangePasswordRequest" />
+  </wsdl:message>
+  <wsdl:message name="InsertChangePasswordRequestSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertChangePasswordRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckLogonHttpGetIn">
+    <wsdl:part name="login" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckLogonHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginHttpGetIn">
+    <wsdl:part name="login" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLoginData" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByCodiceFiscaleHttpGetIn">
+    <wsdl:part name="codiceFiscale" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByCodiceFiscaleHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdHttpGetIn">
+    <wsdl:part name="idlogin" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdAnagraficaHttpGetIn">
+    <wsdl:part name="idAnagrafica" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdAnagraficaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginsByIdAnagraficaHttpGetIn">
+    <wsdl:part name="idAnagrafica" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginsByIdAnagraficaHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetGuestLoginHttpGetIn" />
+  <wsdl:message name="GetGuestLoginHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLoginData" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByLoginHttpGetIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByLoginHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLoginData" />
+  </wsdl:message>
+  <wsdl:message name="GeneratePasswordHttpGetIn" />
+  <wsdl:message name="GeneratePasswordHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="InsertRestorePasswordRequestsAspHttpGetIn">
+    <wsdl:part name="idAnagrafica" type="s:string" />
+    <wsdl:part name="ipAddress" type="s:string" />
+    <wsdl:part name="loginList" type="s:string" />
+    <wsdl:part name="loginsSeparetor" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertRestorePasswordRequestsAspHttpGetOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckLogonHttpPostIn">
+    <wsdl:part name="login" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckLogonHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginHttpPostIn">
+    <wsdl:part name="login" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLoginData" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByCodiceFiscaleHttpPostIn">
+    <wsdl:part name="codiceFiscale" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByCodiceFiscaleHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdHttpPostIn">
+    <wsdl:part name="idlogin" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdAnagraficaHttpPostIn">
+    <wsdl:part name="idAnagrafica" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByIdAnagraficaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginsByIdAnagraficaHttpPostIn">
+    <wsdl:part name="idAnagrafica" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginsByIdAnagraficaHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfListOfLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetGuestLoginHttpPostIn" />
+  <wsdl:message name="GetGuestLoginHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLoginData" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByLoginHttpPostIn">
+    <wsdl:part name="login" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginByLoginHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfLoginData" />
+  </wsdl:message>
+  <wsdl:message name="GeneratePasswordHttpPostIn" />
+  <wsdl:message name="GeneratePasswordHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfString" />
+  </wsdl:message>
+  <wsdl:message name="InsertRestorePasswordRequestsAspHttpPostIn">
+    <wsdl:part name="idAnagrafica" type="s:string" />
+    <wsdl:part name="ipAddress" type="s:string" />
+    <wsdl:part name="loginList" type="s:string" />
+    <wsdl:part name="loginsSeparetor" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InsertRestorePasswordRequestsAspHttpPostOut">
+    <wsdl:part name="Body" element="tns:WebServiceResultOfBoolean" />
+  </wsdl:message>
+  <wsdl:portType name="LoginSoap">
+    <wsdl:operation name="CheckLogon">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Checks Login and Password</wsdl:documentation>
+      <wsdl:input message="tns:CheckLogonSoapIn" />
+      <wsdl:output message="tns:CheckLogonSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera IDLogin, IDLoginTemp, IDAnagrafica a partire da login e password</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginSoapIn" />
+      <wsdl:output message="tns:GetLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByCodiceFiscale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera il record da tabella Login associato al Codice Fiscale. (Se esistono Codici Fiscali duplicati in Anagrafica, viene considerato quello piů recente)</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByCodiceFiscaleSoapIn" />
+      <wsdl:output message="tns:GetLoginByCodiceFiscaleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginServices">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera tutti i servizi associati ad una login</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginServicesSoapIn" />
+      <wsdl:output message="tns:GetLoginServicesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera i dati associati ad un idlogin</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByIdSoapIn" />
+      <wsdl:output message="tns:GetLoginByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByIdAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera i dati associati ad un idAnagrafica</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByIdAnagraficaSoapIn" />
+      <wsdl:output message="tns:GetLoginByIdAnagraficaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginsByIdAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera una lista di dati associati ad un idAnagrafica</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginsByIdAnagraficaSoapIn" />
+      <wsdl:output message="tns:GetLoginsByIdAnagraficaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGuestLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera IDLogin, IDLoginTemp, IDAnagrafica della login guest</wsdl:documentation>
+      <wsdl:input message="tns:GetGuestLoginSoapIn" />
+      <wsdl:output message="tns:GetGuestLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera IDLogin, IDLoginTemp, IDAnagrafica a partire da login</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByLoginSoapIn" />
+      <wsdl:output message="tns:GetLoginByLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePassword">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce una password generata a caso</wsdl:documentation>
+      <wsdl:input message="tns:GeneratePasswordSoapIn" />
+      <wsdl:output message="tns:GeneratePasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequests">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Mette in coda di Recupero/Restore Password le login dell'anagrafica passate! Recupero Password Cerbero!</wsdl:documentation>
+      <wsdl:input message="tns:InsertRestorePasswordRequestsSoapIn" />
+      <wsdl:output message="tns:InsertRestorePasswordRequestsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequestsAsp">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Mette in coda di Recupero/Restore Password le login dell'anagrafica passate! Recupero Password Cerbero!</wsdl:documentation>
+      <wsdl:input message="tns:InsertRestorePasswordRequestsAspSoapIn" />
+      <wsdl:output message="tns:InsertRestorePasswordRequestsAspSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertChangePasswordRequest">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Change user password</wsdl:documentation>
+      <wsdl:input message="tns:InsertChangePasswordRequestSoapIn" />
+      <wsdl:output message="tns:InsertChangePasswordRequestSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="LoginHttpGet">
+    <wsdl:operation name="CheckLogon">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Checks Login and Password</wsdl:documentation>
+      <wsdl:input message="tns:CheckLogonHttpGetIn" />
+      <wsdl:output message="tns:CheckLogonHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera IDLogin, IDLoginTemp, IDAnagrafica a partire da login e password</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginHttpGetIn" />
+      <wsdl:output message="tns:GetLoginHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByCodiceFiscale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera il record da tabella Login associato al Codice Fiscale. (Se esistono Codici Fiscali duplicati in Anagrafica, viene considerato quello piů recente)</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByCodiceFiscaleHttpGetIn" />
+      <wsdl:output message="tns:GetLoginByCodiceFiscaleHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera i dati associati ad un idlogin</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByIdHttpGetIn" />
+      <wsdl:output message="tns:GetLoginByIdHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByIdAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera i dati associati ad un idAnagrafica</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByIdAnagraficaHttpGetIn" />
+      <wsdl:output message="tns:GetLoginByIdAnagraficaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginsByIdAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera una lista di dati associati ad un idAnagrafica</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginsByIdAnagraficaHttpGetIn" />
+      <wsdl:output message="tns:GetLoginsByIdAnagraficaHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGuestLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera IDLogin, IDLoginTemp, IDAnagrafica della login guest</wsdl:documentation>
+      <wsdl:input message="tns:GetGuestLoginHttpGetIn" />
+      <wsdl:output message="tns:GetGuestLoginHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera IDLogin, IDLoginTemp, IDAnagrafica a partire da login</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByLoginHttpGetIn" />
+      <wsdl:output message="tns:GetLoginByLoginHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePassword">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce una password generata a caso</wsdl:documentation>
+      <wsdl:input message="tns:GeneratePasswordHttpGetIn" />
+      <wsdl:output message="tns:GeneratePasswordHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequestsAsp">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Mette in coda di Recupero/Restore Password le login dell'anagrafica passate! Recupero Password Cerbero!</wsdl:documentation>
+      <wsdl:input message="tns:InsertRestorePasswordRequestsAspHttpGetIn" />
+      <wsdl:output message="tns:InsertRestorePasswordRequestsAspHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="LoginHttpPost">
+    <wsdl:operation name="CheckLogon">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Checks Login and Password</wsdl:documentation>
+      <wsdl:input message="tns:CheckLogonHttpPostIn" />
+      <wsdl:output message="tns:CheckLogonHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera IDLogin, IDLoginTemp, IDAnagrafica a partire da login e password</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginHttpPostIn" />
+      <wsdl:output message="tns:GetLoginHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByCodiceFiscale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera il record da tabella Login associato al Codice Fiscale. (Se esistono Codici Fiscali duplicati in Anagrafica, viene considerato quello piů recente)</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByCodiceFiscaleHttpPostIn" />
+      <wsdl:output message="tns:GetLoginByCodiceFiscaleHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginById">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera i dati associati ad un idlogin</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByIdHttpPostIn" />
+      <wsdl:output message="tns:GetLoginByIdHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByIdAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera i dati associati ad un idAnagrafica</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByIdAnagraficaHttpPostIn" />
+      <wsdl:output message="tns:GetLoginByIdAnagraficaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginsByIdAnagrafica">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera una lista di dati associati ad un idAnagrafica</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginsByIdAnagraficaHttpPostIn" />
+      <wsdl:output message="tns:GetLoginsByIdAnagraficaHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGuestLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera IDLogin, IDLoginTemp, IDAnagrafica della login guest</wsdl:documentation>
+      <wsdl:input message="tns:GetGuestLoginHttpPostIn" />
+      <wsdl:output message="tns:GetGuestLoginHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByLogin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Recupera IDLogin, IDLoginTemp, IDAnagrafica a partire da login</wsdl:documentation>
+      <wsdl:input message="tns:GetLoginByLoginHttpPostIn" />
+      <wsdl:output message="tns:GetLoginByLoginHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePassword">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce una password generata a caso</wsdl:documentation>
+      <wsdl:input message="tns:GeneratePasswordHttpPostIn" />
+      <wsdl:output message="tns:GeneratePasswordHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequestsAsp">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Mette in coda di Recupero/Restore Password le login dell'anagrafica passate! Recupero Password Cerbero!</wsdl:documentation>
+      <wsdl:input message="tns:InsertRestorePasswordRequestsAspHttpPostIn" />
+      <wsdl:output message="tns:InsertRestorePasswordRequestsAspHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="LoginSoap" type="tns:LoginSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CheckLogon">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/CheckLogon" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLogin">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByCodiceFiscale">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginByCodiceFiscale" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginServices">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginServices" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginById">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByIdAnagrafica">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginByIdAnagrafica" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginsByIdAnagrafica">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginsByIdAnagrafica" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGuestLogin">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetGuestLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByLogin">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginByLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePassword">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GeneratePassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequests">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/InsertRestorePasswordRequests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequestsAsp">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/InsertRestorePasswordRequestsAsp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertChangePasswordRequest">
+      <soap:operation soapAction="http://private.ws.aruba.it/aruba/services/login/InsertChangePasswordRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="LoginSoap12" type="tns:LoginSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CheckLogon">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/CheckLogon" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLogin">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByCodiceFiscale">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginByCodiceFiscale" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginServices">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginServices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginById">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByIdAnagrafica">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginByIdAnagrafica" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginsByIdAnagrafica">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginsByIdAnagrafica" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGuestLogin">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetGuestLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByLogin">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GetLoginByLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePassword">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/GeneratePassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequests">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/InsertRestorePasswordRequests" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequestsAsp">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/InsertRestorePasswordRequestsAsp" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertChangePasswordRequest">
+      <soap12:operation soapAction="http://private.ws.aruba.it/aruba/services/login/InsertChangePasswordRequest" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="LoginHttpGet" type="tns:LoginHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="CheckLogon">
+      <http:operation location="/CheckLogon" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLogin">
+      <http:operation location="/GetLogin" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByCodiceFiscale">
+      <http:operation location="/GetLoginByCodiceFiscale" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginById">
+      <http:operation location="/GetLoginById" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByIdAnagrafica">
+      <http:operation location="/GetLoginByIdAnagrafica" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginsByIdAnagrafica">
+      <http:operation location="/GetLoginsByIdAnagrafica" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGuestLogin">
+      <http:operation location="/GetGuestLogin" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByLogin">
+      <http:operation location="/GetLoginByLogin" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePassword">
+      <http:operation location="/GeneratePassword" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequestsAsp">
+      <http:operation location="/InsertRestorePasswordRequestsAsp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="LoginHttpPost" type="tns:LoginHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="CheckLogon">
+      <http:operation location="/CheckLogon" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLogin">
+      <http:operation location="/GetLogin" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByCodiceFiscale">
+      <http:operation location="/GetLoginByCodiceFiscale" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginById">
+      <http:operation location="/GetLoginById" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByIdAnagrafica">
+      <http:operation location="/GetLoginByIdAnagrafica" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginsByIdAnagrafica">
+      <http:operation location="/GetLoginsByIdAnagrafica" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGuestLogin">
+      <http:operation location="/GetGuestLogin" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginByLogin">
+      <http:operation location="/GetLoginByLogin" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePassword">
+      <http:operation location="/GeneratePassword" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertRestorePasswordRequestsAsp">
+      <http:operation location="/InsertRestorePasswordRequestsAsp" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Login">
+    <wsdl:port name="LoginSoap" binding="tns:LoginSoap">
+      <soap:address location="http://localhost:8053/Aruba/Services/Login/Login.asmx" />
+    </wsdl:port>
+    <wsdl:port name="LoginSoap12" binding="tns:LoginSoap12">
+      <soap12:address location="http://localhost:8053/Aruba/Services/Login/Login.asmx" />
+    </wsdl:port>
+    <wsdl:port name="LoginHttpGet" binding="tns:LoginHttpGet">
+      <http:address location="http://localhost:8053/Aruba/Services/Login/Login.asmx" />
+    </wsdl:port>
+    <wsdl:port name="LoginHttpPost" binding="tns:LoginHttpPost">
+      <http:address location="http://localhost:8053/Aruba/Services/Login/Login.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

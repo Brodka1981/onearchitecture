@@ -1,0 +1,17 @@
+USE [ArubaDelivery]
+GO
+
+SET ANSI_NULLS ON
+SET QUOTED_IDENTIFIER ON
+SET ANSI_PADDING ON
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'dbo.FiberServiceVoiceData') AND type = N'U')
+BEGIN
+	CREATE TABLE dbo.FiberServiceVoiceData
+	(
+		Id VARCHAR(100) NOT NULL PRIMARY KEY,
+		MessageNetMockedData VARCHAR(MAX) NULL
+	) ON [PRIMARY];
+END
+GO

@@ -1,0 +1,1951 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ArubaVoucherModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <Function Name="Count_VoucherUseItems_GroupBy_Article" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UsedFromUtc" Type="datetime" Mode="In" />
+          <Parameter Name="UsedToUtc" Type="datetime" Mode="In" />
+          <Parameter Name="VoucherCampaignID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Count_VoucherUses" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UsedFromUtc" Type="datetime" Mode="In" />
+          <Parameter Name="UsedToUtc" Type="datetime" Mode="In" />
+          <Parameter Name="VoucherCampaignID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_Voucher" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+          <Parameter Name="DeletedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="DeletedBy" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherArticleNotAllowed" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherArticleRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherCompanyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherLoginRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherMetadataRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherProductFamilyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherPurchaseTypeRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherSalesAreaRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherUse" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherUseItem" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="UseID" Type="uniqueidentifier" Mode="In" />
+        </Function>
+        <Function Name="Delete_VoucherValidityRangeRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="DeleteOrUpdate_VoucherLoginUseCount" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Username" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="DeleteOrUpdate_VoucherUseCount" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Get_VoucherUsedOnUtc_Max" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Get_VoucherUsedOnUtc_Min" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Insert_Voucher" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Code" Type="nvarchar" Mode="In" />
+          <Parameter Name="Description" Type="nvarchar" Mode="In" />
+          <Parameter Name="ExternalCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="VoucherCampaignID" Type="int" Mode="In" />
+          <Parameter Name="DiscountArticleCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="DiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="DiscountValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxDiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="MaxDiscountValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxDiscountThresholdActionID" Type="int" Mode="In" />
+          <Parameter Name="MinDiscountedTypeID" Type="int" Mode="In" />
+          <Parameter Name="MinDiscountedValue" Type="decimal" Mode="In" />
+          <Parameter Name="MinDiscountedThresholdActionID" Type="int" Mode="In" />
+          <Parameter Name="SameLoginMaxNumberOfUses" Type="int" Mode="In" />
+          <Parameter Name="MaxNumberOfUses" Type="int" Mode="In" />
+          <Parameter Name="AllowOnlyValidRangeRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyCompanyRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyLoginRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlySalesAreaRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyProductFamilyRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyArticleRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyPurchaseTypeRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowPromotionalArticles" Type="bit" Mode="In" />
+          <Parameter Name="OnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="By" Type="nvarchar" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+          <Parameter Name="AllowOnlyMetadataRules" Type="bit" Mode="In" />
+          <Parameter Name="ApplyOnlyOnFirstDiscountable" Type="bit" Mode="In" />
+          <Parameter Name="MinFilterType" Type="int" Mode="In" />
+          <Parameter Name="MinFilterValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxFilterType" Type="int" Mode="In" />
+          <Parameter Name="MaxFilterValue" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="Insert_VoucherArticleNotAllowed" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="ArticleCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherArticleRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="ArticleCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherCampaign" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Description" Type="nvarchar" Mode="In" />
+          <Parameter Name="ExternalCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherCompanyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="VoucherVersion" Type="int" Mode="In" />
+          <Parameter Name="VoucherCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="VoucherDiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="VoucherDiscountValue" Type="decimal" Mode="In" />
+          <Parameter Name="VoucherJSON" Type="varchar(max)" Mode="In" />
+          <Parameter Name="HistorizedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="HistorizedBy" Type="varchar" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherLoginRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Username" Type="nvarchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherMetadataRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="MetadataCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherNotification" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="Username" Type="varchar" Mode="In" />
+          <Parameter Name="ExternalCode" Type="varchar" Mode="In" />
+          <Parameter Name="NotificationMessage" Type="varchar" Mode="In" />
+          <Parameter Name="NotificationStatusID" Type="int" Mode="In" />
+          <Parameter Name="NotificationOnUtc" Type="varchar" Mode="In" />
+          <Parameter Name="UserEmail" Type="varchar" Mode="In" />
+          <Parameter Name="CreatedOnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="CreatedBy" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Insert_VoucherProductFamilyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="ProductFamilyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherPurchaseTypeRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="PurchaseTypeCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherSalesAreaRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="SalesAreaCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Insert_VoucherUse" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="VoucherVersion" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Username" Type="nvarchar" Mode="In" />
+          <Parameter Name="SalesAreaCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="OrderCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="DiscountAmount" Type="decimal" Mode="In" />
+          <Parameter Name="UsedOnUtc" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="Insert_VoucherUseItem" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="UseID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="OrderItemCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="ArticleCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="ProductFamilyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="PurchaseTypeCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="IsPromotionalArticle" Type="bit" Mode="In" />
+          <Parameter Name="Amount" Type="decimal" Mode="In" />
+          <Parameter Name="IVA" Type="decimal" Mode="In" />
+          <Parameter Name="DiscountAmount" Type="decimal" Mode="In" />
+          <Parameter Name="Applied" Type="bit" Mode="In" />
+          <Parameter Name="MetadataItemsJSON" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="Insert_VoucherValidityRangeRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="ValidityBeginUtc" Type="datetime" Mode="In" />
+          <Parameter Name="ValidityEndUtc" Type="datetime" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="InsertOrUpdate_VoucherLoginUseCount" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="Username" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="InsertOrUpdate_VoucherUseCount" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Search_Vouchers_Paged" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Code" Type="varchar" Mode="In" />
+          <Parameter Name="Description" Type="varchar" Mode="In" />
+          <Parameter Name="ExternalCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="VoucherCampaignID" Type="int" Mode="In" />
+          <Parameter Name="DiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="Deleted" Type="bit" Mode="In" />
+          <Parameter Name="CreatedFromUtc" Type="datetime" Mode="In" />
+          <Parameter Name="CreatedToUtc" Type="datetime" Mode="In" />
+          <Parameter Name="SalesAreaCode" Type="varchar" Mode="In" />
+          <Parameter Name="ProductFamilyCode" Type="varchar" Mode="In" />
+          <Parameter Name="Username" Type="varchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Search_VoucherUses_Paged" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="VoucherCode" Type="varchar" Mode="In" />
+          <Parameter Name="Description" Type="varchar" Mode="In" />
+          <Parameter Name="ExternalCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="VoucherCampaignID" Type="int" Mode="In" />
+          <Parameter Name="DiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="ProductFamilyCode" Type="varchar" Mode="In" />
+          <Parameter Name="ArticleCode" Type="varchar" Mode="In" />
+          <Parameter Name="PurchaseTypeCode" Type="varchar" Mode="In" />
+          <Parameter Name="UsedFromUtc" Type="datetime" Mode="In" />
+          <Parameter Name="UsedToUtc" Type="datetime" Mode="In" />
+          <Parameter Name="Username" Type="varchar" Mode="In" />
+          <Parameter Name="SalesAreaCode" Type="varchar" Mode="In" />
+          <Parameter Name="OrderCode" Type="varchar" Mode="In" />
+          <Parameter Name="CurrentPage" Type="int" Mode="In" />
+          <Parameter Name="PageSize" Type="int" Mode="In" />
+          <Parameter Name="TotRec" Type="int" Mode="InOut" />
+          <Parameter Name="MetadataCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Select_Voucher_By_Code" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Code" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Select_Voucher_By_ID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherArticleNotAllowed" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherArticleRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherCampaign" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CampaignID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherCampaignByDescription" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="Description" Type="nchar" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherCampaigns" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherCompanyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherHistory_Version" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+          <Parameter Name="Version" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherLoginRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherLoginUseCount" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="Username" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherMetadataRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherNotification" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherNotification_By_Username" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="Username" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherProductFamilyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherPurchaseTypeRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherSalesAreaRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherUse_By_OrderCode" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="orderCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherUseCount" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherUseItems" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="UseID" Type="char" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherUses" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherUsesByItemCode" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CompanyCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="OrderCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="OrderItemCode" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Select_VoucherValidityRangeRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="VoucherID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Update_Voucher" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Code" Type="nvarchar" Mode="In" />
+          <Parameter Name="Description" Type="nvarchar" Mode="In" />
+          <Parameter Name="ExternalCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="VoucherCampaignID" Type="int" Mode="In" />
+          <Parameter Name="DiscountArticleCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="DiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="DiscountValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxDiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="MaxDiscountValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxDiscountThresholdActionID" Type="int" Mode="In" />
+          <Parameter Name="MinDiscountedTypeID" Type="int" Mode="In" />
+          <Parameter Name="MinDiscountedValue" Type="decimal" Mode="In" />
+          <Parameter Name="MinDiscountedThresholdActionID" Type="int" Mode="In" />
+          <Parameter Name="SameLoginMaxNumberOfUses" Type="int" Mode="In" />
+          <Parameter Name="MaxNumberOfUses" Type="int" Mode="In" />
+          <Parameter Name="AllowOnlyValidRangeRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyCompanyRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyLoginRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlySalesAreaRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyProductFamilyRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyArticleRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyPurchaseTypeRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowPromotionalArticles" Type="bit" Mode="In" />
+          <Parameter Name="OnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="By" Type="nvarchar" Mode="In" />
+          <Parameter Name="ID" Type="int" Mode="In" />
+          <Parameter Name="ApplyOnlyOnFirstDiscountable" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyMetadataRules" Type="bit" Mode="In" />
+          <Parameter Name="MinFilterType" Type="int" Mode="In" />
+          <Parameter Name="MinFilterValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxFilterType" Type="int" Mode="In" />
+          <Parameter Name="MaxFilterValue" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="Update_VoucherCampaign" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="int" Mode="In" />
+          <Parameter Name="Description" Type="nvarchar" Mode="In" />
+          <Parameter Name="ExternalCode" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Update_VoucherNotification" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ID" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="NotificationMessage" Type="varchar" Mode="In" />
+          <Parameter Name="NotificationStatusID" Type="int" Mode="In" />
+          <Parameter Name="NotificationOnUtc" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="USP_Count_Templates_FamilyAndValidity" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TemplateID" Type="int" Mode="In" />
+          <Parameter Name="FamilyCode" Type="varchar" Mode="In" />
+          <Parameter Name="ValidityBeginUtc" Type="datetime" Mode="In" />
+          <Parameter Name="ValidityEndUtc" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="USP_Delete_Template" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TemplateID" Type="int" Mode="In" />
+          <Parameter Name="By" Type="varchar" Mode="In" />
+          <Parameter Name="OnUtc" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="USP_Delete_TemplateProductFamilyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TemplateID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_GetVouchersByAnagrafica" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDAnagrafica" Type="int" Mode="In" />
+          <Parameter Name="IDCurrency" Type="int" Mode="In" />
+          <Parameter Name="IDVoucherType" Type="int" Mode="In" />
+          <Parameter Name="onlyActive" Type="bit" Mode="In" />
+          <Parameter Name="ItemsOnPage" Type="int" Mode="In" />
+          <Parameter Name="pageNumber" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_GetVouchersCountByAnagrafica" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IDAnagrafica" Type="int" Mode="In" />
+          <Parameter Name="IDCurrency" Type="int" Mode="In" />
+          <Parameter Name="IDVoucherType" Type="int" Mode="In" />
+          <Parameter Name="onlyActive" Type="bit" Mode="In" />
+          <Parameter Name="vouchersCount" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Insert_TemplateProductFamilyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TemplateID" Type="int" Mode="In" />
+          <Parameter Name="ProductFamilyCode" Type="varchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+          <Parameter Name="TemplateProductFamilyRuleID" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="USP_Insert_Voucher_and_Template" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TemplateDescription" Type="varchar" Mode="In" />
+          <Parameter Name="ValidityBeginUtc" Type="datetime" Mode="In" />
+          <Parameter Name="ValidityEndUtc" Type="datetime" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="Code" Type="nvarchar" Mode="In" />
+          <Parameter Name="VoucherDescription" Type="nvarchar" Mode="In" />
+          <Parameter Name="ExternalCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="VoucherCampaignID" Type="int" Mode="In" />
+          <Parameter Name="DiscountArticleCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="DiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="DiscountValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxDiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="MaxDiscountValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxDiscountThresholdActionID" Type="int" Mode="In" />
+          <Parameter Name="MinDiscountedTypeID" Type="int" Mode="In" />
+          <Parameter Name="MinDiscountedValue" Type="decimal" Mode="In" />
+          <Parameter Name="MinDiscountedThresholdActionID" Type="int" Mode="In" />
+          <Parameter Name="SameLoginMaxNumberOfUses" Type="int" Mode="In" />
+          <Parameter Name="MaxNumberOfUses" Type="int" Mode="In" />
+          <Parameter Name="AllowOnlyValidRangeRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyCompanyRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyLoginRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlySalesAreaRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyProductFamilyRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyArticleRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyPurchaseTypeRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowPromotionalArticles" Type="bit" Mode="In" />
+          <Parameter Name="OnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="By" Type="nvarchar" Mode="In" />
+          <Parameter Name="TemplateID" Type="int" Mode="InOut" />
+          <Parameter Name="VoucherID" Type="int" Mode="InOut" />
+          <Parameter Name="MinFilterType" Type="int" Mode="In" />
+          <Parameter Name="MinFilterValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxFilterType" Type="int" Mode="In" />
+          <Parameter Name="MaxFilterValue" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="USP_Search_PromotionalVouchers" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ValidityDateBegin" Type="datetime" Mode="In" />
+          <Parameter Name="ValidityDateEnd" Type="datetime" Mode="In" />
+          <Parameter Name="ProductFamilyCode" Type="varchar" Mode="In" />
+          <Parameter Name="SalesAreaCode" Type="varchar" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="ArticleID" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_Search_TemplateVoucher" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ProductFamiliyCodes" Type="varchar" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+          <Parameter Name="TemplateValidityUtc" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="USP_Select_Template" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TemplateID" Type="int" Mode="In" />
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_Select_TemplateProductFamilyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TemplateID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="USP_Select_VoucherTemplates" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CompanyCode" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="USP_Update_TemplateProductFamilyRule" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TemplateProductFamilyRule" Type="int" Mode="In" />
+          <Parameter Name="ProductFamilyCode" Type="varchar" Mode="In" />
+          <Parameter Name="Allow" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="USP_Update_Voucher_and_Template" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TemplateID" Type="int" Mode="In" />
+          <Parameter Name="TemplateDescription" Type="nvarchar" Mode="In" />
+          <Parameter Name="ValidityBeginUtc" Type="datetime" Mode="In" />
+          <Parameter Name="ValidityEndUtc" Type="datetime" Mode="In" />
+          <Parameter Name="Code" Type="nvarchar" Mode="In" />
+          <Parameter Name="VoucherDescription" Type="nvarchar" Mode="In" />
+          <Parameter Name="ExternalCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="VoucherCampaignID" Type="int" Mode="In" />
+          <Parameter Name="DiscountArticleCode" Type="nvarchar" Mode="In" />
+          <Parameter Name="DiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="DiscountValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxDiscountTypeID" Type="int" Mode="In" />
+          <Parameter Name="MaxDiscountValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxDiscountThresholdActionID" Type="int" Mode="In" />
+          <Parameter Name="MinDiscountedTypeID" Type="int" Mode="In" />
+          <Parameter Name="MinDiscountedValue" Type="decimal" Mode="In" />
+          <Parameter Name="MinDiscountedThresholdActionID" Type="int" Mode="In" />
+          <Parameter Name="SameLoginMaxNumberOfUses" Type="int" Mode="In" />
+          <Parameter Name="MaxNumberOfUses" Type="int" Mode="In" />
+          <Parameter Name="AllowOnlyValidRangeRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyCompanyRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyLoginRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlySalesAreaRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyProductFamilyRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyArticleRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowOnlyPurchaseTypeRules" Type="bit" Mode="In" />
+          <Parameter Name="AllowPromotionalArticles" Type="bit" Mode="In" />
+          <Parameter Name="OnUtc" Type="datetime" Mode="In" />
+          <Parameter Name="By" Type="nvarchar" Mode="In" />
+          <Parameter Name="MinFilterType" Type="int" Mode="In" />
+          <Parameter Name="MinFilterValue" Type="decimal" Mode="In" />
+          <Parameter Name="MaxFilterType" Type="int" Mode="In" />
+          <Parameter Name="MaxFilterValue" Type="decimal" Mode="In" />
+        </Function>
+        <EntityContainer Name="ArubaVoucherModelStoreContainer" />
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ArubaVoucherModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ArubaVoucherEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="Count_VoucherUseItems_GroupBy_Article" ReturnType="Collection(ArubaVoucherModel.Count_VoucherUseItems_GroupBy_Article_Result)">
+            <Parameter Name="UsedFromUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="UsedToUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="VoucherCampaignID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Count_VoucherUses" ReturnType="Collection(Int32)">
+            <Parameter Name="UsedFromUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="UsedToUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="VoucherCampaignID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_Voucher">
+            <Parameter Name="ID" Mode="In" Type="Int32" />
+            <Parameter Name="DeletedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="DeletedBy" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherArticleRule">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherCompanyRule">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherLoginRule">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherProductFamilyRule">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherPurchaseTypeRule">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherSalesAreaRule">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherUse">
+          <Parameter Name="ID" Mode="In" Type="Guid" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherUseItem">
+            <Parameter Name="ID" Mode="In" Type="Guid" />
+            <Parameter Name="UseID" Mode="In" Type="Guid" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherValidityRangeRule">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="DeleteOrUpdate_VoucherLoginUseCount">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="DeleteOrUpdate_VoucherUseCount">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Get_VoucherUsedOnUtc_Max" ReturnType="Collection(DateTime)" />
+          <FunctionImport Name="Get_VoucherUsedOnUtc_Min" ReturnType="Collection(DateTime)" />
+          <FunctionImport Name="Insert_VoucherArticleRule">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="ArticleCode" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherCompanyRule">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherHistory">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="VoucherVersion" Mode="In" Type="Int32" />
+            <Parameter Name="VoucherCode" Mode="In" Type="String" />
+            <Parameter Name="VoucherDiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="VoucherDiscountValue" Mode="In" Type="Decimal" />
+            <Parameter Name="VoucherJSON" Mode="In" Type="String" />
+            <Parameter Name="HistorizedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="HistorizedBy" Mode="In" Type="String" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherLoginRule">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherNotification">
+            <Parameter Name="ID" Mode="In" Type="Guid" />
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+            <Parameter Name="ExternalCode" Mode="In" Type="String" />
+            <Parameter Name="NotificationMessage" Mode="In" Type="String" />
+            <Parameter Name="NotificationStatusID" Mode="In" Type="Int32" />
+            <Parameter Name="NotificationOnUtc" Mode="In" Type="String" />
+            <Parameter Name="UserEmail" Mode="In" Type="String" />
+            <Parameter Name="CreatedOnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="CreatedBy" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherProductFamilyRule">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="ProductFamilyCode" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherPurchaseTypeRule">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="PurchaseTypeCode" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherSalesAreaRule">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="SalesAreaCode" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherUse">
+            <Parameter Name="ID" Mode="In" Type="Guid" />
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="VoucherVersion" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+            <Parameter Name="SalesAreaCode" Mode="In" Type="String" />
+            <Parameter Name="OrderCode" Mode="In" Type="String" />
+            <Parameter Name="DiscountAmount" Mode="In" Type="Decimal" />
+            <Parameter Name="UsedOnUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherValidityRangeRule">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="ValidityBeginUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="ValidityEndUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="InsertOrUpdate_VoucherLoginUseCount">
+            <Parameter Name="ID" Mode="In" Type="Guid" />
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="InsertOrUpdate_VoucherUseCount">
+            <Parameter Name="ID" Mode="In" Type="Guid" />
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Search_Vouchers_Paged" ReturnType="Collection(ArubaVoucherModel.Search_Vouchers_Paged_Result)">
+            <Parameter Name="Code" Mode="In" Type="String" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="ExternalCode" Mode="In" Type="String" />
+            <Parameter Name="VoucherCampaignID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Deleted" Mode="In" Type="Boolean" />
+            <Parameter Name="CreatedFromUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="CreatedToUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="SalesAreaCode" Mode="In" Type="String" />
+            <Parameter Name="ProductFamilyCode" Mode="In" Type="String" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherArticleRule" ReturnType="Collection(ArubaVoucherModel.Select_VoucherArticleRule_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherCompanyRule" ReturnType="Collection(ArubaVoucherModel.Select_VoucherCompanyRule_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherHistory" ReturnType="Collection(ArubaVoucherModel.Select_VoucherHistory_Result)">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherHistory_Version" ReturnType="Collection(ArubaVoucherModel.Select_VoucherHistory_Version_Result)">
+            <Parameter Name="ID" Mode="In" Type="Int32" />
+            <Parameter Name="Version" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherLoginRule" ReturnType="Collection(ArubaVoucherModel.Select_VoucherLoginRule_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherLoginUseCount" ReturnType="Collection(ArubaVoucherModel.Select_VoucherLoginUseCount_Result)">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherNotification" ReturnType="Collection(ArubaVoucherModel.Select_VoucherNotification_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherNotification_By_Username" ReturnType="Collection(ArubaVoucherModel.Select_VoucherNotification_By_Username_Result)">
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherProductFamilyRule" ReturnType="Collection(ArubaVoucherModel.Select_VoucherProductFamilyRule_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherPurchaseTypeRule" ReturnType="Collection(ArubaVoucherModel.Select_VoucherPurchaseTypeRule_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherSalesAreaRule" ReturnType="Collection(ArubaVoucherModel.Select_VoucherSalesAreaRule_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherUseCount" ReturnType="Collection(ArubaVoucherModel.Select_VoucherUseCount_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherUseItems" ReturnType="Collection(ArubaVoucherModel.Select_VoucherUseItems_Result)">
+          <Parameter Name="UseID" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherUses" ReturnType="Collection(ArubaVoucherModel.Select_VoucherUses_Result)">
+          <Parameter Name="ID" Mode="In" Type="Guid" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherValidityRangeRule" ReturnType="Collection(ArubaVoucherModel.Select_VoucherValidityRangeRule_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Update_VoucherNotification">
+            <Parameter Name="ID" Mode="In" Type="Guid" />
+            <Parameter Name="NotificationMessage" Mode="In" Type="String" />
+            <Parameter Name="NotificationStatusID" Mode="In" Type="Int32" />
+            <Parameter Name="NotificationOnUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherUsesByItemCode" ReturnType="Collection(ArubaVoucherModel.Select_VoucherUsesByItemCode_Result)">
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="OrderCode" Mode="In" Type="String" />
+            <Parameter Name="OrderItemCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherCampaign">
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="ExternalCode" Mode="In" Type="String" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherCampaign" ReturnType="Collection(ArubaVoucherModel.Select_VoucherCampaign_Result)">
+          <Parameter Name="CampaignID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherCampaignByDescription" ReturnType="Collection(ArubaVoucherModel.Select_VoucherCampaignByDescription_Result)">
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherCampaigns" ReturnType="Collection(ArubaVoucherModel.Select_VoucherCampaigns_Result)">
+          <Parameter Name="CompanyCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Update_VoucherCampaign">
+            <Parameter Name="ID" Mode="In" Type="Int32" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="ExternalCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Select_VoucherTemplates" ReturnType="Collection(ArubaVoucherModel.USP_Select_VoucherTemplates_Result)">
+          <Parameter Name="CompanyCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Insert_TemplateProductFamilyRule">
+            <Parameter Name="TemplateID" Mode="In" Type="Int32" />
+            <Parameter Name="ProductFamilyCode" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="TemplateProductFamilyRuleID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Select_Template" ReturnType="Collection(ArubaVoucherModel.USP_Select_Template_Result)">
+            <Parameter Name="TemplateID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Update_TemplateProductFamilyRule">
+            <Parameter Name="TemplateProductFamilyRule" Mode="In" Type="Int32" />
+            <Parameter Name="ProductFamilyCode" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Delete_Template">
+            <Parameter Name="TemplateID" Mode="In" Type="Int32" />
+            <Parameter Name="By" Mode="In" Type="String" />
+            <Parameter Name="OnUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Select_TemplateProductFamilyRule" ReturnType="Collection(ArubaVoucherModel.USP_Select_TemplateProductFamilyRule_Result)">
+          <Parameter Name="TemplateID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Search_TemplateVoucher" ReturnType="Collection(Int32)">
+            <Parameter Name="ProductFamiliyCodes" Mode="In" Type="String" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="TemplateValidityUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Delete_TemplateProductFamilyRule">
+          <Parameter Name="TemplateID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Select_Template_FamilyAndValidity" ReturnType="Collection(Int32)">
+            <Parameter Name="FamilyCode" Mode="In" Type="String" />
+            <Parameter Name="ValidityBeginUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="ValidityEndUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Count_Templates_FamilyAndValidity" ReturnType="Collection(Int32)">
+            <Parameter Name="TemplateID" Mode="In" Type="Int32" />
+            <Parameter Name="FamilyCode" Mode="In" Type="String" />
+            <Parameter Name="ValidityBeginUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="ValidityEndUtc" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Search_PromotionalVouchers" ReturnType="Collection(ArubaVoucherModel.USP_Search_PromotionalVouchers_Result)">
+            <Parameter Name="ValidityDateBegin" Mode="In" Type="DateTime" />
+            <Parameter Name="ValidityDateEnd" Mode="In" Type="DateTime" />
+            <Parameter Name="ProductFamilyCode" Mode="In" Type="String" />
+            <Parameter Name="SalesAreaCode" Mode="In" Type="String" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="ArticleID" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherMetadataRule" ReturnType="Collection(ArubaVoucherModel.Select_VoucherMetadataRule_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherMetadataRule">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherMetadataRule">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="MetadataCode" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherUseItem">
+            <Parameter Name="ID" Mode="In" Type="Guid" />
+            <Parameter Name="UseID" Mode="In" Type="Guid" />
+            <Parameter Name="OrderItemCode" Mode="In" Type="String" />
+            <Parameter Name="ArticleCode" Mode="In" Type="String" />
+            <Parameter Name="ProductFamilyCode" Mode="In" Type="String" />
+            <Parameter Name="PurchaseTypeCode" Mode="In" Type="String" />
+            <Parameter Name="IsPromotionalArticle" Mode="In" Type="Boolean" />
+            <Parameter Name="Amount" Mode="In" Type="Decimal" />
+            <Parameter Name="IVA" Mode="In" Type="Decimal" />
+            <Parameter Name="DiscountAmount" Mode="In" Type="Decimal" />
+            <Parameter Name="Applied" Mode="In" Type="Boolean" />
+            <Parameter Name="MetadataItemsJSON" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Select_Voucher_By_Code" ReturnType="Collection(ArubaVoucherModel.Select_Voucher_By_Code_Result)">
+          <Parameter Name="Code" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Select_Voucher_By_ID" ReturnType="Collection(ArubaVoucherModel.Select_Voucher_By_ID_Result)">
+          <Parameter Name="ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Delete_VoucherArticleNotAllowed">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_VoucherArticleNotAllowed">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="ArticleCode" Mode="In" Type="String" />
+            <Parameter Name="Allow" Mode="In" Type="Boolean" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Search_VoucherUses_Paged" ReturnType="Collection(ArubaVoucherModel.Search_VoucherUses_Paged_Result)">
+            <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+            <Parameter Name="VoucherCode" Mode="In" Type="String" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="ExternalCode" Mode="In" Type="String" />
+            <Parameter Name="VoucherCampaignID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="ProductFamilyCode" Mode="In" Type="String" />
+            <Parameter Name="ArticleCode" Mode="In" Type="String" />
+            <Parameter Name="PurchaseTypeCode" Mode="In" Type="String" />
+            <Parameter Name="UsedFromUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="UsedToUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="Username" Mode="In" Type="String" />
+            <Parameter Name="SalesAreaCode" Mode="In" Type="String" />
+            <Parameter Name="OrderCode" Mode="In" Type="String" />
+            <Parameter Name="CurrentPage" Mode="In" Type="Int32" />
+            <Parameter Name="PageSize" Mode="In" Type="Int32" />
+            <Parameter Name="TotRec" Mode="InOut" Type="Int32" />
+            <Parameter Name="MetadataCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherArticleNotAllowed" ReturnType="Collection(ArubaVoucherModel.Select_VoucherArticleNotAllowed_Result)">
+          <Parameter Name="VoucherID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Insert_Voucher">
+            <Parameter Name="Code" Mode="In" Type="String" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="ExternalCode" Mode="In" Type="String" />
+            <Parameter Name="VoucherCampaignID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountArticleCode" Mode="In" Type="String" />
+            <Parameter Name="DiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxDiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="MaxDiscountValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxDiscountThresholdActionID" Mode="In" Type="Int32" />
+            <Parameter Name="MinDiscountedTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="MinDiscountedValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MinDiscountedThresholdActionID" Mode="In" Type="Int32" />
+            <Parameter Name="SameLoginMaxNumberOfUses" Mode="In" Type="Int32" />
+            <Parameter Name="MaxNumberOfUses" Mode="In" Type="Int32" />
+            <Parameter Name="AllowOnlyValidRangeRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyCompanyRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyLoginRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlySalesAreaRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyProductFamilyRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyArticleRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyPurchaseTypeRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowPromotionalArticles" Mode="In" Type="Boolean" />
+            <Parameter Name="OnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="By" Mode="In" Type="String" />
+            <Parameter Name="ID" Mode="InOut" Type="Int32" />
+            <Parameter Name="AllowOnlyMetadataRules" Mode="In" Type="Boolean" />
+            <Parameter Name="ApplyOnlyOnFirstDiscountable" Mode="In" Type="Boolean" />
+            <Parameter Name="MinFilterType" Mode="In" Type="Int32" />
+            <Parameter Name="MinFilterValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxFilterType" Mode="In" Type="Int32" />
+            <Parameter Name="MaxFilterValue" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="Update_Voucher">
+            <Parameter Name="Code" Mode="In" Type="String" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="ExternalCode" Mode="In" Type="String" />
+            <Parameter Name="VoucherCampaignID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountArticleCode" Mode="In" Type="String" />
+            <Parameter Name="DiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxDiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="MaxDiscountValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxDiscountThresholdActionID" Mode="In" Type="Int32" />
+            <Parameter Name="MinDiscountedTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="MinDiscountedValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MinDiscountedThresholdActionID" Mode="In" Type="Int32" />
+            <Parameter Name="SameLoginMaxNumberOfUses" Mode="In" Type="Int32" />
+            <Parameter Name="MaxNumberOfUses" Mode="In" Type="Int32" />
+            <Parameter Name="AllowOnlyValidRangeRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyCompanyRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyLoginRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlySalesAreaRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyProductFamilyRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyArticleRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyPurchaseTypeRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowPromotionalArticles" Mode="In" Type="Boolean" />
+            <Parameter Name="OnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="By" Mode="In" Type="String" />
+            <Parameter Name="ID" Mode="In" Type="Int32" />
+            <Parameter Name="ApplyOnlyOnFirstDiscountable" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyMetadataRules" Mode="In" Type="Boolean" />
+            <Parameter Name="MinFilterType" Mode="In" Type="Int32" />
+            <Parameter Name="MinFilterValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxFilterType" Mode="In" Type="Int32" />
+            <Parameter Name="MaxFilterValue" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Insert_Voucher_and_Template">
+            <Parameter Name="TemplateDescription" Mode="In" Type="String" />
+            <Parameter Name="ValidityBeginUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="ValidityEndUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="CompanyCode" Mode="In" Type="String" />
+            <Parameter Name="Code" Mode="In" Type="String" />
+            <Parameter Name="VoucherDescription" Mode="In" Type="String" />
+            <Parameter Name="ExternalCode" Mode="In" Type="String" />
+            <Parameter Name="VoucherCampaignID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountArticleCode" Mode="In" Type="String" />
+            <Parameter Name="DiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxDiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="MaxDiscountValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxDiscountThresholdActionID" Mode="In" Type="Int32" />
+            <Parameter Name="MinDiscountedTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="MinDiscountedValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MinDiscountedThresholdActionID" Mode="In" Type="Int32" />
+            <Parameter Name="SameLoginMaxNumberOfUses" Mode="In" Type="Int32" />
+            <Parameter Name="MaxNumberOfUses" Mode="In" Type="Int32" />
+            <Parameter Name="AllowOnlyValidRangeRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyCompanyRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyLoginRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlySalesAreaRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyProductFamilyRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyArticleRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyPurchaseTypeRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowPromotionalArticles" Mode="In" Type="Boolean" />
+            <Parameter Name="OnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="By" Mode="In" Type="String" />
+            <Parameter Name="TemplateID" Mode="InOut" Type="Int32" />
+            <Parameter Name="VoucherID" Mode="InOut" Type="Int32" />
+            <Parameter Name="MinFilterType" Mode="In" Type="Int32" />
+            <Parameter Name="MinFilterValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxFilterType" Mode="In" Type="Int32" />
+            <Parameter Name="MaxFilterValue" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="USP_Update_Voucher_and_Template">
+            <Parameter Name="TemplateID" Mode="In" Type="Int32" />
+            <Parameter Name="TemplateDescription" Mode="In" Type="String" />
+            <Parameter Name="ValidityBeginUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="ValidityEndUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="Code" Mode="In" Type="String" />
+            <Parameter Name="VoucherDescription" Mode="In" Type="String" />
+            <Parameter Name="ExternalCode" Mode="In" Type="String" />
+            <Parameter Name="VoucherCampaignID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountArticleCode" Mode="In" Type="String" />
+            <Parameter Name="DiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="DiscountValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxDiscountTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="MaxDiscountValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxDiscountThresholdActionID" Mode="In" Type="Int32" />
+            <Parameter Name="MinDiscountedTypeID" Mode="In" Type="Int32" />
+            <Parameter Name="MinDiscountedValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MinDiscountedThresholdActionID" Mode="In" Type="Int32" />
+            <Parameter Name="SameLoginMaxNumberOfUses" Mode="In" Type="Int32" />
+            <Parameter Name="MaxNumberOfUses" Mode="In" Type="Int32" />
+            <Parameter Name="AllowOnlyValidRangeRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyCompanyRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyLoginRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlySalesAreaRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyProductFamilyRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyArticleRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowOnlyPurchaseTypeRules" Mode="In" Type="Boolean" />
+            <Parameter Name="AllowPromotionalArticles" Mode="In" Type="Boolean" />
+            <Parameter Name="OnUtc" Mode="In" Type="DateTime" />
+            <Parameter Name="By" Mode="In" Type="String" />
+            <Parameter Name="MinFilterType" Mode="In" Type="Int32" />
+            <Parameter Name="MinFilterValue" Mode="In" Type="Decimal" />
+            <Parameter Name="MaxFilterType" Mode="In" Type="Int32" />
+            <Parameter Name="MaxFilterValue" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="Select_VoucherUse_By_OrderCode" ReturnType="Collection(ArubaVoucherModel.Select_VoucherUse_By_OrderCode_Result)">
+            <Parameter Name="orderCode" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_GetVouchersByAnagrafica" ReturnType="Collection(ArubaVoucherModel.USP_GetVouchersByAnagrafica_Result)">
+            <Parameter Name="IDAnagrafica" Mode="In" Type="Int32" />
+            <Parameter Name="IDCurrency" Mode="In" Type="Int32" />
+            <Parameter Name="IDVoucherType" Mode="In" Type="Int32" />
+            <Parameter Name="onlyActive" Mode="In" Type="Boolean" />
+            <Parameter Name="ItemsOnPage" Mode="In" Type="Int32" />
+            <Parameter Name="pageNumber" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="USP_GetVouchersCountByAnagrafica">
+            <Parameter Name="IDAnagrafica" Mode="In" Type="Int32" />
+            <Parameter Name="IDCurrency" Mode="In" Type="Int32" />
+            <Parameter Name="IDVoucherType" Mode="In" Type="Int32" />
+            <Parameter Name="onlyActive" Mode="In" Type="Boolean" />
+            <Parameter Name="vouchersCount" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="Count_VoucherUseItems_GroupBy_Article_Result">
+          <Property Type="String" Name="ArticleCode" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="Count" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Search_Vouchers_Paged_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Code" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Description" Nullable="true" MaxLength="2000" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="ModifiedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="true" MaxLength="100" />
+          <Property Type="Int64" Name="RowNum" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherArticleRule_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ArticleCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherCompanyRule_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherHistory_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="VoucherJSON" Nullable="true" />
+          <Property Type="DateTime" Name="HistorizedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="HistorizedBy" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="VoucherVersion" Nullable="false" />
+          <Property Type="String" Name="VoucherCode" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="VoucherDiscountTypeID" Nullable="false" />
+          <Property Type="Decimal" Name="VoucherDiscountValue" Nullable="false" Precision="9" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherHistory_Version_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="VoucherJSON" Nullable="true" />
+          <Property Type="DateTime" Name="HistorizedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="HistorizedBy" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="VoucherVersion" Nullable="false" />
+          <Property Type="String" Name="VoucherCode" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="VoucherDiscountTypeID" Nullable="false" />
+          <Property Type="Decimal" Name="VoucherDiscountValue" Nullable="false" Precision="9" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherLoginRule_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherLoginUseCount_Result">
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="CurrentNumberOfUses" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherNotification_Result">
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ExternalCode" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="NotificationMessage" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="NotificationStatusID" Nullable="true" />
+          <Property Type="DateTime" Name="NotificationOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="UserEmail" Nullable="true" MaxLength="100" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="false" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherNotification_By_Username_Result">
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Username" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ExternalCode" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="NotificationMessage" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="NotificationStatusID" Nullable="true" />
+          <Property Type="DateTime" Name="NotificationOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="UserEmail" Nullable="true" MaxLength="100" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="false" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherProductFamilyRule_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ProductFamilyCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherPurchaseTypeRule_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="PurchaseTypeCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherSalesAreaRule_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="SalesAreaCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherUseCount_Result">
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="CurrentNumberOfUses" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherUseItems_Result">
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="String" Name="UseID" Nullable="false" MaxLength="36" />
+          <Property Type="String" Name="ArticleCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ProductFamilyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="PurchaseTypeCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="IsPromotionalArticle" Nullable="false" />
+          <Property Type="Decimal" Name="Amount" Nullable="false" Precision="9" Scale="2" />
+          <Property Type="Decimal" Name="IVA" Nullable="false" Precision="9" Scale="2" />
+          <Property Type="Decimal" Name="DiscountAmount" Nullable="true" Precision="9" Scale="2" />
+          <Property Type="Boolean" Name="Applied" Nullable="false" />
+          <Property Type="String" Name="OrderItemCode" Nullable="false" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherUses_Result">
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Username" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="SalesAreaCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="OrderCode" Nullable="false" MaxLength="100" />
+          <Property Type="Decimal" Name="DiscountAmount" Nullable="false" Precision="9" Scale="2" />
+          <Property Type="DateTime" Name="UsedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="VoucherVersion" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherValidityRangeRule_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="DateTime" Name="ValidityBeginUtc" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="ValidityEndUtc" Nullable="false" Precision="23" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherUsesByItemCode_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Code" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="DiscountTypeID" Nullable="false" />
+          <Property Type="Decimal" Name="DiscountValue" Nullable="false" Precision="9" Scale="2" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherVersion" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Username" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="SalesAreaCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="OrderCode" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="UsedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="UseID" Nullable="false" MaxLength="36" />
+          <Property Type="String" Name="ArticleCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ProductFamilyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="PurchaseTypeCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="IsPromotionalArticle" Nullable="false" />
+          <Property Type="Decimal" Name="Amount" Nullable="false" Precision="9" Scale="2" />
+          <Property Type="Decimal" Name="IVA" Nullable="false" Precision="9" Scale="2" />
+          <Property Type="Decimal" Name="DiscountAmount" Nullable="true" Precision="9" Scale="2" />
+          <Property Type="Boolean" Name="Applied" Nullable="false" />
+          <Property Type="String" Name="OrderItemCode" Nullable="false" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherCampaign_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ExternalCode" Nullable="true" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherCampaignByDescription_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ExternalCode" Nullable="true" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherCampaigns_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ExternalCode" Nullable="true" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="USP_Select_VoucherTemplates_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="true" MaxLength="2000" />
+          <Property Type="DateTime" Name="ValidityBeginUtc" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="ValidityEndUtc" Nullable="false" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="USP_Select_Template_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="Description" Nullable="true" MaxLength="2000" />
+          <Property Type="DateTime" Name="ValidityBeginUtc" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="ValidityEndUtc" Nullable="false" Precision="23" />
+          <Property Type="Boolean" Name="Deleted" Nullable="false" />
+          <Property Type="String" Name="DeletedBy" Nullable="true" MaxLength="100" />
+          <Property Type="DateTime" Name="DeletedOnUtc" Nullable="true" Precision="23" />
+        </ComplexType>
+        <ComplexType Name="USP_Select_TemplateProductFamilyRule_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="ProductFamilyCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="USP_Search_PromotionalVouchers_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Code" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="DiscountTypeID" Nullable="false" />
+          <Property Type="Decimal" Name="DiscountValue" Nullable="false" Precision="9" Scale="2" />
+          <Property Type="Int32" Name="MaxNumberOfUses" Nullable="true" />
+          <Property Type="DateTime" Name="ValidityBEGINUtc" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="ValidityENDUtc" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="AllowOnlyProductFamilyRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlySalesAreaRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyArticleRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyCompanyRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyValidRangeRules" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherMetadataRule_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="MetadataCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_Voucher_By_Code_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="Version" Nullable="false" />
+          <Property Type="String" Name="Code" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Description" Nullable="true" MaxLength="2000" />
+          <Property Type="String" Name="ExternalCode" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="VoucherCampaignID" Nullable="true" />
+          <Property Type="Boolean" Name="AllowOnlyValidRangeRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyCompanyRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyLoginRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlySalesAreaRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyProductFamilyRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyArticleRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyPurchaseTypeRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyMetadataRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowPromotionalArticles" Nullable="false" />
+          <Property Type="Boolean" Name="ApplyOnlyOnFirstDiscountable" Nullable="false" />
+          <Property Type="String" Name="DiscountArticleCode" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="DiscountTypeID" Nullable="false" />
+          <Property Type="Decimal" Name="DiscountValue" Nullable="false" Precision="14" Scale="7" />
+          <Property Type="Int32" Name="MaxDiscountTypeID" Nullable="true" />
+          <Property Type="Decimal" Name="MaxDiscountValue" Nullable="true" Precision="9" Scale="2" />
+          <Property Type="Int32" Name="MaxDiscountThresholdActionID" Nullable="true" />
+          <Property Type="Int32" Name="MinDiscountedTypeID" Nullable="true" />
+          <Property Type="Decimal" Name="MinDiscountedValue" Nullable="true" Precision="9" Scale="2" />
+          <Property Type="Int32" Name="MinDiscountedThresholdActionID" Nullable="true" />
+          <Property Type="Int32" Name="SameLoginMaxNumberOfUses" Nullable="true" />
+          <Property Type="Int32" Name="MaxNumberOfUses" Nullable="true" />
+          <Property Type="Boolean" Name="Deleted" Nullable="false" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="ModifiedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="true" MaxLength="100" />
+          <Property Type="DateTime" Name="DeletedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="DeletedBy" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="MinFilterType" Nullable="true" />
+          <Property Type="Decimal" Name="MinFilterValue" Nullable="true" Precision="9" Scale="2" />
+          <Property Type="Int32" Name="MaxFilterType" Nullable="true" />
+          <Property Type="Decimal" Name="MaxFilterValue" Nullable="true" Precision="9" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="Select_Voucher_By_ID_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="Version" Nullable="false" />
+          <Property Type="String" Name="Code" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Description" Nullable="true" MaxLength="2000" />
+          <Property Type="String" Name="ExternalCode" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="VoucherCampaignID" Nullable="true" />
+          <Property Type="Boolean" Name="AllowOnlyValidRangeRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyCompanyRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyLoginRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlySalesAreaRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyProductFamilyRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyArticleRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyPurchaseTypeRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowOnlyMetadataRules" Nullable="false" />
+          <Property Type="Boolean" Name="AllowPromotionalArticles" Nullable="false" />
+          <Property Type="Boolean" Name="ApplyOnlyOnFirstDiscountable" Nullable="false" />
+          <Property Type="String" Name="DiscountArticleCode" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="DiscountTypeID" Nullable="false" />
+          <Property Type="Decimal" Name="DiscountValue" Nullable="false" Precision="14" Scale="7" />
+          <Property Type="Int32" Name="MaxDiscountTypeID" Nullable="true" />
+          <Property Type="Decimal" Name="MaxDiscountValue" Nullable="true" Precision="9" Scale="2" />
+          <Property Type="Int32" Name="MaxDiscountThresholdActionID" Nullable="true" />
+          <Property Type="Int32" Name="MinDiscountedTypeID" Nullable="true" />
+          <Property Type="Decimal" Name="MinDiscountedValue" Nullable="true" Precision="9" Scale="2" />
+          <Property Type="Int32" Name="MinDiscountedThresholdActionID" Nullable="true" />
+          <Property Type="Int32" Name="SameLoginMaxNumberOfUses" Nullable="true" />
+          <Property Type="Int32" Name="MaxNumberOfUses" Nullable="true" />
+          <Property Type="Boolean" Name="Deleted" Nullable="false" />
+          <Property Type="DateTime" Name="CreatedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CreatedBy" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="ModifiedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="ModifiedBy" Nullable="true" MaxLength="100" />
+          <Property Type="DateTime" Name="DeletedOnUtc" Nullable="true" Precision="23" />
+          <Property Type="String" Name="DeletedBy" Nullable="true" MaxLength="100" />
+          <Property Type="Int32" Name="MinFilterType" Nullable="true" />
+          <Property Type="Decimal" Name="MinFilterValue" Nullable="true" Precision="9" Scale="2" />
+          <Property Type="Int32" Name="MaxFilterType" Nullable="true" />
+          <Property Type="Decimal" Name="MaxFilterValue" Nullable="true" Precision="9" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="Search_VoucherUses_Paged_Result">
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="VoucherCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Username" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="OrderCode" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="UsedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="String" Name="SalesAreaCode" Nullable="false" MaxLength="100" />
+          <Property Type="Decimal" Name="DiscountAmount" Nullable="false" Precision="9" Scale="2" />
+          <Property Type="Int64" Name="RowNum" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherArticleNotAllowed_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="ArticleCode" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Allow" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Select_VoucherUse_By_OrderCode_Result">
+          <Property Type="Guid" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="VoucherID" Nullable="false" />
+          <Property Type="String" Name="CompanyCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Username" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="SalesAreaCode" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="OrderCode" Nullable="false" MaxLength="100" />
+          <Property Type="Decimal" Name="DiscountAmount" Nullable="false" Precision="9" Scale="2" />
+          <Property Type="DateTime" Name="UsedOnUtc" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="VoucherVersion" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="USP_GetVouchersByAnagrafica_Result">
+          <Property Type="String" Name="VoucherKey" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Description" Nullable="false" />
+          <Property Type="String" Name="Url" Nullable="false" MaxLength="255" />
+          <Property Type="Int32" Name="VoucherType" Nullable="false" />
+          <Property Type="Int32" Name="Currency" Nullable="false" />
+          <Property Type="Decimal" Name="Price" Nullable="true" Precision="22" Scale="7" />
+          <Property Type="Int32" Name="DiscountTypeID" Nullable="false" />
+          <Property Type="DateTime" Name="SentDate" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="DutyDuration" Nullable="false" />
+          <Property Type="Int32" Name="VoucherStatusID" Nullable="false" />
+          <Property Type="DateTime" Name="ValidityEndUtc" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="ExpirationDate" Nullable="true" Precision="23" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ArubaVoucherModelStoreContainer" CdmEntityContainer="ArubaVoucherEntities" >
+          <FunctionImportMapping FunctionImportName="Count_VoucherUseItems_GroupBy_Article" FunctionName="ArubaVoucherModel.Store.Count_VoucherUseItems_GroupBy_Article">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Count_VoucherUseItems_GroupBy_Article_Result">
+                <ScalarProperty Name="ArticleCode" ColumnName="ArticleCode" />
+                <ScalarProperty Name="Count" ColumnName="Count" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Count_VoucherUses" FunctionName="ArubaVoucherModel.Store.Count_VoucherUses" />
+          <FunctionImportMapping FunctionImportName="Delete_Voucher" FunctionName="ArubaVoucherModel.Store.Delete_Voucher" />
+          <FunctionImportMapping FunctionImportName="Delete_VoucherArticleRule" FunctionName="ArubaVoucherModel.Store.Delete_VoucherArticleRule" />
+          <FunctionImportMapping FunctionImportName="Delete_VoucherCompanyRule" FunctionName="ArubaVoucherModel.Store.Delete_VoucherCompanyRule" />
+          <FunctionImportMapping FunctionImportName="Delete_VoucherLoginRule" FunctionName="ArubaVoucherModel.Store.Delete_VoucherLoginRule" />
+          <FunctionImportMapping FunctionImportName="Delete_VoucherProductFamilyRule" FunctionName="ArubaVoucherModel.Store.Delete_VoucherProductFamilyRule" />
+          <FunctionImportMapping FunctionImportName="Delete_VoucherPurchaseTypeRule" FunctionName="ArubaVoucherModel.Store.Delete_VoucherPurchaseTypeRule" />
+          <FunctionImportMapping FunctionImportName="Delete_VoucherSalesAreaRule" FunctionName="ArubaVoucherModel.Store.Delete_VoucherSalesAreaRule" />
+          <FunctionImportMapping FunctionImportName="Delete_VoucherUse" FunctionName="ArubaVoucherModel.Store.Delete_VoucherUse" />
+          <FunctionImportMapping FunctionImportName="Delete_VoucherUseItem" FunctionName="ArubaVoucherModel.Store.Delete_VoucherUseItem" />
+          <FunctionImportMapping FunctionImportName="Delete_VoucherValidityRangeRule" FunctionName="ArubaVoucherModel.Store.Delete_VoucherValidityRangeRule" />
+          <FunctionImportMapping FunctionImportName="DeleteOrUpdate_VoucherLoginUseCount" FunctionName="ArubaVoucherModel.Store.DeleteOrUpdate_VoucherLoginUseCount" />
+          <FunctionImportMapping FunctionImportName="DeleteOrUpdate_VoucherUseCount" FunctionName="ArubaVoucherModel.Store.DeleteOrUpdate_VoucherUseCount" />
+          <FunctionImportMapping FunctionImportName="Get_VoucherUsedOnUtc_Max" FunctionName="ArubaVoucherModel.Store.Get_VoucherUsedOnUtc_Max" />
+          <FunctionImportMapping FunctionImportName="Get_VoucherUsedOnUtc_Min" FunctionName="ArubaVoucherModel.Store.Get_VoucherUsedOnUtc_Min" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherArticleRule" FunctionName="ArubaVoucherModel.Store.Insert_VoucherArticleRule" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherCompanyRule" FunctionName="ArubaVoucherModel.Store.Insert_VoucherCompanyRule" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherHistory" FunctionName="ArubaVoucherModel.Store.Insert_VoucherHistory" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherLoginRule" FunctionName="ArubaVoucherModel.Store.Insert_VoucherLoginRule" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherNotification" FunctionName="ArubaVoucherModel.Store.Insert_VoucherNotification" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherProductFamilyRule" FunctionName="ArubaVoucherModel.Store.Insert_VoucherProductFamilyRule" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherPurchaseTypeRule" FunctionName="ArubaVoucherModel.Store.Insert_VoucherPurchaseTypeRule" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherSalesAreaRule" FunctionName="ArubaVoucherModel.Store.Insert_VoucherSalesAreaRule" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherUse" FunctionName="ArubaVoucherModel.Store.Insert_VoucherUse" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherValidityRangeRule" FunctionName="ArubaVoucherModel.Store.Insert_VoucherValidityRangeRule" />
+          <FunctionImportMapping FunctionImportName="InsertOrUpdate_VoucherLoginUseCount" FunctionName="ArubaVoucherModel.Store.InsertOrUpdate_VoucherLoginUseCount" />
+          <FunctionImportMapping FunctionImportName="InsertOrUpdate_VoucherUseCount" FunctionName="ArubaVoucherModel.Store.InsertOrUpdate_VoucherUseCount" />
+          <FunctionImportMapping FunctionImportName="Search_Vouchers_Paged" FunctionName="ArubaVoucherModel.Store.Search_Vouchers_Paged">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Search_Vouchers_Paged_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="RowNum" ColumnName="RowNum" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherArticleRule" FunctionName="ArubaVoucherModel.Store.Select_VoucherArticleRule">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherArticleRule_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="ArticleCode" ColumnName="ArticleCode" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherCompanyRule" FunctionName="ArubaVoucherModel.Store.Select_VoucherCompanyRule">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherCompanyRule_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherHistory" FunctionName="ArubaVoucherModel.Store.Select_VoucherHistory">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherHistory_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="VoucherJSON" ColumnName="VoucherJSON" />
+                <ScalarProperty Name="HistorizedOnUtc" ColumnName="HistorizedOnUtc" />
+                <ScalarProperty Name="HistorizedBy" ColumnName="HistorizedBy" />
+                <ScalarProperty Name="VoucherVersion" ColumnName="VoucherVersion" />
+                <ScalarProperty Name="VoucherCode" ColumnName="VoucherCode" />
+                <ScalarProperty Name="VoucherDiscountTypeID" ColumnName="VoucherDiscountTypeID" />
+                <ScalarProperty Name="VoucherDiscountValue" ColumnName="VoucherDiscountValue" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherHistory_Version" FunctionName="ArubaVoucherModel.Store.Select_VoucherHistory_Version">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherHistory_Version_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="VoucherJSON" ColumnName="VoucherJSON" />
+                <ScalarProperty Name="HistorizedOnUtc" ColumnName="HistorizedOnUtc" />
+                <ScalarProperty Name="HistorizedBy" ColumnName="HistorizedBy" />
+                <ScalarProperty Name="VoucherVersion" ColumnName="VoucherVersion" />
+                <ScalarProperty Name="VoucherCode" ColumnName="VoucherCode" />
+                <ScalarProperty Name="VoucherDiscountTypeID" ColumnName="VoucherDiscountTypeID" />
+                <ScalarProperty Name="VoucherDiscountValue" ColumnName="VoucherDiscountValue" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherLoginRule" FunctionName="ArubaVoucherModel.Store.Select_VoucherLoginRule">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherLoginRule_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherLoginUseCount" FunctionName="ArubaVoucherModel.Store.Select_VoucherLoginUseCount">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherLoginUseCount_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="CurrentNumberOfUses" ColumnName="CurrentNumberOfUses" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherNotification" FunctionName="ArubaVoucherModel.Store.Select_VoucherNotification">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherNotification_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="ExternalCode" ColumnName="ExternalCode" />
+                <ScalarProperty Name="NotificationMessage" ColumnName="NotificationMessage" />
+                <ScalarProperty Name="NotificationStatusID" ColumnName="NotificationStatusID" />
+                <ScalarProperty Name="NotificationOnUtc" ColumnName="NotificationOnUtc" />
+                <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherNotification_By_Username" FunctionName="ArubaVoucherModel.Store.Select_VoucherNotification_By_Username">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherNotification_By_Username_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="ExternalCode" ColumnName="ExternalCode" />
+                <ScalarProperty Name="NotificationMessage" ColumnName="NotificationMessage" />
+                <ScalarProperty Name="NotificationStatusID" ColumnName="NotificationStatusID" />
+                <ScalarProperty Name="NotificationOnUtc" ColumnName="NotificationOnUtc" />
+                <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherProductFamilyRule" FunctionName="ArubaVoucherModel.Store.Select_VoucherProductFamilyRule">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherProductFamilyRule_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="ProductFamilyCode" ColumnName="ProductFamilyCode" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherPurchaseTypeRule" FunctionName="ArubaVoucherModel.Store.Select_VoucherPurchaseTypeRule">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherPurchaseTypeRule_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="PurchaseTypeCode" ColumnName="PurchaseTypeCode" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherSalesAreaRule" FunctionName="ArubaVoucherModel.Store.Select_VoucherSalesAreaRule">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherSalesAreaRule_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="SalesAreaCode" ColumnName="SalesAreaCode" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherUseCount" FunctionName="ArubaVoucherModel.Store.Select_VoucherUseCount">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherUseCount_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CurrentNumberOfUses" ColumnName="CurrentNumberOfUses" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherUseItems" FunctionName="ArubaVoucherModel.Store.Select_VoucherUseItems">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherUseItems_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="UseID" ColumnName="UseID" />
+                <ScalarProperty Name="ArticleCode" ColumnName="ArticleCode" />
+                <ScalarProperty Name="ProductFamilyCode" ColumnName="ProductFamilyCode" />
+                <ScalarProperty Name="PurchaseTypeCode" ColumnName="PurchaseTypeCode" />
+                <ScalarProperty Name="IsPromotionalArticle" ColumnName="IsPromotionalArticle" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="IVA" ColumnName="IVA" />
+                <ScalarProperty Name="DiscountAmount" ColumnName="DiscountAmount" />
+                <ScalarProperty Name="Applied" ColumnName="Applied" />
+                <ScalarProperty Name="OrderItemCode" ColumnName="OrderItemCode" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherUses" FunctionName="ArubaVoucherModel.Store.Select_VoucherUses">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherUses_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="SalesAreaCode" ColumnName="SalesAreaCode" />
+                <ScalarProperty Name="OrderCode" ColumnName="OrderCode" />
+                <ScalarProperty Name="DiscountAmount" ColumnName="DiscountAmount" />
+                <ScalarProperty Name="UsedOnUtc" ColumnName="UsedOnUtc" />
+                <ScalarProperty Name="VoucherVersion" ColumnName="VoucherVersion" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherValidityRangeRule" FunctionName="ArubaVoucherModel.Store.Select_VoucherValidityRangeRule">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherValidityRangeRule_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="ValidityBeginUtc" ColumnName="ValidityBeginUtc" />
+                <ScalarProperty Name="ValidityEndUtc" ColumnName="ValidityEndUtc" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Update_VoucherNotification" FunctionName="ArubaVoucherModel.Store.Update_VoucherNotification" />
+          <FunctionImportMapping FunctionImportName="Select_VoucherUsesByItemCode" FunctionName="ArubaVoucherModel.Store.Select_VoucherUsesByItemCode">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherUsesByItemCode_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="DiscountTypeID" ColumnName="DiscountTypeID" />
+                <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="VoucherVersion" ColumnName="VoucherVersion" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="SalesAreaCode" ColumnName="SalesAreaCode" />
+                <ScalarProperty Name="OrderCode" ColumnName="OrderCode" />
+                <ScalarProperty Name="UsedOnUtc" ColumnName="UsedOnUtc" />
+                <ScalarProperty Name="UseID" ColumnName="UseID" />
+                <ScalarProperty Name="ArticleCode" ColumnName="ArticleCode" />
+                <ScalarProperty Name="ProductFamilyCode" ColumnName="ProductFamilyCode" />
+                <ScalarProperty Name="PurchaseTypeCode" ColumnName="PurchaseTypeCode" />
+                <ScalarProperty Name="IsPromotionalArticle" ColumnName="IsPromotionalArticle" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="IVA" ColumnName="IVA" />
+                <ScalarProperty Name="DiscountAmount" ColumnName="DiscountAmount" />
+                <ScalarProperty Name="Applied" ColumnName="Applied" />
+                <ScalarProperty Name="OrderItemCode" ColumnName="OrderItemCode" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Insert_VoucherCampaign" FunctionName="ArubaVoucherModel.Store.Insert_VoucherCampaign" />
+          <FunctionImportMapping FunctionImportName="Select_VoucherCampaign" FunctionName="ArubaVoucherModel.Store.Select_VoucherCampaign">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherCampaign_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ExternalCode" ColumnName="ExternalCode" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherCampaignByDescription" FunctionName="ArubaVoucherModel.Store.Select_VoucherCampaignByDescription">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherCampaignByDescription_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ExternalCode" ColumnName="ExternalCode" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherCampaigns" FunctionName="ArubaVoucherModel.Store.Select_VoucherCampaigns">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherCampaigns_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ExternalCode" ColumnName="ExternalCode" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Update_VoucherCampaign" FunctionName="ArubaVoucherModel.Store.Update_VoucherCampaign" />
+          <FunctionImportMapping FunctionImportName="USP_Select_VoucherTemplates" FunctionName="ArubaVoucherModel.Store.USP_Select_VoucherTemplates">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.USP_Select_VoucherTemplates_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ValidityBeginUtc" ColumnName="ValidityBeginUtc" />
+                <ScalarProperty Name="ValidityEndUtc" ColumnName="ValidityEndUtc" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Insert_TemplateProductFamilyRule" FunctionName="ArubaVoucherModel.Store.USP_Insert_TemplateProductFamilyRule" />
+          <FunctionImportMapping FunctionImportName="USP_Select_Template" FunctionName="ArubaVoucherModel.Store.USP_Select_Template">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.USP_Select_Template_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ValidityBeginUtc" ColumnName="ValidityBeginUtc" />
+                <ScalarProperty Name="ValidityEndUtc" ColumnName="ValidityEndUtc" />
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+                <ScalarProperty Name="DeletedBy" ColumnName="DeletedBy" />
+                <ScalarProperty Name="DeletedOnUtc" ColumnName="DeletedOnUtc" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Update_TemplateProductFamilyRule" FunctionName="ArubaVoucherModel.Store.USP_Update_TemplateProductFamilyRule" />
+          <FunctionImportMapping FunctionImportName="USP_Delete_Template" FunctionName="ArubaVoucherModel.Store.USP_Delete_Template" />
+          <FunctionImportMapping FunctionImportName="USP_Select_TemplateProductFamilyRule" FunctionName="ArubaVoucherModel.Store.USP_Select_TemplateProductFamilyRule">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.USP_Select_TemplateProductFamilyRule_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ProductFamilyCode" ColumnName="ProductFamilyCode" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_Search_TemplateVoucher" FunctionName="ArubaVoucherModel.Store.USP_Search_TemplateVoucher" />
+          <FunctionImportMapping FunctionImportName="USP_Delete_TemplateProductFamilyRule" FunctionName="ArubaVoucherModel.Store.USP_Delete_TemplateProductFamilyRule" />
+          <FunctionImportMapping FunctionImportName="USP_Count_Templates_FamilyAndValidity" FunctionName="ArubaVoucherModel.Store.USP_Count_Templates_FamilyAndValidity" />
+          <FunctionImportMapping FunctionImportName="USP_Search_PromotionalVouchers" FunctionName="ArubaVoucherModel.Store.USP_Search_PromotionalVouchers">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.USP_Search_PromotionalVouchers_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="DiscountTypeID" ColumnName="DiscountTypeID" />
+                <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+                <ScalarProperty Name="MaxNumberOfUses" ColumnName="MaxNumberOfUses" />
+                <ScalarProperty Name="ValidityBEGINUtc" ColumnName="ValidityBEGINUtc" />
+                <ScalarProperty Name="ValidityENDUtc" ColumnName="ValidityENDUtc" />
+                <ScalarProperty Name="AllowOnlyProductFamilyRules" ColumnName="AllowOnlyProductFamilyRules" />
+                <ScalarProperty Name="AllowOnlySalesAreaRules" ColumnName="AllowOnlySalesAreaRules" />
+                <ScalarProperty Name="AllowOnlyArticleRules" ColumnName="AllowOnlyArticleRules" />
+                <ScalarProperty Name="AllowOnlyCompanyRules" ColumnName="AllowOnlyCompanyRules" />
+                <ScalarProperty Name="AllowOnlyValidRangeRules" ColumnName="AllowOnlyValidRangeRules" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherMetadataRule" FunctionName="ArubaVoucherModel.Store.Select_VoucherMetadataRule">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherMetadataRule_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="MetadataCode" ColumnName="MetadataCode" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Delete_VoucherMetadataRule" FunctionName="ArubaVoucherModel.Store.Delete_VoucherMetadataRule" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherMetadataRule" FunctionName="ArubaVoucherModel.Store.Insert_VoucherMetadataRule" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherUseItem" FunctionName="ArubaVoucherModel.Store.Insert_VoucherUseItem" />
+          <FunctionImportMapping FunctionImportName="Select_Voucher_By_Code" FunctionName="ArubaVoucherModel.Store.Select_Voucher_By_Code">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_Voucher_By_Code_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Version" ColumnName="Version" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ExternalCode" ColumnName="ExternalCode" />
+                <ScalarProperty Name="VoucherCampaignID" ColumnName="VoucherCampaignID" />
+                <ScalarProperty Name="AllowOnlyValidRangeRules" ColumnName="AllowOnlyValidRangeRules" />
+                <ScalarProperty Name="AllowOnlyCompanyRules" ColumnName="AllowOnlyCompanyRules" />
+                <ScalarProperty Name="AllowOnlyLoginRules" ColumnName="AllowOnlyLoginRules" />
+                <ScalarProperty Name="AllowOnlySalesAreaRules" ColumnName="AllowOnlySalesAreaRules" />
+                <ScalarProperty Name="AllowOnlyProductFamilyRules" ColumnName="AllowOnlyProductFamilyRules" />
+                <ScalarProperty Name="AllowOnlyArticleRules" ColumnName="AllowOnlyArticleRules" />
+                <ScalarProperty Name="AllowOnlyPurchaseTypeRules" ColumnName="AllowOnlyPurchaseTypeRules" />
+                <ScalarProperty Name="AllowOnlyMetadataRules" ColumnName="AllowOnlyMetadataRules" />
+                <ScalarProperty Name="AllowPromotionalArticles" ColumnName="AllowPromotionalArticles" />
+                <ScalarProperty Name="ApplyOnlyOnFirstDiscountable" ColumnName="ApplyOnlyOnFirstDiscountable" />
+                <ScalarProperty Name="DiscountArticleCode" ColumnName="DiscountArticleCode" />
+                <ScalarProperty Name="DiscountTypeID" ColumnName="DiscountTypeID" />
+                <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+                <ScalarProperty Name="MaxDiscountTypeID" ColumnName="MaxDiscountTypeID" />
+                <ScalarProperty Name="MaxDiscountValue" ColumnName="MaxDiscountValue" />
+                <ScalarProperty Name="MaxDiscountThresholdActionID" ColumnName="MaxDiscountThresholdActionID" />
+                <ScalarProperty Name="MinDiscountedTypeID" ColumnName="MinDiscountedTypeID" />
+                <ScalarProperty Name="MinDiscountedValue" ColumnName="MinDiscountedValue" />
+                <ScalarProperty Name="MinDiscountedThresholdActionID" ColumnName="MinDiscountedThresholdActionID" />
+                <ScalarProperty Name="SameLoginMaxNumberOfUses" ColumnName="SameLoginMaxNumberOfUses" />
+                <ScalarProperty Name="MaxNumberOfUses" ColumnName="MaxNumberOfUses" />
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="DeletedOnUtc" ColumnName="DeletedOnUtc" />
+                <ScalarProperty Name="DeletedBy" ColumnName="DeletedBy" />
+                <ScalarProperty Name="MinFilterType" ColumnName="MinFilterType" />
+                <ScalarProperty Name="MinFilterValue" ColumnName="MinFilterValue" />
+                <ScalarProperty Name="MaxFilterType" ColumnName="MaxFilterType" />
+                <ScalarProperty Name="MaxFilterValue" ColumnName="MaxFilterValue" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_Voucher_By_ID" FunctionName="ArubaVoucherModel.Store.Select_Voucher_By_ID">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_Voucher_By_ID_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Version" ColumnName="Version" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ExternalCode" ColumnName="ExternalCode" />
+                <ScalarProperty Name="VoucherCampaignID" ColumnName="VoucherCampaignID" />
+                <ScalarProperty Name="AllowOnlyValidRangeRules" ColumnName="AllowOnlyValidRangeRules" />
+                <ScalarProperty Name="AllowOnlyCompanyRules" ColumnName="AllowOnlyCompanyRules" />
+                <ScalarProperty Name="AllowOnlyLoginRules" ColumnName="AllowOnlyLoginRules" />
+                <ScalarProperty Name="AllowOnlySalesAreaRules" ColumnName="AllowOnlySalesAreaRules" />
+                <ScalarProperty Name="AllowOnlyProductFamilyRules" ColumnName="AllowOnlyProductFamilyRules" />
+                <ScalarProperty Name="AllowOnlyArticleRules" ColumnName="AllowOnlyArticleRules" />
+                <ScalarProperty Name="AllowOnlyPurchaseTypeRules" ColumnName="AllowOnlyPurchaseTypeRules" />
+                <ScalarProperty Name="AllowOnlyMetadataRules" ColumnName="AllowOnlyMetadataRules" />
+                <ScalarProperty Name="AllowPromotionalArticles" ColumnName="AllowPromotionalArticles" />
+                <ScalarProperty Name="ApplyOnlyOnFirstDiscountable" ColumnName="ApplyOnlyOnFirstDiscountable" />
+                <ScalarProperty Name="DiscountArticleCode" ColumnName="DiscountArticleCode" />
+                <ScalarProperty Name="DiscountTypeID" ColumnName="DiscountTypeID" />
+                <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+                <ScalarProperty Name="MaxDiscountTypeID" ColumnName="MaxDiscountTypeID" />
+                <ScalarProperty Name="MaxDiscountValue" ColumnName="MaxDiscountValue" />
+                <ScalarProperty Name="MaxDiscountThresholdActionID" ColumnName="MaxDiscountThresholdActionID" />
+                <ScalarProperty Name="MinDiscountedTypeID" ColumnName="MinDiscountedTypeID" />
+                <ScalarProperty Name="MinDiscountedValue" ColumnName="MinDiscountedValue" />
+                <ScalarProperty Name="MinDiscountedThresholdActionID" ColumnName="MinDiscountedThresholdActionID" />
+                <ScalarProperty Name="SameLoginMaxNumberOfUses" ColumnName="SameLoginMaxNumberOfUses" />
+                <ScalarProperty Name="MaxNumberOfUses" ColumnName="MaxNumberOfUses" />
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ModifiedOnUtc" ColumnName="ModifiedOnUtc" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="DeletedOnUtc" ColumnName="DeletedOnUtc" />
+                <ScalarProperty Name="DeletedBy" ColumnName="DeletedBy" />
+                <ScalarProperty Name="MinFilterType" ColumnName="MinFilterType" />
+                <ScalarProperty Name="MinFilterValue" ColumnName="MinFilterValue" />
+                <ScalarProperty Name="MaxFilterType" ColumnName="MaxFilterType" />
+                <ScalarProperty Name="MaxFilterValue" ColumnName="MaxFilterValue" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Delete_VoucherArticleNotAllowed" FunctionName="ArubaVoucherModel.Store.Delete_VoucherArticleNotAllowed" />
+          <FunctionImportMapping FunctionImportName="Insert_VoucherArticleNotAllowed" FunctionName="ArubaVoucherModel.Store.Insert_VoucherArticleNotAllowed" />
+          <FunctionImportMapping FunctionImportName="Search_VoucherUses_Paged" FunctionName="ArubaVoucherModel.Store.Search_VoucherUses_Paged">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Search_VoucherUses_Paged_Result">
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="VoucherCode" ColumnName="VoucherCode" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="OrderCode" ColumnName="OrderCode" />
+                <ScalarProperty Name="UsedOnUtc" ColumnName="UsedOnUtc" />
+                <ScalarProperty Name="SalesAreaCode" ColumnName="SalesAreaCode" />
+                <ScalarProperty Name="DiscountAmount" ColumnName="DiscountAmount" />
+                <ScalarProperty Name="RowNum" ColumnName="RowNum" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Select_VoucherArticleNotAllowed" FunctionName="ArubaVoucherModel.Store.Select_VoucherArticleNotAllowed">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherArticleNotAllowed_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="ArticleCode" ColumnName="ArticleCode" />
+                <ScalarProperty Name="Allow" ColumnName="Allow" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Insert_Voucher" FunctionName="ArubaVoucherModel.Store.Insert_Voucher" />
+          <FunctionImportMapping FunctionImportName="Update_Voucher" FunctionName="ArubaVoucherModel.Store.Update_Voucher" />
+          <FunctionImportMapping FunctionImportName="USP_Insert_Voucher_and_Template" FunctionName="ArubaVoucherModel.Store.USP_Insert_Voucher_and_Template" />
+          <FunctionImportMapping FunctionImportName="USP_Update_Voucher_and_Template" FunctionName="ArubaVoucherModel.Store.USP_Update_Voucher_and_Template" />
+          <FunctionImportMapping FunctionImportName="Select_VoucherUse_By_OrderCode" FunctionName="ArubaVoucherModel.Store.Select_VoucherUse_By_OrderCode">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.Select_VoucherUse_By_OrderCode_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="VoucherID" ColumnName="VoucherID" />
+                <ScalarProperty Name="CompanyCode" ColumnName="CompanyCode" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="SalesAreaCode" ColumnName="SalesAreaCode" />
+                <ScalarProperty Name="OrderCode" ColumnName="OrderCode" />
+                <ScalarProperty Name="DiscountAmount" ColumnName="DiscountAmount" />
+                <ScalarProperty Name="UsedOnUtc" ColumnName="UsedOnUtc" />
+                <ScalarProperty Name="VoucherVersion" ColumnName="VoucherVersion" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_GetVouchersByAnagrafica" FunctionName="ArubaVoucherModel.Store.USP_GetVouchersByAnagrafica">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ArubaVoucherModel.USP_GetVouchersByAnagrafica_Result">
+                <ScalarProperty Name="VoucherKey" ColumnName="VoucherKey" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+                <ScalarProperty Name="VoucherType" ColumnName="VoucherType" />
+                <ScalarProperty Name="Currency" ColumnName="Currency" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="DiscountTypeID" ColumnName="DiscountTypeID" />
+                <ScalarProperty Name="SentDate" ColumnName="SentDate" />
+                <ScalarProperty Name="DutyDuration" ColumnName="DutyDuration" />
+                <ScalarProperty Name="VoucherStatusID" ColumnName="VoucherStatusID" />
+                <ScalarProperty Name="ValidityEndUtc" ColumnName="ValidityEndUtc" />
+                <ScalarProperty Name="ExpirationDate" ColumnName="ExpirationDate" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_GetVouchersCountByAnagrafica" FunctionName="ArubaVoucherModel.Store.USP_GetVouchersCountByAnagrafica" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

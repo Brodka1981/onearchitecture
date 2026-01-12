@@ -1,0 +1,3102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsCommon.Business.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd10" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdmin.svc?xsd=xsd15" namespace="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" />
+  <xs:complexType name="GetserviceStatusRequest">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ServiceType" nillable="true" type="q1:ArrayOfServiceTypes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetserviceStatusRequest" nillable="true" type="tns:GetserviceStatusRequest" />
+  <xs:complexType name="PrivateCloudFilter">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DatacenterID" nillable="true" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="PrivateCloudStatus" nillable="true" type="q2:PrivateCloudInstanceStatus" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PrivateCloudFilter" nillable="true" type="tns:PrivateCloudFilter" />
+  <xs:complexType name="ArrayOfPrivateCloud">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PrivateCloud" nillable="true" type="tns:PrivateCloud" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPrivateCloud" nillable="true" type="tns:ArrayOfPrivateCloud" />
+  <xs:complexType name="PrivateCloud">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="Cpus" nillable="true" type="q3:ArrayOfCPUEntity" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="Disks" nillable="true" type="q4:ArrayOfDiskEntity" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="Ip" nillable="true" type="q5:IPEntity" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrivateCloudID" type="xs:int" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="Ram" nillable="true" type="q6:RAMEntity" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Status" type="q7:PrivateCloudInstanceStatus" />
+      <xs:element minOccurs="0" name="TelephoneNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="URL" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities.PrivateCloud" minOccurs="0" name="Vlan" nillable="true" type="q8:VLanEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PrivateCloud" nillable="true" type="tns:PrivateCloud" />
+  <xs:complexType name="ArrayOfCloudResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudResource" nillable="true" type="tns:CloudResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudResource" nillable="true" type="tns:ArrayOfCloudResource" />
+  <xs:complexType name="CloudResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudResource" nillable="true" type="tns:CloudResource" />
+  <xs:simpleType name="BillingType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UnaTantum">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Orario">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="CalendarMonth">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Monthly">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="TwoMonthly">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ThreeMonthly">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="FourMonthly">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="HalfYearly">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Yearly">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="BillingType" nillable="true" type="tns:BillingType" />
+  <xs:complexType name="CloudBackupAccounts">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccounts" nillable="true" type="tns:ArrayOfCloudBackupAccount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupAccounts" nillable="true" type="tns:CloudBackupAccounts" />
+  <xs:complexType name="ArrayOfCloudBackupAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudBackupAccount" nillable="true" type="tns:CloudBackupAccount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudBackupAccount" nillable="true" type="tns:ArrayOfCloudBackupAccount" />
+  <xs:complexType name="CloudBackupAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccountStatus" type="tns:CloudBackupAccountStatus" />
+      <xs:element minOccurs="0" name="BackupPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="CloudBackupAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="CloudBackupPricingType" nillable="true" type="tns:CloudBackupPricingType" />
+      <xs:element minOccurs="0" name="CloudBackupResources" nillable="true" type="tns:ArrayOfCloudBackupResource" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreatingDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EvaultName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EvaultUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OverLimitBehavior" type="tns:CloudBackupAccountOverLimitBehavior" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RedirectorAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="RenewalDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ServerAgentsNumber" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalStorage" type="xs:int" />
+      <xs:element minOccurs="0" name="UsedStorage" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WebCCUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WebCCUserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupAccount" nillable="true" type="tns:CloudBackupAccount" />
+  <xs:simpleType name="CloudBackupAccountStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Undefined" />
+      <xs:enumeration value="Active" />
+      <xs:enumeration value="Suspended" />
+      <xs:enumeration value="Disabled" />
+      <xs:enumeration value="Deleted" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CloudBackupAccountStatus" nillable="true" type="tns:CloudBackupAccountStatus" />
+  <xs:complexType name="CloudBackupPricingType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Available" type="xs:boolean" />
+      <xs:element minOccurs="0" name="BackupPricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="CloudBackupResources" nillable="true" type="tns:ArrayOfCloudBackupResource" />
+      <xs:element minOccurs="0" name="CreationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PricingTypeDescriptions" nillable="true" type="tns:ArrayOfCloudBackupPricingTypeDescription" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="RenewPriority" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TypeCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupPricingType" nillable="true" type="tns:CloudBackupPricingType" />
+  <xs:complexType name="ArrayOfCloudBackupResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudBackupResource" nillable="true" type="tns:CloudBackupResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudBackupResource" nillable="true" type="tns:ArrayOfCloudBackupResource" />
+  <xs:complexType name="CloudBackupResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Limit" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="LimitPeriod" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RateQuantity" type="xs:long" />
+      <xs:element minOccurs="0" name="ResourceType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceTypeId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Unit" type="xs:int" />
+      <xs:element minOccurs="0" name="UsedLimitQuantity" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupResource" nillable="true" type="tns:CloudBackupResource" />
+  <xs:complexType name="ArrayOfCloudBackupPricingTypeDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudBackupPricingTypeDescription" nillable="true" type="tns:CloudBackupPricingTypeDescription" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudBackupPricingTypeDescription" nillable="true" type="tns:ArrayOfCloudBackupPricingTypeDescription" />
+  <xs:complexType name="CloudBackupPricingTypeDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudBackupPricingTypeDescriptionID" type="xs:int" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LanguageCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupPricingTypeDescription" nillable="true" type="tns:CloudBackupPricingTypeDescription" />
+  <xs:simpleType name="CloudBackupAccountOverLimitBehavior">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Rate">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="AutoUpgrade">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Disable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Restrict">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="PayPerUse">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CloudBackupAccountOverLimitBehavior" nillable="true" type="tns:CloudBackupAccountOverLimitBehavior" />
+  <xs:complexType name="CloudBackupPricingTypes">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupPricingTypes" nillable="true" type="tns:ArrayOfCloudBackupPricingType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupPricingTypes" nillable="true" type="tns:CloudBackupPricingTypes" />
+  <xs:complexType name="ArrayOfCloudBackupPricingType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudBackupPricingType" nillable="true" type="tns:CloudBackupPricingType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudBackupPricingType" nillable="true" type="tns:ArrayOfCloudBackupPricingType" />
+  <xs:complexType name="CloudBackupUserSummary">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UsedSpace" type="xs:int" />
+      <xs:element minOccurs="0" name="UserAccountsNumber" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupUserSummary" nillable="true" type="tns:CloudBackupUserSummary" />
+  <xs:complexType name="CloudBackupServers">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupServers" nillable="true" type="tns:ArrayOfCloudBackupServer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupServers" nillable="true" type="tns:CloudBackupServers" />
+  <xs:complexType name="ArrayOfCloudBackupServer">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudBackupServer" nillable="true" type="tns:CloudBackupServer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudBackupServer" nillable="true" type="tns:ArrayOfCloudBackupServer" />
+  <xs:complexType name="CloudBackupServer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="IPAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastBackupDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LastBackupStatus" type="tns:CloudBackupStatus" />
+      <xs:element minOccurs="0" name="LastBackupStatusMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineDataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupServer" nillable="true" type="tns:CloudBackupServer" />
+  <xs:simpleType name="CloudBackupStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Undefined" />
+      <xs:enumeration value="Running" />
+      <xs:enumeration value="Completed" />
+      <xs:enumeration value="Failed" />
+      <xs:enumeration value="Canceled" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CloudBackupStatus" nillable="true" type="tns:CloudBackupStatus" />
+  <xs:complexType name="CloudBackupLogs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupLogs" nillable="true" type="tns:ArrayOfCloudBackupLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupLogs" nillable="true" type="tns:CloudBackupLogs" />
+  <xs:complexType name="ArrayOfCloudBackupLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudBackupLog" nillable="true" type="tns:CloudBackupLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudBackupLog" nillable="true" type="tns:ArrayOfCloudBackupLog" />
+  <xs:complexType name="CloudBackupLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccountId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="BackupPacket" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BackupUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="JobId" type="xs:int" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="JobStatus" type="q9:JobStatus" />
+      <xs:element minOccurs="0" name="LogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupLog" nillable="true" type="tns:CloudBackupLog" />
+  <xs:complexType name="CloudBackupJobs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupJobs" nillable="true" type="tns:ArrayOfCloudBackupJob" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupJobs" nillable="true" type="tns:CloudBackupJobs" />
+  <xs:complexType name="ArrayOfCloudBackupJob">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudBackupJob" nillable="true" type="tns:CloudBackupJob" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudBackupJob" nillable="true" type="tns:ArrayOfCloudBackupJob" />
+  <xs:complexType name="CloudBackupJob">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupAccountId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="BackupUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="JobId" type="xs:int" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="JobStatus" type="q10:JobStatus" />
+      <xs:element minOccurs="0" name="LastUpdateDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OperationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Progress" type="xs:int" />
+      <xs:element minOccurs="0" name="RegionId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupJob" nillable="true" type="tns:CloudBackupJob" />
+  <xs:complexType name="CloudBackupRegions">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupRegions" nillable="true" type="tns:ArrayOfCloudBackupRegion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupRegions" nillable="true" type="tns:CloudBackupRegions" />
+  <xs:complexType name="ArrayOfCloudBackupRegion">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudBackupRegion" nillable="true" type="tns:CloudBackupRegion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudBackupRegion" nillable="true" type="tns:ArrayOfCloudBackupRegion" />
+  <xs:complexType name="CloudBackupRegion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudBackupRegion" nillable="true" type="tns:CloudBackupRegion" />
+  <xs:complexType name="DisableUserResourcesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="OperatorUserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DisableUserResourcesRequest" nillable="true" type="tns:DisableUserResourcesRequest" />
+  <xs:complexType name="GetTotalBillingAmountByResourcesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BeginDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EndDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Resources" nillable="true" type="tns:ArrayOfGetTotalBillingAmountByResourcesItem" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetTotalBillingAmountByResourcesRequest" nillable="true" type="tns:GetTotalBillingAmountByResourcesRequest" />
+  <xs:complexType name="ArrayOfGetTotalBillingAmountByResourcesItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetTotalBillingAmountByResourcesItem" nillable="true" type="tns:GetTotalBillingAmountByResourcesItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetTotalBillingAmountByResourcesItem" nillable="true" type="tns:ArrayOfGetTotalBillingAmountByResourcesItem" />
+  <xs:complexType name="GetTotalBillingAmountByResourcesItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BeginValidityDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="EndValidityDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetTotalBillingAmountByResourcesItem" nillable="true" type="tns:GetTotalBillingAmountByResourcesItem" />
+  <xs:complexType name="TotalBillingAmountByResources">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalAmount" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TotalBillingAmountByResources" nillable="true" type="tns:TotalBillingAmountByResources" />
+  <xs:complexType name="ArrayOfMonthlyOverdraftProducts">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MonthlyOverdraftProducts" nillable="true" type="tns:MonthlyOverdraftProducts" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMonthlyOverdraftProducts" nillable="true" type="tns:ArrayOfMonthlyOverdraftProducts" />
+  <xs:complexType name="MonthlyOverdraftProducts">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MonthlyOverdraftProducts" nillable="true" type="tns:MonthlyOverdraftProducts" />
+  <xs:complexType name="ArrayOfResourceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ResourceInfo" nillable="true" type="tns:ResourceInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfResourceInfo" nillable="true" type="tns:ArrayOfResourceInfo" />
+  <xs:complexType name="ResourceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AllUnmappedResources" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="Resources" nillable="true" type="tns:ArrayOfProductResourceInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ResourceInfo" nillable="true" type="tns:ResourceInfo" />
+  <xs:complexType name="ArrayOfProductResourceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ProductResourceInfo" nillable="true" type="tns:ProductResourceInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfProductResourceInfo" nillable="true" type="tns:ArrayOfProductResourceInfo" />
+  <xs:complexType name="ProductResourceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DatacenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProductResourceInfo" nillable="true" type="tns:ProductResourceInfo" />
+  <xs:complexType name="ArrayOfPaidResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PaidResource" nillable="true" type="tns:PaidResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPaidResource" nillable="true" type="tns:ArrayOfPaidResource" />
+  <xs:complexType name="PaidResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BeginDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DatacenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="EndDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PaidResource" nillable="true" type="tns:PaidResource" />
+  <xs:complexType name="BalancePaidResourcesInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="BalancedAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Exceedance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalAmount" type="xs:decimal" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsCommon.Business.Entities" minOccurs="0" name="UserResources" nillable="true" type="q11:ArrayOfUserResource" />
+      <xs:element minOccurs="0" name="VirtualAmount" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BalancePaidResourcesInfo" nillable="true" type="tns:BalancePaidResourcesInfo" />
+  <xs:complexType name="DisableCloudUserRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NotifyUser" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OperatorUserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DisableCloudUserRequest" nillable="true" type="tns:DisableCloudUserRequest" />
+  <xs:complexType name="AuthenticationData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterLogins" nillable="true" type="tns:ArrayOfDataCenterLogin" />
+      <xs:element minOccurs="0" name="IsCompanyAdminMaster" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OtpActive" type="xs:boolean" />
+      <xs:element minOccurs="0" name="RoleID" type="xs:int" />
+      <xs:element minOccurs="0" name="Token" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserExternalID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AuthenticationData" nillable="true" type="tns:AuthenticationData" />
+  <xs:complexType name="ArrayOfDataCenterLogin">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DataCenterLogin" nillable="true" type="tns:DataCenterLogin" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDataCenterLogin" nillable="true" type="tns:ArrayOfDataCenterLogin" />
+  <xs:complexType name="DataCenterLogin">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoginURL" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DataCenterLogin" nillable="true" type="tns:DataCenterLogin" />
+  <xs:complexType name="ArrayOfUserDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserDetails" nillable="true" type="tns:UserDetails" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserDetails" nillable="true" type="tns:ArrayOfUserDetails" />
+  <xs:complexType name="UserDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="ExternalUserID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RoleID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserDetails" nillable="true" type="tns:UserDetails" />
+  <xs:complexType name="GetServerInformationsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineUniqueName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetServerInformationsRequest" nillable="true" type="tns:GetServerInformationsRequest" />
+  <xs:complexType name="ServerInformations">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyPrefixCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserStatus" type="tns:UserStatus" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineID" type="xs:int" />
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="VirtualMachineStatus" type="q12:ServerStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServerInformations" nillable="true" type="tns:ServerInformations" />
+  <xs:simpleType name="UserStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Suspended">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleted">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="UserStatus" nillable="true" type="tns:UserStatus" />
+  <xs:complexType name="ArrayOfTotalBilledAmountPerDataCenterInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TotalBilledAmountPerDataCenterInfo" nillable="true" type="tns:TotalBilledAmountPerDataCenterInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTotalBilledAmountPerDataCenterInfo" nillable="true" type="tns:ArrayOfTotalBilledAmountPerDataCenterInfo" />
+  <xs:complexType name="TotalBilledAmountPerDataCenterInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DatacenterId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TotalBilledAmountPerDataCenterInfo" nillable="true" type="tns:TotalBilledAmountPerDataCenterInfo" />
+  <xs:complexType name="ArrayOfIPHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="IPHistory" nillable="true" type="tns:IPHistory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfIPHistory" nillable="true" type="tns:ArrayOfIPHistory" />
+  <xs:complexType name="IPHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Adapter_AssociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Adapter_DeassociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Gateway" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IpAddressValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MacAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PublicIPAddressID" type="xs:int" />
+      <xs:element minOccurs="0" name="SubNetMask" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserStatusDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="User_AssociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="User_DeassociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="VMType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineStatusDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineUniqueName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IPHistory" nillable="true" type="tns:IPHistory" />
+  <xs:complexType name="ArrayOfVirtualMachineLock">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="VirtualMachineLock" nillable="true" type="tns:VirtualMachineLock" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfVirtualMachineLock" nillable="true" type="tns:ArrayOfVirtualMachineLock" />
+  <xs:complexType name="VirtualMachineLock">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="LockDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LockOperatorName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LockedVirtualMachine" nillable="true" type="tns:LockedVirtualMachine" />
+      <xs:element minOccurs="0" name="Notes" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UnlockDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UnlockOperatorName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineId" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineLockId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VirtualMachineLock" nillable="true" type="tns:VirtualMachineLock" />
+  <xs:complexType name="LockedVirtualMachine">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineUniqueName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VmmServerTypeId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LockedVirtualMachine" nillable="true" type="tns:LockedVirtualMachine" />
+  <xs:complexType name="ArrayOfUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="User" nillable="true" type="tns:User" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUser" nillable="true" type="tns:ArrayOfUser" />
+  <xs:complexType name="User">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="CreditAccountId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Language" nillable="true" type="tns:Language" />
+      <xs:element minOccurs="0" name="OtpActive" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PriceLists" nillable="true" type="tns:ArrayOfPriceList" />
+      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Role" type="q13:Roles" />
+      <xs:element minOccurs="0" name="Status" type="tns:UserStatus" />
+      <xs:element minOccurs="0" name="UserExternalId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="UserSettingsList" nillable="true" type="tns:ArrayOfUserSettings" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="User" nillable="true" type="tns:User" />
+  <xs:simpleType name="Language">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="it">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="en">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="es">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="de">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="fr">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="cs">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="pl">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="hu">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="sk">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Language" nillable="true" type="tns:Language" />
+  <xs:complexType name="ArrayOfPriceList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PriceList" nillable="true" type="tns:PriceList" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPriceList" nillable="true" type="tns:ArrayOfPriceList" />
+  <xs:complexType name="PriceList">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CurrencyId" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PriceListId" type="xs:int" />
+      <xs:element minOccurs="0" name="PriceListName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PriceList" nillable="true" type="tns:PriceList" />
+  <xs:complexType name="ArrayOfUserSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserSettings" nillable="true" type="tns:UserSettings" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserSettings" nillable="true" type="tns:ArrayOfUserSettings" />
+  <xs:complexType name="UserSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserSettingType" type="tns:UserSettingTypes" />
+      <xs:element minOccurs="0" name="UserSettingsID" nillable="true" type="xs:int">
+        <xs:annotation>
+          <xs:appinfo>
+            <DefaultValue EmitDefaultValue="false" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserSettings" nillable="true" type="tns:UserSettings" />
+  <xs:simpleType name="UserSettingTypes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MaxVMAvailable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="UserSettingTypes" nillable="true" type="tns:UserSettingTypes" />
+  <xs:complexType name="StatisticsConfigData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DaysToBeImported" type="xs:int" />
+      <xs:element minOccurs="0" name="FirstAvailableBillingDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LastSuccessfullImportDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MaxStorageCapacityInDays" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StatisticsConfigData" nillable="true" type="tns:StatisticsConfigData" />
+  <xs:complexType name="ArrayOfCompanyAggregatedBillingCostsData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompanyAggregatedBillingCostsData" nillable="true" type="tns:CompanyAggregatedBillingCostsData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompanyAggregatedBillingCostsData" nillable="true" type="tns:ArrayOfCompanyAggregatedBillingCostsData" />
+  <xs:complexType name="CompanyAggregatedBillingCostsData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TotalCompanyPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalCustomerPrice" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompanyAggregatedBillingCostsData" nillable="true" type="tns:CompanyAggregatedBillingCostsData" />
+  <xs:complexType name="ArrayOfResourceTypeData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ResourceTypeData" nillable="true" type="tns:ResourceTypeData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfResourceTypeData" nillable="true" type="tns:ArrayOfResourceTypeData" />
+  <xs:complexType name="ResourceTypeData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ResourceTypeDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeKey" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ResourceTypeData" nillable="true" type="tns:ResourceTypeData" />
+  <xs:complexType name="ArrayOfCompanyDetailedBillingCostsData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompanyDetailedBillingCostsData" nillable="true" type="tns:CompanyDetailedBillingCostsData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompanyDetailedBillingCostsData" nillable="true" type="tns:ArrayOfCompanyDetailedBillingCostsData" />
+  <xs:complexType name="CompanyDetailedBillingCostsData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CompanyBillingPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CompanyRevenue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CustomerBillingPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompanyDetailedBillingCostsData" nillable="true" type="tns:CompanyDetailedBillingCostsData" />
+  <xs:complexType name="GetUsersRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Filters" nillable="true" type="tns:GetUsersRequestFilters" />
+      <xs:element minOccurs="0" name="Options" nillable="true" type="tns:GetUsersRequestOptions" />
+      <xs:element minOccurs="0" name="Pagination" nillable="true" type="tns:Pagination" />
+      <xs:element minOccurs="0" name="Sort" nillable="true" type="tns:ArrayOfSorting" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUsersRequest" nillable="true" type="tns:GetUsersRequest" />
+  <xs:complexType name="GetUsersRequestFilters">
+    <xs:sequence>
+      <xs:element xmlns:q14="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CompanyIds" nillable="true" type="q14:ArrayOfint" />
+      <xs:element xmlns:q15="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RoleIds" nillable="true" type="q15:ArrayOfint" />
+      <xs:element xmlns:q16="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="StatusIds" nillable="true" type="q16:ArrayOfint" />
+      <xs:element minOccurs="0" name="UpdatedAfter" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q17="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="UserIds" nillable="true" type="q17:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUsersRequestFilters" nillable="true" type="tns:GetUsersRequestFilters" />
+  <xs:complexType name="GetUsersRequestOptions">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IncludeAccountData" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IncludePricelistData" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUsersRequestOptions" nillable="true" type="tns:GetUsersRequestOptions" />
+  <xs:complexType name="Pagination">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Skip" type="xs:int" />
+      <xs:element minOccurs="0" name="Take" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Pagination" nillable="true" type="tns:Pagination" />
+  <xs:complexType name="ArrayOfSorting">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Sorting" nillable="true" type="tns:Sorting" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSorting" nillable="true" type="tns:ArrayOfSorting" />
+  <xs:complexType name="Sorting">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ByProperty" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descending" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Sorting" nillable="true" type="tns:Sorting" />
+  <xs:complexType name="GetUsersResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="TotalRecords" type="xs:int" />
+      <xs:element minOccurs="0" name="Users" nillable="true" type="tns:ArrayOfUserAggregatedDataEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetUsersResponse" nillable="true" type="tns:GetUsersResponse" />
+  <xs:complexType name="ArrayOfUserAggregatedDataEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserAggregatedDataEntity" nillable="true" type="tns:UserAggregatedDataEntity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserAggregatedDataEntity" nillable="true" type="tns:ArrayOfUserAggregatedDataEntity" />
+  <xs:complexType name="UserAggregatedDataEntity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CreditAccountID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="CreditInfo" nillable="true" type="tns:CreditInfo" />
+      <xs:element minOccurs="0" name="CurrencyID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LanguageID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="OtpActive" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PriceListData" nillable="true" type="tns:ArrayOfPriceListData" />
+      <xs:element xmlns:q18="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PriceListIds" nillable="true" type="q18:ArrayOfint" />
+      <xs:element minOccurs="0" name="RoleID" type="xs:int" />
+      <xs:element minOccurs="0" name="StatusID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserExternalID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserAggregatedDataEntity" nillable="true" type="tns:UserAggregatedDataEntity" />
+  <xs:complexType name="CreditInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="AccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="AvailableBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="LastTransactionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OverdraftLimit" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PlafondDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="RechargeDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ThresholdCredit" nillable="true" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreditInfo" nillable="true" type="tns:CreditInfo" />
+  <xs:complexType name="ArrayOfPriceListData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PriceListData" nillable="true" type="tns:PriceListData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPriceListData" nillable="true" type="tns:ArrayOfPriceListData" />
+  <xs:complexType name="PriceListData">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PriceListCreation">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="PriceListElements" nillable="true" type="tns:ArrayOfPriceListElementData" />
+          <xs:element minOccurs="0" name="PriceListId" type="xs:int" />
+          <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PriceListData" nillable="true" type="tns:PriceListData" />
+  <xs:complexType name="PriceListCreation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="CurrencyId" type="xs:int" />
+      <xs:element minOccurs="0" name="ElementsToCreate" nillable="true" type="tns:ArrayOfPriceListElementCreation" />
+      <xs:element minOccurs="0" name="PriceListName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PriceListCreation" nillable="true" type="tns:PriceListCreation" />
+  <xs:complexType name="ArrayOfPriceListElementCreation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PriceListElementCreation" nillable="true" type="tns:PriceListElementCreation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPriceListElementCreation" nillable="true" type="tns:ArrayOfPriceListElementCreation" />
+  <xs:complexType name="PriceListElementCreation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PriceListID" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PriceListElementCreation" nillable="true" type="tns:PriceListElementCreation" />
+  <xs:complexType name="ArrayOfPriceListElementData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PriceListElementData" nillable="true" type="tns:PriceListElementData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPriceListElementData" nillable="true" type="tns:ArrayOfPriceListElementData" />
+  <xs:complexType name="PriceListElementData">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PriceListElementCreation">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="BillingTypeName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BillingTypePeriod" nillable="true" type="xs:int" />
+          <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" minOccurs="0" name="ElementStatus" type="q19:PriceListElementStatus" />
+          <xs:element minOccurs="0" name="InsertDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="PriceListElementId" type="xs:int" />
+          <xs:element minOccurs="0" name="PriceListId" type="xs:int" />
+          <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PriceListElementData" nillable="true" type="tns:PriceListElementData" />
+  <xs:simpleType name="AdminStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Suspended">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleted">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminStatus" nillable="true" type="tns:AdminStatus" />
+  <xs:complexType name="ArrayOfAdministratorList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdministratorList" nillable="true" type="tns:AdministratorList" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdministratorList" nillable="true" type="tns:ArrayOfAdministratorList" />
+  <xs:complexType name="AdministratorList">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Role" type="q20:Roles" />
+      <xs:element minOccurs="0" name="Status" type="tns:UserStatus" />
+      <xs:element minOccurs="0" name="UserExternalId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdministratorList" nillable="true" type="tns:AdministratorList" />
+  <xs:complexType name="ArrayOfUserList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserList" nillable="true" type="tns:UserList" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserList" nillable="true" type="tns:ArrayOfUserList" />
+  <xs:complexType name="UserList">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="CreditAccountId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="CreditInfo" nillable="true" type="tns:CreditInfo" />
+      <xs:element minOccurs="0" name="PriceListCurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PriceListCurrencyID" type="xs:int" />
+      <xs:element minOccurs="0" name="PriceListID" type="xs:int" />
+      <xs:element minOccurs="0" name="PriceListName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Role" type="q21:Roles" />
+      <xs:element minOccurs="0" name="Status" type="tns:UserStatus" />
+      <xs:element minOccurs="0" name="UserExternalId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserList" nillable="true" type="tns:UserList" />
+  <xs:complexType name="ArrayOfRelatedPriceListUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RelatedPriceListUser" nillable="true" type="tns:RelatedPriceListUser" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRelatedPriceListUser" nillable="true" type="tns:ArrayOfRelatedPriceListUser" />
+  <xs:complexType name="RelatedPriceListUser">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:User">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IsAssociatedToPriceList" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RelatedPriceListUser" nillable="true" type="tns:RelatedPriceListUser" />
+  <xs:complexType name="NewUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyCode" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Language" nillable="true" type="tns:Language" />
+      <xs:element minOccurs="0" name="OverdraftLimit" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PricelistId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ProfileId" nillable="true" type="xs:int" />
+      <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Role" type="q22:Roles" />
+      <xs:element minOccurs="0" name="ThresholdCredit" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="UserExternalId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NewUser" nillable="true" type="tns:NewUser" />
+  <xs:complexType name="CreatedUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="UserSettingsList" nillable="true" type="tns:ArrayOfUserSettings" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreatedUser" nillable="true" type="tns:CreatedUser" />
+  <xs:complexType name="UserData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Language" nillable="true" type="tns:Language" />
+      <xs:element minOccurs="0" name="OtpActive" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OverdraftLimit" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PriceListId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ThresholdCredit" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="UserExternalId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="UserSettingsList" nillable="true" type="tns:ArrayOfUserSettings" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserData" nillable="true" type="tns:UserData" />
+  <xs:complexType name="ResetPasswordInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserPassword" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ResetPasswordInfo" nillable="true" type="tns:ResetPasswordInfo" />
+  <xs:complexType name="ArrayOfUserBalance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserBalance" nillable="true" type="tns:UserBalance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserBalance" nillable="true" type="tns:ArrayOfUserBalance" />
+  <xs:complexType name="UserBalance">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Balance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ExternalUserId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="LastRechargeDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LastTransactionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OverdraftLimit" type="xs:decimal" />
+      <xs:element minOccurs="0" name="UserType" type="tns:AdminUserType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserBalance" nillable="true" type="tns:UserBalance" />
+  <xs:simpleType name="AdminUserType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="User">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Reseller">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminUserType" nillable="true" type="tns:AdminUserType" />
+  <xs:complexType name="NewReseller">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExternalID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OverdraftLimit" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PrefixCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PriceListID" type="xs:int" />
+      <xs:element minOccurs="0" name="ThresholdCredit" nillable="true" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NewReseller" nillable="true" type="tns:NewReseller" />
+  <xs:complexType name="AdminCreatedReseller">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdminPassword" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AdminUserID" type="xs:int" />
+      <xs:element minOccurs="0" name="AdminUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreditAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="PrefixCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminCreatedReseller" nillable="true" type="tns:AdminCreatedReseller" />
+  <xs:simpleType name="AdminContactType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Email">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="MobileNumber">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminContactType" nillable="true" type="tns:AdminContactType" />
+  <xs:complexType name="NewPriceList">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyCode" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PriceListElements" nillable="true" type="tns:ArrayOfPriceListElementCreation" />
+      <xs:element minOccurs="0" name="PriceListName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NewPriceList" nillable="true" type="tns:NewPriceList" />
+  <xs:complexType name="ProductPriceLists">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PriceLists" nillable="true" type="tns:ArrayOfAdminProductPriceList" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProductPriceLists" nillable="true" type="tns:ProductPriceLists" />
+  <xs:complexType name="ArrayOfAdminProductPriceList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminProductPriceList" nillable="true" type="tns:AdminProductPriceList" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminProductPriceList" nillable="true" type="tns:ArrayOfAdminProductPriceList" />
+  <xs:complexType name="AdminProductPriceList">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActiveBuyersCount" type="xs:int" />
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CurrencyId" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PriceListId" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductStatus" type="tns:AdminProductStatus" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminProductPriceList" nillable="true" type="tns:AdminProductPriceList" />
+  <xs:simpleType name="AdminProductStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Available">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="NotAvailable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Absent">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminProductStatus" nillable="true" type="tns:AdminProductStatus" />
+  <xs:complexType name="AdminProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="OwnerCompanyID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PriceLists" nillable="true" type="tns:ArrayOfPriceList" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" minOccurs="0" name="Status" type="q23:ProductStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminProduct" nillable="true" type="tns:AdminProduct" />
+  <xs:complexType name="RemoveProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PriceLists" nillable="true" type="tns:ArrayOfPriceList" />
+      <xs:element minOccurs="0" name="Product" nillable="true" type="tns:AdminProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RemoveProduct" nillable="true" type="tns:RemoveProduct" />
+  <xs:complexType name="MarketProducts">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Products" nillable="true" type="tns:ArrayOfMarketProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MarketProducts" nillable="true" type="tns:MarketProducts" />
+  <xs:complexType name="ArrayOfMarketProduct">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MarketProduct" nillable="true" type="tns:MarketProduct" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMarketProduct" nillable="true" type="tns:ArrayOfMarketProduct" />
+  <xs:complexType name="MarketProduct">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q24="http://schemas.datacontract.org/2004/07/Aruba.PriceList.Entities" base="q24:ProductData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IsPersonalProduct" type="xs:boolean" />
+          <xs:element minOccurs="0" name="PriceLists" nillable="true" type="tns:ArrayOfMarketPriceList" />
+          <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" minOccurs="0" name="ResourceType" type="q25:ResourceType" />
+          <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="VMMServerType" nillable="true" type="q26:VMMServerType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="MarketProduct" nillable="true" type="tns:MarketProduct" />
+  <xs:complexType name="ArrayOfMarketPriceList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MarketPriceList" nillable="true" type="tns:MarketPriceList" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMarketPriceList" nillable="true" type="tns:ArrayOfMarketPriceList" />
+  <xs:complexType name="MarketPriceList">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CurrencyID" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PriceListID" type="xs:int" />
+      <xs:element minOccurs="0" name="PriceListName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SaleAvailability" type="tns:Availabilty" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MarketPriceList" nillable="true" type="tns:MarketPriceList" />
+  <xs:simpleType name="Availabilty">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Absent" />
+      <xs:enumeration value="Available" />
+      <xs:enumeration value="NotAvailable" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Availabilty" nillable="true" type="tns:Availabilty" />
+  <xs:complexType name="ArrayOfAdminDatacenterConfig">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminDatacenterConfig" nillable="true" type="tns:AdminDatacenterConfig" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminDatacenterConfig" nillable="true" type="tns:ArrayOfAdminDatacenterConfig" />
+  <xs:complexType name="AdminDatacenterConfig">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdminPanelBaseUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataCenterDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataCenterStatusDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataCenterStatusId" type="xs:int" />
+      <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="DataCenterType" type="q27:DataCenterTypes" />
+      <xs:element minOccurs="0" name="DatacenterConfigurationId" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Priority" type="xs:int" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusId" type="xs:int" />
+      <xs:element minOccurs="0" name="WsBaseUrl" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminDatacenterConfig" nillable="true" type="tns:AdminDatacenterConfig" />
+  <xs:complexType name="AdminDataCenterResourcesAndCosts">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DatacentersAndResources" nillable="true" type="tns:ArrayOfAdminDataCenterResources" />
+      <xs:element minOccurs="0" name="TotalLastHourCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalLastHourCurrencyCosts" nillable="true" type="tns:ArrayOfTotalLastHourCurrencyCost" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminDataCenterResourcesAndCosts" nillable="true" type="tns:AdminDataCenterResourcesAndCosts" />
+  <xs:complexType name="ArrayOfAdminDataCenterResources">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminDataCenterResources" nillable="true" type="tns:AdminDataCenterResources" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminDataCenterResources" nillable="true" type="tns:ArrayOfAdminDataCenterResources" />
+  <xs:complexType name="AdminDataCenterResources">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:AdminDatacenterConfig">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="DatacenterConfiguration" nillable="true" type="tns:AdminDatacenterConfig" />
+          <xs:element minOccurs="0" name="DnsQty" type="xs:int" />
+          <xs:element minOccurs="0" name="IpAddressQty" type="xs:int" />
+          <xs:element minOccurs="0" name="LastHourCost" type="xs:decimal" />
+          <xs:element minOccurs="0" name="LastHourCurrencyCost" nillable="true" type="tns:ArrayOfLastHourCurrencyCost" />
+          <xs:element minOccurs="0" name="ServerProQty" type="xs:int" />
+          <xs:element minOccurs="0" name="ServerQty" type="xs:int" />
+          <xs:element minOccurs="0" name="ServerSmartQty" type="xs:int" />
+          <xs:element minOccurs="0" name="VLanQty" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AdminDataCenterResources" nillable="true" type="tns:AdminDataCenterResources" />
+  <xs:complexType name="ArrayOfLastHourCurrencyCost">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LastHourCurrencyCost" nillable="true" type="tns:LastHourCurrencyCost" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLastHourCurrencyCost" nillable="true" type="tns:ArrayOfLastHourCurrencyCost" />
+  <xs:complexType name="LastHourCurrencyCost">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyID" type="xs:int" />
+      <xs:element minOccurs="0" name="LastHourCost" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LastHourCurrencyCost" nillable="true" type="tns:LastHourCurrencyCost" />
+  <xs:complexType name="ArrayOfTotalLastHourCurrencyCost">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TotalLastHourCurrencyCost" nillable="true" type="tns:TotalLastHourCurrencyCost" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTotalLastHourCurrencyCost" nillable="true" type="tns:ArrayOfTotalLastHourCurrencyCost" />
+  <xs:complexType name="TotalLastHourCurrencyCost">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyID" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalLastHourCost" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TotalLastHourCurrencyCost" nillable="true" type="tns:TotalLastHourCurrencyCost" />
+  <xs:complexType name="SearchServerParameters">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyCode" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MacAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PublicIpAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusId" type="tns:AdminServerStatus" />
+      <xs:element minOccurs="0" name="UniqueName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q28="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="UserIds" nillable="true" type="q28:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SearchServerParameters" nillable="true" type="tns:SearchServerParameters" />
+  <xs:simpleType name="AdminServerStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="All" />
+      <xs:enumeration value="Creating" />
+      <xs:enumeration value="Stopped" />
+      <xs:enumeration value="Running" />
+      <xs:enumeration value="Archived" />
+      <xs:enumeration value="Deleted" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminServerStatus" nillable="true" type="tns:AdminServerStatus" />
+  <xs:complexType name="ArrayOfAdminServerDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminServerDetails" nillable="true" type="tns:AdminServerDetails" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminServerDetails" nillable="true" type="tns:ArrayOfAdminServerDetails" />
+  <xs:complexType name="AdminServerDetails">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q29="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" base="q29:ServerDetails">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="DatacenterName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="UniqueServerName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AdminServerDetails" nillable="true" type="tns:AdminServerDetails" />
+  <xs:complexType name="ArrayOfAdminLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminLog" nillable="true" type="tns:AdminLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminLog" nillable="true" type="tns:ArrayOfAdminLog" />
+  <xs:complexType name="AdminLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="JobId" type="xs:int" />
+      <xs:element minOccurs="0" name="LogDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LogId" type="xs:int" />
+      <xs:element minOccurs="0" name="LogLastUpdateDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MessageId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="OperationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServerId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ServerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminLog" nillable="true" type="tns:AdminLog" />
+  <xs:complexType name="ArrayOfAdminIpAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminIpAddress" nillable="true" type="tns:AdminIpAddress" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminIpAddress" nillable="true" type="tns:ArrayOfAdminIpAddress" />
+  <xs:complexType name="AdminIpAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AssociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="DeassociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Gateway" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IpAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Login" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PublicIpAddressId" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" type="xs:int" />
+      <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ResourceType" type="q30:ResourceTypes" />
+      <xs:element minOccurs="0" name="ServerId" type="xs:int" />
+      <xs:element minOccurs="0" name="SubnetMask" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="UserIpAssociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserIpDeassociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineUniqueName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminIpAddress" nillable="true" type="tns:AdminIpAddress" />
+  <xs:complexType name="SearchIpParameters">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyCode" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IpAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastOne" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ServerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q31="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="UserIDs" nillable="true" type="q31:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SearchIpParameters" nillable="true" type="tns:SearchIpParameters" />
+  <xs:complexType name="ArrayOfIPAddressHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="IPAddressHistory" nillable="true" type="tns:IPAddressHistory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfIPAddressHistory" nillable="true" type="tns:ArrayOfIPAddressHistory" />
+  <xs:complexType name="IPAddressHistory">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:AdminIpAddress">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="IPAddressHistory" nillable="true" type="tns:IPAddressHistory" />
+  <xs:complexType name="ArrayOfAdminVLan">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminVLan" nillable="true" type="tns:AdminVLan" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminVLan" nillable="true" type="tns:ArrayOfAdminVLan" />
+  <xs:complexType name="AdminVLan">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AssociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ClusterGroupId" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" type="xs:int" />
+      <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ResourceType" type="q32:ResourceTypes" />
+      <xs:element minOccurs="0" name="VirtualMachineID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VlanCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VlanId" type="xs:int" />
+      <xs:element minOccurs="0" name="VlanName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminVLan" nillable="true" type="tns:AdminVLan" />
+  <xs:complexType name="SearchVLanParameters">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ClusterGroupId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyCode" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="EndDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
+      <xs:element xmlns:q33="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="UserIDs" nillable="true" type="q33:ArrayOfint" />
+      <xs:element minOccurs="0" name="VLanId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VLanName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SearchVLanParameters" nillable="true" type="tns:SearchVLanParameters" />
+  <xs:complexType name="ArrayOfVLanHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="VLanHistory" nillable="true" type="tns:VLanHistory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfVLanHistory" nillable="true" type="tns:ArrayOfVLanHistory" />
+  <xs:complexType name="VLanHistory">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:AdminVLan">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+          <xs:element minOccurs="0" name="DeassociationDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="UserId" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="VLanHistory" nillable="true" type="tns:VLanHistory" />
+  <xs:complexType name="RechargeUserAccountRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ContextCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RechargeUserAccountRequest" nillable="true" type="tns:RechargeUserAccountRequest" />
+  <xs:complexType name="RechargeResellerAccountRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="ContextCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RechargeResellerAccountRequest" nillable="true" type="tns:RechargeResellerAccountRequest" />
+  <xs:complexType name="ArrayOfTotalCurrencyCreditInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TotalCurrencyCreditInfo" nillable="true" type="tns:TotalCurrencyCreditInfo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTotalCurrencyCreditInfo" nillable="true" type="tns:ArrayOfTotalCurrencyCreditInfo" />
+  <xs:complexType name="TotalCurrencyCreditInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyID" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalAccountBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalAvailableBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalOverdraftLimit" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TotalCurrencyCreditInfo" nillable="true" type="tns:TotalCurrencyCreditInfo" />
+  <xs:complexType name="ArrayOfBillingOperation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BillingOperation" nillable="true" type="tns:BillingOperation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBillingOperation" nillable="true" type="tns:ArrayOfBillingOperation" />
+  <xs:complexType name="BillingOperation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BeginBillingDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="BillingOperationId" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="EndBillingDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OperationDetails" nillable="true" type="tns:ArrayOfBillingOperationDetail" />
+      <xs:element minOccurs="0" name="OperationStatus" type="tns:OperationStatus" />
+      <xs:element minOccurs="0" name="OperationType" type="tns:OperationTypes" />
+      <xs:element minOccurs="0" name="PriceListId" type="xs:int" />
+      <xs:element minOccurs="0" name="TransactionId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BillingOperation" nillable="true" type="tns:BillingOperation" />
+  <xs:complexType name="ArrayOfBillingOperationDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BillingOperationDetail" nillable="true" type="tns:BillingOperationDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBillingOperationDetail" nillable="true" type="tns:ArrayOfBillingOperationDetail" />
+  <xs:complexType name="BillingOperationDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingOperationDetailId" type="xs:long" />
+      <xs:element minOccurs="0" name="BillingOperationId" type="xs:int" />
+      <xs:element minOccurs="0" name="BillingPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="BillingTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="BillingTypePeriod" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="BillingValidityPeriodCodeBegin" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="BillingValidityPeriodCodeEnd" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="DataCenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" type="xs:int" />
+      <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ResourceTypeId" type="q34:ResourceTypes" />
+      <xs:element minOccurs="0" name="UnitPrice" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BillingOperationDetail" nillable="true" type="tns:BillingOperationDetail" />
+  <xs:simpleType name="OperationStatus">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:element name="OperationStatus" nillable="true" type="tns:OperationStatus" />
+  <xs:simpleType name="OperationTypes">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:element name="OperationTypes" nillable="true" type="tns:OperationTypes" />
+  <xs:complexType name="Authentication">
+    <xs:sequence />
+  </xs:complexType>
+  <xs:element name="Authentication" nillable="true" type="tns:Authentication" />
+  <xs:simpleType name="LicenseStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Creating">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ALL">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LicenseStatus" nillable="true" type="tns:LicenseStatus" />
+  <xs:complexType name="ArrayOfPleskLicense">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PleskLicense" nillable="true" type="tns:PleskLicense" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPleskLicense" nillable="true" type="tns:ArrayOfPleskLicense" />
+  <xs:complexType name="PleskLicense">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AddonPleskLicenses" nillable="true" type="tns:ArrayOfAddonPleskLicense" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DatacenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="LicenseCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LicenseDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LicenseID" type="xs:int" />
+      <xs:element xmlns:q35="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="LicenseKeys" nillable="true" type="q35:ArrayOfstring" />
+      <xs:element minOccurs="0" name="LicensePleskTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="LicenseStatus" type="tns:LicenseStatus" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PleskLicense" nillable="true" type="tns:PleskLicense" />
+  <xs:complexType name="ArrayOfAddonPleskLicense">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AddonPleskLicense" nillable="true" type="tns:AddonPleskLicense" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAddonPleskLicense" nillable="true" type="tns:ArrayOfAddonPleskLicense" />
+  <xs:complexType name="AddonPleskLicense">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DatacenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="LicenseDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LicenseID" type="xs:int" />
+      <xs:element minOccurs="0" name="LicenseStatus" type="tns:LicenseStatus" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddonPleskLicense" nillable="true" type="tns:AddonPleskLicense" />
+  <xs:complexType name="CompanySetting">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdminCompanyDatacenterServiceSettingsList" nillable="true" type="tns:ArrayOfAdminCompanyDatacenterServiceSettings" />
+      <xs:element minOccurs="0" name="AdminCompanyDatacenterSettings" nillable="true" type="tns:ArrayOfAdminCompanyDataCenterSettings" />
+      <xs:element minOccurs="0" name="AdminCompanySupportSettings" nillable="true" type="tns:ArrayOfAdminCompanySupportSettings" />
+      <xs:element minOccurs="0" name="CartCompanySsoEnabled" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CartCompanyUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ClientAreaCompanyUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyCreateUserEmailTemplateBody" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyCreateUserEmailTemplateSubject" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyPanelFooterLabel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyPanelHeaderColor" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyPanelLogoGif" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="CompanyResetPasswordEmailTemplateBody" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyResetPasswordEmailTemplateSubject" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerAreaSsoEnabled" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CustomerCareEmailAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DefaultAdministratorEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DefaultSupportEmailAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KbCompanyUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Language" type="tns:Language" />
+      <xs:element minOccurs="0" name="OtpVisibility" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PrivateCloudCommercialSupportUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TechnicalPanelDomainUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TechnicalPanelFooterLabel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TechnicalPanelHeaderColor" type="xs:int" />
+      <xs:element minOccurs="0" name="TechnicalPanelKbEnabled" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TechnicalPanelLogoGif" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="TechnicalPanelLostPasswordUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TechnicalPanelSupportEnabled" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TechnicalPanelTelerikSkin" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TechnicalPanelVisualCloudEnabled" type="xs:boolean" />
+      <xs:element minOccurs="0" name="WsEventManagerPassword" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WsEventReceiverUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WsEventReceiverUsername" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompanySetting" nillable="true" type="tns:CompanySetting" />
+  <xs:complexType name="ArrayOfAdminCompanyDatacenterServiceSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminCompanyDatacenterServiceSettings" nillable="true" type="tns:AdminCompanyDatacenterServiceSettings" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminCompanyDatacenterServiceSettings" nillable="true" type="tns:ArrayOfAdminCompanyDatacenterServiceSettings" />
+  <xs:complexType name="AdminCompanyDatacenterServiceSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="CloudServiceItemOrder" type="xs:int" />
+      <xs:element minOccurs="0" name="ComanyDatacenterServiceSettingsID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceStatus" type="tns:ServiceStatuses" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminCompanyDatacenterServiceSettings" nillable="true" type="tns:AdminCompanyDatacenterServiceSettings" />
+  <xs:simpleType name="ServiceStatuses">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NotEnabled">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">-1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Enabled" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ServiceStatuses" nillable="true" type="tns:ServiceStatuses" />
+  <xs:complexType name="ArrayOfAdminCompanyDataCenterSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminCompanyDataCenterSettings" nillable="true" type="tns:AdminCompanyDataCenterSettings" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminCompanyDataCenterSettings" nillable="true" type="tns:ArrayOfAdminCompanyDataCenterSettings" />
+  <xs:complexType name="AdminCompanyDataCenterSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyDCSettingsID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterEnabled" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterItemOrder" type="xs:short" />
+      <xs:element minOccurs="0" name="DataCenterName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminCompanyDataCenterSettings" nillable="true" type="tns:AdminCompanyDataCenterSettings" />
+  <xs:complexType name="ArrayOfAdminCompanySupportSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminCompanySupportSettings" nillable="true" type="tns:AdminCompanySupportSettings" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminCompanySupportSettings" nillable="true" type="tns:ArrayOfAdminCompanySupportSettings" />
+  <xs:complexType name="AdminCompanySupportSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanySupportSettingsID" type="xs:int" />
+      <xs:element minOccurs="0" name="TechnicalPanelSupportItemUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TechnicalPanelSupportMenuItem" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TechnicalPanelSupportMenuItemCultureCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TechnicalPanelSupportMenuItemOrder" type="xs:short" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminCompanySupportSettings" nillable="true" type="tns:AdminCompanySupportSettings" />
+  <xs:simpleType name="AdminCompanyPriceListRelationType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Any" />
+      <xs:enumeration value="CreatedByTheCompany" />
+      <xs:enumeration value="PriceListUsedToBillTheCompany" />
+      <xs:enumeration value="UserDefaultPriceList" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminCompanyPriceListRelationType" nillable="true" type="tns:AdminCompanyPriceListRelationType" />
+  <xs:simpleType name="AdminPriceListStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Any" />
+      <xs:enumeration value="Deleted" />
+      <xs:enumeration value="Active" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminPriceListStatus" nillable="true" type="tns:AdminPriceListStatus" />
+  <xs:complexType name="ArrayOfCompanyRelatedPriceList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompanyRelatedPriceList" nillable="true" type="tns:CompanyRelatedPriceList" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompanyRelatedPriceList" nillable="true" type="tns:ArrayOfCompanyRelatedPriceList" />
+  <xs:complexType name="CompanyRelatedPriceList">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PriceListData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PricelistActivePartners" type="xs:int" />
+          <xs:element minOccurs="0" name="PricelistActiveUsers" type="xs:int" />
+          <xs:element minOccurs="0" name="PricelistPartners" type="xs:int" />
+          <xs:element minOccurs="0" name="PricelistUsers" type="xs:int" />
+          <xs:element minOccurs="0" name="RelationType" type="tns:AdminCompanyPriceListRelationType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CompanyRelatedPriceList" nillable="true" type="tns:CompanyRelatedPriceList" />
+  <xs:complexType name="NewCompanyRoot">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExternalID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrefixCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NewCompanyRoot" nillable="true" type="tns:NewCompanyRoot" />
+  <xs:complexType name="AdminCreatedCompanyRoot">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdminPassword" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AdminUserID" type="xs:int" />
+      <xs:element minOccurs="0" name="AdminUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrefixCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminCreatedCompanyRoot" nillable="true" type="tns:AdminCreatedCompanyRoot" />
+  <xs:complexType name="Company">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdminMaster" nillable="true" type="tns:User" />
+      <xs:element minOccurs="0" name="AdminMasterUserID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="AvailableBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyPriceList" nillable="true" type="tns:PriceList" />
+      <xs:element minOccurs="0" name="CreditAccountID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DefaultPriceLists" nillable="true" type="tns:ArrayOfPriceList" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Overdraft" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ParentCompanyID" nillable="true" type="xs:int" />
+      <xs:element xmlns:q36="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PersonalPriceListsID" nillable="true" type="q36:ArrayOfint" />
+      <xs:element minOccurs="0" name="PrefixCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PriceListID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PriceListName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProfileID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Status" type="tns:AdminStatus" />
+      <xs:element minOccurs="0" name="ThresholdCredit" nillable="true" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Company" nillable="true" type="tns:Company" />
+  <xs:complexType name="UserProfile">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InUse" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NotDeletable" type="xs:boolean" />
+      <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" minOccurs="0" name="PermissionList" nillable="true" type="q37:ArrayOfPermission" />
+      <xs:element minOccurs="0" name="ProfileID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserProfile" nillable="true" type="tns:UserProfile" />
+  <xs:complexType name="ArrayOfCompany">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Company" nillable="true" type="tns:Company" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompany" nillable="true" type="tns:ArrayOfCompany" />
+  <xs:complexType name="UpdateCompanyRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountExternalID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreditAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="ExternalID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" minOccurs="0" name="Status" nillable="true" type="q38:Status" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UpdateCompanyRequest" nillable="true" type="tns:UpdateCompanyRequest" />
+  <xs:simpleType name="AdminPlatformNewsPriority">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="High" />
+      <xs:enumeration value="Medium" />
+      <xs:enumeration value="Low" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminPlatformNewsPriority" nillable="true" type="tns:AdminPlatformNewsPriority" />
+  <xs:simpleType name="AdminPlatformNewsCategory">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="Info" />
+      <xs:enumeration value="Error" />
+      <xs:enumeration value="Alert" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AdminPlatformNewsCategory" nillable="true" type="tns:AdminPlatformNewsCategory" />
+  <xs:complexType name="ArrayOfAdminPlatformNews">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminPlatformNews" nillable="true" type="tns:AdminPlatformNews" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminPlatformNews" nillable="true" type="tns:ArrayOfAdminPlatformNews" />
+  <xs:complexType name="AdminPlatformNews">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Category" type="tns:AdminPlatformNewsCategory" />
+      <xs:element minOccurs="0" name="Company" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MessageText" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NewsID" type="xs:int" />
+      <xs:element minOccurs="0" name="Priority" type="tns:AdminPlatformNewsPriority" />
+      <xs:element minOccurs="0" name="RecipientUser" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RecipientUserID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminPlatformNews" nillable="true" type="tns:AdminPlatformNews" />
+  <xs:complexType name="ArrayOfUserProfile">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserProfile" nillable="true" type="tns:UserProfile" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserProfile" nillable="true" type="tns:ArrayOfUserProfile" />
+  <xs:complexType name="ArrayOfUserProfiles">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserProfiles" nillable="true" type="tns:UserProfiles" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserProfiles" nillable="true" type="tns:ArrayOfUserProfiles" />
+  <xs:complexType name="UserProfiles">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AssociationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DeassociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" minOccurs="0" name="PermissionList" nillable="true" type="q39:ArrayOfPermission" />
+      <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/Aruba.Users.Entities" minOccurs="0" name="Profile" nillable="true" type="q40:Profile" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserProfileID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserProfiles" nillable="true" type="tns:UserProfiles" />
+  <xs:complexType name="ArrayOfOperationPermission">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="OperationPermission" nillable="true" type="tns:OperationPermission" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfOperationPermission" nillable="true" type="tns:ArrayOfOperationPermission" />
+  <xs:complexType name="OperationPermission">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParentPermissionID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PermissionID" type="xs:int" />
+      <xs:element minOccurs="0" name="PermissionOrder" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OperationPermission" nillable="true" type="tns:OperationPermission" />
+  <xs:complexType name="ArrayOfCompanyPersonalTemplate">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompanyPersonalTemplate" nillable="true" type="tns:CompanyPersonalTemplate" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompanyPersonalTemplate" nillable="true" type="tns:ArrayOfCompanyPersonalTemplate" />
+  <xs:complexType name="CompanyPersonalTemplate">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q41="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" base="q41:PersonalTemplate">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="OSFamilyDescription" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CompanyPersonalTemplate" nillable="true" type="tns:CompanyPersonalTemplate" />
+  <xs:complexType name="SellTemplate">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingType" type="tns:BillingType" />
+      <xs:element minOccurs="0" name="CompanyTemplate" nillable="true" type="tns:AdminCompanyTemplate" />
+      <xs:element minOccurs="0" name="Price" nillable="true" type="tns:AdminPrice" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SellTemplate" nillable="true" type="tns:SellTemplate" />
+  <xs:complexType name="AdminCompanyTemplate">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="Exportable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ProductName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TemplateGUID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TemplateID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminCompanyTemplate" nillable="true" type="tns:AdminCompanyTemplate" />
+  <xs:complexType name="AdminPrice">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrencyID" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminPrice" nillable="true" type="tns:AdminPrice" />
+  <xs:complexType name="CloudStorageAccounts">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="StorageAccounts" nillable="true" type="tns:ArrayOfCloudStorageAccount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageAccounts" nillable="true" type="tns:CloudStorageAccounts" />
+  <xs:complexType name="ArrayOfCloudStorageAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudStorageAccount" nillable="true" type="tns:CloudStorageAccount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudStorageAccount" nillable="true" type="tns:ArrayOfCloudStorageAccount" />
+  <xs:complexType name="CloudStorageAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudStorageAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="CloudStorageResources" nillable="true" type="tns:ArrayOfCloudStorageResource" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OverLimitBehavior" type="tns:CloudStorageAccountOverLimitBehavior" />
+      <xs:element minOccurs="0" name="PricingType" nillable="true" type="tns:CloudStoragePricingType" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="Status" type="tns:CloudStorageAccountStatus" />
+      <xs:element minOccurs="0" name="UsedSpace" type="xs:long" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageAccount" nillable="true" type="tns:CloudStorageAccount" />
+  <xs:complexType name="ArrayOfCloudStorageResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudStorageResource" nillable="true" type="tns:CloudStorageResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudStorageResource" nillable="true" type="tns:ArrayOfCloudStorageResource" />
+  <xs:complexType name="CloudStorageResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Limit" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="LimitPeriod" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RateQuantity" type="xs:long" />
+      <xs:element minOccurs="0" name="ResourceType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" type="xs:int" />
+      <xs:element minOccurs="0" name="UsedLimitQuantity" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageResource" nillable="true" type="tns:CloudStorageResource" />
+  <xs:simpleType name="CloudStorageAccountOverLimitBehavior">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Rate">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Disable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Renew">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Restrict">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="PayPerUse">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CloudStorageAccountOverLimitBehavior" nillable="true" type="tns:CloudStorageAccountOverLimitBehavior" />
+  <xs:complexType name="CloudStoragePricingType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudStoragePricingTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="CloudStorageResources" nillable="true" type="tns:ArrayOfCloudStorageResource" />
+      <xs:element minOccurs="0" name="CreationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Descriptions" nillable="true" type="tns:ArrayOfPricingTypeDescription" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="RenewPriority" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceTypeID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="TypeCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStoragePricingType" nillable="true" type="tns:CloudStoragePricingType" />
+  <xs:complexType name="ArrayOfPricingTypeDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PricingTypeDescription" nillable="true" type="tns:PricingTypeDescription" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPricingTypeDescription" nillable="true" type="tns:ArrayOfPricingTypeDescription" />
+  <xs:complexType name="PricingTypeDescription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudStoragePricingTypeDescriptionID" type="xs:int" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LanguageCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PricingTypeDescription" nillable="true" type="tns:PricingTypeDescription" />
+  <xs:simpleType name="CloudStorageAccountStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Creating">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Suspended">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ForcedSuspended">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleted">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CloudStorageAccountStatus" nillable="true" type="tns:CloudStorageAccountStatus" />
+  <xs:complexType name="CloudStorageRegions">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="StorageRegions" nillable="true" type="tns:ArrayOfCloudStorageRegion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageRegions" nillable="true" type="tns:CloudStorageRegions" />
+  <xs:complexType name="ArrayOfCloudStorageRegion">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudStorageRegion" nillable="true" type="tns:CloudStorageRegion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudStorageRegion" nillable="true" type="tns:ArrayOfCloudStorageRegion" />
+  <xs:complexType name="CloudStorageRegion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageRegion" nillable="true" type="tns:CloudStorageRegion" />
+  <xs:complexType name="CloudStorageAccountUsages">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="StorageAccountUsage" nillable="true" type="tns:ArrayOfCloudStorageAccountUsage" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageAccountUsages" nillable="true" type="tns:CloudStorageAccountUsages" />
+  <xs:complexType name="ArrayOfCloudStorageAccountUsage">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudStorageAccountUsage" nillable="true" type="tns:CloudStorageAccountUsage" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudStorageAccountUsage" nillable="true" type="tns:ArrayOfCloudStorageAccountUsage" />
+  <xs:complexType name="CloudStorageAccountUsage">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudStorageAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="DownloadBandwidth" type="xs:long" />
+      <xs:element minOccurs="0" name="FullVolume" type="xs:long" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="RequestsNumber" type="xs:long" />
+      <xs:element minOccurs="0" name="UploadBandwidth" type="xs:long" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageAccountUsage" nillable="true" type="tns:CloudStorageAccountUsage" />
+  <xs:complexType name="GetCloudStorageLogsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudStorageAccountID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="FromDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ToDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCloudStorageLogsRequest" nillable="true" type="tns:GetCloudStorageLogsRequest" />
+  <xs:complexType name="CloudStorageLogs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="StorageLogs" nillable="true" type="tns:ArrayOfCloudStorageLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageLogs" nillable="true" type="tns:CloudStorageLogs" />
+  <xs:complexType name="ArrayOfCloudStorageLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudStorageLog" nillable="true" type="tns:CloudStorageLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudStorageLog" nillable="true" type="tns:ArrayOfCloudStorageLog" />
+  <xs:complexType name="CloudStorageLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudStorageAccountID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="CloudStoragePricingType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CloudStorageUserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="JobId" type="xs:int" />
+      <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="JobStatus" type="q42:JobStatus" />
+      <xs:element minOccurs="0" name="LogDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageLog" nillable="true" type="tns:CloudStorageLog" />
+  <xs:complexType name="CloudStorageAccountUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloudStorageAccountID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudStorageAccountUser" nillable="true" type="tns:CloudStorageAccountUser" />
+  <xs:complexType name="GetAssistanceReq">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DateEnd" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DateStart" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineId" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetAssistanceReq" nillable="true" type="tns:GetAssistanceReq" />
+  <xs:complexType name="SharedStorageFilter">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedStorageStatus" nillable="true" type="tns:SharedStorageStatus" />
+      <xs:element minOccurs="0" name="UserId" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorageFilter" nillable="true" type="tns:SharedStorageFilter" />
+  <xs:simpleType name="SharedStorageStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Creating">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleting">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleted">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="SharedStorageStatus" nillable="true" type="tns:SharedStorageStatus" />
+  <xs:complexType name="ArrayOfSharedStorage">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SharedStorage" nillable="true" type="tns:SharedStorage" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSharedStorage" nillable="true" type="tns:ArrayOfSharedStorage" />
+  <xs:complexType name="SharedStorage">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MountPoint" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrivateVlan" nillable="true" type="tns:PrivateVlan" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedStorageIQN" nillable="true" type="tns:ArrayOfSharedStorageIQN" />
+      <xs:element minOccurs="0" name="SharedStorageId" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedStorageName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SharedStorageProtocolType" type="tns:SharedStorageProtocolType" />
+      <xs:element minOccurs="0" name="SharedStorageStatus" type="tns:SharedStorageStatus" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorage" nillable="true" type="tns:SharedStorage" />
+  <xs:complexType name="PrivateVlan">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PrivateVlanCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrivateVlanName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PrivateVlan" nillable="true" type="tns:PrivateVlan" />
+  <xs:complexType name="ArrayOfSharedStorageIQN">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SharedStorageIQN" nillable="true" type="tns:SharedStorageIQN" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSharedStorageIQN" nillable="true" type="tns:ArrayOfSharedStorageIQN" />
+  <xs:complexType name="SharedStorageIQN">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SharedStorageIQNId" type="xs:int" />
+      <xs:element minOccurs="0" name="Status" type="tns:SharedStorageIQNStatus" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedStorageIQN" nillable="true" type="tns:SharedStorageIQN" />
+  <xs:simpleType name="SharedStorageIQNStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Creating">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleting">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleted">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="SharedStorageIQNStatus" nillable="true" type="tns:SharedStorageIQNStatus" />
+  <xs:simpleType name="SharedStorageProtocolType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CIFS">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ISCSI">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="NFS">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="SharedStorageProtocolType" nillable="true" type="tns:SharedStorageProtocolType" />
+  <xs:complexType name="ArrayOfDomainTld">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DomainTld" nillable="true" type="tns:DomainTld" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDomainTld" nillable="true" type="tns:ArrayOfDomainTld" />
+  <xs:complexType name="DomainTld">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="TldDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TldID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainTld" nillable="true" type="tns:DomainTld" />
+  <xs:complexType name="GetDomainInfoRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DomainFullName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetDomainInfoRequest" nillable="true" type="tns:GetDomainInfoRequest" />
+  <xs:complexType name="DomainInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActivationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Autorenew" type="xs:boolean" />
+      <xs:element minOccurs="0" name="BlockStatus" type="tns:BlockStatus" />
+      <xs:element minOccurs="0" name="CloudExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="ContactRegistrant" nillable="true" type="tns:ContactRegistrant" />
+      <xs:element minOccurs="0" name="DatacenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DnsHosts" nillable="true" type="tns:ArrayOfDnsHosts" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DomainPrivacy" type="tns:DomainPrivacy" />
+      <xs:element minOccurs="0" name="DomainStatus" type="tns:DomainStatus" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DomainInfo" nillable="true" type="tns:DomainInfo" />
+  <xs:simpleType name="BlockStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Active" />
+      <xs:enumeration value="Blocked" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="BlockStatus" nillable="true" type="tns:BlockStatus" />
+  <xs:complexType name="ContactRegistrant">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address3" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Fax" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrgName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Phone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostalCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ContactRegistrant" nillable="true" type="tns:ContactRegistrant" />
+  <xs:complexType name="ArrayOfDnsHosts">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DnsHosts" nillable="true" type="tns:DnsHosts" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDnsHosts" nillable="true" type="tns:ArrayOfDnsHosts" />
+  <xs:complexType name="DnsHosts">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HostName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IPAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IPAddressType" nillable="true" type="tns:IPAddressType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DnsHosts" nillable="true" type="tns:DnsHosts" />
+  <xs:simpleType name="IPAddressType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="IPv4">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="IPv6">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="IPAddressType" nillable="true" type="tns:IPAddressType" />
+  <xs:simpleType name="DomainPrivacy">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NotAvailable" />
+      <xs:enumeration value="Creating" />
+      <xs:enumeration value="Enabled" />
+      <xs:enumeration value="Disabled" />
+      <xs:enumeration value="Deleted" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DomainPrivacy" nillable="true" type="tns:DomainPrivacy" />
+  <xs:simpleType name="DomainStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Creating">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Renewing">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="TransferAway">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Expired">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleted">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DomainStatus" nillable="true" type="tns:DomainStatus" />
+  <xs:complexType name="GetCloudDomainsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActivationDate" nillable="true" type="tns:RangeDateFilter" />
+      <xs:element minOccurs="0" name="CloudExpiryDate" nillable="true" type="tns:RangeDateFilter" />
+      <xs:element minOccurs="0" name="DatacenterId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DomainFullName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DomainFullNameLike" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DomainStatus" nillable="true" type="tns:DomainStatus" />
+      <xs:element minOccurs="0" name="RegExpiryDate" nillable="true" type="tns:RangeDateFilter" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCloudDomainsRequest" nillable="true" type="tns:GetCloudDomainsRequest" />
+  <xs:complexType name="RangeDateFilter">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BeginDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RangeDateFilter" nillable="true" type="tns:RangeDateFilter" />
+  <xs:complexType name="ArrayOfCloudDomain">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloudDomain" nillable="true" type="tns:CloudDomain" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloudDomain" nillable="true" type="tns:ArrayOfCloudDomain" />
+  <xs:complexType name="CloudDomain">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActivationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Autorenew" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CloudExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DomainPrivacy" type="tns:DomainPrivacy" />
+      <xs:element minOccurs="0" name="DomainStatus" type="tns:DomainStatus" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ProviderDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProviderID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloudDomain" nillable="true" type="tns:CloudDomain" />
+  <xs:complexType name="GetDomainLogsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DateFrom" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DateTo" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DomainFullName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetDomainLogsRequest" nillable="true" type="tns:GetDomainLogsRequest" />
+  <xs:complexType name="ArrayOfAdminDomainLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminDomainLog" nillable="true" type="tns:AdminDomainLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminDomainLog" nillable="true" type="tns:ArrayOfAdminDomainLog" />
+  <xs:complexType name="AdminDomainLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="JobId" type="xs:int" />
+      <xs:element minOccurs="0" name="LogDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LogId" type="xs:int" />
+      <xs:element minOccurs="0" name="LogLastUpdateDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MessageId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="OperationContext" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Step" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminDomainLog" nillable="true" type="tns:AdminDomainLog" />
+  <xs:complexType name="ArrayOfDnsTLD">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DnsTLD" nillable="true" type="tns:DnsTLD" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDnsTLD" nillable="true" type="tns:ArrayOfDnsTLD" />
+  <xs:complexType name="DnsTLD">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="TldDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TldID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DnsTLD" nillable="true" type="tns:DnsTLD" />
+  <xs:complexType name="GetCloudDnsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreationDate" nillable="true" type="tns:RangeDateFilter" />
+      <xs:element minOccurs="0" name="DnsStatus" nillable="true" type="tns:DnsServiceStatus" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCloudDnsRequest" nillable="true" type="tns:GetCloudDnsRequest" />
+  <xs:simpleType name="DnsServiceStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Creating">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Deleted">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Disabled">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DnsServiceStatus" nillable="true" type="tns:DnsServiceStatus" />
+  <xs:complexType name="ArrayOfDnsService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DnsService" nillable="true" type="tns:DnsService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDnsService" nillable="true" type="tns:ArrayOfDnsService" />
+  <xs:complexType name="DnsService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DnsStatus" type="tns:DnsServiceStatus" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProviderDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProviderID" type="xs:int" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DnsService" nillable="true" type="tns:DnsService" />
+  <xs:complexType name="GetDnsLogsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DateFrom" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DateTo" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DomainFullName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetDnsLogsRequest" nillable="true" type="tns:GetDnsLogsRequest" />
+  <xs:complexType name="ArrayOfAdminDnsLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AdminDnsLog" nillable="true" type="tns:AdminDnsLog" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAdminDnsLog" nillable="true" type="tns:ArrayOfAdminDnsLog" />
+  <xs:complexType name="AdminDnsLog">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="DomainName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="JobId" type="xs:int" />
+      <xs:element minOccurs="0" name="LogDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LogLastUpdateDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MessageId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="OperationId" type="xs:int" />
+      <xs:element minOccurs="0" name="OperationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperatorUsername" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResourceId" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AdminDnsLog" nillable="true" type="tns:AdminDnsLog" />
+  <xs:complexType name="LoadBalancerFilter">
+    <xs:sequence>
+      <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="BalanceType" nillable="true" type="q43:LoadBalancerAlgorithmType" />
+      <xs:element minOccurs="0" name="DataCenterId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PublicIPAddress" nillable="true" type="xs:string" />
+      <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Status" nillable="true" type="q44:ArrayOfLoadBalancerStatus" />
+      <xs:element minOccurs="0" name="UserId" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerFilter" nillable="true" type="tns:LoadBalancerFilter" />
+  <xs:complexType name="ArrayOfLoadBalancer">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancer" nillable="true" type="tns:LoadBalancer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancer" nillable="true" type="tns:ArrayOfLoadBalancer" />
+  <xs:complexType name="LoadBalancer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="HealthCheckNotification" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Instances" nillable="true" type="tns:ArrayOfLoadBalancerInstance" />
+      <xs:element minOccurs="0" name="LoadBalancerClassOfServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerID" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerIPAddresses" nillable="true" type="tns:ArrayOfLoadBalancerIPAddress" />
+      <xs:element minOccurs="0" name="LoadBalancerNetworkAdapters" nillable="true" type="tns:ArrayOfLoadBalancerNetworkAdapter" />
+      <xs:element minOccurs="0" name="LoadBalancerRules" nillable="true" type="tns:ArrayOfLoadBalancerRule" />
+      <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="LoadBalancerStatus" type="q45:LoadBalancerStatus" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NotificationContacts" nillable="true" type="tns:ArrayOfNotificationContact" />
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ResourceType" type="q46:ResourceTypes" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VirtualMachineUniqueName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancer" nillable="true" type="tns:LoadBalancer" />
+  <xs:complexType name="ArrayOfLoadBalancerInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancerInstance" nillable="true" type="tns:LoadBalancerInstance" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancerInstance" nillable="true" type="tns:ArrayOfLoadBalancerInstance" />
+  <xs:complexType name="LoadBalancerInstance">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IPAddress" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerInstance" nillable="true" type="tns:LoadBalancerInstance" />
+  <xs:complexType name="ArrayOfLoadBalancerIPAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancerIPAddress" nillable="true" type="tns:LoadBalancerIPAddress" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancerIPAddress" nillable="true" type="tns:ArrayOfLoadBalancerIPAddress" />
+  <xs:complexType name="LoadBalancerIPAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ProductID" type="xs:int" />
+      <xs:element minOccurs="0" name="ResourceID" type="xs:int" />
+      <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="ResourceType" type="q47:ResourceTypes" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerIPAddress" nillable="true" type="tns:LoadBalancerIPAddress" />
+  <xs:complexType name="ArrayOfLoadBalancerNetworkAdapter">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancerNetworkAdapter" nillable="true" type="tns:LoadBalancerNetworkAdapter" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancerNetworkAdapter" nillable="true" type="tns:ArrayOfLoadBalancerNetworkAdapter" />
+  <xs:complexType name="LoadBalancerNetworkAdapter">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Guid" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MacAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Position" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerNetworkAdapter" nillable="true" type="tns:LoadBalancerNetworkAdapter" />
+  <xs:complexType name="ArrayOfLoadBalancerRule">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LoadBalancerRule" nillable="true" type="tns:LoadBalancerRule" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLoadBalancerRule" nillable="true" type="tns:ArrayOfLoadBalancerRule" />
+  <xs:complexType name="LoadBalancerRule">
+    <xs:sequence>
+      <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="BalanceType" type="q48:LoadBalancerAlgorithmType" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DeletionDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExternalID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InstancePort" type="xs:int" />
+      <xs:element minOccurs="0" name="LoadBalancerPort" type="xs:int" />
+      <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="LoadBalancerProtocol" type="q49:LoadBalancerProtocol" />
+      <xs:element minOccurs="0" name="LoadBalancerRuleID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoadBalancerRule" nillable="true" type="tns:LoadBalancerRule" />
+  <xs:complexType name="ArrayOfNotificationContact">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NotificationContact" nillable="true" type="tns:NotificationContact" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNotificationContact" nillable="true" type="tns:ArrayOfNotificationContact" />
+  <xs:complexType name="NotificationContact">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ContactValue" nillable="true" type="xs:string" />
+      <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="Type" type="q50:NotificationType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NotificationContact" nillable="true" type="tns:NotificationContact" />
+  <xs:complexType name="CompanySearchIpParameters">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IpAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SearchType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+      <xs:element xmlns:q51="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="UserIDs" nillable="true" type="q51:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompanySearchIpParameters" nillable="true" type="tns:CompanySearchIpParameters" />
+  <xs:complexType name="ArrayOfCompanyIpAddressHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompanyIpAddressHistory" nillable="true" type="tns:CompanyIpAddressHistory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompanyIpAddressHistory" nillable="true" type="tns:ArrayOfCompanyIpAddressHistory" />
+  <xs:complexType name="CompanyIpAddressHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AssociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Company" nillable="true" type="tns:CompanyIPHistory" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="DeassociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IpAddress" nillable="true" type="tns:IPAddress" />
+      <xs:element minOccurs="0" name="User" nillable="true" type="tns:UserIPHistory" />
+      <xs:element minOccurs="0" name="UserIPAssociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserIPDeassociationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="VirtualMachineID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VirtualMachineUniqueName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompanyIpAddressHistory" nillable="true" type="tns:CompanyIpAddressHistory" />
+  <xs:complexType name="CompanyIPHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParentCompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParentCopmanyID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompanyIPHistory" nillable="true" type="tns:CompanyIPHistory" />
+  <xs:complexType name="IPAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DatacenterId" type="xs:int" />
+      <xs:element minOccurs="0" name="EndRangeIPv6" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Gateway" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GatewayIPv6" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IpAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PrefixIPv6" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PublicIpAddressID" type="xs:int" />
+      <xs:element minOccurs="0" name="StartRangeIPv6" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubnetMask" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubnetPrefixIPv6" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IPAddress" nillable="true" type="tns:IPAddress" />
+  <xs:complexType name="UserIPHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="Login" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserIPHistory" nillable="true" type="tns:UserIPHistory" />
+  <xs:complexType name="CompanySearchServerParameters">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DatacenterName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IPaddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MacAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="UniqueName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q52="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="UserId" nillable="true" type="q52:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CompanySearchServerParameters" nillable="true" type="tns:CompanySearchServerParameters" />
+  <xs:complexType name="ArrayOfCompanyServers">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CompanyServers" nillable="true" type="tns:CompanyServers" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCompanyServers" nillable="true" type="tns:ArrayOfCompanyServers" />
+  <xs:complexType name="CompanyServers">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:AdminServerDetails">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Company" nillable="true" type="tns:ServerCompany" />
+          <xs:element minOccurs="0" name="User" nillable="true" type="tns:ServerUser" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CompanyServers" nillable="true" type="tns:CompanyServers" />
+  <xs:complexType name="ServerCompany">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyID" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParentCompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParentCopmanyID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServerCompany" nillable="true" type="tns:ServerCompany" />
+  <xs:complexType name="ServerUser">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CompanyId" type="xs:int" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServerUser" nillable="true" type="tns:ServerUser" />
+  <xs:complexType name="GetMonitoringServicesReq">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DatacenterID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="MonitoringClassOfServiceID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="MonitoringServiceName" nillable="true" type="xs:string" />
+      <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Provisioning.Entities" minOccurs="0" name="MonitoringServiceStatus" nillable="true" type="q53:MonitoringServiceStatus" />
+      <xs:element minOccurs="0" name="UserID" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetMonitoringServicesReq" nillable="true" type="tns:GetMonitoringServicesReq" />
+  <xs:complexType name="GetMonitoringServicesLogsReq">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DateFrom" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DateTo" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UserID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetMonitoringServicesLogsReq" nillable="true" type="tns:GetMonitoringServicesLogsReq" />
+</xs:schema>

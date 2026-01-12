@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetDomainHostedDNS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomedominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainHostedDNSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainHostedDNSResult" type="tns:ArrayOfDictionaryEntry" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfDictionaryEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DictionaryEntry" type="tns:DictionaryEntry" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DictionaryEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Key" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainBackupDNS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="nomedominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DnsBackupEntry">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TechnorailDomainID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExternalDomainID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Host" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DNSType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="InsertDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EditDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DomainArticleID" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDnsBackupEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DnsBackupEntry" nillable="true" type="tns:DnsBackupEntry" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainBackupDNSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainBackupDNSResult" type="tns:ArrayOfDnsBackupEntry" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsArubaHostedDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="domainName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsArubaHostedDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsArubaHostedDomainResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetDomainHostedDNSSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainHostedDNS" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainHostedDNSSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainHostedDNSResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainBackupDNSSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainBackupDNS" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainBackupDNSSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainBackupDNSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsArubaHostedDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:IsArubaHostedDomain" />
+  </wsdl:message>
+  <wsdl:message name="IsArubaHostedDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:IsArubaHostedDomainResponse" />
+  </wsdl:message>
+  <wsdl:portType name="DomainDNSResolveSoap">
+    <wsdl:operation name="GetDomainHostedDNS">
+      <wsdl:input message="tns:GetDomainHostedDNSSoapIn" />
+      <wsdl:output message="tns:GetDomainHostedDNSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainBackupDNS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Restituisce tutti i record di backup DNS presenti per un dato dominio. Il dominio deve essere di secondo livello (nome.estensione)</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainBackupDNSSoapIn" />
+      <wsdl:output message="tns:GetDomainBackupDNSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsArubaHostedDomain">
+      <wsdl:input message="tns:IsArubaHostedDomainSoapIn" />
+      <wsdl:output message="tns:IsArubaHostedDomainSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DomainDNSResolveSoap" type="tns:DomainDNSResolveSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainHostedDNS">
+      <soap:operation soapAction="http://tempuri.org/GetDomainHostedDNS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainBackupDNS">
+      <soap:operation soapAction="http://tempuri.org/GetDomainBackupDNS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsArubaHostedDomain">
+      <soap:operation soapAction="http://tempuri.org/IsArubaHostedDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DomainDNSResolveSoap12" type="tns:DomainDNSResolveSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetDomainHostedDNS">
+      <soap12:operation soapAction="http://tempuri.org/GetDomainHostedDNS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainBackupDNS">
+      <soap12:operation soapAction="http://tempuri.org/GetDomainBackupDNS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsArubaHostedDomain">
+      <soap12:operation soapAction="http://tempuri.org/IsArubaHostedDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DomainDNSResolve">
+    <wsdl:port name="DomainDNSResolveSoap" binding="tns:DomainDNSResolveSoap">
+      <soap:address location="http://webservice2.aruba.it/aruba2webservices/NET/DomainDNSResolve.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DomainDNSResolveSoap12" binding="tns:DomainDNSResolveSoap12">
+      <soap12:address location="http://webservice2.aruba.it/aruba2webservices/NET/DomainDNSResolve.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

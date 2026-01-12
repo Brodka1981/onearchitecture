@@ -1,0 +1,3476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://utilities.9netweb.it/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://utilities.9netweb.it/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://utilities.9netweb.it/">
+      <s:element name="CheckDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckDomainResult" type="tns:ReturnCheckDomain" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnCheckDomain">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ReturnCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReturnMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Errori" type="tns:ArrayOfAnyType" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfAnyType">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="anyType" nillable="true" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AuthenticationHeader" type="tns:AuthenticationHeader" />
+      <s:complexType name="AuthenticationHeader">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="SOAPusername" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SOAPpasswd" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="StartSetWebAcl">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Command" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="StandardReturnCode">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ReturnValue" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReturnCode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="StartSetWebAclResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="StartSetWebAclResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ArubaFTPHelper">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="info" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RetVal">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ReturnMessage" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReturnValue" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ArubaFTPHelperResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ArubaFTPHelperResult" type="tns:RetVal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnonymousUsername">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnonymousUsernameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnonymousUsernameResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AzioneCorrelata">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Azione" type="tns:AmbitiAzioni" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="AmbitiAzioni">
+        <s:restriction base="s:string">
+          <s:enumeration value="PreNewSite" />
+          <s:enumeration value="PostNewSite" />
+          <s:enumeration value="PreRemoveSite" />
+          <s:enumeration value="PostRemoveSite" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="AzioneCorrelataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AzioneCorrelataResult" type="tns:RetVal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IISRemove">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IISRemoveResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IISRemoveResult" type="tns:RetVal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IISClosePrep">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IISClosePrepResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IISClosePrepResult" type="tns:RetVal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IISPrep">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IISPrepResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IISPrepResult" type="tns:RetVal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CercaBindingTemporaneo">
+        <s:complexType />
+      </s:element>
+      <s:element name="CercaBindingTemporaneoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CercaBindingTemporaneoResult" type="tns:RetVal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RevertToParentCustomErrorPages">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RevertToParentCustomErrorPagesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RevertToParentCustomErrorPagesResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DelCustomErrorPage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="StatusCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SubStatusCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DelCustomErrorPageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DelCustomErrorPageResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomErrorPage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="StatusCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SubStatusCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="HttpErrorHdl">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="statusCode" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="subStatusCode" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="httpErr" type="tns:httpErrorsHandling" />
+          <s:element minOccurs="0" maxOccurs="1" name="path" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="prefixLanguageFilePath" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="responseMode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="httpErrorsHandling">
+        <s:restriction base="s:string">
+          <s:enumeration value="File" />
+          <s:enumeration value="ExecuteURL" />
+          <s:enumeration value="Redirect" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetCustomErrorPageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomErrorPageResult" type="tns:HttpErrorHdl" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCustomErrorPage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="HttpErr" type="tns:httpErrorsHandling" />
+            <s:element minOccurs="1" maxOccurs="1" name="withLocalization" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="StatusCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SubStatusCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ErrPath" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCustomErrorPageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetCustomErrorPageResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveFTPHomeDir">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveFTPHomeDirResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RemoveFTPHomeDirResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateFTPHomeDir">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateFTPHomeDirResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateFTPHomeDirResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaUtenteFTPAggiuntivo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="homedirUtente" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaUtenteFTPAggiuntivoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreaUtenteFTPAggiuntivoResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaLinkBackupFTP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreaLinkBackupFTPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CreaLinkBackupFTPResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancellaLinkBackupFTP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancellaLinkBackupFTPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CancellaLinkBackupFTPResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancellaUtenteFTPAggiuntivo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancellaUtenteFTPAggiuntivoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CancellaUtenteFTPAggiuntivoResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConteggioMB">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConteggioMBResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConteggioMBResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConteggioMBDettaglio">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DimensioniFolder">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Percorsi" type="tns:ArrayOfDimensioni" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDimensioni">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Dimensioni" nillable="true" type="tns:Dimensioni" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Dimensioni">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Percorso" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Dimensione" type="s:long" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ConteggioMBDettaglioResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConteggioMBDettaglioResult" type="tns:DimensioniFolder" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetFrameWorkVersion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DotNetVer" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetFrameWorkVersionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetFrameWorkVersionResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RiciclaAppPool">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RiciclaAppPoolResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RiciclaAppPoolResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFrameWorkVersion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFrameWorkVersionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFrameWorkVersionResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddODBCAccess">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ODBCName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MDBPath" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MDBName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="bits" type="tns:OSAffinity" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="OSAffinity">
+        <s:restriction base="s:string">
+          <s:enumeration value="x32bit" />
+          <s:enumeration value="x64bit" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="AddODBCAccessResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddODBCAccessResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddODBCMySQL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ODBCName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SQLSrvIP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dbname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddODBCMySQLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddODBCMySQLResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddODBCSQL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DSNName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SQLSrvIP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dbname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverVer" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddODBCSQLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddODBCSQLResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveODBC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DSNName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveODBCResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RemoveODBCResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainStatusResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainSNI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RetCert">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FriendlyName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasPrivateKey" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Subject" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Thumbprint" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReturnValues" type="tns:StandardReturnCode" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetDomainSNIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDomainSNIResult" type="tns:RetCert" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RenewDomainSNI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RenewDomainSNIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RenewDomainSNIResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveDomainSNI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveDomainSNIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RemoveDomainSNIResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetDomainSNI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="binaryCertificato" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="pfxPassword" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetDomainSNIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetDomainSNIResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetDomainStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Azione" type="tns:DomainStatusAction" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="DomainStatusAction">
+        <s:restriction base="s:string">
+          <s:enumeration value="Start" />
+          <s:enumeration value="Stop" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SetDomainStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetDomainStatusResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetDomainFTPStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Azione" type="tns:DomainStatusAction" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetDomainFTPStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetDomainFTPStatusResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainFTPStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainFTPStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetDomainFTPStatusResult" type="tns:DomainStatus" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="DomainStatus">
+        <s:restriction base="s:string">
+          <s:enumeration value="Started" />
+          <s:enumeration value="Stopped" />
+          <s:enumeration value="ServerError" />
+          <s:enumeration value="SoapAuthError" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SetPerms">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="path" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Sito" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="permesso" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetPermsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetPermsResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPerms">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="FileSystemACL">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="User" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AcceptControlType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileSystemRights" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ACLPath" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsInherited" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfFileSystemACL">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="FileSystemACL" nillable="true" type="tns:FileSystemACL" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPermsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPermsResult" type="tns:ArrayOfFileSystemACL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveSite">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ip" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveSiteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RemoveSiteResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PermessiSTD">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PermessiSTDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PermessiSTDResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StrutturaSTDD">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StrutturaSTDDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="StrutturaSTDDResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StrutturaDir">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Sito" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="StrutturaDirResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="StrutturaDirResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetupStats">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WithCleanUp" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetupStatsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetupStatsResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHostHeaderNames">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetHostHeaderNamesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHostHeaderNamesResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DelHostHeaderName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DominioDaRimuovere" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DelHostHeaderNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DelHostHeaderNameResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddHostHeaderName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DominioDaAggiungere" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddHostHeaderNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddHostHeaderNameResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FirewallControl">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Azione" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FirewallControlResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="FirewallControlResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetryDomainsNotCreated">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetryDomainsNotCreatedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetryDomainsNotCreatedResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListOfDomainsNotCreated">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetListOfDomainsNotCreatedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetListOfDomainsNotCreatedResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveWMUserToDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveWMUserToDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RemoveWMUserToDomainResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetWMUserToDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetWMUserToDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetWMUserToDomainResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWMUserToDomain">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWMUserToDomainResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetWMUserToDomainResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NewSite">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ip" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="NewSiteRetValues">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ErrorNumber" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="NewSiteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NewSiteResult" type="tns:NewSiteRetValues" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListOfPHPVersionsInstalled">
+        <s:complexType />
+      </s:element>
+      <s:complexType name="PHPVersion">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Ver" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Path" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Label" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfPHPVersion">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PHPVersion" nillable="true" type="tns:PHPVersion" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetListOfPHPVersionsInstalledResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetListOfPHPVersionsInstalledResult" type="tns:ArrayOfPHPVersion" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPHPVersion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPHPVersionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPHPVersionResult" type="tns:PHPVersion" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomPHPIni">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomPHPIniResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomPHPIniResult" type="tns:PHPVersionComplete" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PHPVersionComplete">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:PHPVersion">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="customPHPini" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SetCustomPHPIni">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PHPVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetCustomPHPIniResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetCustomPHPIniResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetPHPVersion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PHPVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetPHPVersionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetPHPVersionResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetPipeLineMode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="PLMode" type="tns:ManagedPipelineMode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ManagedPipelineMode">
+        <s:restriction base="s:string">
+          <s:enumeration value="Integrated" />
+          <s:enumeration value="Classic" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SetPipeLineModeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetPipeLineModeResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPipeLineMode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPipeLineModeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPipeLineModeResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainExist">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDomainExistResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetDomainExistResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetEnable32BitAppOnWin64">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="PLBits" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetEnable32BitAppOnWin64Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetEnable32BitAppOnWin64Result" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEnable32BitAppOnWin64">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEnable32BitAppOnWin64Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEnable32BitAppOnWin64Result" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PHPScriptMapDefault">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PHPScriptMapDefaultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PHPScriptMapDefaultResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetDotNetTrustLevel">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Dominio" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="trustlevel" type="tns:trustLevel" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="trustLevel">
+        <s:restriction base="s:string">
+          <s:enumeration value="full" />
+          <s:enumeration value="serverdefault" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SetDotNetTrustLevelResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SetDotNetTrustLevelResult" type="tns:StandardReturnCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetListOfDomains">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetListOfDomainsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetListOfDomainsResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ArubaAppsCheck">
+        <s:complexType />
+      </s:element>
+      <s:complexType name="iFilesInformation">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="fileInfo" type="tns:ArrayOfIFileInfo" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReturnMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReturnValue" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfIFileInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="iFileInfo" nillable="true" type="tns:iFileInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="iFileInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="descrizione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="percorso" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="versione" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="prodotto" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="dCreazione" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="dUltimaModifica" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="inGAC" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="copyright" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MD5hash" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ArubaAppsCheckResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ArubaAppsCheckResult" type="tns:iFilesInformation" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="CheckDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckDomain" />
+  </wsdl:message>
+  <wsdl:message name="CheckDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckDomainAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="StartSetWebAclSoapIn">
+    <wsdl:part name="parameters" element="tns:StartSetWebAcl" />
+  </wsdl:message>
+  <wsdl:message name="StartSetWebAclSoapOut">
+    <wsdl:part name="parameters" element="tns:StartSetWebAclResponse" />
+  </wsdl:message>
+  <wsdl:message name="StartSetWebAclAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="ArubaFTPHelperSoapIn">
+    <wsdl:part name="parameters" element="tns:ArubaFTPHelper" />
+  </wsdl:message>
+  <wsdl:message name="ArubaFTPHelperSoapOut">
+    <wsdl:part name="parameters" element="tns:ArubaFTPHelperResponse" />
+  </wsdl:message>
+  <wsdl:message name="ArubaFTPHelperAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetAnonymousUsernameSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnonymousUsername" />
+  </wsdl:message>
+  <wsdl:message name="GetAnonymousUsernameSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnonymousUsernameResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnonymousUsernameAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="AzioneCorrelataSoapIn">
+    <wsdl:part name="parameters" element="tns:AzioneCorrelata" />
+  </wsdl:message>
+  <wsdl:message name="AzioneCorrelataSoapOut">
+    <wsdl:part name="parameters" element="tns:AzioneCorrelataResponse" />
+  </wsdl:message>
+  <wsdl:message name="AzioneCorrelataAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="IISRemoveSoapIn">
+    <wsdl:part name="parameters" element="tns:IISRemove" />
+  </wsdl:message>
+  <wsdl:message name="IISRemoveSoapOut">
+    <wsdl:part name="parameters" element="tns:IISRemoveResponse" />
+  </wsdl:message>
+  <wsdl:message name="IISRemoveAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="IISClosePrepSoapIn">
+    <wsdl:part name="parameters" element="tns:IISClosePrep" />
+  </wsdl:message>
+  <wsdl:message name="IISClosePrepSoapOut">
+    <wsdl:part name="parameters" element="tns:IISClosePrepResponse" />
+  </wsdl:message>
+  <wsdl:message name="IISClosePrepAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="IISPrepSoapIn">
+    <wsdl:part name="parameters" element="tns:IISPrep" />
+  </wsdl:message>
+  <wsdl:message name="IISPrepSoapOut">
+    <wsdl:part name="parameters" element="tns:IISPrepResponse" />
+  </wsdl:message>
+  <wsdl:message name="IISPrepAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="CercaBindingTemporaneoSoapIn">
+    <wsdl:part name="parameters" element="tns:CercaBindingTemporaneo" />
+  </wsdl:message>
+  <wsdl:message name="CercaBindingTemporaneoSoapOut">
+    <wsdl:part name="parameters" element="tns:CercaBindingTemporaneoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CercaBindingTemporaneoAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="RevertToParentCustomErrorPagesSoapIn">
+    <wsdl:part name="parameters" element="tns:RevertToParentCustomErrorPages" />
+  </wsdl:message>
+  <wsdl:message name="RevertToParentCustomErrorPagesSoapOut">
+    <wsdl:part name="parameters" element="tns:RevertToParentCustomErrorPagesResponse" />
+  </wsdl:message>
+  <wsdl:message name="RevertToParentCustomErrorPagesAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="DelCustomErrorPageSoapIn">
+    <wsdl:part name="parameters" element="tns:DelCustomErrorPage" />
+  </wsdl:message>
+  <wsdl:message name="DelCustomErrorPageSoapOut">
+    <wsdl:part name="parameters" element="tns:DelCustomErrorPageResponse" />
+  </wsdl:message>
+  <wsdl:message name="DelCustomErrorPageAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomErrorPageSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomErrorPage" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomErrorPageSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomErrorPageResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomErrorPageAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetCustomErrorPageSoapIn">
+    <wsdl:part name="parameters" element="tns:SetCustomErrorPage" />
+  </wsdl:message>
+  <wsdl:message name="SetCustomErrorPageSoapOut">
+    <wsdl:part name="parameters" element="tns:SetCustomErrorPageResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetCustomErrorPageAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="RemoveFTPHomeDirSoapIn">
+    <wsdl:part name="parameters" element="tns:RemoveFTPHomeDir" />
+  </wsdl:message>
+  <wsdl:message name="RemoveFTPHomeDirSoapOut">
+    <wsdl:part name="parameters" element="tns:RemoveFTPHomeDirResponse" />
+  </wsdl:message>
+  <wsdl:message name="RemoveFTPHomeDirAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="CreateFTPHomeDirSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateFTPHomeDir" />
+  </wsdl:message>
+  <wsdl:message name="CreateFTPHomeDirSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateFTPHomeDirResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateFTPHomeDirAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="CreaUtenteFTPAggiuntivoSoapIn">
+    <wsdl:part name="parameters" element="tns:CreaUtenteFTPAggiuntivo" />
+  </wsdl:message>
+  <wsdl:message name="CreaUtenteFTPAggiuntivoSoapOut">
+    <wsdl:part name="parameters" element="tns:CreaUtenteFTPAggiuntivoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreaUtenteFTPAggiuntivoAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="CreaLinkBackupFTPSoapIn">
+    <wsdl:part name="parameters" element="tns:CreaLinkBackupFTP" />
+  </wsdl:message>
+  <wsdl:message name="CreaLinkBackupFTPSoapOut">
+    <wsdl:part name="parameters" element="tns:CreaLinkBackupFTPResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreaLinkBackupFTPAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="CancellaLinkBackupFTPSoapIn">
+    <wsdl:part name="parameters" element="tns:CancellaLinkBackupFTP" />
+  </wsdl:message>
+  <wsdl:message name="CancellaLinkBackupFTPSoapOut">
+    <wsdl:part name="parameters" element="tns:CancellaLinkBackupFTPResponse" />
+  </wsdl:message>
+  <wsdl:message name="CancellaLinkBackupFTPAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="CancellaUtenteFTPAggiuntivoSoapIn">
+    <wsdl:part name="parameters" element="tns:CancellaUtenteFTPAggiuntivo" />
+  </wsdl:message>
+  <wsdl:message name="CancellaUtenteFTPAggiuntivoSoapOut">
+    <wsdl:part name="parameters" element="tns:CancellaUtenteFTPAggiuntivoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CancellaUtenteFTPAggiuntivoAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="ConteggioMBSoapIn">
+    <wsdl:part name="parameters" element="tns:ConteggioMB" />
+  </wsdl:message>
+  <wsdl:message name="ConteggioMBSoapOut">
+    <wsdl:part name="parameters" element="tns:ConteggioMBResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConteggioMBAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="ConteggioMBDettaglioSoapIn">
+    <wsdl:part name="parameters" element="tns:ConteggioMBDettaglio" />
+  </wsdl:message>
+  <wsdl:message name="ConteggioMBDettaglioSoapOut">
+    <wsdl:part name="parameters" element="tns:ConteggioMBDettaglioResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConteggioMBDettaglioAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetFrameWorkVersionSoapIn">
+    <wsdl:part name="parameters" element="tns:SetFrameWorkVersion" />
+  </wsdl:message>
+  <wsdl:message name="SetFrameWorkVersionSoapOut">
+    <wsdl:part name="parameters" element="tns:SetFrameWorkVersionResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetFrameWorkVersionAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="RiciclaAppPoolSoapIn">
+    <wsdl:part name="parameters" element="tns:RiciclaAppPool" />
+  </wsdl:message>
+  <wsdl:message name="RiciclaAppPoolSoapOut">
+    <wsdl:part name="parameters" element="tns:RiciclaAppPoolResponse" />
+  </wsdl:message>
+  <wsdl:message name="RiciclaAppPoolAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetFrameWorkVersionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFrameWorkVersion" />
+  </wsdl:message>
+  <wsdl:message name="GetFrameWorkVersionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFrameWorkVersionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFrameWorkVersionAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="AddODBCAccessSoapIn">
+    <wsdl:part name="parameters" element="tns:AddODBCAccess" />
+  </wsdl:message>
+  <wsdl:message name="AddODBCAccessSoapOut">
+    <wsdl:part name="parameters" element="tns:AddODBCAccessResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddODBCAccessAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="AddODBCMySQLSoapIn">
+    <wsdl:part name="parameters" element="tns:AddODBCMySQL" />
+  </wsdl:message>
+  <wsdl:message name="AddODBCMySQLSoapOut">
+    <wsdl:part name="parameters" element="tns:AddODBCMySQLResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddODBCMySQLAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="AddODBCSQLSoapIn">
+    <wsdl:part name="parameters" element="tns:AddODBCSQL" />
+  </wsdl:message>
+  <wsdl:message name="AddODBCSQLSoapOut">
+    <wsdl:part name="parameters" element="tns:AddODBCSQLResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddODBCSQLAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="RemoveODBCSoapIn">
+    <wsdl:part name="parameters" element="tns:RemoveODBC" />
+  </wsdl:message>
+  <wsdl:message name="RemoveODBCSoapOut">
+    <wsdl:part name="parameters" element="tns:RemoveODBCResponse" />
+  </wsdl:message>
+  <wsdl:message name="RemoveODBCAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainStatusAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainSNISoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainSNI" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainSNISoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainSNIResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainSNIAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="RenewDomainSNISoapIn">
+    <wsdl:part name="parameters" element="tns:RenewDomainSNI" />
+  </wsdl:message>
+  <wsdl:message name="RenewDomainSNISoapOut">
+    <wsdl:part name="parameters" element="tns:RenewDomainSNIResponse" />
+  </wsdl:message>
+  <wsdl:message name="RenewDomainSNIAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="RemoveDomainSNISoapIn">
+    <wsdl:part name="parameters" element="tns:RemoveDomainSNI" />
+  </wsdl:message>
+  <wsdl:message name="RemoveDomainSNISoapOut">
+    <wsdl:part name="parameters" element="tns:RemoveDomainSNIResponse" />
+  </wsdl:message>
+  <wsdl:message name="RemoveDomainSNIAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetDomainSNISoapIn">
+    <wsdl:part name="parameters" element="tns:SetDomainSNI" />
+  </wsdl:message>
+  <wsdl:message name="SetDomainSNISoapOut">
+    <wsdl:part name="parameters" element="tns:SetDomainSNIResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetDomainSNIAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetDomainStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:SetDomainStatus" />
+  </wsdl:message>
+  <wsdl:message name="SetDomainStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:SetDomainStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetDomainStatusAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetDomainFTPStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:SetDomainFTPStatus" />
+  </wsdl:message>
+  <wsdl:message name="SetDomainFTPStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:SetDomainFTPStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetDomainFTPStatusAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFTPStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainFTPStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFTPStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainFTPStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainFTPStatusAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetPermsSoapIn">
+    <wsdl:part name="parameters" element="tns:SetPerms" />
+  </wsdl:message>
+  <wsdl:message name="SetPermsSoapOut">
+    <wsdl:part name="parameters" element="tns:SetPermsResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetPermsAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetPermsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPerms" />
+  </wsdl:message>
+  <wsdl:message name="GetPermsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPermsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPermsAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="RemoveSiteSoapIn">
+    <wsdl:part name="parameters" element="tns:RemoveSite" />
+  </wsdl:message>
+  <wsdl:message name="RemoveSiteSoapOut">
+    <wsdl:part name="parameters" element="tns:RemoveSiteResponse" />
+  </wsdl:message>
+  <wsdl:message name="RemoveSiteAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="PermessiSTDSoapIn">
+    <wsdl:part name="parameters" element="tns:PermessiSTD" />
+  </wsdl:message>
+  <wsdl:message name="PermessiSTDSoapOut">
+    <wsdl:part name="parameters" element="tns:PermessiSTDResponse" />
+  </wsdl:message>
+  <wsdl:message name="PermessiSTDAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="StrutturaSTDDSoapIn">
+    <wsdl:part name="parameters" element="tns:StrutturaSTDD" />
+  </wsdl:message>
+  <wsdl:message name="StrutturaSTDDSoapOut">
+    <wsdl:part name="parameters" element="tns:StrutturaSTDDResponse" />
+  </wsdl:message>
+  <wsdl:message name="StrutturaSTDDAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="StrutturaDirSoapIn">
+    <wsdl:part name="parameters" element="tns:StrutturaDir" />
+  </wsdl:message>
+  <wsdl:message name="StrutturaDirSoapOut">
+    <wsdl:part name="parameters" element="tns:StrutturaDirResponse" />
+  </wsdl:message>
+  <wsdl:message name="StrutturaDirAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetupStatsSoapIn">
+    <wsdl:part name="parameters" element="tns:SetupStats" />
+  </wsdl:message>
+  <wsdl:message name="SetupStatsSoapOut">
+    <wsdl:part name="parameters" element="tns:SetupStatsResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetupStatsAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetHostHeaderNamesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHostHeaderNames" />
+  </wsdl:message>
+  <wsdl:message name="GetHostHeaderNamesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHostHeaderNamesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHostHeaderNamesAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="DelHostHeaderNameSoapIn">
+    <wsdl:part name="parameters" element="tns:DelHostHeaderName" />
+  </wsdl:message>
+  <wsdl:message name="DelHostHeaderNameSoapOut">
+    <wsdl:part name="parameters" element="tns:DelHostHeaderNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="DelHostHeaderNameAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="AddHostHeaderNameSoapIn">
+    <wsdl:part name="parameters" element="tns:AddHostHeaderName" />
+  </wsdl:message>
+  <wsdl:message name="AddHostHeaderNameSoapOut">
+    <wsdl:part name="parameters" element="tns:AddHostHeaderNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddHostHeaderNameAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="FirewallControlSoapIn">
+    <wsdl:part name="parameters" element="tns:FirewallControl" />
+  </wsdl:message>
+  <wsdl:message name="FirewallControlSoapOut">
+    <wsdl:part name="parameters" element="tns:FirewallControlResponse" />
+  </wsdl:message>
+  <wsdl:message name="FirewallControlAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="RetryDomainsNotCreatedSoapIn">
+    <wsdl:part name="parameters" element="tns:RetryDomainsNotCreated" />
+  </wsdl:message>
+  <wsdl:message name="RetryDomainsNotCreatedSoapOut">
+    <wsdl:part name="parameters" element="tns:RetryDomainsNotCreatedResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetryDomainsNotCreatedAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetListOfDomainsNotCreatedSoapIn">
+    <wsdl:part name="parameters" element="tns:GetListOfDomainsNotCreated" />
+  </wsdl:message>
+  <wsdl:message name="GetListOfDomainsNotCreatedSoapOut">
+    <wsdl:part name="parameters" element="tns:GetListOfDomainsNotCreatedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetListOfDomainsNotCreatedAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="RemoveWMUserToDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:RemoveWMUserToDomain" />
+  </wsdl:message>
+  <wsdl:message name="RemoveWMUserToDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:RemoveWMUserToDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="RemoveWMUserToDomainAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetWMUserToDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:SetWMUserToDomain" />
+  </wsdl:message>
+  <wsdl:message name="SetWMUserToDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:SetWMUserToDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetWMUserToDomainAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetWMUserToDomainSoapIn">
+    <wsdl:part name="parameters" element="tns:GetWMUserToDomain" />
+  </wsdl:message>
+  <wsdl:message name="GetWMUserToDomainSoapOut">
+    <wsdl:part name="parameters" element="tns:GetWMUserToDomainResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetWMUserToDomainAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="NewSiteSoapIn">
+    <wsdl:part name="parameters" element="tns:NewSite" />
+  </wsdl:message>
+  <wsdl:message name="NewSiteSoapOut">
+    <wsdl:part name="parameters" element="tns:NewSiteResponse" />
+  </wsdl:message>
+  <wsdl:message name="NewSiteAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetListOfPHPVersionsInstalledSoapIn">
+    <wsdl:part name="parameters" element="tns:GetListOfPHPVersionsInstalled" />
+  </wsdl:message>
+  <wsdl:message name="GetListOfPHPVersionsInstalledSoapOut">
+    <wsdl:part name="parameters" element="tns:GetListOfPHPVersionsInstalledResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetListOfPHPVersionsInstalledAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetPHPVersionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPHPVersion" />
+  </wsdl:message>
+  <wsdl:message name="GetPHPVersionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPHPVersionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPHPVersionAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomPHPIniSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomPHPIni" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomPHPIniSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomPHPIniResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomPHPIniAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetCustomPHPIniSoapIn">
+    <wsdl:part name="parameters" element="tns:SetCustomPHPIni" />
+  </wsdl:message>
+  <wsdl:message name="SetCustomPHPIniSoapOut">
+    <wsdl:part name="parameters" element="tns:SetCustomPHPIniResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetCustomPHPIniAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetPHPVersionSoapIn">
+    <wsdl:part name="parameters" element="tns:SetPHPVersion" />
+  </wsdl:message>
+  <wsdl:message name="SetPHPVersionSoapOut">
+    <wsdl:part name="parameters" element="tns:SetPHPVersionResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetPHPVersionAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetPipeLineModeSoapIn">
+    <wsdl:part name="parameters" element="tns:SetPipeLineMode" />
+  </wsdl:message>
+  <wsdl:message name="SetPipeLineModeSoapOut">
+    <wsdl:part name="parameters" element="tns:SetPipeLineModeResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetPipeLineModeAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetPipeLineModeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPipeLineMode" />
+  </wsdl:message>
+  <wsdl:message name="GetPipeLineModeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPipeLineModeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPipeLineModeAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainExistSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDomainExist" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainExistSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDomainExistResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDomainExistAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetEnable32BitAppOnWin64SoapIn">
+    <wsdl:part name="parameters" element="tns:SetEnable32BitAppOnWin64" />
+  </wsdl:message>
+  <wsdl:message name="SetEnable32BitAppOnWin64SoapOut">
+    <wsdl:part name="parameters" element="tns:SetEnable32BitAppOnWin64Response" />
+  </wsdl:message>
+  <wsdl:message name="SetEnable32BitAppOnWin64AuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetEnable32BitAppOnWin64SoapIn">
+    <wsdl:part name="parameters" element="tns:GetEnable32BitAppOnWin64" />
+  </wsdl:message>
+  <wsdl:message name="GetEnable32BitAppOnWin64SoapOut">
+    <wsdl:part name="parameters" element="tns:GetEnable32BitAppOnWin64Response" />
+  </wsdl:message>
+  <wsdl:message name="GetEnable32BitAppOnWin64AuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="PHPScriptMapDefaultSoapIn">
+    <wsdl:part name="parameters" element="tns:PHPScriptMapDefault" />
+  </wsdl:message>
+  <wsdl:message name="PHPScriptMapDefaultSoapOut">
+    <wsdl:part name="parameters" element="tns:PHPScriptMapDefaultResponse" />
+  </wsdl:message>
+  <wsdl:message name="PHPScriptMapDefaultAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="SetDotNetTrustLevelSoapIn">
+    <wsdl:part name="parameters" element="tns:SetDotNetTrustLevel" />
+  </wsdl:message>
+  <wsdl:message name="SetDotNetTrustLevelSoapOut">
+    <wsdl:part name="parameters" element="tns:SetDotNetTrustLevelResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetDotNetTrustLevelAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="GetListOfDomainsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetListOfDomains" />
+  </wsdl:message>
+  <wsdl:message name="GetListOfDomainsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetListOfDomainsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetListOfDomainsAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:message name="ArubaAppsCheckSoapIn">
+    <wsdl:part name="parameters" element="tns:ArubaAppsCheck" />
+  </wsdl:message>
+  <wsdl:message name="ArubaAppsCheckSoapOut">
+    <wsdl:part name="parameters" element="tns:ArubaAppsCheckResponse" />
+  </wsdl:message>
+  <wsdl:message name="ArubaAppsCheckAuthenticationHeader">
+    <wsdl:part name="AuthenticationHeader" element="tns:AuthenticationHeader" />
+  </wsdl:message>
+  <wsdl:portType name="UtilitiesSoap">
+    <wsdl:operation name="CheckDomain">
+      <wsdl:documentation>Esegue SetWebAcl con il comando specificato</wsdl:documentation>
+      <wsdl:input message="tns:CheckDomainSoapIn" />
+      <wsdl:output message="tns:CheckDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StartSetWebAcl">
+      <wsdl:documentation>Esegue SetWebAcl con il comando specificato</wsdl:documentation>
+      <wsdl:input message="tns:StartSetWebAclSoapIn" />
+      <wsdl:output message="tns:StartSetWebAclSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ArubaFTPHelper">
+      <wsdl:documentation>INTERNA - Passa alcune informazioni ad ArubaFTP</wsdl:documentation>
+      <wsdl:input message="tns:ArubaFTPHelperSoapIn" />
+      <wsdl:output message="tns:ArubaFTPHelperSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnonymousUsername">
+      <wsdl:documentation>Recupera la Username dell'utente di navigazione del Dominio indicato</wsdl:documentation>
+      <wsdl:input message="tns:GetAnonymousUsernameSoapIn" />
+      <wsdl:output message="tns:GetAnonymousUsernameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AzioneCorrelata">
+      <wsdl:documentation>INTERNA - Esegue un Azione (Pre o Post) correlata a NewSite o RemoveSite</wsdl:documentation>
+      <wsdl:input message="tns:AzioneCorrelataSoapIn" />
+      <wsdl:output message="tns:AzioneCorrelataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IISRemove">
+      <wsdl:documentation>INTERNA - Rimuove un WebSite su IIS (NON rimuove il SymLink FTP)</wsdl:documentation>
+      <wsdl:input message="tns:IISRemoveSoapIn" />
+      <wsdl:output message="tns:IISRemoveSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IISClosePrep">
+      <wsdl:documentation>INTERNA - Completa la generazione un WebSite su IIS</wsdl:documentation>
+      <wsdl:input message="tns:IISClosePrepSoapIn" />
+      <wsdl:output message="tns:IISClosePrepSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IISPrep">
+      <wsdl:documentation>INTERNA - Genera un WebSite su IIS (completo di VDir FTP)</wsdl:documentation>
+      <wsdl:input message="tns:IISPrepSoapIn" />
+      <wsdl:output message="tns:IISPrepSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CercaBindingTemporaneo">
+      <wsdl:documentation>INTERNA - Cerca in IIS il binding temporaneo nel caso la procedura di rimozione fallisca e non si sa in quale dominio sia rimasto</wsdl:documentation>
+      <wsdl:input message="tns:CercaBindingTemporaneoSoapIn" />
+      <wsdl:output message="tns:CercaBindingTemporaneoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RevertToParentCustomErrorPages">
+      <wsdl:documentation>Riporta a default HttpErrorHandling per il dominio specificato</wsdl:documentation>
+      <wsdl:input message="tns:RevertToParentCustomErrorPagesSoapIn" />
+      <wsdl:output message="tns:RevertToParentCustomErrorPagesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DelCustomErrorPage">
+      <wsdl:documentation>Cancella una HttpErrorHandling per il dominio specificato [DA TERMINARE!]</wsdl:documentation>
+      <wsdl:input message="tns:DelCustomErrorPageSoapIn" />
+      <wsdl:output message="tns:DelCustomErrorPageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomErrorPage">
+      <wsdl:documentation>Ritorna una HttpErrorHandling per il dominio specificato</wsdl:documentation>
+      <wsdl:input message="tns:GetCustomErrorPageSoapIn" />
+      <wsdl:output message="tns:GetCustomErrorPageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCustomErrorPage">
+      <wsdl:documentation>Imposta una HttpErrorHandling per il dominio specificato</wsdl:documentation>
+      <wsdl:input message="tns:SetCustomErrorPageSoapIn" />
+      <wsdl:output message="tns:SetCustomErrorPageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveFTPHomeDir">
+      <wsdl:documentation>Rimuove la home Dir FTP per il dominio specificato</wsdl:documentation>
+      <wsdl:input message="tns:RemoveFTPHomeDirSoapIn" />
+      <wsdl:output message="tns:RemoveFTPHomeDirSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateFTPHomeDir">
+      <wsdl:documentation>Crea la home Dir FTP per il dominio specificato</wsdl:documentation>
+      <wsdl:input message="tns:CreateFTPHomeDirSoapIn" />
+      <wsdl:output message="tns:CreateFTPHomeDirSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreaUtenteFTPAggiuntivo">
+      <wsdl:documentation>Crea Utente FTP Aggiuntivo</wsdl:documentation>
+      <wsdl:input message="tns:CreaUtenteFTPAggiuntivoSoapIn" />
+      <wsdl:output message="tns:CreaUtenteFTPAggiuntivoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreaLinkBackupFTP">
+      <wsdl:documentation>Crea Link Backup FTP</wsdl:documentation>
+      <wsdl:input message="tns:CreaLinkBackupFTPSoapIn" />
+      <wsdl:output message="tns:CreaLinkBackupFTPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CancellaLinkBackupFTP">
+      <wsdl:documentation>Cancella Link Backup FTP</wsdl:documentation>
+      <wsdl:input message="tns:CancellaLinkBackupFTPSoapIn" />
+      <wsdl:output message="tns:CancellaLinkBackupFTPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CancellaUtenteFTPAggiuntivo">
+      <wsdl:documentation>Cancella Utente FTP Aggiuntivo</wsdl:documentation>
+      <wsdl:input message="tns:CancellaUtenteFTPAggiuntivoSoapIn" />
+      <wsdl:output message="tns:CancellaUtenteFTPAggiuntivoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConteggioMB">
+      <wsdl:documentation>Conteggio MB del sito</wsdl:documentation>
+      <wsdl:input message="tns:ConteggioMBSoapIn" />
+      <wsdl:output message="tns:ConteggioMBSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConteggioMBDettaglio">
+      <wsdl:documentation>Conteggio dettagliato MB del sito</wsdl:documentation>
+      <wsdl:input message="tns:ConteggioMBDettaglioSoapIn" />
+      <wsdl:output message="tns:ConteggioMBDettaglioSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetFrameWorkVersion">
+      <wsdl:documentation>Cambia la versione del FrameWork.Net per il sito specificato</wsdl:documentation>
+      <wsdl:input message="tns:SetFrameWorkVersionSoapIn" />
+      <wsdl:output message="tns:SetFrameWorkVersionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RiciclaAppPool">
+      <wsdl:documentation>Ricicla la ApplicationPool del Dominio indicato</wsdl:documentation>
+      <wsdl:input message="tns:RiciclaAppPoolSoapIn" />
+      <wsdl:output message="tns:RiciclaAppPoolSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFrameWorkVersion">
+      <wsdl:documentation>Restituisce la versione del FrameWork.NET in uso al sito</wsdl:documentation>
+      <wsdl:input message="tns:GetFrameWorkVersionSoapIn" />
+      <wsdl:output message="tns:GetFrameWorkVersionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddODBCAccess">
+      <wsdl:documentation>Crea l'ODBC Access (Sia 32 bit che 64 bit) [Da Finire - sezione 64 bit]</wsdl:documentation>
+      <wsdl:input message="tns:AddODBCAccessSoapIn" />
+      <wsdl:output message="tns:AddODBCAccessSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddODBCMySQL">
+      <wsdl:documentation>Crea l'ODBC MySQL (32 bit)</wsdl:documentation>
+      <wsdl:input message="tns:AddODBCMySQLSoapIn" />
+      <wsdl:output message="tns:AddODBCMySQLSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddODBCSQL">
+      <wsdl:documentation>Crea l'ODBC MSSQL (32 bit)</wsdl:documentation>
+      <wsdl:input message="tns:AddODBCSQLSoapIn" />
+      <wsdl:output message="tns:AddODBCSQLSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveODBC">
+      <wsdl:documentation>Cancella l'ODBC (32 bit)</wsdl:documentation>
+      <wsdl:input message="tns:RemoveODBCSoapIn" />
+      <wsdl:output message="tns:RemoveODBCSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <wsdl:documentation>Ritorna se il Dominio è fermo o avviato</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainStatusSoapIn" />
+      <wsdl:output message="tns:GetDomainStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainSNI">
+      <wsdl:documentation>Recupera le informazioni relative al certificato SSL (SNI) sul dominio indicato</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainSNISoapIn" />
+      <wsdl:output message="tns:GetDomainSNISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RenewDomainSNI">
+      <wsdl:documentation>Sostituisce il certificato SSL e sostituisce tutti i binding legati (thumbprint) al certificato sostituito</wsdl:documentation>
+      <wsdl:input message="tns:RenewDomainSNISoapIn" />
+      <wsdl:output message="tns:RenewDomainSNISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveDomainSNI">
+      <wsdl:documentation>Rimuove le configurazioni SNI ed il certificato dal Dominio indicato</wsdl:documentation>
+      <wsdl:input message="tns:RemoveDomainSNISoapIn" />
+      <wsdl:output message="tns:RemoveDomainSNISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainSNI">
+      <wsdl:documentation>Installa un certificato SSL (SNI) sul dominio indicato</wsdl:documentation>
+      <wsdl:input message="tns:SetDomainSNISoapIn" />
+      <wsdl:output message="tns:SetDomainSNISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainStatus">
+      <wsdl:documentation>Avvia o ferma il sito indicato</wsdl:documentation>
+      <wsdl:input message="tns:SetDomainStatusSoapIn" />
+      <wsdl:output message="tns:SetDomainStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainFTPStatus">
+      <wsdl:documentation>Avvia o ferma l'FTP del dominio indicato</wsdl:documentation>
+      <wsdl:input message="tns:SetDomainFTPStatusSoapIn" />
+      <wsdl:output message="tns:SetDomainFTPStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFTPStatus">
+      <wsdl:documentation>Ritorna lo status del servizio FTP per il dominio indicato</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainFTPStatusSoapIn" />
+      <wsdl:output message="tns:GetDomainFTPStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetPerms">
+      <wsdl:documentation>Imposta i permessi alla dir. indicata</wsdl:documentation>
+      <wsdl:input message="tns:SetPermsSoapIn" />
+      <wsdl:output message="tns:SetPermsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPerms">
+      <wsdl:documentation>Ritorna i permessi realtivi al sito indicato</wsdl:documentation>
+      <wsdl:input message="tns:GetPermsSoapIn" />
+      <wsdl:output message="tns:GetPermsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveSite">
+      <wsdl:documentation>Rimuove il dominio indicato</wsdl:documentation>
+      <wsdl:input message="tns:RemoveSiteSoapIn" />
+      <wsdl:output message="tns:RemoveSiteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PermessiSTD">
+      <wsdl:documentation>Imposta i permessi standard sulle SOLE cartelle di default</wsdl:documentation>
+      <wsdl:input message="tns:PermessiSTDSoapIn" />
+      <wsdl:output message="tns:PermessiSTDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StrutturaSTDD">
+      <wsdl:documentation>Ricrea le cartelle standard e reimposta TUTTI i permessi di default, basato Dominio</wsdl:documentation>
+      <wsdl:input message="tns:StrutturaSTDDSoapIn" />
+      <wsdl:output message="tns:StrutturaSTDDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="StrutturaDir">
+      <wsdl:documentation>Ricrea le cartelle standard di default</wsdl:documentation>
+      <wsdl:input message="tns:StrutturaDirSoapIn" />
+      <wsdl:output message="tns:StrutturaDirSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetupStats">
+      <wsdl:documentation>Installa le statistiche ad un sito</wsdl:documentation>
+      <wsdl:input message="tns:SetupStatsSoapIn" />
+      <wsdl:output message="tns:SetupStatsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHostHeaderNames">
+      <wsdl:documentation>Recupera gli HostHeaderNames di un sito</wsdl:documentation>
+      <wsdl:input message="tns:GetHostHeaderNamesSoapIn" />
+      <wsdl:output message="tns:GetHostHeaderNamesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DelHostHeaderName">
+      <wsdl:documentation>Rimuove un HostHeaderName ad un sito</wsdl:documentation>
+      <wsdl:input message="tns:DelHostHeaderNameSoapIn" />
+      <wsdl:output message="tns:DelHostHeaderNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddHostHeaderName">
+      <wsdl:documentation>Aggiunge un HostHeaderName ad un sito</wsdl:documentation>
+      <wsdl:input message="tns:AddHostHeaderNameSoapIn" />
+      <wsdl:output message="tns:AddHostHeaderNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FirewallControl">
+      <wsdl:documentation>Aggiunge o toglie una regola di DENY dal Firewall</wsdl:documentation>
+      <wsdl:input message="tns:FirewallControlSoapIn" />
+      <wsdl:output message="tns:FirewallControlSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetryDomainsNotCreated">
+      <wsdl:documentation>Riprova la creazione dei domini che non sono stati creati con NewSite, 'withRemove' esegue la cancellazione prima di riprovare</wsdl:documentation>
+      <wsdl:input message="tns:RetryDomainsNotCreatedSoapIn" />
+      <wsdl:output message="tns:RetryDomainsNotCreatedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfDomainsNotCreated">
+      <wsdl:documentation>Recupera l'elenco dei domini che non sono stati creati con NewSite</wsdl:documentation>
+      <wsdl:input message="tns:GetListOfDomainsNotCreatedSoapIn" />
+      <wsdl:output message="tns:GetListOfDomainsNotCreatedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveWMUserToDomain">
+      <wsdl:documentation>Rimuove una username al dominio su WebManagement (WMSvc)</wsdl:documentation>
+      <wsdl:input message="tns:RemoveWMUserToDomainSoapIn" />
+      <wsdl:output message="tns:RemoveWMUserToDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetWMUserToDomain">
+      <wsdl:documentation>Lega una username ad un dominio su WebManagement (WMSvc)</wsdl:documentation>
+      <wsdl:input message="tns:SetWMUserToDomainSoapIn" />
+      <wsdl:output message="tns:SetWMUserToDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWMUserToDomain">
+      <wsdl:documentation>Recupera la username legata ad un dominio su WebManagement (WMSvc)</wsdl:documentation>
+      <wsdl:input message="tns:GetWMUserToDomainSoapIn" />
+      <wsdl:output message="tns:GetWMUserToDomainSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NewSite">
+      <wsdl:documentation>Crea un Sito internet in hosting</wsdl:documentation>
+      <wsdl:input message="tns:NewSiteSoapIn" />
+      <wsdl:output message="tns:NewSiteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfPHPVersionsInstalled">
+      <wsdl:documentation>Recupera l'elenco delle versioni di PHP installate sul server</wsdl:documentation>
+      <wsdl:input message="tns:GetListOfPHPVersionsInstalledSoapIn" />
+      <wsdl:output message="tns:GetListOfPHPVersionsInstalledSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPHPVersion">
+      <wsdl:documentation>Recupera la versione di PHP installata su un sito</wsdl:documentation>
+      <wsdl:input message="tns:GetPHPVersionSoapIn" />
+      <wsdl:output message="tns:GetPHPVersionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPHPIni">
+      <wsdl:documentation>Recupera la versione di PHP ad un sito indicando se è impostato un PHP.INI specifico</wsdl:documentation>
+      <wsdl:input message="tns:GetCustomPHPIniSoapIn" />
+      <wsdl:output message="tns:GetCustomPHPIniSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetCustomPHPIni">
+      <wsdl:documentation>Cambia la versione di PHP ad un sito ed imposta un PHP.INI specifico</wsdl:documentation>
+      <wsdl:input message="tns:SetCustomPHPIniSoapIn" />
+      <wsdl:output message="tns:SetCustomPHPIniSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetPHPVersion">
+      <wsdl:documentation>Cambia la versione di PHP ad un sito (Deve essere già configurato il FastCGI)</wsdl:documentation>
+      <wsdl:input message="tns:SetPHPVersionSoapIn" />
+      <wsdl:output message="tns:SetPHPVersionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetPipeLineMode">
+      <wsdl:documentation>Cambia il Pipeline Mode di una AppPool</wsdl:documentation>
+      <wsdl:input message="tns:SetPipeLineModeSoapIn" />
+      <wsdl:output message="tns:SetPipeLineModeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPipeLineMode">
+      <wsdl:documentation>Recupera il Pipeline Mode di una AppPool</wsdl:documentation>
+      <wsdl:input message="tns:GetPipeLineModeSoapIn" />
+      <wsdl:output message="tns:GetPipeLineModeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainExist">
+      <wsdl:documentation>Verifica la presenza di un Dominio sul Server</wsdl:documentation>
+      <wsdl:input message="tns:GetDomainExistSoapIn" />
+      <wsdl:output message="tns:GetDomainExistSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetEnable32BitAppOnWin64">
+      <wsdl:documentation>Cambia il Pipeline Mode di una AppPool</wsdl:documentation>
+      <wsdl:input message="tns:SetEnable32BitAppOnWin64SoapIn" />
+      <wsdl:output message="tns:SetEnable32BitAppOnWin64SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEnable32BitAppOnWin64">
+      <wsdl:documentation>Recupera la modalità di esecuzione (32 o 64 bit) di una AppPool</wsdl:documentation>
+      <wsdl:input message="tns:GetEnable32BitAppOnWin64SoapIn" />
+      <wsdl:output message="tns:GetEnable32BitAppOnWin64SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PHPScriptMapDefault">
+      <wsdl:documentation>Porta gli Scriptmap PHP di un sito al default del server</wsdl:documentation>
+      <wsdl:input message="tns:PHPScriptMapDefaultSoapIn" />
+      <wsdl:output message="tns:PHPScriptMapDefaultSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetDotNetTrustLevel">
+      <wsdl:documentation>Imposta un Trust Level al dominio indicato</wsdl:documentation>
+      <wsdl:input message="tns:SetDotNetTrustLevelSoapIn" />
+      <wsdl:output message="tns:SetDotNetTrustLevelSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfDomains">
+      <wsdl:documentation>Ritorna l'elenco dei domini impostati in IIS</wsdl:documentation>
+      <wsdl:input message="tns:GetListOfDomainsSoapIn" />
+      <wsdl:output message="tns:GetListOfDomainsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ArubaAppsCheck">
+      <wsdl:documentation>INTERNA - Ritorna le versioni delle Applicazioni Aruba inserite</wsdl:documentation>
+      <wsdl:input message="tns:ArubaAppsCheckSoapIn" />
+      <wsdl:output message="tns:ArubaAppsCheckSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="UtilitiesSoap" type="tns:UtilitiesSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CheckDomain">
+      <soap:operation soapAction="http://utilities.9netweb.it/CheckDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:CheckDomainAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartSetWebAcl">
+      <soap:operation soapAction="http://utilities.9netweb.it/StartSetWebAcl" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StartSetWebAclAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ArubaFTPHelper">
+      <soap:operation soapAction="http://utilities.9netweb.it/ArubaFTPHelper" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ArubaFTPHelperAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnonymousUsername">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetAnonymousUsername" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetAnonymousUsernameAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AzioneCorrelata">
+      <soap:operation soapAction="http://utilities.9netweb.it/AzioneCorrelata" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:AzioneCorrelataAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IISRemove">
+      <soap:operation soapAction="http://utilities.9netweb.it/IISRemove" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:IISRemoveAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IISClosePrep">
+      <soap:operation soapAction="http://utilities.9netweb.it/IISClosePrep" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:IISClosePrepAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IISPrep">
+      <soap:operation soapAction="http://utilities.9netweb.it/IISPrep" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:IISPrepAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CercaBindingTemporaneo">
+      <soap:operation soapAction="http://utilities.9netweb.it/CercaBindingTemporaneo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:CercaBindingTemporaneoAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RevertToParentCustomErrorPages">
+      <soap:operation soapAction="http://utilities.9netweb.it/RevertToParentCustomErrorPages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:RevertToParentCustomErrorPagesAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelCustomErrorPage">
+      <soap:operation soapAction="http://utilities.9netweb.it/DelCustomErrorPage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:DelCustomErrorPageAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomErrorPage">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetCustomErrorPage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetCustomErrorPageAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCustomErrorPage">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetCustomErrorPage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetCustomErrorPageAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveFTPHomeDir">
+      <soap:operation soapAction="http://utilities.9netweb.it/RemoveFTPHomeDir" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:RemoveFTPHomeDirAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateFTPHomeDir">
+      <soap:operation soapAction="http://utilities.9netweb.it/CreateFTPHomeDir" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:CreateFTPHomeDirAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaUtenteFTPAggiuntivo">
+      <soap:operation soapAction="http://utilities.9netweb.it/CreaUtenteFTPAggiuntivo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:CreaUtenteFTPAggiuntivoAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaLinkBackupFTP">
+      <soap:operation soapAction="http://utilities.9netweb.it/CreaLinkBackupFTP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:CreaLinkBackupFTPAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancellaLinkBackupFTP">
+      <soap:operation soapAction="http://utilities.9netweb.it/CancellaLinkBackupFTP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:CancellaLinkBackupFTPAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancellaUtenteFTPAggiuntivo">
+      <soap:operation soapAction="http://utilities.9netweb.it/CancellaUtenteFTPAggiuntivo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:CancellaUtenteFTPAggiuntivoAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConteggioMB">
+      <soap:operation soapAction="http://utilities.9netweb.it/ConteggioMB" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ConteggioMBAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConteggioMBDettaglio">
+      <soap:operation soapAction="http://utilities.9netweb.it/ConteggioMBDettaglio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ConteggioMBDettaglioAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetFrameWorkVersion">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetFrameWorkVersion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetFrameWorkVersionAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RiciclaAppPool">
+      <soap:operation soapAction="http://utilities.9netweb.it/RiciclaAppPool" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:RiciclaAppPoolAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFrameWorkVersion">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetFrameWorkVersion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetFrameWorkVersionAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddODBCAccess">
+      <soap:operation soapAction="http://utilities.9netweb.it/AddODBCAccess" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:AddODBCAccessAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddODBCMySQL">
+      <soap:operation soapAction="http://utilities.9netweb.it/AddODBCMySQL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:AddODBCMySQLAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddODBCSQL">
+      <soap:operation soapAction="http://utilities.9netweb.it/AddODBCSQL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:AddODBCSQLAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveODBC">
+      <soap:operation soapAction="http://utilities.9netweb.it/RemoveODBC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:RemoveODBCAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetDomainStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetDomainStatusAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainSNI">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetDomainSNI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetDomainSNIAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RenewDomainSNI">
+      <soap:operation soapAction="http://utilities.9netweb.it/RenewDomainSNI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:RenewDomainSNIAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveDomainSNI">
+      <soap:operation soapAction="http://utilities.9netweb.it/RemoveDomainSNI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:RemoveDomainSNIAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainSNI">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetDomainSNI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetDomainSNIAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainStatus">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetDomainStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetDomainStatusAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainFTPStatus">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetDomainFTPStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetDomainFTPStatusAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFTPStatus">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetDomainFTPStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetDomainFTPStatusAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPerms">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetPerms" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetPermsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPerms">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetPerms" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetPermsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveSite">
+      <soap:operation soapAction="http://utilities.9netweb.it/RemoveSite" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:RemoveSiteAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PermessiSTD">
+      <soap:operation soapAction="http://utilities.9netweb.it/PermessiSTD" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:PermessiSTDAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StrutturaSTDD">
+      <soap:operation soapAction="http://utilities.9netweb.it/StrutturaSTDD" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StrutturaSTDDAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StrutturaDir">
+      <soap:operation soapAction="http://utilities.9netweb.it/StrutturaDir" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:StrutturaDirAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetupStats">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetupStats" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetupStatsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHostHeaderNames">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetHostHeaderNames" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetHostHeaderNamesAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelHostHeaderName">
+      <soap:operation soapAction="http://utilities.9netweb.it/DelHostHeaderName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:DelHostHeaderNameAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddHostHeaderName">
+      <soap:operation soapAction="http://utilities.9netweb.it/AddHostHeaderName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:AddHostHeaderNameAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FirewallControl">
+      <soap:operation soapAction="http://utilities.9netweb.it/FirewallControl" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:FirewallControlAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetryDomainsNotCreated">
+      <soap:operation soapAction="http://utilities.9netweb.it/RetryDomainsNotCreated" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:RetryDomainsNotCreatedAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfDomainsNotCreated">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetListOfDomainsNotCreated" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetListOfDomainsNotCreatedAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveWMUserToDomain">
+      <soap:operation soapAction="http://utilities.9netweb.it/RemoveWMUserToDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:RemoveWMUserToDomainAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetWMUserToDomain">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetWMUserToDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetWMUserToDomainAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWMUserToDomain">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetWMUserToDomain" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetWMUserToDomainAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NewSite">
+      <soap:operation soapAction="http://utilities.9netweb.it/NewSite" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:NewSiteAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfPHPVersionsInstalled">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetListOfPHPVersionsInstalled" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetListOfPHPVersionsInstalledAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPHPVersion">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetPHPVersion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetPHPVersionAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPHPIni">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetCustomPHPIni" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetCustomPHPIniAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCustomPHPIni">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetCustomPHPIni" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetCustomPHPIniAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPHPVersion">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetPHPVersion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetPHPVersionAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPipeLineMode">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetPipeLineMode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetPipeLineModeAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPipeLineMode">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetPipeLineMode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetPipeLineModeAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainExist">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetDomainExist" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetDomainExistAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetEnable32BitAppOnWin64">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetEnable32BitAppOnWin64" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetEnable32BitAppOnWin64AuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEnable32BitAppOnWin64">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetEnable32BitAppOnWin64" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetEnable32BitAppOnWin64AuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PHPScriptMapDefault">
+      <soap:operation soapAction="http://utilities.9netweb.it/PHPScriptMapDefault" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:PHPScriptMapDefaultAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDotNetTrustLevel">
+      <soap:operation soapAction="http://utilities.9netweb.it/SetDotNetTrustLevel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SetDotNetTrustLevelAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfDomains">
+      <soap:operation soapAction="http://utilities.9netweb.it/GetListOfDomains" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:GetListOfDomainsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ArubaAppsCheck">
+      <soap:operation soapAction="http://utilities.9netweb.it/ArubaAppsCheck" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:ArubaAppsCheckAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="UtilitiesSoap12" type="tns:UtilitiesSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CheckDomain">
+      <soap12:operation soapAction="http://utilities.9netweb.it/CheckDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:CheckDomainAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StartSetWebAcl">
+      <soap12:operation soapAction="http://utilities.9netweb.it/StartSetWebAcl" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StartSetWebAclAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ArubaFTPHelper">
+      <soap12:operation soapAction="http://utilities.9netweb.it/ArubaFTPHelper" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ArubaFTPHelperAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnonymousUsername">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetAnonymousUsername" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetAnonymousUsernameAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AzioneCorrelata">
+      <soap12:operation soapAction="http://utilities.9netweb.it/AzioneCorrelata" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:AzioneCorrelataAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IISRemove">
+      <soap12:operation soapAction="http://utilities.9netweb.it/IISRemove" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:IISRemoveAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IISClosePrep">
+      <soap12:operation soapAction="http://utilities.9netweb.it/IISClosePrep" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:IISClosePrepAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IISPrep">
+      <soap12:operation soapAction="http://utilities.9netweb.it/IISPrep" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:IISPrepAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CercaBindingTemporaneo">
+      <soap12:operation soapAction="http://utilities.9netweb.it/CercaBindingTemporaneo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:CercaBindingTemporaneoAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RevertToParentCustomErrorPages">
+      <soap12:operation soapAction="http://utilities.9netweb.it/RevertToParentCustomErrorPages" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:RevertToParentCustomErrorPagesAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelCustomErrorPage">
+      <soap12:operation soapAction="http://utilities.9netweb.it/DelCustomErrorPage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:DelCustomErrorPageAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomErrorPage">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetCustomErrorPage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetCustomErrorPageAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCustomErrorPage">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetCustomErrorPage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetCustomErrorPageAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveFTPHomeDir">
+      <soap12:operation soapAction="http://utilities.9netweb.it/RemoveFTPHomeDir" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:RemoveFTPHomeDirAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateFTPHomeDir">
+      <soap12:operation soapAction="http://utilities.9netweb.it/CreateFTPHomeDir" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:CreateFTPHomeDirAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaUtenteFTPAggiuntivo">
+      <soap12:operation soapAction="http://utilities.9netweb.it/CreaUtenteFTPAggiuntivo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:CreaUtenteFTPAggiuntivoAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreaLinkBackupFTP">
+      <soap12:operation soapAction="http://utilities.9netweb.it/CreaLinkBackupFTP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:CreaLinkBackupFTPAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancellaLinkBackupFTP">
+      <soap12:operation soapAction="http://utilities.9netweb.it/CancellaLinkBackupFTP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:CancellaLinkBackupFTPAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancellaUtenteFTPAggiuntivo">
+      <soap12:operation soapAction="http://utilities.9netweb.it/CancellaUtenteFTPAggiuntivo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:CancellaUtenteFTPAggiuntivoAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConteggioMB">
+      <soap12:operation soapAction="http://utilities.9netweb.it/ConteggioMB" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ConteggioMBAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConteggioMBDettaglio">
+      <soap12:operation soapAction="http://utilities.9netweb.it/ConteggioMBDettaglio" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ConteggioMBDettaglioAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetFrameWorkVersion">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetFrameWorkVersion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetFrameWorkVersionAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RiciclaAppPool">
+      <soap12:operation soapAction="http://utilities.9netweb.it/RiciclaAppPool" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:RiciclaAppPoolAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFrameWorkVersion">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetFrameWorkVersion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetFrameWorkVersionAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddODBCAccess">
+      <soap12:operation soapAction="http://utilities.9netweb.it/AddODBCAccess" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:AddODBCAccessAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddODBCMySQL">
+      <soap12:operation soapAction="http://utilities.9netweb.it/AddODBCMySQL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:AddODBCMySQLAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddODBCSQL">
+      <soap12:operation soapAction="http://utilities.9netweb.it/AddODBCSQL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:AddODBCSQLAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveODBC">
+      <soap12:operation soapAction="http://utilities.9netweb.it/RemoveODBC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:RemoveODBCAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainStatus">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetDomainStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetDomainStatusAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainSNI">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetDomainSNI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetDomainSNIAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RenewDomainSNI">
+      <soap12:operation soapAction="http://utilities.9netweb.it/RenewDomainSNI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:RenewDomainSNIAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveDomainSNI">
+      <soap12:operation soapAction="http://utilities.9netweb.it/RemoveDomainSNI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:RemoveDomainSNIAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainSNI">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetDomainSNI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetDomainSNIAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainStatus">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetDomainStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetDomainStatusAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDomainFTPStatus">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetDomainFTPStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetDomainFTPStatusAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainFTPStatus">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetDomainFTPStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetDomainFTPStatusAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPerms">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetPerms" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetPermsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPerms">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetPerms" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetPermsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveSite">
+      <soap12:operation soapAction="http://utilities.9netweb.it/RemoveSite" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:RemoveSiteAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PermessiSTD">
+      <soap12:operation soapAction="http://utilities.9netweb.it/PermessiSTD" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PermessiSTDAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StrutturaSTDD">
+      <soap12:operation soapAction="http://utilities.9netweb.it/StrutturaSTDD" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StrutturaSTDDAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="StrutturaDir">
+      <soap12:operation soapAction="http://utilities.9netweb.it/StrutturaDir" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:StrutturaDirAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetupStats">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetupStats" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetupStatsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHostHeaderNames">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetHostHeaderNames" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetHostHeaderNamesAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelHostHeaderName">
+      <soap12:operation soapAction="http://utilities.9netweb.it/DelHostHeaderName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:DelHostHeaderNameAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddHostHeaderName">
+      <soap12:operation soapAction="http://utilities.9netweb.it/AddHostHeaderName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:AddHostHeaderNameAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FirewallControl">
+      <soap12:operation soapAction="http://utilities.9netweb.it/FirewallControl" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:FirewallControlAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetryDomainsNotCreated">
+      <soap12:operation soapAction="http://utilities.9netweb.it/RetryDomainsNotCreated" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:RetryDomainsNotCreatedAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfDomainsNotCreated">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetListOfDomainsNotCreated" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetListOfDomainsNotCreatedAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveWMUserToDomain">
+      <soap12:operation soapAction="http://utilities.9netweb.it/RemoveWMUserToDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:RemoveWMUserToDomainAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetWMUserToDomain">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetWMUserToDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetWMUserToDomainAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWMUserToDomain">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetWMUserToDomain" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetWMUserToDomainAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NewSite">
+      <soap12:operation soapAction="http://utilities.9netweb.it/NewSite" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:NewSiteAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfPHPVersionsInstalled">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetListOfPHPVersionsInstalled" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetListOfPHPVersionsInstalledAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPHPVersion">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetPHPVersion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetPHPVersionAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomPHPIni">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetCustomPHPIni" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetCustomPHPIniAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetCustomPHPIni">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetCustomPHPIni" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetCustomPHPIniAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPHPVersion">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetPHPVersion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetPHPVersionAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPipeLineMode">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetPipeLineMode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetPipeLineModeAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPipeLineMode">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetPipeLineMode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetPipeLineModeAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDomainExist">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetDomainExist" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetDomainExistAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetEnable32BitAppOnWin64">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetEnable32BitAppOnWin64" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetEnable32BitAppOnWin64AuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEnable32BitAppOnWin64">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetEnable32BitAppOnWin64" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetEnable32BitAppOnWin64AuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PHPScriptMapDefault">
+      <soap12:operation soapAction="http://utilities.9netweb.it/PHPScriptMapDefault" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:PHPScriptMapDefaultAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetDotNetTrustLevel">
+      <soap12:operation soapAction="http://utilities.9netweb.it/SetDotNetTrustLevel" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SetDotNetTrustLevelAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetListOfDomains">
+      <soap12:operation soapAction="http://utilities.9netweb.it/GetListOfDomains" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:GetListOfDomainsAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ArubaAppsCheck">
+      <soap12:operation soapAction="http://utilities.9netweb.it/ArubaAppsCheck" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:ArubaAppsCheckAuthenticationHeader" part="AuthenticationHeader" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Utilities">
+    <wsdl:port name="UtilitiesSoap" binding="tns:UtilitiesSoap">
+      <soap:address location="https://31.11.32.254:15100/utilities/startup.asmx" />
+    </wsdl:port>
+    <wsdl:port name="UtilitiesSoap12" binding="tns:UtilitiesSoap12">
+      <soap12:address location="https://31.11.32.254:15100/utilities/startup.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

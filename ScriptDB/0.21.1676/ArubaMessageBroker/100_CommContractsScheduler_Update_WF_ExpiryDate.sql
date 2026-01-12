@@ -1,0 +1,14 @@
+USE [ArubaMessageBroker]
+GO
+
+BEGIN TRANSACTION
+BEGIN
+	DECLARE @ExpiryDate DATETIME = CAST('2024-06-30' AS DATE)
+		
+	UPDATE Scheduler 
+	SET ExpiryDate = @ExpiryDate
+	WHERE name LIKE 'COMMERCIALCONTRACTS_%' AND ExpiryDate between '2023-10-31' AND '2023-11-01'
+END
+GO
+
+COMMIT TRANSACTION

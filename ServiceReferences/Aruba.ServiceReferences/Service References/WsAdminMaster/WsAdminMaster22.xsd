@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Filters" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.WsAdmin.Entities.Filters" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd8" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://api.private.computing.cloud.it/WsAdmin/v2.5/WsAdminMaster.svc?xsd=xsd16" namespace="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" />
+  <xs:complexType name="FilterDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cells" nillable="true" type="tns:ArrayOfCell" />
+      <xs:element minOccurs="0" name="ClusterGroups" nillable="true" type="tns:ArrayOfClusterGroup" />
+      <xs:element minOccurs="0" name="DataCenters" nillable="true" type="tns:ArrayOfDataCenterList" />
+      <xs:element minOccurs="0" name="Hosts" nillable="true" type="tns:ArrayOfHost" />
+      <xs:element minOccurs="0" name="Regions" nillable="true" type="tns:ArrayOfRegion" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Services" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="VMMServerTypes" nillable="true" type="tns:ArrayOfVMMServerType" />
+      <xs:element minOccurs="0" name="VMMServers" nillable="true" type="tns:ArrayOfVMMServer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FilterDetails" nillable="true" type="tns:FilterDetails" />
+  <xs:complexType name="ArrayOfCell">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Cell" nillable="true" type="tns:Cell" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCell" nillable="true" type="tns:ArrayOfCell" />
+  <xs:complexType name="Cell">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cell" type="xs:int" />
+      <xs:element minOccurs="0" name="CellType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="PrivateCloudCellID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Cell" nillable="true" type="tns:Cell" />
+  <xs:complexType name="ArrayOfClusterGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ClusterGroup" nillable="true" type="tns:ClusterGroup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfClusterGroup" nillable="true" type="tns:ArrayOfClusterGroup" />
+  <xs:complexType name="ClusterGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ClustersGroupID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" minOccurs="0" name="ServerType" type="q2:ServerType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ClusterGroup" nillable="true" type="tns:ClusterGroup" />
+  <xs:complexType name="ArrayOfDataCenterList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DataCenterList" nillable="true" type="tns:DataCenterList" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDataCenterList" nillable="true" type="tns:ArrayOfDataCenterList" />
+  <xs:complexType name="DataCenterList">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DataCenterList" nillable="true" type="tns:DataCenterList" />
+  <xs:complexType name="ArrayOfHost">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Host" nillable="true" type="tns:Host" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfHost" nillable="true" type="tns:ArrayOfHost" />
+  <xs:complexType name="Host">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HostID" type="xs:int" />
+      <xs:element minOccurs="0" name="HostStatusID" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VMMServerID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Host" nillable="true" type="tns:Host" />
+  <xs:complexType name="ArrayOfRegion">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Region" nillable="true" type="tns:Region" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRegion" nillable="true" type="tns:ArrayOfRegion" />
+  <xs:complexType name="Region">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegionID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Region" nillable="true" type="tns:Region" />
+  <xs:complexType name="ArrayOfVMMServerType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="VMMServerType" nillable="true" type="tns:VMMServerType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfVMMServerType" nillable="true" type="tns:ArrayOfVMMServerType" />
+  <xs:complexType name="VMMServerType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HypervisorServerTypeID" type="xs:int" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" minOccurs="0" name="ServerType" type="q3:ServerType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VMMServerType" nillable="true" type="tns:VMMServerType" />
+  <xs:complexType name="ArrayOfVMMServer">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="VMMServer" nillable="true" type="tns:VMMServer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfVMMServer" nillable="true" type="tns:ArrayOfVMMServer" />
+  <xs:complexType name="VMMServer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ClustersGroupID" type="xs:int" />
+      <xs:element minOccurs="0" name="DataCenterID" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Aruba.Cloud.Platform.Entities" minOccurs="0" name="ServerType" type="q4:ServerType" />
+      <xs:element minOccurs="0" name="VMMServerID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="VMMServer" nillable="true" type="tns:VMMServer" />
+</xs:schema>
